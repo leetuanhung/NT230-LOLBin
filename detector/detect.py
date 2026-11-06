@@ -1,0 +1,278 @@
+"""Explainable rules for mshta.exe and rundll32.exe Sysmon events.
+
+Input: one flat Sysmon event object per JSONL line. This module never executes
+anything named in a command line and never uses experiment labels as features.
+"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import ipaddress
+import json
+import ntpath
+from pathlib import Path
+import re
+import sys
+from typing import Any, Iterable
+
+
+PROCESS_FIELDS = (
+    "EventID", "UtcTime", "Computer", "Image", "OriginalFileName",
+    "CommandLine", "ProcessGuid", "ParentProcessGuid", "ParentImage",
+    "ParentCommandLine",
+)
+CHILD_NAMES = {
+    "cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe",
+    "rundll32.exe", "regsvr32.exe", "certutil.exe", "bitsadmin.exe",
+}
+URL_RE = re.compile(r"(?i)\b(?:https?|ftp)://[^\s\"']+")
+HTA_RE = re.compile(r'(?i)"([^"\r\n]+\.hta)"|([^\s"\r\n]+\.hta)')
+DLL_RE = re.compile(
+    r'(?i)(?:"(?P<quoted>[^"\r\n]+\.(?:dll|cpl|ocx))"|'
+    r'(?P<plain>[^,\r\n]+?\.(?:dll|cpl|ocx)))\s*,\s*'
+    r'(?P<export>#[0-9]+|[A-Za-z_][\w@?]*)'
+)
+
+
+def _value(event: dict[str, Any], name: str) -> str:
+    value = event.get(name)
+    return "" if value is None else str(value).strip()
+
+
+def _event_id(event: dict[str, Any]) -> int | None:
+    try:
+        return int(event.get("EventID", event.get("EventId")))
+    except (TypeError, ValueError):
+        return None
+
+
+def _basename(path: str) -> str:
+    return ntpath.basename(path.strip().strip('"')).casefold()
+
+
+def _binary_kind(event: dict[str, Any]) -> str | None:
+    names = {_basename(_value(event, "Image")), _basename(_value(event, "OriginalFileName"))}
+    for name in ("mshta.exe", "rundll32.exe"):
+        if name in names:
+            return name.removesuffix(".exe")
+    return None
+
+
+def _arguments(command_line: str) -> str:
+    """Remove the executable token, respecting a quoted executable path."""
+    match = re.match(r'^\s*(?:"[^"]+"|\S+)(?:\s+(.*))?$', command_line, re.DOTALL)
+    return (match.group(1) or "").strip() if match else ""
+
+
+def _path_class(path: str) -> str:
+    path = path.strip().strip('"').replace("/", "\\").casefold()
+    if not path:
+        return "unknown"
+    if URL_RE.match(path.replace("\\", "/")):
+        return "url"
+    if path.startswith("\\\\"):
+        return "unc"
+    if path.startswith(("%temp%", "%tmp%", "%appdata%", "%localappdata%", "%userprofile%")):
+        return "user_writable"
+    if re.match(r"^[a-z]:\\users\\", path):
+        return "user_writable"
+    if re.match(r"^[a-z]:\\programdata\\", path):
+        return "user_writable"
+    if re.match(r"^[a-z]:\\windows\\temp\\", path):
+        return "user_writable"
+    if re.match(r"^[a-z]:\\windows\\", path):
+        return "windows"
+    if re.match(r"^[a-z]:\\program files(?: \(x86\))?\\", path):
+        return "program_files"
+    return "other"
+
+
+def _utc(value: str) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def _key(event: dict[str, Any], guid_field: str = "ProcessGuid") -> tuple[str, str] | None:
+    host, guid = _value(event, "Computer"), _value(event, guid_field)
+    return (host.casefold(), guid.casefold()) if host and guid else None
+
+
+def _external_ip(value: str) -> bool:
+    try:
+        return ipaddress.ip_address(value).is_global
+    except ValueError:
+        return False
+
+
+def features(event: dict[str, Any]) -> dict[str, Any]:
+    """Return transparent features based only on the event's telemetry fields."""
+    kind = _binary_kind(event)
+    args = _arguments(_value(event, "CommandLine"))
+    hta = HTA_RE.search(args) if kind == "mshta" else None
+    dll = DLL_RE.search(args) if kind == "rundll32" else None
+    target = (hta.group(1) or hta.group(2)) if hta else ""
+    if dll:
+        target = (dll.group("quoted") or dll.group("plain")).strip()
+    parent = _basename(_value(event, "ParentImage"))
+    return {
+        "binary_kind": kind,
+        "has_url": bool(URL_RE.search(args)),
+        "inline_script": bool(re.search(r"(?i)\b(?:javascript|vbscript):", args)),
+        "target_path": target or None,
+        "target_path_class": _path_class(target),
+        "rundll_export_style": (
+            "ordinal" if dll and dll.group("export").startswith("#")
+            else "named" if dll else "unknown"
+        ),
+        "parent_name": parent or None,
+        "parent_child_pair": f"{parent}->{_basename(_value(event, 'Image'))}" if parent else None,
+        "no_arguments": bool(_value(event, "CommandLine")) and not args,
+    }
+
+
+def _alert(rule_id: str, reason: str, evidence: dict[str, Any], *, level: str = "medium") -> dict[str, Any]:
+    return {"rule_id": rule_id, "level": level, "match_reason": reason, "evidence": evidence}
+
+
+def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Evaluate process rules and correlate network events by host + GUID."""
+    records = list(events)
+    processes: dict[tuple[str, str], dict[str, Any]] = {}
+    networks: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for event in records:
+        key = _key(event)
+        if key and _event_id(event) == 1:
+            processes.setdefault(key, event)
+        elif key and _event_id(event) == 3:
+            networks.setdefault(key, []).append(event)
+
+    results: list[dict[str, Any]] = []
+    for event in records:
+        if _event_id(event) != 1:
+            continue
+        item = {"EventID": 1, "UtcTime": _value(event, "UtcTime"),
+                "Computer": _value(event, "Computer"),
+                "ProcessGuid": _value(event, "ProcessGuid"),
+                "Image": _value(event, "Image"), "CommandLine": _value(event, "CommandLine")}
+        item["missing_fields"] = [name for name in PROCESS_FIELDS if not _value(event, name)]
+        f = features(event)
+        item["features"] = f
+        alerts: list[dict[str, Any]] = []
+        kind = f["binary_kind"]
+        command = _value(event, "CommandLine")
+        args = _arguments(command)
+
+        if kind == "mshta" and command:
+            reasons = []
+            if f["has_url"]:
+                reasons.append("URL trong arguments")
+            if f["inline_script"]:
+                reasons.append("inline script protocol")
+            if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
+                reasons.append("HTA từ đường dẫn " + f["target_path_class"])
+            if reasons:
+                alerts.append(_alert("M1", "; ".join(reasons), {
+                    "Image": _value(event, "Image"), "CommandLine": command,
+                    "target_path": f["target_path"], "target_path_class": f["target_path_class"],
+                }))
+
+        parent_key = _key(event, "ParentProcessGuid")
+        parent_event = processes.get(parent_key) if parent_key else None
+        parent_is_mshta = (
+            _binary_kind(parent_event) == "mshta" if parent_event
+            else f["parent_name"] == "mshta.exe"
+        )
+        child_name = _basename(_value(event, "Image"))
+        child_original_name = _basename(_value(event, "OriginalFileName"))
+        child_in_user_path = _path_class(_value(event, "Image")) == "user_writable"
+        if parent_is_mshta and (
+            child_name in CHILD_NAMES or child_original_name in CHILD_NAMES or child_in_user_path
+        ):
+            relation = "verified_guid" if parent_event else "parent_field_only"
+            alerts.append(_alert("M2", "mshta tạo child cần xem xét", {
+                "ParentImage": _value(event, "ParentImage"), "ParentProcessGuid": _value(event, "ParentProcessGuid"),
+                "child_Image": _value(event, "Image"), "child_CommandLine": command,
+                "relationship": relation,
+            }, level="high" if parent_event else "medium"))
+
+        if kind == "rundll32" and command:
+            reasons = []
+            if f["inline_script"]:
+                reasons.append("inline script protocol")
+            if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
+                reasons.append("DLL/CPL/OCX từ đường dẫn " + f["target_path_class"])
+            if f["rundll_export_style"] == "ordinal":
+                reasons.append("gọi export bằng ordinal")
+            if reasons:
+                alerts.append(_alert("R1", "; ".join(reasons), {
+                    "Image": _value(event, "Image"), "CommandLine": command,
+                    "target_path": f["target_path"], "target_path_class": f["target_path_class"],
+                    "export_style": f["rundll_export_style"], "ParentImage": _value(event, "ParentImage"),
+                }))
+
+        if kind == "rundll32" and f["no_arguments"]:
+            start = _utc(_value(event, "UtcTime"))
+            for connection in networks.get(_key(event), []):
+                when = _utc(_value(connection, "UtcTime"))
+                ip = _value(connection, "DestinationIp")
+                initiated = _value(connection, "Initiated").casefold()
+                if (start and when and 0 <= (when - start).total_seconds() <= 60
+                        and _external_ip(ip) and initiated in {"true", "1"}):
+                    alerts.append(_alert("R2", "rundll32 không có arguments tạo kết nối tới IP công cộng", {
+                        "ProcessGuid": _value(event, "ProcessGuid"), "DestinationIp": ip,
+                        "DestinationPort": _value(connection, "DestinationPort"),
+                        "network_UtcTime": _value(connection, "UtcTime"),
+                    }, level="high"))
+                    break
+
+        item["alerts"] = alerts
+        item["status"] = "alert" if alerts else ("incomplete" if item["missing_fields"] else "no_match")
+        results.append(item)
+    return results
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    records = []
+    with path.open(encoding="utf-8-sig") as stream:
+        for number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise ValueError(f"{path}:{number}: JSON không hợp lệ: {error.msg}") from error
+            if not isinstance(event, dict):
+                raise ValueError(f"{path}:{number}: mỗi dòng phải là JSON object")
+            if _event_id(event) is None:
+                raise ValueError(f"{path}:{number}: thiếu EventID hợp lệ")
+            records.append(event)
+    return records
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Read-only Sysmon LOLBin rule detector")
+    parser.add_argument("--input", type=Path, required=True, help="Flat Sysmon JSONL, one event per line")
+    parser.add_argument("--output", type=Path, help="Write JSONL results; refuse to replace an existing file")
+    args = parser.parse_args(argv)
+    try:
+        results = detect(read_jsonl(args.input))
+        lines = "".join(json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n" for result in results)
+        if args.output:
+            with args.output.open("x", encoding="utf-8") as stream:
+                stream.write(lines)
+        else:
+            sys.stdout.write(lines)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    counts = {"processes": len(results), "alerts": sum(len(row["alerts"]) for row in results),
+              "incomplete": sum(bool(row["missing_fields"]) for row in results)}
+    print("Tóm tắt: " + json.dumps(counts, ensure_ascii=False), file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

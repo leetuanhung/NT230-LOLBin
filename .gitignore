@@ -1,0 +1,47 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Raw/private lab artifacts
+raw/runs/
+raw/papers/
+raw/vendor/
+raw/datasets/
+raw/telemetry/
+reports/runs/
+reports/*-journal.jsonl
+*.evtx
+*.evtx.gz
+
+# VM images and installers
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+
+# Generated/local runtime files
+.cache/
+lab/listener/listener.log
+lab/runner/runs/
+listener.log
+*.tmp
+
+# Local handoff and editor state
+HANDOFF.md
+.agents/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.DS_Store
+Thumbs.db
+

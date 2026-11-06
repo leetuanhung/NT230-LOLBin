@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài Học 2: Xây Dựng Ma Trận Đặc Trưng & Huấn Luyện Logistic Regression</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js"></script>
+</head>
+<body>
+  <h1>Bài Học 2: Ma Trận Đặc Trưng & Huấn Luyện Logistic Regression</h1>
+  <p><em>Mục tiêu: Hiểu cách biến đổi log thô thành ma trận số học X, vector nhãn y và cơ chế học trọng số w giải thích được của Logistic Regression.</em></p>
+
+  <h2>1. Từ Log Sysmon Đến Ma Trận Đặc Trưng (X)</h2>
+  <p>
+    Thuật toán học máy không thể đọc được chuỗi text <code>"mshta.exe javascript:..."</code>. 
+    Bộ trích xuất đặc trưng (Feature Extractor) nhận từng sự kiện EID 1 (kèm liên kết EID 3) và chuyển thành một vector số 15 chiều $x = [f_1, f_2, \dots, f_{15}]$.
+  </p>
+  <p>
+    Tập hợp $N$ ca chạy trong Lab sẽ tạo thành <strong>Ma trận đặc trưng $X$</strong> kích thước $N \times 15$, đi kèm vector nhãn $y \in \{0, 1\}^N$:
+  </p>
+  <pre><code># Minh họa ma trận dữ liệu:
+Ca chạy (Run ID)   | F01 (mshta) | F05 (url) | F06 (script) | F13 (child) | F15 (net) | Nhãn (y)
+--------------------+-------------+-----------+--------------+-------------+-----------+----------
+B01-01 (Notepad)    |      0      |     0     |      0       |      0      |     0     |    0 (Lành)
+B02-02 (Rundll32)   |      0      |     0     |      0       |      0      |     0     |    0 (Lành)
+M01-01 (Mshta URL)  |      1      |     1     |      0       |      0      |     0     |    1 (Độc)
+M02-04 (Mshta Shell)|      1      |     0     |      1       |      1      |     0     |    1 (Độc)
+R01-01 (Rundll Ord) |      0      |     0     |      0       |      0      |     0     |    1 (Độc)
+R02-01 (Rundll Net) |      0      |     0     |      0       |      0      |     1     |    1 (Độc)</code></pre>
+
+  <h2>2. Cơ Chế Học Trọng Số Giải Thích Được (Explainable Weights)</h2>
+  <p>
+    Khác với mạng nơ-ron hộp đen hay Isolation Forest (chỉ chấm điểm dị biệt), <strong>Logistic Regression</strong> mô hình hóa xác suất một sự kiện là độc hại bằng hàm Sigmoid:
+  </p>
+  <div style="background: var(--card-bg); padding: 15px; border-left: 3px solid var(--accent-color); margin: 15px 0;">
+    $$z = w_0 + w_1 \cdot f_1 + w_2 \cdot f_2 + \dots + w_{15} \cdot f_{15}$$
+    $$P(\text{Độc hại} \mid x) = \frac{1}{1 + e^{-z}} = \sigma(z)$$
+  </div>
+  <p>
+    <strong>Ý nghĩa tối quan trọng đối với SOC / Phòng thủ:</strong>
+  </p>
+  <ul>
+    <li>Nếu $w_k > 0$ lớn (ví dụ $w_{\text{has\_url}} = +3.8$): Feature đó làm <em>tăng mạnh</em> xác suất độc hại.</li>
+    <li>Nếu $w_k < 0$ (ví dụ $w_{\text{system\_path}} = -2.1$): Feature đó đóng vai trò là dấu hiệu <em>lành tính</em>.</li>
+    <li>Khi có cảnh báo (Alert), ta chỉ cần xuất ra $w_k \cdot f_k$ để báo cáo: <em>"Cảnh báo vì có URL từ xa (+3.8) và file nằm ở thư mục Temp (+2.5)"</em>.</li>
+  </ul>
+
+  <h2>3. Chiến Lược Đánh Giá: Chống Gian Lận Dữ Liệu (Data Leakage)</h2>
+  <p>
+    Một lỗi rất phổ biến khi làm đồ án ML là trộn lẫn tập Train và Test hoặc chuẩn hóa dữ liệu trên toàn bộ dataset (như lỗi tác giả Twente gặp ở F23).
+  </p>
+  <ol>
+    <li><strong>Group Split theo Scenario / Run:</strong> Không chia ngẫu nhiên từng dòng log đơn lẻ (vì các log trong cùng 1 ca chạy sẽ rò rỉ thông tin cho nhau). Ta chia theo <code>run_id</code> hoặc kịch bản!</li>
+    <li><strong>Fit Scaler chỉ trên Train:</strong> Các biến liên tục như <code>cmd_length</code> phải tính trung bình $\mu$ và độ lệch chuẩn $\sigma$ chỉ trên tập Train, sau đó áp dụng sang Test.</li>
+    <li><strong>Đo lường đa chiều:</strong> Không chỉ nhìn F1-score tổng thể, phải theo dõi cả <strong>False Positive Rate (FPR)</strong> để đảm bảo hệ thống không "la hét" báo động giả làm kiệt sức chuyên viên SOC.</li>
+  </ol>
+
+  <hr>
+
+  <h2>4. Kiểm Tra Phản Xạ Nhận Thức (Active Retrieval Practice)</h2>
+  <p><em>Hãy trả lời 3 câu hỏi trắc nghiệm dưới đây để nắm vững bài học số 2:</em></p>
+
+  <!-- Quiz 1 -->
+  <div class="quiz-container">
+    <div class="quiz-title">Câu hỏi 1 (Về tính giải thích được của Logistic Regression)</div>
+    <div class="question-text">
+      Tại sao trong bài toán an toàn thông tin (SOC/EDR), mô hình Supervised Logistic Regression lại được ưu tiên hơn so với các mô hình Unsupervised Anomaly Detection như Isolation Forest?
+    </div>
+    <ul class="options-list">
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Isolation Forest và LOF tính toán rất nhanh trên tập dữ liệu lớn, tốc độ không phải lý do chính.')">
+          A. Vì thuật toán Logistic Regression luôn có tốc độ dự đoán trên giây nhanh gấp 10 lần các thuật toán khác.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" data-correct="true" onclick="checkQuiz(this, true, 'Chính xác! Trọng số w_k cho phép chuyên viên SOC biết chính xác thuộc tính nào đã kích hoạt cảnh báo, thay vì chỉ nhận một con số dị biệt mơ hồ.')">
+          B. Vì hệ số trọng số (weights) cho phép định lượng và giải thích minh bạch lý do dẫn tới cảnh báo.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Logistic Regression là thuật toán tuyến tính, không thể tự phát hiện các tương tác phi tuyến phức tạp nếu không có feature engineering.')">
+          C. Vì Logistic Regression tự động phát hiện được mọi biến thể mã độc mới mà không cần huấn luyện lại.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Logistic Regression là mô hình có giám sát (Supervised) nên bắt buộc phải có nhãn chân lý để huấn luyện.')">
+          D. Vì Logistic Regression không yêu cầu gán nhãn dữ liệu mà vẫn đảm bảo độ chính xác tuyệt đối.
+        </button>
+      </li>
+    </ul>
+    <div class="feedback-box"></div>
+  </div>
+
+  <!-- Quiz 2 -->
+  <div class="quiz-container">
+    <div class="quiz-title">Câu hỏi 2 (Về rò rỉ dữ liệu - Data Leakage)</div>
+    <div class="question-text">
+      Trong quá trình chuẩn hóa đặc trưng độ dài dòng lệnh (cmd_length) bằng StandardScaler, quy trình nào dưới đây là chuẩn xác để tránh Data Leakage?
+    </div>
+    <ul class="options-list">
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Fit trên toàn bộ dataset trước khi chia sẽ làm thông tin phân phối của tập Test rò rỉ vào tập Train (Data Leakage)!')">
+          A. Tính giá trị trung bình và độ lệch chuẩn trên toàn bộ tập dữ liệu trước khi chia Train/Test.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" data-correct="true" onclick="checkQuiz(this, true, 'Chính xác! Bộ chuẩn hóa chỉ được phép học (fit) các tham số thống kê từ tập Train, sau đó áp dụng (transform) sang tập Test.')">
+          B. Chỉ dùng tập Huấn luyện (Train) để học giá trị trung bình và độ lệch chuẩn rồi áp dụng sang Test.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Chuẩn hóa riêng rẽ hai tập với hai bộ tham số khác nhau sẽ làm lệch không gian vector đặc trưng giữa Train và Test.')">
+          C. Tính trung bình độc lập trên tập Train và tính trung bình độc lập một giá trị khác trên tập Test.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Không chuẩn hóa các biến liên tục như cmd_length có thể làm thuật toán hội tụ chậm và trọng số bị lệch theo thang đo.')">
+          D. Không cần chuẩn hóa độ dài dòng lệnh vì thuật toán học máy tự động bỏ qua sự khác biệt thang đo.
+        </button>
+      </li>
+    </ul>
+    <div class="feedback-box"></div>
+  </div>
+
+  <!-- Quiz 3 -->
+  <div class="quiz-container">
+    <div class="quiz-title">Câu hỏi 3 (Về phân chia tập dữ liệu trong Lab EDR)</div>
+    <div class="question-text">
+      Tại sao trong đồ án LOLBin Detection, việc chia tập Train/Test theo từng ca chạy (Run-level / Scenario-level) lại bắt buộc thay vì chia ngẫu nhiên từng dòng sự kiện Sysmon?
+    </div>
+    <ul class="options-list">
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Chia ngẫu nhiên từng dòng log là kỹ thuật đơn giản nhất trong thư viện scikit-learn.')">
+          A. Vì thư viện scikit-learn không hỗ trợ tính năng chia ngẫu nhiên đối với các tệp định dạng JSONL.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Số lượng sự kiện trong một ca chạy không làm ảnh hưởng đến tính hợp lệ của phân chia dữ liệu.')">
+          B. Vì mỗi ca chạy trong Lab chỉ tạo ra đúng một sự kiện Sysmon duy nhất nên không thể chia nhỏ hơn.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" data-correct="true" onclick="checkQuiz(this, true, 'Chính xác! Các sự kiện trong cùng 1 ca chạy chia sẻ chung GUID và ngữ cảnh thời gian. Nếu chia ngẫu nhiên, mô hình sẽ học vẹt dữ liệu của cùng 1 phiên tấn công!')">
+          C. Để tránh các sự kiện có cùng ProcessGuid và ngữ cảnh trong một phiên chạy bị rò rỉ giữa hai tập.
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" onclick="checkQuiz(this, false, 'Nhãn lành tính và độc hại được xác định rõ ràng ở cấp độ kịch bản chạy trong Lab.')">
+          D. Vì hệ điều hành Windows tự động thay đổi nhãn của tiến trình nếu phát hiện có sự xáo trộn log.
+        </button>
+      </li>
+    </ul>
+    <div class="feedback-box"></div>
+  </div>
+
+  <div class="meta-footer">
+    <p><a href="0001-feature-engineering-and-twente-analysis.html">← Quay lại Bài học 1</a> | <a href="../reference/0001-feature-and-twente-cheat-sheet.html">Xem Bản Tra Cứu Nhanh</a></p>
+    <p>Khóa học LOLBin Detection Masterclass · Được tạo tự động theo kỹ năng <code>/teach</code></p>
+  </div>
+</body>
+</html>
