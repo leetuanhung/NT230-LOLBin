@@ -79,4 +79,5 @@ Raw Sysmon logs, execution logs, VM images, PDF và vendor snapshots không đư
 - [Threat model](docs/06-threat-model.md)
 - [Detector README](detector/README.md)
 - [Hướng dẫn cộng tác](CONTRIBUTING.md)
+- [Ghi chú tổng quan đồ án](docs/10-ghi-chu-tong-quan-do-an.md)
 

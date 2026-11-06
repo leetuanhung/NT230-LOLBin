@@ -31,7 +31,7 @@ Kết quả chỉ mô tả [[wiki/methods/dataset-and-labeling|dataset]] đã th
 
 ## Trạng thái triển khai
 
-`detector/evaluate.py` đã hiện thực việc đếm theo run và loại lượt thiếu telemetry. Unit tests đã có, nhưng chưa có journal/log thật nên chưa có metric thực nghiệm. Ví dụ học tập `TP=2, FP=1, TN=2, FN=1` cho Precision=`2/3`, Recall=`2/3`, FPR=`1/3`; đây không phải kết quả đồ án.
+`detector/evaluate.py` đã hiện thực việc đếm theo run và loại lượt thiếu telemetry. Pilot hiện có 16 run đủ điều kiện: `TP=9`, `TN=4`, `FP=0`, `FN=3`; Precision `1.0`, Recall `0.75`, F1 `0.8571`, FPR `0.0`. Đây là kết quả lab có kiểm soát, chưa phải ước lượng hiệu năng tổng quát.
 
 [[wiki/project/rubric|Thang điểm]] · [[wiki/methods/detection-strategy|Detection]] · [[wiki/index|Wiki Home]]
 

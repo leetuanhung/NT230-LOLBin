@@ -53,7 +53,7 @@ Sau khi đã cài Sysmon và xác nhận Event ID 1/3 được thu, chạy Power
 .\tools\export-sysmon.ps1 -OutputPath .\sysmon-lab.jsonl -StartTime (Get-Date).AddHours(-1)
 ```
 
-Chuyển **bản xuất** sang máy phân tích theo quy trình lab của bạn, rồi dùng `--input`. Script xuất Event ID 1 và 3, giữ các field gốc và thêm `EventID`, `UtcTime`, `Computer`; file đích phải chưa tồn tại. Đây là script chưa được chạy trên VM của bạn vì hiện chưa có log/VM thật trong dự án. Sysmon Event ID 3 mặc định tắt; phải kiểm tra cấu hình trước khi dùng rule R2. [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+Chuyển bản xuất sang máy phân tích theo quy trình lab của bạn, rồi dùng `--input`. Script xuất Event ID 1 và 3, giữ các field gốc và thêm `EventID`, `UtcTime`, `Computer`; file đích phải chưa tồn tại. Script đã được dùng trong các pilot run của Windows VM. Sysmon Event ID 3 mặc định tắt; phải kiểm tra cấu hình trước khi dùng rule R2. [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
 ## Bốn rule trong Python
 
@@ -83,7 +83,7 @@ Kiểm tra false positive bằng benign scenario của chính lab trước khi t
 
 ## Đầu ra và bước tiếp theo
 
-Dữ liệu mẫu trong `samples/` là JSONL **giả lập**, không phải log từ Windows VM và không đủ để báo Precision/Recall/F1/FPR. Khi có log thật, xác minh schema, thu ít nhất ba benign và ba marker scenarios, rồi phân tích TP/FP/TN/FN và các trường hợp thiếu telemetry. Đọc thêm [trang wiki về prototype](../wiki/methods/rule-detector.md).
+Dữ liệu trong `samples/` là JSONL giả lập, chỉ dùng cho unit test. Metric pilot được tính từ các run Windows VM riêng và tổng hợp tại `reports/pilot-evaluation.json`; không dùng synthetic sample để báo Precision/Recall/F1/FPR. Đọc thêm [trang wiki về prototype](../wiki/methods/rule-detector.md).
 
 Đánh giá theo **mỗi lượt chạy**, với journal JSONL riêng:
 
@@ -98,5 +98,5 @@ python3 -m detector.detect --input sysmon-lab.jsonl --output alerts.jsonl
 python3 -m detector.evaluate --results alerts.jsonl --journal journal.jsonl
 ```
 
-Nếu một mẫu số bằng 0, metric tương ứng là `null`. Evaluator không tự gán nhãn và không thể bù cho một journal sai. Ba file Sigma đã được kiểm tra cú pháp YAML, nhưng chưa được chạy qua pySigma/SIEM; phiên bản Python là bản thực thi đã kiểm thử ở đây. Script PowerShell cũng cần được kiểm tra trên Windows VM. Mọi kết quả hiện tại là kiểm thử giả lập, không phải kết quả đồ án.
+Nếu một mẫu số bằng 0, metric tương ứng là `null`. Evaluator không tự gán nhãn và không thể bù cho một journal sai. Ba file Sigma đã được kiểm tra cú pháp YAML nhưng chưa được chạy qua pySigma/SIEM; phiên bản Python là bản thực thi đã kiểm thử. Kết quả pilot hiện tại là kết quả của lab có kiểm soát, chưa đủ để suy rộng sang môi trường doanh nghiệp.
 

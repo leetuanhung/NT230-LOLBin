@@ -39,6 +39,7 @@
 - [[wiki/sources/atomic-red-team-amides-socbed|Atomic Red Team, AMIDES và SOCBED]] — scenario PoC, benign corpus phụ và log nền tái lập.
 - [[docs/04-nguon-tham-khao|Danh sách nguồn tham khảo hiện có]].
 - [[docs/05-the-gioi-detect-lolbins|Các lớp phát hiện LOLBins ngoài thực tế]].
+- [[docs/10-ghi-chu-tong-quan-do-an|Ghi chú tổng quan đồ án]] — bản đọc liền mạch, phân biệt phần đã triển khai và phần đang thiết kế.
 - [[reports/Trường log cho rule LOLBin|Khảo sát trường log cũ]] — có phần `regsvr32`, chỉ dùng tham khảo phương pháp.
 
 ## Thực hiện đồ án
@@ -51,8 +52,8 @@
 
 ## Trạng thái wiki
 
-- Trạng thái dự án: Windows VM, snapshot, Sysmon EID 1/3 và tự động hóa QEMU Guest Agent đã hoạt động; pilot có 12 run đủ điều kiện với 7 TP, 4 TN, 0 FP và 1 FN, chưa đủ để suy rộng metric.
-- Bước tiếp theo: mở rộng scenario/variant có chủ đích, kiểm tra false positive và thiết kế riêng phép thử R2 trong mạng lab.
+- Trạng thái dự án: Windows VM, snapshot, Sysmon EID 1/3 và tự động hóa QEMU Guest Agent đã hoạt động; pilot có 16 run đủ điều kiện với 9 TP, 4 TN, 0 FP và 3 FN, chưa đủ để suy rộng metric.
+- Bước tiếp theo: phân tích FN, thu benign đối chứng rồi mới sửa rule; sau đó khóa feature schema và huấn luyện Logistic Regression.
 - Nhật ký thay đổi: [[wiki/log|Wiki log]].
 - Quy tắc nguồn thô: [[raw/README|Raw sources]].
 - Ghi chú chưa phân loại: [[wiki/inbox/README|Wiki inbox]].

@@ -165,3 +165,10 @@ File này là append-only. Mỗi entry dùng định dạng `## [YYYY-MM-DD] act
 - Thêm `.gitignore` để loại raw telemetry, reports theo run, VM images, PDF/vendor snapshots, journal chứa hostname và file handoff cục bộ.
 - Thêm hướng dẫn cộng tác và GitHub Actions chạy compile/unit tests.
 - Bỏ đường dẫn tài khoản Windows cụ thể khỏi Atomic runner; VM/libvirt/remote path giờ có thể cấu hình qua environment variables.
+
+## [2026-11-06] rewrite | Chuẩn hóa ghi chú tổng quan đồ án
+
+- Hợp nhất ghi chú nền tảng, Sysmon, rule, dataset, ML, feature và metric thành `docs/10-ghi-chu-tong-quan-do-an.md`.
+- Sửa typo/công thức hỏng, bỏ `regsvr32` khỏi phạm vi chính và giảm định dạng in đậm không cần thiết.
+- Phân biệt rõ rule detector đã chạy, feature schema/Logistic Regression đang thiết kế và metric pilot có kiểm soát.
+- Cập nhật wiki index từ 12 lên 16 run đủ điều kiện.
