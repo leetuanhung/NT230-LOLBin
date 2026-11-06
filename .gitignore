@@ -32,6 +32,7 @@ reports/*-journal.jsonl
 
 # Generated/local runtime files
 .cache/
+demo-results.jsonl
 lab/listener/listener.log
 lab/runner/runs/
 listener.log
