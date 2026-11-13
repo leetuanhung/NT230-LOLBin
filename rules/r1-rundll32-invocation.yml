@@ -1,0 +1,43 @@
+title: Lab Rundll32 Invocation Requiring Review
+id: 356e3207-fb17-444f-ae35-c3a176907403
+status: experimental
+description: Finds rundll32 command lines with inline script, ordinal export, or DLL paths in user-writable locations.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+  - https://github.com/SigmaHQ/sigma/blob/master/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_by_ordinal.yml
+author: LOLBin Detection student lab
+date: 2026-11-05
+tags:
+  - attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    - Image|endswith: '\rundll32.exe'
+    - OriginalFileName: 'RUNDLL32.EXE'
+  selection_inline:
+    CommandLine|contains:
+      - 'javascript:'
+      - 'vbscript:'
+  selection_ordinal:
+    CommandLine|contains:
+      - ',#'
+      - ', #'
+  selection_user_path:
+    CommandLine|contains:
+      - '\Users\'
+      - '\ProgramData\'
+      - '\Windows\Temp\'
+      - '%TEMP%'
+  selection_module:
+    CommandLine|contains:
+      - '.dll,'
+      - '.dll",'
+      - '.cpl,'
+      - '.ocx,'
+  condition: selection_image and (selection_inline or selection_ordinal or (selection_user_path and selection_module))
+falsepositives:
+  - Control Panel actions, software installers, and legitimate administrative tools.
+level: medium
+
