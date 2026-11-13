@@ -27,6 +27,7 @@ Kết quả máy đọc được nằm tại [reports/pilot-evaluation.json](rep
 | `wiki/` | Knowledge base, nguồn, phương pháp và quyết định dự án |
 | `docs/` | Tài liệu nền tảng, kiến trúc và threat model |
 | `raw/catalog/` | Catalog/hash artifact gốc; raw telemetry không được công khai |
+| `dataset_benign_rundll32/` | Telemetry `rundll32.exe` lành từ dataset đã công bố sẵn, dùng đo báo nhầm R1/R2 |
 
 ## Chạy nhanh trên máy phân tích
 
@@ -72,12 +73,15 @@ Mỗi `run_id` chỉ được dùng một lần. Công cụ tự chạy test, th
 
 Raw Sysmon logs, execution logs, VM images, PDF và vendor snapshots không được đưa lên repository công khai. Chúng có thể chứa hostname, username, IP, đường dẫn máy cá nhân hoặc nội dung có giấy phép riêng. Repository chỉ chia sẻ synthetic sample, catalog/hash và metric tổng hợp.
 
+Ngoại lệ là `dataset_benign_rundll32/`: toàn bộ event ở đó đến từ hai dataset đã công bố công khai (NextronSystems/evtx-baseline, Apache-2.0; fkie-cad/socbed-eval-acsac-2021, MIT), không phải log thu từ máy cá nhân hay VM của nhóm. Ghi công, giới hạn và cách tái tạo nằm ở [dataset_benign_rundll32/README.md](dataset_benign_rundll32/README.md).
+
 ## Đọc tiếp
 
 - [Wiki Home](wiki/index.md)
 - [Phương pháp và kiến trúc](docs/02-phuong-phap-va-kien-truc.md)
 - [Threat model](docs/06-threat-model.md)
 - [Detector README](detector/README.md)
+- [Dataset hành vi bình thường của rundll32](dataset_benign_rundll32/README.md)
 - [Hướng dẫn cộng tác](CONTRIBUTING.md)
 - [Ghi chú tổng quan đồ án](docs/10-ghi-chu-tong-quan-do-an.md)
 

@@ -1,0 +1,735 @@
+{
+ "dataset": "benign_rundll32_sysmon",
+ "purpose": "Benign Sysmon EID 1/3 telemetry of rundll32.exe (ATT&CK T1218.011) for false-positive measurement of rules R1/R2",
+ "built_utc": "2026-11-13T13:17:29Z",
+ "label_scope": "per-file; every event in this dataset is benign by construction of its source",
+ "record_schema": {
+  "eid1": [
+   "EventID",
+   "UtcTime",
+   "Computer",
+   "ProcessGuid",
+   "Image",
+   "OriginalFileName",
+   "CommandLine",
+   "IntegrityLevel",
+   "ParentProcessGuid",
+   "ParentImage",
+   "ParentCommandLine"
+  ],
+  "eid3": [
+   "EventID",
+   "UtcTime",
+   "Computer",
+   "ProcessGuid",
+   "Image",
+   "Initiated",
+   "Protocol",
+   "SourceIp",
+   "SourcePort",
+   "DestinationIp",
+   "DestinationPort",
+   "DestinationHostname"
+  ]
+ },
+ "selection_rule": "Sysmon EID 1 where Image basename == rundll32.exe; Sysmon EID 1 where ParentImage basename == rundll32.exe; Sysmon EID 3 where Image basename == rundll32.exe",
+ "totals": {
+  "events": 1289,
+  "eid1_rundll32": 1251,
+  "eid1_child_of_rundll32": 15,
+  "eid3_rundll32": 23,
+  "files": 27
+ },
+ "files": [
+  {
+   "file": "logs/nextron_win10-client.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win10-client.tgz",
+   "upstream_archive": "win10-client.tgz",
+   "upstream_archive_sha256": "d48f1b328d48db6c6dfaa9b6e232dbb454d93e833c6e1248efc0faf690b6808e",
+   "upstream_archive_bytes": 70844052,
+   "upstream_member": "Logs_Client/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 6,
+   "eid1_rundll32": 6,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 3,
+   "hosts": [
+    "DESKTOP-A8CALR3"
+   ],
+   "parents": {
+    "svchost.exe": 6
+   }
+  },
+  {
+   "file": "logs/nextron_win11-client.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win11-client.tgz",
+   "upstream_archive": "win11-client.tgz",
+   "upstream_archive_sha256": "6caab8391ac3cf7135e2fd5f545c7b116a2b445ec061f83d05873f8081ff0202",
+   "upstream_archive_bytes": 133144670,
+   "upstream_member": "Logs_Win11/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 9,
+   "eid1_rundll32": 8,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 1,
+   "distinct_commandlines": 5,
+   "hosts": [
+    "DESKTOP-6D0DBMB"
+   ],
+   "parents": {
+    "svchost.exe": 7,
+    "compattelrunner.exe": 1
+   }
+  },
+  {
+   "file": "logs/nextron_win2022-ad.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win2022-ad.tgz",
+   "upstream_archive": "win2022-ad.tgz",
+   "upstream_archive_sha256": "dde89557c8dd19756d1fb4797f566aaa94509847c2740968bf04b5bea0b34ec1",
+   "upstream_archive_bytes": 65991035,
+   "upstream_member": "Win2022-AD/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 4,
+   "eid1_rundll32": 4,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 3,
+   "hosts": [
+    "WIN-FPV0DSIC9O6",
+    "WIN-FPV0DSIC9O6.sigma.fr"
+   ],
+   "parents": {
+    "svchost.exe": 4
+   }
+  },
+  {
+   "file": "logs/nextron_win11-client-2023.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win11-client-2023.tgz",
+   "upstream_archive": "win11-client-2023.tgz",
+   "upstream_archive_sha256": "739079e63fc8a81d0b20eff6ee76b2f104a0cf6df115802c9bca128417c1e117",
+   "upstream_archive_bytes": 169460461,
+   "upstream_member": "Logs_Win11_2023/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 68,
+   "eid1_rundll32": 68,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 68,
+   "hosts": [
+    "WinDev2310Eval"
+   ],
+   "parents": {
+    "msiexec.exe": 66,
+    "svchost.exe": 2
+   }
+  },
+  {
+   "file": "logs/nextron_win2022-azure.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win2022-0-20348-azure.tgz",
+   "upstream_archive": "win2022-0-20348-azure.tgz",
+   "upstream_archive_sha256": "4b3337d857f8e03273f831ad25db75e02a5a8b26b5ec14bb63727459250a5a73",
+   "upstream_archive_bytes": 143223928,
+   "upstream_member": "win2022-0-20348-azure/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 5,
+   "eid1_rundll32": 5,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 5,
+   "hosts": [
+    "Agamemnon"
+   ],
+   "parents": {
+    "svchost.exe": 5
+   }
+  },
+  {
+   "file": "logs/nextron_win2022-standalone.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win2022-evtx.tgz",
+   "upstream_archive": "win2022-evtx.tgz",
+   "upstream_archive_sha256": "29406757f9761b56372d40550c9bef4eb2bf82ec21ba15115910742b03c4aab2",
+   "upstream_archive_bytes": 27433731,
+   "upstream_member": "win2022-evtx/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 2,
+   "eid1_rundll32": 2,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 2,
+   "hosts": [
+    "WIN-TKC15D7KHUR"
+   ],
+   "parents": {
+    "svchost.exe": 2
+   }
+  },
+  {
+   "file": "logs/nextron_win7-x86.jsonl",
+   "source_dataset": "nextron-evtx-baseline-v0.8.5",
+   "upstream_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win7-x86.tgz",
+   "upstream_archive": "win7-x86.tgz",
+   "upstream_archive_sha256": "e755f3cd48f8a3dc8877c46622339cd44fa0929981fcfd79ada63c2bafb62b9f",
+   "upstream_archive_bytes": 11109250,
+   "upstream_member": "win7-x86/Microsoft-Windows-Sysmon%4Operational.evtx",
+   "label": "benign",
+   "events": 1,
+   "eid1_rundll32": 1,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 1,
+   "hosts": [
+    "evtx-PC"
+   ],
+   "parents": {
+    "explorer.exe": 1
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it01.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_01.jsonl",
+   "simulation_iteration": 1,
+   "label": "benign",
+   "events": 24,
+   "eid1_rundll32": 23,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 1,
+   "distinct_commandlines": 4,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "svchost.exe": 13,
+    "ie4uinit.exe": 10
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it02.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_02.jsonl",
+   "simulation_iteration": 2,
+   "label": "benign",
+   "events": 53,
+   "eid1_rundll32": 53,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 5,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "svchost.exe": 43,
+    "ie4uinit.exe": 10
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it03.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_03.jsonl",
+   "simulation_iteration": 3,
+   "label": "benign",
+   "events": 22,
+   "eid1_rundll32": 22,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 3,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 12
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it04.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_04.jsonl",
+   "simulation_iteration": 4,
+   "label": "benign",
+   "events": 23,
+   "eid1_rundll32": 23,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 3,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 13
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it05.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_05.jsonl",
+   "simulation_iteration": 5,
+   "label": "benign",
+   "events": 22,
+   "eid1_rundll32": 22,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 3,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 12
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it06.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_06.jsonl",
+   "simulation_iteration": 6,
+   "label": "benign",
+   "events": 54,
+   "eid1_rundll32": 54,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 4,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 44
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it07.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_07.jsonl",
+   "simulation_iteration": 7,
+   "label": "benign",
+   "events": 23,
+   "eid1_rundll32": 23,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 3,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "svchost.exe": 13,
+    "ie4uinit.exe": 10
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it08.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_08.jsonl",
+   "simulation_iteration": 8,
+   "label": "benign",
+   "events": 45,
+   "eid1_rundll32": 45,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 7,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 35
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it09.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_09.jsonl",
+   "simulation_iteration": 9,
+   "label": "benign",
+   "events": 59,
+   "eid1_rundll32": 56,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 6,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 46
+   }
+  },
+  {
+   "file": "logs/socbed_host1_bestpractice_it10.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host1_bestpractice/winlogbeat_10.jsonl",
+   "simulation_iteration": 10,
+   "label": "benign",
+   "events": 69,
+   "eid1_rundll32": 66,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 7,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 56
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it01.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_01.jsonl",
+   "simulation_iteration": 1,
+   "label": "benign",
+   "events": 96,
+   "eid1_rundll32": 90,
+   "eid1_child_of_rundll32": 3,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 9,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "svchost.exe": 80,
+    "ie4uinit.exe": 10
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it02.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_02.jsonl",
+   "simulation_iteration": 2,
+   "label": "benign",
+   "events": 87,
+   "eid1_rundll32": 81,
+   "eid1_child_of_rundll32": 3,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 9,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 71
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it03.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_03.jsonl",
+   "simulation_iteration": 3,
+   "label": "benign",
+   "events": 92,
+   "eid1_rundll32": 86,
+   "eid1_child_of_rundll32": 3,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 9,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 76
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it04.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_04.jsonl",
+   "simulation_iteration": 4,
+   "label": "benign",
+   "events": 95,
+   "eid1_rundll32": 89,
+   "eid1_child_of_rundll32": 3,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 9,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 79
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it05.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_05.jsonl",
+   "simulation_iteration": 5,
+   "label": "benign",
+   "events": 93,
+   "eid1_rundll32": 87,
+   "eid1_child_of_rundll32": 3,
+   "eid3_rundll32": 3,
+   "distinct_commandlines": 9,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 77
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it06.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_06.jsonl",
+   "simulation_iteration": 6,
+   "label": "benign",
+   "events": 64,
+   "eid1_rundll32": 64,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 4,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "svchost.exe": 54,
+    "ie4uinit.exe": 10
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it07.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_07.jsonl",
+   "simulation_iteration": 7,
+   "label": "benign",
+   "events": 69,
+   "eid1_rundll32": 69,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 4,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 59
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it08.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_08.jsonl",
+   "simulation_iteration": 8,
+   "label": "benign",
+   "events": 71,
+   "eid1_rundll32": 71,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 6,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 61
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it09.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_09.jsonl",
+   "simulation_iteration": 9,
+   "label": "benign",
+   "events": 63,
+   "eid1_rundll32": 63,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 5,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1",
+    "CLIENT1.breach.local",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "ie4uinit.exe": 10,
+    "svchost.exe": 53
+   }
+  },
+  {
+   "file": "logs/socbed_host2_bestpractice_it10.jsonl",
+   "source_dataset": "socbed-eval-acsac-2021",
+   "upstream_url": "https://github.com/fkie-cad/socbed-eval-acsac-2021",
+   "upstream_archive": "dataset.zip",
+   "upstream_archive_sha256": "7eda65f08bbe6f274c1feff178ae132cfd0e8edbdf0a10ef08321259b6facc54",
+   "upstream_archive_bytes": 77984817,
+   "upstream_member": "host2_bestpractice/winlogbeat_10.jsonl",
+   "simulation_iteration": 10,
+   "label": "benign",
+   "events": 70,
+   "eid1_rundll32": 70,
+   "eid1_child_of_rundll32": 0,
+   "eid3_rundll32": 0,
+   "distinct_commandlines": 5,
+   "hosts": [
+    "CLIENT",
+    "CLIENT1.breach.local",
+    "CLIENT2",
+    "CLIENT2.breach.local",
+    "CLIENT3",
+    "CLIENT3.breach.local"
+   ],
+   "parents": {
+    "svchost.exe": 60,
+    "ie4uinit.exe": 10
+   }
+  }
+ ]
+}

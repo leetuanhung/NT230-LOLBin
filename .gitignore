@@ -46,3 +46,8 @@ HANDOFF.md
 .DS_Store
 Thumbs.db
 
+# Nguồn tải về và ghi chú chỉ dùng cục bộ
+external/
+guideline.md
+project_task.md
+dry_run_plan.md
