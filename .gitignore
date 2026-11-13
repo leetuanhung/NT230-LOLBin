@@ -1,0 +1,5 @@
+external/
+guideline.md
+__pycache__/
+*.pyc
+.venv/
