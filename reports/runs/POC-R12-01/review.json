@@ -1,0 +1,143 @@
+{
+  "run_id": "POC-R12-01",
+  "scope": "Original #12 resolved default path, CMD; root and direct calc EID1 verified, marker reported by user",
+  "atomic_guid": "e4c04b6f-c492-4782-82c7-3bf75eb8077e",
+  "source_checkout_reported": "edb5039ae07216bf322fdba07b6f686d7c088a03",
+  "dependency_reported": {
+    "git_blob": "b3a8095e593ce0c66de556a1017d04b73955a92e",
+    "sha256": "E7801D25E1A0AA8FFA929D76C31CC604BBB2404F7B8396F0BF3DE325E034E257",
+    "length": 10240,
+    "machine_hex": "8664",
+    "acquisition": "VM git restore pinned checkout; metadata reported by user, not DLL read on host"
+  },
+  "event_counts": {
+    "3": 16,
+    "1": 11
+  },
+  "summary": {
+    "processes": 11,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "root": {
+    "EventID": 1,
+    "UtcTime": "2026-11-15 09:52:33.225",
+    "Computer": "DESKTOP-4PC6QO4",
+    "RuleName": "-",
+    "ProcessGuid": "{6a6236ae-80e1-6af9-7e01-000000000d00}",
+    "ProcessId": "7024",
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+    "Description": "Windows host process (Rundll32)",
+    "Product": "Microsoft® Windows® Operating System",
+    "Company": "Microsoft Corporation",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "rundll32.exe  shell32.dll,Control_RunDLL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll\"",
+    "CurrentDirectory": "C:\\Windows\\System32\\",
+    "User": "DESKTOP-4PC6QO4\\Quy",
+    "LogonGuid": "{6a6236ae-7dbc-6af9-f11e-020000000000}",
+    "LogonId": "0x21ef1",
+    "TerminalSessionId": "1",
+    "IntegrityLevel": "High",
+    "Hashes": "SHA256=DC41380D0C96ADC5CE1A90DDAC3239ADCE13656ABA821A526580D05D6F3E0283",
+    "ParentProcessGuid": "{6a6236ae-80df-6af9-7c01-000000000d00}",
+    "ParentProcessId": "5796",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "ParentCommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" ",
+    "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+  },
+  "verified_calc_child": {
+    "EventID": 1,
+    "UtcTime": "2026-11-15 09:52:33.546",
+    "Computer": "DESKTOP-4PC6QO4",
+    "RuleName": "-",
+    "ProcessGuid": "{6a6236ae-80e1-6af9-7f01-000000000d00}",
+    "ProcessId": "5776",
+    "Image": "C:\\Windows\\System32\\calc.exe",
+    "FileVersion": "10.0.26100.8521 (WinBuild.160101.0800)",
+    "Description": "Windows Calculator",
+    "Product": "Microsoft® Windows® Operating System",
+    "Company": "Microsoft Corporation",
+    "OriginalFileName": "CALC.EXE",
+    "CommandLine": "calc",
+    "CurrentDirectory": "C:\\Windows\\System32\\",
+    "User": "DESKTOP-4PC6QO4\\Quy",
+    "LogonGuid": "{6a6236ae-7dbc-6af9-f11e-020000000000}",
+    "LogonId": "0x21ef1",
+    "TerminalSessionId": "1",
+    "IntegrityLevel": "High",
+    "Hashes": "SHA256=621BA3934AFC45C35A4EE16386F4DA30119F39FA243E8DC8FEF3491A76F829D8",
+    "ParentProcessGuid": "{6a6236ae-80e1-6af9-7e01-000000000d00}",
+    "ParentProcessId": "7024",
+    "ParentImage": "C:\\Windows\\System32\\rundll32.exe",
+    "ParentCommandLine": "rundll32.exe  shell32.dll,Control_RunDLL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll\"",
+    "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+  },
+  "root_R6": {
+    "CommandLine": "rundll32.exe  shell32.dll,Control_RunDLL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll\"",
+    "Computer": "DESKTOP-4PC6QO4",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "ProcessGuid": "{6a6236ae-80e1-6af9-7e01-000000000d00}",
+    "UtcTime": "2026-11-15 09:52:33.225",
+    "alerts": [
+      {
+        "evidence": {
+          "CommandLine": "rundll32.exe  shell32.dll,Control_RunDLL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll\"",
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+          "export_arguments": "\"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll\"",
+          "export_name": "Control_RunDLL",
+          "handler_kind": "control_panel",
+          "handler_target": "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll",
+          "handler_target_extension": ".dll",
+          "handler_target_path_class": "user_writable",
+          "module_name": "shell32.dll",
+          "module_path": "shell32.dll",
+          "target_parse_status": "parsed"
+        },
+        "level": "medium",
+        "match_reason": "rundll32 Control Panel nhận module khác CPL hoặc CPL ở user path/UNC",
+        "rule_id": "R6"
+      }
+    ],
+    "features": {
+      "binary_kind": "rundll32",
+      "has_url": false,
+      "inline_script": false,
+      "no_arguments": false,
+      "parent_child_pair": "cmd.exe->rundll32.exe",
+      "parent_name": "cmd.exe",
+      "rundll_export_arguments": "\"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll\"",
+      "rundll_export_name": "Control_RunDLL",
+      "rundll_export_style": "named",
+      "rundll_handler_kind": "control_panel",
+      "rundll_handler_target": "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1047\\bin\\calc.dll",
+      "rundll_handler_target_extension": ".dll",
+      "rundll_handler_target_parse_status": "parsed",
+      "rundll_handler_target_path_class": "user_writable",
+      "rundll_module_name": "shell32.dll",
+      "rundll_proxy_target": null,
+      "rundll_proxy_target_parse_status": "not_applicable",
+      "rundll_proxy_target_path_class": "unknown",
+      "target_path": "shell32.dll",
+      "target_path_class": "other"
+    },
+    "missing_fields": [],
+    "status": "alert"
+  },
+  "limitations": [
+    "CalculatorApp parent sihost.exe, not a verified calc to app edge.",
+    "Root EID1 does not establish the exact DLL entry path or loaded-module bytes.",
+    "Background EID3 not attributed solely by time window.",
+    "Completeness scope root and calc EID1, not global activity.",
+    "Fixture scenario contributed to development, not unseen benchmark.",
+    "Capture metadata pending_review remains unchanged."
+  ],
+  "input_hashes": {
+    "raw/runs/POC-R12-01/POC-R12-01-sysmon.jsonl": "6fcfb00124a59407e902879fa9c977d1133f0eb725c0fe52e53a73257347ba5e",
+    "raw/runs/POC-R12-01/POC-R12-01-run.json": "0ef67f2d1e1c8d232da0540d94f7ec37e73dcdd8f6d2c4136b1bf8922cc3b975",
+    "reports/runs/POC-R12-01/results.jsonl": "df8aff0a2554a4ccabc6b91c3aac0070a943dc2bd1638e3ff560e09a4332ca73",
+    "raw/assets/d05-poc-detector-readiness-2026-11-15/poc-r12-01-user-observation.md": "2b3369f8482be943ba0f70cb793a668d50b557fd6e9743421c1a6bfcc8c5469e"
+  }
+}

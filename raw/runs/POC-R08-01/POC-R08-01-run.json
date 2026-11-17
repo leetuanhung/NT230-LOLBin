@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R08-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 8 - OpenURL HTA and FileProtocolHandler VBS",
+    "start_local":  "2026-11-14T23:46:31.9988965+07:00",
+    "end_local":  "2026-11-14T23:47:20.0902964+07:00",
+    "telemetry_file":  "POC-R08-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

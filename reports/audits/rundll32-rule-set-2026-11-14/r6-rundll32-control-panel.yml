@@ -1,0 +1,33 @@
+title: Lab Rundll32 Unusual Control Panel Target
+id: 5b3c8535-110d-448e-8584-777606f460fb
+status: experimental
+description: Review signal for a parsed Rundll32 handler target. Requires the project parser; not a raw Sysmon rule.
+  Does not prove execution or malicious intent.
+references:
+- https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1218.011/T1218.011.yaml
+author: LOLBin Detection student lab
+date: '2026-11-14'
+tags:
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+  definition: Requires JSON process records emitted by detector.detect, including nested features fields. Configure
+    the backend field mapping; raw Sysmon XML/JSON lacks these fields.
+detection:
+  selection:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: control_panel
+    features.rundll_handler_target_extension|re: ^\.
+  filter_cpl:
+    features.rundll_handler_target_extension: .cpl
+  selection_risky_path:
+    features.rundll_handler_target_path_class:
+    - user_writable
+    - unc
+  condition: selection and (not filter_cpl or selection_risky_path)
+falsepositives:
+- Authorized installation or administration using the same API and target pattern.
+- Path and extension classification is a command-line heuristic; review file identity and native execution separately.
+level: medium

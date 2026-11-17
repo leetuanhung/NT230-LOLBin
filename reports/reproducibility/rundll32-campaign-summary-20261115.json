@@ -1,0 +1,198 @@
+{
+  "date": "2026-11-15",
+  "scope": "Development campaign summary; all sixteen test numbers addressed, not a 16/16 successful-original or held-out benchmark claim.",
+  "decision": "User accepts attempt detection for current phase; test10 remains a separate case; retain original FN.",
+  "tests": [
+    {
+      "atomic_test": 1,
+      "run_id": "POC-R01-01",
+      "status": "attempt_detected_marker_unconfirmed",
+      "processes": 1,
+      "alerts": 1,
+      "rules": [
+        "R1"
+      ],
+      "results_sha256": "0b31c54176c2ec47d15bb210ab3ac93e9215a5fc62caca97c18f4a6a8790e9aa"
+    },
+    {
+      "atomic_test": 2,
+      "run_id": "POC-R02-01",
+      "status": "attempt_detected_marker_unconfirmed",
+      "processes": 2,
+      "alerts": 2,
+      "rules": [
+        "R1"
+      ],
+      "results_sha256": "2ff01a813bb4ca1f7fd5b5612d23ec0fca007aad571201c213fb73ad3aca2b13"
+    },
+    {
+      "atomic_test": 3,
+      "run_id": "POC-R03-01",
+      "status": "attempt_detected_marker_unconfirmed",
+      "processes": 3,
+      "alerts": 1,
+      "rules": [
+        "R1"
+      ],
+      "results_sha256": "65269db1b5f102f73e186de42c600aa4d0905b62234262afbfae21efd4c878d2"
+    },
+    {
+      "atomic_test": 4,
+      "run_id": "POC-R04-01",
+      "status": "marker_and_alert",
+      "processes": 15,
+      "alerts": 1,
+      "rules": [
+        "R4"
+      ],
+      "results_sha256": "f8315108bfe8e74fa3c1e65a2e91fae9a9720deb16964830d6d06c7305302d75"
+    },
+    {
+      "atomic_test": 5,
+      "run_id": "POC-R05-01",
+      "status": "marker_and_alert",
+      "processes": 4,
+      "alerts": 1,
+      "rules": [
+        "R4"
+      ],
+      "results_sha256": "13d2d2f613e53ea1eec9893b46fed6c6636c7f3d57fc86dd6e34ba4c1ed561a5"
+    },
+    {
+      "atomic_test": 6,
+      "run_id": "POC-R06-01",
+      "status": "attempt_detected_marker_unconfirmed",
+      "processes": 2,
+      "alerts": 1,
+      "rules": [
+        "R4"
+      ],
+      "results_sha256": "a452f8537666523e43611c19e544fd73b47d5b22306b2a5dd915927ae798eab2"
+    },
+    {
+      "atomic_test": 7,
+      "run_id": "POC-R07-01",
+      "status": "attempt_detected_marker_unconfirmed",
+      "processes": 1,
+      "alerts": 1,
+      "rules": [
+        "R4"
+      ],
+      "results_sha256": "e0117bae5cb3da29ee87b18414aa5b95028a9454edf36b1861ebfd25f8ef8a4e"
+    },
+    {
+      "atomic_test": 8,
+      "run_id": "POC-R08-01",
+      "status": "marker_and_alert",
+      "processes": 17,
+      "alerts": 4,
+      "rules": [
+        "M1",
+        "M2",
+        "R5"
+      ],
+      "results_sha256": "2e4ed41ddba31bf6b869ad32362a68d98c4c2098b5fe601f623599731bbf8bad"
+    },
+    {
+      "atomic_test": 9,
+      "run_id": "POC-R09-01",
+      "status": "marker_and_alert",
+      "processes": 15,
+      "alerts": 1,
+      "rules": [
+        "R3"
+      ],
+      "results_sha256": "b199910eb66bf9b5cc7e0fe0d7ba9d9013591da233a1987ba9b70034f01a5a43"
+    },
+    {
+      "atomic_test": 10,
+      "run_id": "POC-R10-01",
+      "status": "separate_case_original_fn",
+      "processes": 13,
+      "alerts": 0,
+      "rules": [],
+      "results_sha256": "c78cc867934ef879fdc7a5673b5a581ca59e434182fd13073b6cb64eab5b556e"
+    },
+    {
+      "atomic_test": 11,
+      "run_id": "POC-R11-01",
+      "status": "marker_and_alert",
+      "processes": 15,
+      "alerts": 1,
+      "rules": [
+        "R1"
+      ],
+      "results_sha256": "f51feaa67e9c2ad025d36bb4982df41c81a1adb4802b860feb91a95553c57521"
+    },
+    {
+      "atomic_test": 12,
+      "run_id": "POC-R12-01",
+      "status": "marker_and_alert",
+      "processes": 11,
+      "alerts": 1,
+      "rules": [
+        "R6"
+      ],
+      "results_sha256": "df8aff0a2554a4ccabc6b91c3aac0070a943dc2bd1638e3ff560e09a4332ca73"
+    },
+    {
+      "atomic_test": 13,
+      "run_id": "POC-R13-01",
+      "status": "marker_and_alert",
+      "processes": 5,
+      "alerts": 1,
+      "rules": [
+        "R7"
+      ],
+      "results_sha256": "71c85a600831b96b82e7dfedb2efd0c2be6dfbd70c40b1dcd694035e008090d0"
+    },
+    {
+      "atomic_test": 14,
+      "status": "historical_marker_and_replay_alert",
+      "run_id": "RUNDLL-BASE-03",
+      "rules": [
+        "R1"
+      ],
+      "note": "User-reported Hello and two R1 from replay of same historical run; no fresh campaign run or full raw on host."
+    },
+    {
+      "atomic_test": 15,
+      "run_id": "POC-R15-01",
+      "status": "marker_and_alert",
+      "processes": 6,
+      "alerts": 1,
+      "rules": [
+        "R5"
+      ],
+      "results_sha256": "86d708175578a7704757aefad73a94acf335d5bd359cabb3f9dd5c4d5937dda4"
+    },
+    {
+      "atomic_test": 16,
+      "run_id": "POC-R16-PATH-01",
+      "status": "path_control_marker_and_alert",
+      "processes": 5,
+      "alerts": 1,
+      "rules": [
+        "R3"
+      ],
+      "results_sha256": "0a8d19f5bb3077e1a8f7ef8ec4dbc1c31e69839a90e31b45361faf02df083378"
+    }
+  ],
+  "test10_control": {
+    "run_id": "POC-R10-COMMA-01",
+    "rules": [
+      "R1"
+    ],
+    "marker": "Calculator reported by user",
+    "results_sha256": "8b6632a32a61829d0d347c4195489fbd11c055533c078854e6ad8e5e1ece01ae"
+  },
+  "limitations": [
+    "#1/#2/#3 no marker, cause unverified",
+    "#6/#7 Installation failed; legacy SCT preflight404",
+    "#11 Defender detected/quarantined DLL; marker and R1 also observed",
+    "#14 historical replay rather than fresh run",
+    "#16 path control differs from original default",
+    "#10 original FN preserved; quoted comma control alerts",
+    "No new false-positive or general detection-rate estimate from this summary"
+  ]
+}

@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-R8-PARENT-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Parent variant - PowerShell directly starts SysWOW64 krnl",
+    "start_local":  "2026-11-15T22:31:25.8406958+07:00",
+    "end_local":  "2026-11-15T22:31:42.3913985+07:00",
+    "telemetry_file":  "VAR-R8-PARENT-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

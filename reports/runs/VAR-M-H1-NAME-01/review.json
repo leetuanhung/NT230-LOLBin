@@ -1,0 +1,20 @@
+{
+  "run_id": "VAR-M-H1-NAME-01",
+  "review_date": "2026-11-16",
+  "reference_run": "VAR-M-BASE-01",
+  "results_file": "results-20261116-225030.jsonl",
+  "processes": 7,
+  "alerts": 2,
+  "incomplete": 0,
+  "root_rule": "M1",
+  "child_rule": "M2",
+  "relationship": "verified_guid",
+  "verdict": "basename_variant_detected_with_calc_process_chain",
+  "changed_factor": "T1218.005.hta to sample.hta in the same Startup directory",
+  "matched_context": ["System32 mshta", "Same PowerShell parent ProcessGuid", "High integrity", "User", "CurrentDirectory", "User-reported HTA SHA256"],
+  "hta_sha256_user_reported": "833B7E5C68ED06112D87344D6E83E0BE77A6170BADCA79EE5EBADDE82E395E6C",
+  "cleanup_path_exists_user_reported": false,
+  "calculator_ui_user_confirmation": "not_reported_for_this_run",
+  "agent_ran_detector": false,
+  "rules_modified": false
+}

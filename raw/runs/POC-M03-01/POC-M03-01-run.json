@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-M03-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Mshta Atomic 3 - original PowerShell executor and default inputs",
+    "start_local":  "2026-11-16T20:42:39.6026267+07:00",
+    "end_local":  "2026-11-16T20:43:08.2638828+07:00",
+    "telemetry_file":  "POC-M03-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

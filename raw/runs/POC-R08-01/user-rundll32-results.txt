@@ -1,0 +1,112 @@
+[
+    {
+        "CommandLine":  "rundll32.exe  URL.dll,FileProtocolHandler \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs\"",
+        "Computer":  "DESKTOP-4PC6QO4",
+        "EventID":  1,
+        "Image":  "C:\\Windows\\System32\\rundll32.exe",
+        "ProcessGuid":  "{6a6236ae-907b-6af8-1703-000000000c00}",
+        "UtcTime":  "2026-11-14 16:46:51.564",
+        "alerts":  [
+                       {
+                           "evidence":  {
+                                            "CommandLine":  "rundll32.exe  URL.dll,FileProtocolHandler \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs\"",
+                                            "Image":  "C:\\Windows\\System32\\rundll32.exe",
+                                            "ParentImage":  "C:\\Windows\\System32\\cmd.exe",
+                                            "export_arguments":  "\"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs\"",
+                                            "export_name":  "FileProtocolHandler",
+                                            "handler_kind":  "file",
+                                            "handler_target":  "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs",
+                                            "handler_target_extension":  ".vbs",
+                                            "handler_target_path_class":  "user_writable",
+                                            "module_name":  "url.dll",
+                                            "module_path":  "URL.dll",
+                                            "target_parse_status":  "parsed"
+                                        },
+                           "level":  "medium",
+                           "match_reason":  "rundll32 dùng URL handler mở script hoặc executable cục bộ",
+                           "rule_id":  "R5"
+                       }
+                   ],
+        "features":  {
+                         "binary_kind":  "rundll32",
+                         "has_url":  false,
+                         "inline_script":  false,
+                         "no_arguments":  false,
+                         "parent_child_pair":  "cmd.exe-\u003erundll32.exe",
+                         "parent_name":  "cmd.exe",
+                         "rundll_export_arguments":  "\"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs\"",
+                         "rundll_export_name":  "FileProtocolHandler",
+                         "rundll_export_style":  "named",
+                         "rundll_handler_kind":  "file",
+                         "rundll_handler_target":  "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs",
+                         "rundll_handler_target_extension":  ".vbs",
+                         "rundll_handler_target_parse_status":  "parsed",
+                         "rundll_handler_target_path_class":  "user_writable",
+                         "rundll_module_name":  "url.dll",
+                         "rundll_proxy_target":  null,
+                         "rundll_proxy_target_parse_status":  "not_applicable",
+                         "rundll_proxy_target_path_class":  "unknown",
+                         "target_path":  "URL.dll",
+                         "target_path_class":  "other"
+                     },
+        "missing_fields":  [
+
+                           ],
+        "status":  "alert"
+    },
+    {
+        "CommandLine":  "rundll32.exe  url.dll,OpenURL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta\"",
+        "Computer":  "DESKTOP-4PC6QO4",
+        "EventID":  1,
+        "Image":  "C:\\Windows\\System32\\rundll32.exe",
+        "ProcessGuid":  "{6a6236ae-9077-6af8-1003-000000000c00}",
+        "UtcTime":  "2026-11-14 16:46:47.420",
+        "alerts":  [
+                       {
+                           "evidence":  {
+                                            "CommandLine":  "rundll32.exe  url.dll,OpenURL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta\"",
+                                            "Image":  "C:\\Windows\\System32\\rundll32.exe",
+                                            "ParentImage":  "C:\\Windows\\System32\\cmd.exe",
+                                            "export_arguments":  "\"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta\"",
+                                            "export_name":  "OpenURL",
+                                            "handler_kind":  "file",
+                                            "handler_target":  "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta",
+                                            "handler_target_extension":  ".hta",
+                                            "handler_target_path_class":  "user_writable",
+                                            "module_name":  "url.dll",
+                                            "module_path":  "url.dll",
+                                            "target_parse_status":  "parsed"
+                                        },
+                           "level":  "medium",
+                           "match_reason":  "rundll32 dùng URL handler mở script hoặc executable cục bộ",
+                           "rule_id":  "R5"
+                       }
+                   ],
+        "features":  {
+                         "binary_kind":  "rundll32",
+                         "has_url":  false,
+                         "inline_script":  false,
+                         "no_arguments":  false,
+                         "parent_child_pair":  "cmd.exe-\u003erundll32.exe",
+                         "parent_name":  "cmd.exe",
+                         "rundll_export_arguments":  "\"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta\"",
+                         "rundll_export_name":  "OpenURL",
+                         "rundll_export_style":  "named",
+                         "rundll_handler_kind":  "file",
+                         "rundll_handler_target":  "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta",
+                         "rundll_handler_target_extension":  ".hta",
+                         "rundll_handler_target_parse_status":  "parsed",
+                         "rundll_handler_target_path_class":  "user_writable",
+                         "rundll_module_name":  "url.dll",
+                         "rundll_proxy_target":  null,
+                         "rundll_proxy_target_parse_status":  "not_applicable",
+                         "rundll_proxy_target_path_class":  "unknown",
+                         "target_path":  "url.dll",
+                         "target_path_class":  "other"
+                     },
+        "missing_fields":  [
+
+                           ],
+        "status":  "alert"
+    }
+]

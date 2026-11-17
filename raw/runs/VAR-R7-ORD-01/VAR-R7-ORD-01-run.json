@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-R7-ORD-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Ordinal variant - CMD SysWOW64 ordinal 1",
+    "start_local":  "2026-11-15T22:12:43.6976723+07:00",
+    "end_local":  "2026-11-15T22:13:13.7966997+07:00",
+    "telemetry_file":  "VAR-R7-ORD-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

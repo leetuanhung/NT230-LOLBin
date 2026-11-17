@@ -1,0 +1,12 @@
+{
+  "archive": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\reports\\vm-transfer\\lolbin-detector-poc-baselines-20261114.zip",
+  "sha256": "d026ddc135cbdaae0be2bb0049c65cc69af683778e84f91efdb396fcacf0e6a5",
+  "hashed_files": 16,
+  "isolated_package_tests": 17,
+  "isolated_sample_counts": {
+    "processes": 7,
+    "alerts": 4,
+    "incomplete": 0
+  },
+  "bytes": 27561
+}

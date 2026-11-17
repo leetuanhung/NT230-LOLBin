@@ -1,0 +1,29 @@
+{
+  "evidence_kind": "re-analysis of existing QEMU/KVM ART-R09; no new VM run",
+  "source_sha256": "e9591badc22b7562243aab285c95d373e4fefb8d55758387bbc6180214400c8e",
+  "evaluation": {
+    "counts": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 0,
+      "FN": 1
+    },
+    "eligible_runs": 1,
+    "excluded_runs": 0,
+    "metrics": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": null
+    },
+    "runs": [
+      {
+        "run_id": "ART-R09",
+        "label": "simulated_abuse",
+        "outcome": "FN",
+        "alerted": false,
+        "rule_ids": []
+      }
+    ]
+  }
+}

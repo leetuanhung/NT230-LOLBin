@@ -1,0 +1,27 @@
+title: Lab Rundll32 Screen Saver Installation Attempt
+id: 2fa49e61-6788-43f2-868a-05704083cb12
+status: experimental
+description: Review signal for a parsed Rundll32 handler target. Requires the project parser; not a raw Sysmon rule.
+  Does not prove execution or malicious intent.
+references:
+- https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1218.011/T1218.011.yaml
+author: LOLBin Detection student lab
+date: '2026-11-14'
+tags:
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+  definition: Requires JSON process records emitted by detector.detect, including nested features fields. Configure
+    the backend field mapping; raw Sysmon XML/JSON lacks these fields.
+detection:
+  selection:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: screensaver
+    features.rundll_handler_target_extension: .scr
+  condition: selection
+falsepositives:
+- Authorized installation or administration using the same API and target pattern.
+- Path and extension classification is a command-line heuristic; review file identity and native execution separately.
+level: medium

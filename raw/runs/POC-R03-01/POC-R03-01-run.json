@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R03-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 3 - VBScript mshtml ordinal 135 calc",
+    "start_local":  "2026-11-15T20:54:29.4111700+07:00",
+    "end_local":  "2026-11-15T20:54:46.9109485+07:00",
+    "telemetry_file":  "POC-R03-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

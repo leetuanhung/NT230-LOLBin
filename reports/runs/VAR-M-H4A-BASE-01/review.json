@@ -1,0 +1,18 @@
+{
+  "run_id": "VAR-M-H4A-BASE-01",
+  "review_date": "2026-11-17",
+  "results_file": "results-20261117-101658.jsonl",
+  "processes": 13,
+  "alerts": 2,
+  "incomplete": 0,
+  "root_rule": "M1",
+  "child_rule": "M2",
+  "relationship": "verified_guid",
+  "verdict": "local_reference_marker_and_detection_confirmed",
+  "calculator_opened_user_reported": true,
+  "baseline_source_sha256_user_reported": "833B7E5C68ED06112D87344D6E83E0BE77A6170BADCA79EE5EBADDE82E395E6C",
+  "active_hta_sha256_user_reported": "833B7E5C68ED06112D87344D6E83E0BE77A6170BADCA79EE5EBADDE82E395E6C",
+  "limitations": ["HTA bytes not supplied to host", "Local reference adjusts original Atomic preparation and path"],
+  "agent_ran_detector": false,
+  "rules_modified": false
+}

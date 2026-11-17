@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R16-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 16 - zipfldr RouteTheCall original PowerShell input",
+    "start_local":  "2026-11-14T23:08:41.9799507+07:00",
+    "end_local":  "2026-11-14T23:09:32.1317940+07:00",
+    "telemetry_file":  "POC-R16-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

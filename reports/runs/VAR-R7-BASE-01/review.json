@@ -1,0 +1,86 @@
+{
+  "run_id": "VAR-R7-BASE-01",
+  "scope": "User-reported Hello for this capture and verified root EID1; complete refers to reviewed process scope, not DLL-load or entry trace.",
+  "root": {
+    "EventID": 1,
+    "UtcTime": "2026-11-15 15:10:32.332",
+    "Computer": "DESKTOP-4PC6QO4",
+    "RuleName": "-",
+    "ProcessGuid": "{6a6236ae-cb68-6af9-6d02-000000000e00}",
+    "ProcessId": "3724",
+    "Image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+    "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+    "Description": "Windows host process (Rundll32)",
+    "Product": "Microsoft® Windows® Operating System",
+    "Company": "Microsoft Corporation",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "\"C:\\WINDOWS\\SysWOW64\\rundll32.exe\"  \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\bin\\_WT.init\",krnl",
+    "CurrentDirectory": "C:\\Users\\Quy\\lolbins-lab\\detector-check-poc-baselines-20261114\\",
+    "User": "DESKTOP-4PC6QO4\\Quy",
+    "LogonGuid": "{6a6236ae-a455-6af9-cf0c-020000000000}",
+    "LogonId": "0x20ccf",
+    "TerminalSessionId": "1",
+    "IntegrityLevel": "High",
+    "Hashes": "SHA256=CA3176C675BC1D39E8A77E984C6F63D54BDED96101C30CD338730B7DDADAE837",
+    "ParentProcessGuid": "{6a6236ae-bd30-6af9-1c02-000000000e00}",
+    "ParentProcessId": "3968",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "ParentCommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" ",
+    "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+  },
+  "detector_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "results_sha256": "7789da1734003824b9d1c9edf9be5061b1670b965f7e845dcc038a3f8eb8b416",
+  "raw_sha256": "09661f8c680fecc9b43c3a43df9782722583aa88db1123cc693c21dc9262f70e",
+  "summary": {
+    "processes": 1,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "root_result": {
+    "CommandLine": "\"C:\\WINDOWS\\SysWOW64\\rundll32.exe\"  \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\bin\\_WT.init\",krnl",
+    "Computer": "DESKTOP-4PC6QO4",
+    "EventID": 1,
+    "Image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+    "ProcessGuid": "{6a6236ae-cb68-6af9-6d02-000000000e00}",
+    "UtcTime": "2026-11-15 15:10:32.332",
+    "alerts": [
+      {
+        "evidence": {
+          "CommandLine": "\"C:\\WINDOWS\\SysWOW64\\rundll32.exe\"  \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\bin\\_WT.init\",krnl",
+          "Image": "C:\\Windows\\SysWOW64\\rundll32.exe",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+          "export_style": "named",
+          "target_path": "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\bin\\_WT.init",
+          "target_path_class": "user_writable"
+        },
+        "level": "medium",
+        "match_reason": "module từ đường dẫn user_writable",
+        "rule_id": "R1"
+      }
+    ],
+    "features": {
+      "binary_kind": "rundll32",
+      "has_url": false,
+      "inline_script": false,
+      "no_arguments": false,
+      "parent_child_pair": "cmd.exe->rundll32.exe",
+      "parent_name": "cmd.exe",
+      "rundll_export_arguments": "",
+      "rundll_export_name": "krnl",
+      "rundll_export_style": "named",
+      "rundll_handler_kind": null,
+      "rundll_handler_target": null,
+      "rundll_handler_target_extension": null,
+      "rundll_handler_target_parse_status": "not_applicable",
+      "rundll_handler_target_path_class": "unknown",
+      "rundll_module_name": "_wt.init",
+      "rundll_proxy_target": null,
+      "rundll_proxy_target_parse_status": "not_applicable",
+      "rundll_proxy_target_path_class": "unknown",
+      "target_path": "C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\bin\\_WT.init",
+      "target_path_class": "user_writable"
+    },
+    "missing_fields": [],
+    "status": "alert"
+  }
+}

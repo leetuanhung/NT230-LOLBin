@@ -1,0 +1,96 @@
+{
+  "scope": "Rundll32 Atomic #9 local Notepad marker; root EID1 and Notepad child evidence, not global collector completeness or independent benchmark",
+  "run_id": "POC-R09-01",
+  "source_commit_reported_by_user": "edb5039ae07216bf322fdba07b6f686d7c088a03",
+  "atomic_guid": "9f5d081a-ee5a-42f9-a04e-b7bdc487e676",
+  "marker_evidence": "User reported Notepad opened; raw EID1 has matching Notepad child GUID",
+  "observed_event_counts": {
+    "1": 15,
+    "3": 18
+  },
+  "detector_result_summary": {
+    "processes": 15,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "process_evidence": [
+    {
+      "EventID": 1,
+      "UtcTime": "2026-11-14 15:37:59.004",
+      "Computer": "DESKTOP-4PC6QO4",
+      "RuleName": "-",
+      "ProcessGuid": "{6a6236ae-8057-6af8-5702-000000000c00}",
+      "ProcessId": "8400",
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+      "Description": "Windows host process (Rundll32)",
+      "Product": "Microsoft® Windows® Operating System",
+      "Company": "Microsoft Corporation",
+      "OriginalFileName": "RUNDLL32.EXE",
+      "CommandLine": "rundll32.exe  pcwutl.dll,LaunchApplication C:\\WINDOWS\\System32\\notepad.exe",
+      "CurrentDirectory": "C:\\Windows\\System32\\",
+      "User": "DESKTOP-4PC6QO4\\Quy",
+      "LogonGuid": "{6a6236ae-6613-6af8-ecde-010000000000}",
+      "LogonId": "0x1deec",
+      "TerminalSessionId": "1",
+      "IntegrityLevel": "High",
+      "Hashes": "SHA256=DC41380D0C96ADC5CE1A90DDAC3239ADCE13656ABA821A526580D05D6F3E0283",
+      "ParentProcessGuid": "{6a6236ae-8055-6af8-5402-000000000c00}",
+      "ParentProcessId": "8576",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "ParentCommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" ",
+      "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+    },
+    {
+      "EventID": 1,
+      "UtcTime": "2026-11-14 15:37:59.109",
+      "Computer": "DESKTOP-4PC6QO4",
+      "RuleName": "-",
+      "ProcessGuid": "{6a6236ae-8057-6af8-5802-000000000c00}",
+      "ProcessId": "8960",
+      "Image": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
+      "FileVersion": "-",
+      "Description": "-",
+      "Product": "-",
+      "Company": "-",
+      "OriginalFileName": "-",
+      "CommandLine": "\"C:\\WINDOWS\\System32\\notepad.exe\" ",
+      "CurrentDirectory": "C:\\WINDOWS\\System32\\",
+      "User": "DESKTOP-4PC6QO4\\Quy",
+      "LogonGuid": "{6a6236ae-6613-6af8-ecde-010000000000}",
+      "LogonId": "0x1deec",
+      "TerminalSessionId": "1",
+      "IntegrityLevel": "High",
+      "Hashes": "SHA256=9E72114B5CC0A587CEA8A8336F15B17FE321BD026FB96A12AA6AC4AB6F52065C",
+      "ParentProcessGuid": "{6a6236ae-8057-6af8-5702-000000000c00}",
+      "ParentProcessId": "8400",
+      "ParentImage": "C:\\Windows\\System32\\rundll32.exe",
+      "ParentCommandLine": "rundll32.exe  pcwutl.dll,LaunchApplication C:\\WINDOWS\\System32\\notepad.exe",
+      "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+    }
+  ],
+  "matching_eid3_counts": {
+    "rundll32": 0,
+    "notepad": 0
+  },
+  "reviewed_criteria": {
+    "root_and_child_in_capture_window": true,
+    "notepad_parent_guid_matches_root": true,
+    "root_R3_alert_present": true,
+    "root_required_fields_present": true
+  },
+  "limitations": [
+    "Original capture metadata stays pending_review; this review and journal are separate derived artifacts.",
+    "Notepad OriginalFileName is a dash placeholder; identify child through Image, GUID relation and user observation.",
+    "Root ParentImage/ParentProcessGuid record CMD; a complete multi-generation tree is not assumed.",
+    "Current source hash records review-time working tree, not independent provenance of the user CLI invocation.",
+    "Same scenario contributed to development; this is a fresh reproduction, not an unseen held-out test.",
+    "No per-rule FPR or overall 16-test rate follows from this run."
+  ],
+  "current_detector_source_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "input_hashes": {
+    "raw/runs/POC-R09-01/POC-R09-01-sysmon.jsonl": "8daa96ee3cc2b0eff5642632c27844058970cd61fd8279c2e167eaf39057f133",
+    "raw/runs/POC-R09-01/POC-R09-01-run.json": "2bc6eac380ff237087fe8c083ada97e739eb41605cd304d01f28f2eeaa16f1b7",
+    "reports/runs/POC-R09-01/results.jsonl": "b199910eb66bf9b5cc7e0fe0d7ba9d9013591da233a1987ba9b70034f01a5a43"
+  }
+}

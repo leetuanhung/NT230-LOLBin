@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R01-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 1 - JavaScript GetObject remote SCT",
+    "start_local":  "2026-11-15T21:27:31.4618788+07:00",
+    "end_local":  "2026-11-15T21:27:48.3116310+07:00",
+    "telemetry_file":  "POC-R01-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

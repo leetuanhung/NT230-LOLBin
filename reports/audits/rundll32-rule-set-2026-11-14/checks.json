@@ -1,0 +1,9 @@
+{
+  "unit_tests": 36,
+  "unit_test_result": "passed",
+  "compiled_modules": 8,
+  "detector_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "poC_execution": false,
+  "vm_execution": false,
+  "notes": "Unit tests use synthetic inputs and read-only files; tools.validate_rundll32_rules replays existing telemetry only."
+}

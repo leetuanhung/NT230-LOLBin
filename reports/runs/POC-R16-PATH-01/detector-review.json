@@ -1,0 +1,19 @@
+{
+  "run_id": "POC-R16-PATH-01",
+  "scope": "Diagnostic path control only, not original Atomic default #16 or unseen held-out scenario",
+  "result_summary": {
+    "processes": 5,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "root_R3_verified": true,
+  "marker_and_child_evidence": "Previous raw review verified root to calc GUID and operator confirmed Calculator",
+  "journal_scope": "root and direct calc child EID1; not global collector completeness",
+  "input_results_sha256": "0a8d19f5bb3077e1a8f7ef8ec4dbc1c31e69839a90e31b45361faf02df083378",
+  "current_detector_source_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "limitations": [
+    "Control changed environment expansion and literal quote representation together; exact individual cause remains unisolated.",
+    "Original default captures remain without successful marker and lack detector verdict.",
+    "Metadata/raw/prior review remain unchanged; result source hash records review-time code, not independently proven generation provenance."
+  ]
+}

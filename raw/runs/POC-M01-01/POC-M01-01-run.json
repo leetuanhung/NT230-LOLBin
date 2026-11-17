@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-M01-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Mshta Atomic 1 - original JavaScript GetObject remote SCT",
+    "start_local":  "2026-11-16T20:51:15.1526181+07:00",
+    "end_local":  "2026-11-16T20:51:59.4937374+07:00",
+    "telemetry_file":  "POC-M01-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

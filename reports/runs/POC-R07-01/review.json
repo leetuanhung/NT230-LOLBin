@@ -1,0 +1,13 @@
+{
+  "run_id": "POC-R07-01",
+  "scope": "attempt detection only; user-reported Installation failed; no calc child in captured EID1",
+  "summary": {
+    "processes": 1,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "results_sha256": "e0117bae5cb3da29ee87b18414aa5b95028a9454edf36b1861ebfd25f8ef8a4e",
+  "payload_success_confirmed": false,
+  "success_journal_created": false,
+  "dependency_context": "Legacy SCT URL HTTP404 confirmed before #6; same INF path in #7; exact dialog cause undetermined"
+}

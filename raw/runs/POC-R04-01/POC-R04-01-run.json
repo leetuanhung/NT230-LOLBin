@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R04-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 4 - advpack LaunchINFSection",
+    "start_local":  "2026-11-15T21:09:22.5624543+07:00",
+    "end_local":  "2026-11-15T21:10:05.8924518+07:00",
+    "telemetry_file":  "POC-R04-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

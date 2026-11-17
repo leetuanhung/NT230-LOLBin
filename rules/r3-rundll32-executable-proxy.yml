@@ -1,0 +1,24 @@
+title: Lab Rundll32 Executable Proxy Export Invocation
+id: 7f1c2406-e68b-4f18-bba6-7c8a8d04a80b
+status: experimental
+description: Finds direct Rundll32 calls to executable-proxy exports with a non-empty first target argument. Authorized use of the same APIs can also match.
+references:
+  - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1218.011/T1218.011.yaml
+author: LOLBin Detection student lab
+date: 2026-11-14
+tags:
+  - attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    - Image|endswith: '\rundll32.exe'
+    - OriginalFileName: 'RUNDLL32.EXE'
+  selection_proxy:
+    CommandLine|re: '(?i)^\s*(?:"[^"\r\n]+"|[^\s"]+)\s+(?:(?:"(?:[^"\r\n]*[\\/])?pcwutl\.dll"|(?:[^,"\r\n]*[\\/])?pcwutl\.dll)[ \t]*,[ \t]*LaunchApplication|(?:"(?:[^"\r\n]*[\\/])?zipfldr\.dll"|(?:[^,"\r\n]*[\\/])?zipfldr\.dll)[ \t]*,[ \t]*RouteTheCall)[ \t]+(?:"[^"\r\n]*[^\s"\r\n][^"\r\n]*"|[^\s"\r\n]+)(?:\s|$)'
+  condition: selection_image and selection_proxy
+falsepositives:
+  - Authorized software using the same module/export to launch an application.
+  - Diagnostic or administrative use; process creation does not prove the target ran.
+level: medium

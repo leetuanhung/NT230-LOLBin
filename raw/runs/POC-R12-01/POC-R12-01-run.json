@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R12-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 12 - shell32 Control_RunDLL calc.dll x64",
+    "start_local":  "2026-11-15T16:52:15.2870188+07:00",
+    "end_local":  "2026-11-15T16:52:41.7287414+07:00",
+    "telemetry_file":  "POC-R12-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

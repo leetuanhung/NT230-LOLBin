@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-R3-PATH-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Directory variant - CMD SysWOW64 variants r3 _WT.init krnl",
+    "start_local":  "2026-11-15T22:27:57.1890729+07:00",
+    "end_local":  "2026-11-15T22:28:07.4081446+07:00",
+    "telemetry_file":  "VAR-R3-PATH-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

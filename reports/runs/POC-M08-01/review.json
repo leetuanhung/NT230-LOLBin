@@ -1,0 +1,16 @@
+{
+  "run_id": "POC-M08-01",
+  "review_date": "2026-11-16",
+  "results_file": "results-20261116-221325.jsonl",
+  "source": "User-executed saved detector results, pasted output, raw Sysmon and user-reported ATH error",
+  "processes": 7,
+  "alerts": 1,
+  "incomplete": 0,
+  "root_rule": "M3",
+  "normalization": "single_percent_decode_html_markers",
+  "verdict": "detected_attempt_execution_unconfirmed",
+  "execution_success": null,
+  "limits": ["No PowerShell child observed in capture", "Detection does not establish script execution or cause of execution failure"],
+  "agent_ran_detector": false,
+  "rules_modified_for_this_run": false
+}

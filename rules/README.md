@@ -1,8 +1,47 @@
 # Rule definitions
 
+## Bổ sung Mshta 10 test — 16/11/2026
+
+Runtime thêm M3/About HTML script, M4/alternate file source và M5/COM Embedding trong `detector/mshta_rules.py`. M1/M2 và R1–R7 giữ nguyên; M3 nhận riêng Mshta #7 dùng Rundll32/About/MSHTML, không đổi các nhánh rule Rundll32 cũ.
+
+| YAML mới | Parsed predicate |
+|---|---|
+| m3-about-html-script.yml | `html_inline_protocol=about`, script tag và host Mshta hoặc đúng Rundll32/MSHTML syntax |
+| m4-mshta-alternate-file-source.yml | Mshta và `mshta_source_requires_review=true` |
+| m5-mshta-com-embedding.yml | Mshta và first argument COM Embedding |
+
+Ba YAML cần preprocessing bằng `detector.detect.features`, không chạy trực tiếp trên raw Sysmon. Validator mới kiểm tra selector trên output Python, chưa xác minh Sigma backend. 11 YAML parse được, UUID không trùng. M3 script hợp lệ, M4 relative HTA/alternate extension hợp lệ và M5 COM activation hợp lệ vẫn có thể alert; không gọi intent malicious hoặc FPR=0 từ các predicates này. Xem [coverage/limits](../wiki/methods/mshta-rule-set-readiness.md) và [audit](../reports/audits/mshta-rule-set-2026-11-16/release-validation/validation.json).
+
+Các mục có ngày bên dưới giữ timeline chuẩn bị rule trước đó.
+
 `m1-mshta-source.yml`, `m2-mshta-child.yml` và `r1-rundll32-invocation.yml` là Sigma rule tham khảo cho một phần điều kiện của detector Python. Chúng đã được parse bằng YAML nhưng chưa được chạy qua pySigma/SIEM. Trước khi triển khai trên SIEM, cần kiểm tra schema, field mapping, backend và benign data của môi trường đó.
 
 `r2-rundll32-network.md` là đặc tả tương quan hai event. Bản thực thi kiểm thử được nằm trong [`detector/detect.py`](../detector/detect.py); không biểu diễn R2 như một Sigma rule đơn sự kiện vì như vậy sẽ làm mất điều kiện cùng host/GUID và 60 giây.
 
+`r3-rundll32-executable-proxy.yml` tham khảo R3 Python cho pcwutl.dll/LaunchApplication và zipfldr.dll/RouteTheCall với target không rỗng, đọc được. Đây là tín hiệu điều tra mức medium; workflow được phê duyệt dùng cùng API vẫn có thể khớp. Xem [đặc tả R3](../wiki/methods/rundll32-executable-proxy-rule.md).
+
 Đọc [hướng dẫn detector](../detector/README.md) để biết raw fields, false positives và cách chạy.
+
+## Chuẩn bị PoC gốc — 14/11/2026
+
+R1 nhận cú pháp gọi module/export không phụ thuộc đuôi `.dll/.cpl/.ocx`, để nhánh user path có thể nhận cả `.init`. YAML R1 dùng regex cho cú pháp gọi; Python trích module rồi phân loại path. YAML vẫn so khớp user path trên toàn command line và ordinal bằng chuỗi, nên hai triển khai chưa tương đương hoàn toàn.
+
+Các YAML không được nạp khi chạy `python -m detector.detect`; bản thực thi chính là các điều kiện trong Python. Đã kiểm tra parse YAML và selector regex trên host; chưa xác minh chuyển đổi/chạy bằng Sigma backend.
+
+Đợt chuẩn bị này tập trung Rundll32 Atomic #14 và Mshta Atomic #3, tiếp theo các PoC gốc khác, rồi mới biến thể. [Kế hoạch](../wiki/methods/poc-baseline-detection.md) phân biệt fixture, replay và kết quả VM.
+
+## Bước nhóm executable proxy
+
+Mốc R3 trước đây: bốn YAML parse được và 19 ca regex selector đối chiếu Python; đây là mốc riêng, chưa chạy Sigma backend.
+
+Hiện đã có R4–R7 cho các nhóm còn lại; Python khớp cả 17 fixtures của 16 test, 36 unit tests đạt. Tám YAML parse được/UUID không trùng. YAML mới dùng **parsed fields** từ JSON output detector.detect (features.*), không phải raw Sysmon. Cần preprocessing/field mapping trước khi chuyển sang backend; chúng không tự thực thi trong detector.
+
+| YAML | Predicate và nguồn input |
+|---|---|
+| r4-rundll32-inf-proxy.yml | Parsed INF handler + .inf target đúng vị trí |
+| r5-rundll32-file-proxy.yml | Parsed URL handler + local script/executable target |
+| r6-rundll32-control-panel.yml | Parsed Control Panel target khác CPL hoặc CPL user/UNC |
+| r7-rundll32-screensaver.yml | Parsed screen saver handler + .scr target |
+
+Harness kiểm tra 1.313 ca selector R4–R7, gồm source fixtures, controls và public process records; cùng parsed features nên không độc lập kiểm chứng parser. Chưa chạy Sigma conversion/backend, chưa có fresh VM run hoặc FPR thực của cùng API. Bundle cũ trong VM vẫn giữ nguyên. Xem [đặc tả bộ rule](../wiki/methods/rundll32-rule-set-readiness.md).
 

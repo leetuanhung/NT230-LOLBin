@@ -16,6 +16,11 @@ import re
 import sys
 from typing import Any, Iterable
 
+if __package__:
+    from .mshta_rules import supplementary_alerts, supplementary_features
+else:
+    from mshta_rules import supplementary_alerts, supplementary_features
+
 
 PROCESS_FIELDS = (
     "EventID", "UtcTime", "Computer", "Image", "OriginalFileName",
@@ -28,10 +33,33 @@ CHILD_NAMES = {
 }
 URL_RE = re.compile(r"(?i)\b(?:https?|ftp)://[^\s\"']+")
 HTA_RE = re.compile(r'(?i)"([^"\r\n]+\.hta)"|([^\s"\r\n]+\.hta)')
-DLL_RE = re.compile(
-    r'(?i)(?:"(?P<quoted>[^"\r\n]+\.(?:dll|cpl|ocx))"|'
-    r'(?P<plain>[^,\r\n]+?\.(?:dll|cpl|ocx)))\s*,\s*'
-    r'(?P<export>#[0-9]+|[A-Za-z_][\w@?]*)'
+RUNDLL_CALL_RE = re.compile(
+    r'(?i)^(?:"(?P<quoted>[^"\r\n]+)"|(?P<plain>[^,"\r\n]+?))'
+    r'[ \t]*,[ \t]*(?P<export>#[0-9]+|[A-Za-z_][\w@?]*)(?=[ \t]|$)'
+)
+FIRST_ARGUMENT_RE = re.compile(
+    r'^(?:"(?P<quoted>[^"\r\n]+)"|(?P<plain>[^\s"\r\n]+))(?=\s|$)'
+)
+EXECUTABLE_PROXIES = {
+    ("pcwutl.dll", "launchapplication"),
+    ("zipfldr.dll", "routethecall"),
+}
+INF_PROXIES = {
+    ("advpack.dll", "launchinfsection"),
+    ("ieadvpack.dll", "launchinfsection"),
+    ("syssetup.dll", "setupinfobjectinstallaction"),
+    ("setupapi.dll", "installhinfsection"),
+}
+FILE_PROXIES = {("url.dll", "openurl"), ("url.dll", "fileprotocolhandler")}
+CONTROL_PROXIES = {("shell32.dll", "control_rundll"), ("shell32.dll", "control_rundllasuser")}
+SCREENSAVER_PROXY = ("desk.cpl", "installscreensaver")
+ACTIVE_FILE_EXTENSIONS = {".hta", ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh",
+                          ".exe", ".com", ".bat", ".cmd", ".scr", ".ps1"}
+COMMA_ARGUMENT_RE = re.compile(
+    r'^(?:"(?P<quoted>[^"\r\n]+)"|(?P<plain>[^\s,"\r\n]+))(?=[\s,]|$)'
+)
+INSTALL_ARGUMENTS_RE = re.compile(
+    r'^(?:"[^"\s]+"|[^\s"]+)\s+[0-9]+\s+(?P<target>.+)$'
 )
 
 
@@ -108,30 +136,120 @@ def _external_ip(value: str) -> bool:
         return False
 
 
+def _first_argument(arguments: str) -> tuple[str | None, str]:
+    """Read one simple Windows argument without expanding variables or paths.
+
+    Double quotes delimit a token; single quotes remain literal characters.
+    This is deliberately not a complete Windows/native-shell argument parser.
+    """
+    if not arguments:
+        return None, "missing"
+    match = FIRST_ARGUMENT_RE.match(arguments)
+    if not match:
+        return None, "unparsed"
+    value = match.group("quoted") or match.group("plain")
+    return (value, "parsed") if value.strip() else (None, "unparsed")
+
+
+def _handler_target(pair: tuple[str | None, str], arguments: str) -> tuple[str | None, str, str | None]:
+    """Read only the target position for known handlers, without native execution.
+
+    Commas delimit LaunchINFSection/Control_RunDLL parameters. The setup APIs
+    take section and numeric mode before the INF. This deliberately limited
+    grammar is not CommandLineToArgvW or any DLL's implementation.
+    """
+    if pair in INF_PROXIES:
+        handler = "inf"
+        if pair[0] in {"syssetup.dll", "setupapi.dll"}:
+            if not arguments:
+                return None, "missing", handler
+            prefix = INSTALL_ARGUMENTS_RE.match(arguments)
+            if not prefix:
+                return None, "unparsed", handler
+            target, status = _first_argument(prefix.group("target"))
+            return target, status, handler
+    elif pair in FILE_PROXIES:
+        target, status = _first_argument(arguments)
+        return target, status, "file"
+    elif pair in CONTROL_PROXIES:
+        handler = "control_panel"
+    elif pair == SCREENSAVER_PROXY:
+        target, status = _first_argument(arguments)
+        return target, status, "screensaver"
+    else:
+        return None, "not_applicable", None
+    if not arguments:
+        return None, "missing", handler
+    match = COMMA_ARGUMENT_RE.match(arguments)
+    if not match:
+        return None, "unparsed", handler
+    value = match.group("quoted") or match.group("plain")
+    return (value, "parsed", handler) if value.strip() else (None, "unparsed", handler)
+
+
+def _local_extension(target: str | None) -> str | None:
+    """Classify a literal filesystem target; URI handlers are outside this rule.
+
+    A drive prefix is not treated as a URI. No decoding, environment expansion,
+    file reads, shell activation, or inference from arguments after the target.
+    """
+    if not target:
+        return None
+    if re.match(r"(?i)^[a-z][a-z0-9+.-]*:", target) and not re.match(r"(?i)^[a-z]:[\\/]", target):
+        return None
+    return ntpath.splitext(target)[1].casefold()
+
+
 def features(event: dict[str, Any]) -> dict[str, Any]:
     """Return transparent features based only on the event's telemetry fields."""
     kind = _binary_kind(event)
     args = _arguments(_value(event, "CommandLine"))
     hta = HTA_RE.search(args) if kind == "mshta" else None
-    dll = DLL_RE.search(args) if kind == "rundll32" else None
+    inline_script = bool(re.search(r"(?i)\b(?:javascript|vbscript):", args))
+    # A module's filename extension does not establish its format. Parse the
+    # module,export call itself; this remains a command-line heuristic, not a
+    # check that the named file exists or is a loadable DLL.
+    module_call = RUNDLL_CALL_RE.match(args) if kind == "rundll32" and not inline_script else None
     target = (hta.group(1) or hta.group(2)) if hta else ""
-    if dll:
-        target = (dll.group("quoted") or dll.group("plain")).strip()
+    if module_call:
+        target = (module_call.group("quoted") or module_call.group("plain")).strip()
+    module_name = _basename(target) if module_call else None
+    export_name = module_call.group("export") if module_call else None
+    export_arguments = args[module_call.end():].strip() if module_call else None
+    proxy_target, proxy_parse_status = None, "not_applicable"
+    if (module_name, (export_name or "").casefold()) in EXECUTABLE_PROXIES:
+        proxy_target, proxy_parse_status = _first_argument(export_arguments or "")
+    handler_target, handler_status, handler_kind = _handler_target(
+        (module_name, (export_name or "").casefold()), export_arguments or ""
+    )
     parent = _basename(_value(event, "ParentImage"))
-    return {
+    result = {
         "binary_kind": kind,
         "has_url": bool(URL_RE.search(args)),
-        "inline_script": bool(re.search(r"(?i)\b(?:javascript|vbscript):", args)),
+        "inline_script": inline_script,
         "target_path": target or None,
         "target_path_class": _path_class(target),
         "rundll_export_style": (
-            "ordinal" if dll and dll.group("export").startswith("#")
-            else "named" if dll else "unknown"
+            "ordinal" if module_call and module_call.group("export").startswith("#")
+            else "named" if module_call else "unknown"
         ),
+        "rundll_module_name": module_name,
+        "rundll_export_name": export_name,
+        "rundll_export_arguments": export_arguments,
+        "rundll_proxy_target": proxy_target,
+        "rundll_proxy_target_path_class": _path_class(proxy_target or ""),
+        "rundll_proxy_target_parse_status": proxy_parse_status,
+        "rundll_handler_kind": handler_kind,
+        "rundll_handler_target": handler_target,
+        "rundll_handler_target_path_class": _path_class(handler_target or ""),
+        "rundll_handler_target_extension": _local_extension(handler_target),
+        "rundll_handler_target_parse_status": handler_status,
         "parent_name": parent or None,
         "parent_child_pair": f"{parent}->{_basename(_value(event, 'Image'))}" if parent else None,
         "no_arguments": bool(_value(event, "CommandLine")) and not args,
     }
+    result.update(supplementary_features(kind, args, _path_class))
+    return result
 
 
 def _alert(rule_id: str, reason: str, evidence: dict[str, Any], *, level: str = "medium") -> dict[str, Any]:
@@ -199,12 +317,18 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
                 "relationship": relation,
             }, level="high" if parent_event else "medium"))
 
+        for rule_id, reason, evidence in supplementary_alerts(kind, f):
+            alerts.append(_alert(rule_id, reason, {
+                "Image": _value(event, "Image"), "CommandLine": command,
+                "ParentImage": _value(event, "ParentImage"), **evidence,
+            }))
+
         if kind == "rundll32" and command:
             reasons = []
             if f["inline_script"]:
                 reasons.append("inline script protocol")
             if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
-                reasons.append("DLL/CPL/OCX từ đường dẫn " + f["target_path_class"])
+                reasons.append("module từ đường dẫn " + f["target_path_class"])
             if f["rundll_export_style"] == "ordinal":
                 reasons.append("gọi export bằng ordinal")
             if reasons:
@@ -228,6 +352,47 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
                         "network_UtcTime": _value(connection, "UtcTime"),
                     }, level="high"))
                     break
+
+        if (kind == "rundll32"
+                and (f["rundll_module_name"], (f["rundll_export_name"] or "").casefold()) in EXECUTABLE_PROXIES
+                and f["rundll_proxy_target_parse_status"] == "parsed"):
+            alerts.append(_alert("R3", "rundll32 dùng export proxy để mở chương trình", {
+                "Image": _value(event, "Image"), "CommandLine": command,
+                "module_name": f["rundll_module_name"], "module_path": f["target_path"],
+                "export_name": f["rundll_export_name"],
+                "export_arguments": f["rundll_export_arguments"],
+                "proxy_target": f["rundll_proxy_target"],
+                "proxy_target_path_class": f["rundll_proxy_target_path_class"],
+                "target_parse_status": f["rundll_proxy_target_parse_status"],
+                "ParentImage": _value(event, "ParentImage"),
+            }))
+
+        if kind == "rundll32" and f["rundll_handler_target_parse_status"] == "parsed":
+            handler = f["rundll_handler_kind"]
+            extension = f["rundll_handler_target_extension"]
+            target_class = f["rundll_handler_target_path_class"]
+            rule = None
+            if handler == "inf" and extension == ".inf":
+                rule = ("R4", "rundll32 gọi API cài INF với target INF")
+            elif handler == "file" and extension in ACTIVE_FILE_EXTENSIONS:
+                rule = ("R5", "rundll32 dùng URL handler mở script hoặc executable cục bộ")
+            elif handler == "control_panel" and extension and (
+                    extension != ".cpl" or target_class in {"user_writable", "unc"}):
+                rule = ("R6", "rundll32 Control Panel nhận module khác CPL hoặc CPL ở user path/UNC")
+            elif handler == "screensaver" and extension == ".scr":
+                rule = ("R7", "rundll32 gọi InstallScreenSaver với target SCR")
+            if rule:
+                alerts.append(_alert(*rule, {
+                    "Image": _value(event, "Image"), "CommandLine": command,
+                    "module_path": f["target_path"], "module_name": f["rundll_module_name"],
+                    "export_name": f["rundll_export_name"],
+                    "export_arguments": f["rundll_export_arguments"],
+                    "handler_kind": handler, "handler_target": f["rundll_handler_target"],
+                    "handler_target_path_class": target_class,
+                    "handler_target_extension": extension,
+                    "target_parse_status": f["rundll_handler_target_parse_status"],
+                    "ParentImage": _value(event, "ParentImage"),
+                }))
 
         item["alerts"] = alerts
         item["status"] = "alert" if alerts else ("incomplete" if item["missing_fields"] else "no_match")

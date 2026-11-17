@@ -1,0 +1,78 @@
+{
+  "evidence_kind": "synthetic reconstruction of observed command-line shapes; not raw VM telemetry",
+  "source_sha256": "7b60e549278ca9b24854210d6c7b775a00777fbdc2cf5a08ed06704d8e054f81",
+  "cases": [
+    {
+      "input": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-0}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "OriginalFileName": "RUNDLL32.EXE",
+        "CommandLine": "rundll32.exe  C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "ParentProcessGuid": "{FIXTURE-PARENT}",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "fixture-parent"
+      },
+      "result": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-0}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "CommandLine": "rundll32.exe  C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "missing_fields": [],
+        "features": {
+          "binary_kind": "rundll32",
+          "has_url": false,
+          "inline_script": false,
+          "target_path": null,
+          "target_path_class": "unknown",
+          "rundll_export_style": "unknown",
+          "parent_name": "cmd.exe",
+          "parent_child_pair": "cmd.exe->rundll32.exe",
+          "no_arguments": false
+        },
+        "alerts": [],
+        "status": "no_match"
+      }
+    },
+    {
+      "input": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-1}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "OriginalFileName": "RUNDLL32.EXE",
+        "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "ParentProcessGuid": "{FIXTURE-PARENT}",
+        "ParentImage": "C:\\Windows\\System32\\powershell.exe",
+        "ParentCommandLine": "fixture-parent"
+      },
+      "result": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-1}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "missing_fields": [],
+        "features": {
+          "binary_kind": "rundll32",
+          "has_url": false,
+          "inline_script": false,
+          "target_path": null,
+          "target_path_class": "unknown",
+          "rundll_export_style": "unknown",
+          "parent_name": "powershell.exe",
+          "parent_child_pair": "powershell.exe->rundll32.exe",
+          "no_arguments": false
+        },
+        "alerts": [],
+        "status": "no_match"
+      }
+    }
+  ]
+}

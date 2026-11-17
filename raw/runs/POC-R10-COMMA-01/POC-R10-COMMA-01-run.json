@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R10-COMMA-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 10 quoting control - preserve comma; same calc.png",
+    "start_local":  "2026-11-15T17:19:55.1976727+07:00",
+    "end_local":  "2026-11-15T17:20:18.1376676+07:00",
+    "telemetry_file":  "POC-R10-COMMA-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

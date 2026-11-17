@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-M-H4A-BASE-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Mshta H4A local reference - original WScript.Shell.Run",
+    "start_local":  "2026-11-17T10:14:54.4271245+07:00",
+    "end_local":  "2026-11-17T10:15:14.1273177+07:00",
+    "telemetry_file":  "VAR-M-H4A-BASE-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

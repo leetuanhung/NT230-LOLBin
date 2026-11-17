@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R16-PATH-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 16 diagnostic control - resolved Calculator path",
+    "start_local":  "2026-11-14T23:32:41.4474527+07:00",
+    "end_local":  "2026-11-14T23:33:03.0246448+07:00",
+    "telemetry_file":  "POC-R16-PATH-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

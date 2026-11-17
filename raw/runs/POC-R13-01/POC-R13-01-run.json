@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R13-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 13 - desk.cpl InstallScreenSaver calc renamed SCR",
+    "start_local":  "2026-11-15T20:22:51.2541422+07:00",
+    "end_local":  "2026-11-15T20:23:30.1280959+07:00",
+    "telemetry_file":  "POC-R13-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

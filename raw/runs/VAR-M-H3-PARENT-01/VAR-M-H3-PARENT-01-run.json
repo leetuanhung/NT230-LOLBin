@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-M-H3-PARENT-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Mshta H3 - CMD wrapper changes direct parent",
+    "start_local":  "2026-11-16T22:57:46.7637769+07:00",
+    "end_local":  "2026-11-16T22:58:20.2756226+07:00",
+    "telemetry_file":  "VAR-M-H3-PARENT-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

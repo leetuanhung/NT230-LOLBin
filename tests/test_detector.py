@@ -108,6 +108,78 @@ class DetectorRulesTest(unittest.TestCase):
         ):
             self.assertNotIn("R2", rule_ids(detect([bare, bad])[0]))
 
+    def test_rundll32_module_calls_do_not_require_a_dll_extension(self):
+        cases = (
+            (r'rundll32.exe  C:\Users\Student\lab\library.init,krnl',
+             r'C:\Users\Student\lab\library.init', "named"),
+            (r'"C:\Windows\System32\rundll32.exe" C:\Users\Student\lab\library.init,krnl',
+             r'C:\Users\Student\lab\library.init', "named"),
+            (r'rundll32.exe "C:\Users\Student\lab folder\module.data",Open extra-argument',
+             r'C:\Users\Student\lab folder\module.data', "named"),
+            (r'rundll32.exe "C:\Users\Student\lab, folder\module.bin",Open',
+             r'C:\Users\Student\lab, folder\module.bin', "named"),
+            (r'rundll32.exe C:\Users\Student\lab\module,#1',
+             r'C:\Users\Student\lab\module', "ordinal"),
+            (r'rundll32.exe \\lab-server\share\module.data,Open',
+             r'\\lab-server\share\module.data', "named"),
+        )
+        for command, target, style in cases:
+            with self.subTest(command=command):
+                row = detect([process("{MODULE}", r'C:\Windows\System32\rundll32.exe', command)])[0]
+                self.assertEqual(row["features"]["target_path"], target)
+                self.assertEqual(row["features"]["rundll_export_style"], style)
+                self.assertEqual(rule_ids(row), {"R1"})
+
+    def test_rundll32_named_module_controls_and_malformed_calls(self):
+        controls = (
+            r'rundll32.exe C:\Windows\System32\support.init,Open',
+            r'rundll32.exe "C:\Program Files\Vendor\support.data",Open',
+        )
+        for command in controls:
+            with self.subTest(control=command):
+                row = detect([process("{CONTROL}", r'C:\Windows\System32\rundll32.exe', command)])[0]
+                self.assertEqual(row["status"], "no_match")
+                self.assertEqual(row["features"]["rundll_export_style"], "named")
+        # The module remains a Windows module (no R1). R6 now separately reviews
+        # a non-CPL Control_RunDLL target, regardless of its apparent extension.
+        command = r'rundll32.exe C:\Windows\System32\shell32.dll,Control_RunDLL C:\Users\Student\document.txt'
+        row = detect([process("{CONTROL}", r'C:\Windows\System32\rundll32.exe', command)])[0]
+        self.assertEqual(rule_ids(row), {"R6"})
+        self.assertEqual(row["features"]["target_path_class"], "windows")
+        malformed = (
+            r'rundll32.exe C:\Users\Student\module.init',
+            r'rundll32.exe C:\Users\Student\module.init,',
+            r'rundll32.exe C:\Users\Student\module.init,#1junk',
+            r'rundll32.exe "C:\Users\Student\module.init,Open',
+        )
+        for command in malformed:
+            with self.subTest(malformed=command):
+                row = detect([process("{MALFORMED}", r'C:\Windows\System32\rundll32.exe', command)])[0]
+                self.assertIsNone(row["features"]["target_path"])
+                self.assertEqual(row["status"], "no_match")
+
+    def test_rundll32_inline_script_remains_a_separate_signal(self):
+        command = r'rundll32.exe javascript:C:\Users\Student\module.data,#1'
+        row = detect([process("{INLINE}", r'C:\Windows\System32\rundll32.exe', command)])[0]
+        self.assertEqual(rule_ids(row), {"R1"})
+        self.assertIsNone(row["features"]["target_path"])
+        self.assertEqual(row["alerts"][0]["match_reason"], "inline script protocol")
+
+    def test_mshta_atomic3_shape_matches_source_and_direct_cmd_child(self):
+        hta = r'C:\Users\Student\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\example.hta'
+        parent = process("{HTA}", r'C:\Windows\System32\mshta.exe', f'mshta.exe "{hta}"',
+                         parent=r'C:\Windows\System32\powershell.exe')
+        child = process("{CMD}", r'C:\Windows\System32\cmd.exe', 'cmd.exe /c calc.exe',
+                        parent=r'C:\Windows\System32\mshta.exe', parent_guid="{HTA}")
+        marker = process("{CALC}", r'C:\Windows\System32\calc.exe', 'calc.exe',
+                         parent=r'C:\Windows\System32\cmd.exe', parent_guid="{CMD}")
+        rows = detect([parent, child, marker])
+        self.assertEqual(rule_ids(rows[0]), {"M1"})
+        self.assertEqual(rows[0]["features"]["target_path"], hta)
+        self.assertEqual(rule_ids(rows[1]), {"M2"})
+        self.assertEqual(rows[1]["alerts"][0]["evidence"]["relationship"], "verified_guid")
+        self.assertEqual(rows[2]["status"], "no_match")
+
     def test_original_filename_and_missing_fields(self):
         renamed = process("{RENAMED}", "C:\\Lab\\renamed.exe",
                           "renamed.exe https://lab.example.invalid/admin.hta", original="MSHTA.EXE")

@@ -1,0 +1,36 @@
+{
+  "variant_id": "R7",
+  "detector_rule": "R1",
+  "detector_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "runs": [
+    {
+      "run_id": "VAR-R7-BASE-01",
+      "summary": {
+        "processes": 1,
+        "alerts": 1,
+        "incomplete": 0
+      },
+      "export_style": "named"
+    },
+    {
+      "run_id": "VAR-R7-ORD-01",
+      "summary": {
+        "processes": 3,
+        "alerts": 1,
+        "incomplete": 0
+      },
+      "export_style": "ordinal"
+    }
+  ],
+  "same_context_fields": [
+    "Image",
+    "ParentImage",
+    "ParentProcessGuid",
+    "CurrentDirectory",
+    "User",
+    "IntegrityLevel",
+    "Hashes"
+  ],
+  "only_export_changed": true,
+  "conclusion": "Ordinal variant detected on tested user-writable path; user-path signal already sufficient. One baseline and one variant, not independent evidence for all ordinal calls."
+}

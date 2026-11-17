@@ -1,0 +1,790 @@
+{
+  "evidence_kind": "Source-derived offline fixtures and historical telemetry replay, not live VM execution or held-out metrics",
+  "before_detector_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "validator_sha256": "510b42b3f002a460a8037991a5e6f70648cacd168265b4d3b82697705797b4c8",
+  "after_detector_sha256": "6fc185a10e6d1e168bc847f4ffb5f08bff849da40a772cb2df52b8b9c4b100c7",
+  "supplementary_module_sha256": "15017683253c8221c59a25387cfe6eda6ec6de73d0dbde450416945e03b07e6f",
+  "fixture_sha256": "436cd9a9cf6c0067344bfee2d33e8888f6afc8b5bdc6c2d6646e346467e9e13b",
+  "frozen_rundll_fixture_sha256": "065b456bbbf873bcee0230bf000ba51265f5b071f3fedaa3fe093d954663462e",
+  "legacy_r1_r7_code_identical": true,
+  "legacy_m1_m2_code_identical": true,
+  "frozen_rundll_outputs_identical": 17,
+  "matrix": [
+    {
+      "case_id": "01",
+      "atomic_guid": "1483fab9-4f52-4217-a9ce-daa9d7747cae",
+      "qualification": "#1 inline JavaScript, URL replaced with inert fixture domain; hypothetical calc child.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": []
+    },
+    {
+      "case_id": "02",
+      "atomic_guid": "906865c3-e05f-4acc-85c4-fbc185455095",
+      "qualification": "#2 VBScript scheme; substituted lab path, child only if execution succeeds.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "03",
+      "atomic_guid": "c4b97eeb-5249-4455-a607-59f95485cb45",
+      "qualification": "#3 resolved default user path; HTA content itself is not executed.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "04",
+      "atomic_guid": "007e5672-2088-4853-a562-7490ddc19447",
+      "qualification": "#4 conservative COM-activation shape, NOT a captured or guaranteed CLI. ATH loads a moniker via DCOM, bypassing its prepared command string; root arguments need VM verification.",
+      "root_rules": [
+        "M5"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "05",
+      "atomic_guid": "58a193ec-131b-404e-b1ca-b35cf0b18c33",
+      "qualification": "#5 mshta activation after explorer double-click simulation; assumes file resolves under Users. Exact native CLI needs VM verification.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "06",
+      "atomic_guid": "39ceed55-f653-48ac-bd19-aceceaf525db",
+      "qualification": "#6 URI shape; inert fixture domain substituted, child conditional.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "07",
+      "atomic_guid": "e7e3a525-7612-4d68-a5d3-c4649181b8af",
+      "qualification": "#7 default About/JScript uses rundll32, not mshta; assembled from ATH source and fixed child marker.",
+      "root_rules": [
+        "M3"
+      ],
+      "conditional_child_rules": []
+    },
+    {
+      "case_id": "08",
+      "atomic_guid": "d3eaaf6a-cdb1-44a9-9ede-b6c337d0d840",
+      "qualification": "#8 default About/JScript assembled from ATH source; child modeled conditionally.",
+      "root_rules": [
+        "M3"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "09",
+      "atomic_guid": "b8a8bdb2-7eae-490d-8251-d5e0295b2362",
+      "qualification": "#9 inspected ATH implementation retains default Test.hta name even for TemplatePE. PE content does not imply .exe filename. VM module version unverified.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "10",
+      "atomic_guid": "8707a805-2b76-4f32-b1c0-14e558205772",
+      "qualification": "#10 About/VBScript command shape from Atomic markdown, including its %2 0 spelling; execution/decoding untested.",
+      "root_rules": [
+        "M3"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "04-unc-visible-control",
+      "atomic_guid": null,
+      "qualification": "If #4's actual CLI exposes the .hta UNC path, M1 can match. This is an alternative shape, not evidence DCOM produces it.",
+      "root_rules": [
+        "M1"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "05-relative-control",
+      "atomic_guid": null,
+      "qualification": "Relative HTA path falls into path_class other; do not assume M1 from filename alone.",
+      "root_rules": [
+        "M4"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    },
+    {
+      "case_id": "09-exe-control",
+      "atomic_guid": null,
+      "qualification": "ATH documentation mentions cmd_with_hta.exe, whereas inspected implementation defaults Test.hta. Models extension-related gap only, NOT guaranteed #9 default.",
+      "root_rules": [
+        "M4"
+      ],
+      "conditional_child_rules": [
+        "M2"
+      ]
+    }
+  ],
+  "yaml_documents_parsed": 11,
+  "new_selector_comparisons": 6366,
+  "replay_process_records": 2079,
+  "replay_rundll_records": 1286,
+  "replay_files": [
+    {
+      "file": "raw\\runs\\ART-M01\\ART-M01-sysmon.jsonl",
+      "sha256": "1a92c76bcd532219cd23568927c09d7887b0d144a3603efec9a105e908a33f3e",
+      "process_records": 45,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\ART-M10\\ART-M10-sysmon.jsonl",
+      "sha256": "3dd08c8784b28520fc7509d05400c1cccf48aaa4a12a65a3e30d18bec617d40d",
+      "process_records": 14,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\ART-R02\\ART-R02-sysmon.jsonl",
+      "sha256": "2b4f4499853f34ba35a000155e0fcb9dd867f27752b726790acd2cb624cf6010",
+      "process_records": 13,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\ART-R03\\ART-R03-sysmon.jsonl",
+      "sha256": "1673a93d21eb169712f84f7250dc3c53b3214b55ed7f231d688964584f54f7c5",
+      "process_records": 11,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\ART-R09\\ART-R09-sysmon.jsonl",
+      "sha256": "7f99c5c1192775df320e23f9b22e0d5c70473269c88eed469277a17665eb1fd3",
+      "process_records": 16,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\B02-01\\B02-01-sysmon.jsonl",
+      "sha256": "5515179110a5156e519497ecb407d9dba1c3537909ab7a09eef031ffbb76455c",
+      "process_records": 552,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\B02-02\\B02-02-sysmon.jsonl",
+      "sha256": "ba4f093f3e03fc485b59e79274ffbf65f5a58638a28208437a6947a7db84e307",
+      "process_records": 1,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\B02-03\\B02-03-sysmon.jsonl",
+      "sha256": "5a4bae59ba346b2fa4c3fec33a77b93fe0986a56f7e25184df707604de53363a",
+      "process_records": 1,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\B03-01\\B03-01-sysmon.jsonl",
+      "sha256": "b1e9a08933e20b2a972d5e612151fa49e92037a643301152cc75048b0be81005",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\B04-01\\B04-01-sysmon.jsonl",
+      "sha256": "38567dd14a97087a5974f4c2223fc9472cbcefffd3d9f5881172f4d94616f4ce",
+      "process_records": 1,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\M01-01\\M01-01-sysmon.jsonl",
+      "sha256": "2c539271d82bd9ac2339077344826ec317e4ca9a779a3dc417538cc78907b4b8",
+      "process_records": 3,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\M01-02\\M01-02-sysmon.jsonl",
+      "sha256": "0204af099adfdf74a029340f7628b36dfb601de3491cde039d6ea173024f6fb2",
+      "process_records": 1,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\M01-03\\M01-03-sysmon.jsonl",
+      "sha256": "85c78bcc80291c6e09df3f13d73fe8fc1d3fe506b553b1e0c764422aa408f27c",
+      "process_records": 3,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\M02-02\\M02-02-sysmon.jsonl",
+      "sha256": "4df04c5afc2b38b8d704c650db97a53e7504e2fc0767fc958a0976188881e201",
+      "process_records": 1,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\M02-03\\M02-03-sysmon.jsonl",
+      "sha256": "efe40acfc59f5d7d1bfca0d42cf4ab41cd298254bee29cc00da0b624a7a9ed87",
+      "process_records": 2,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\M02-04\\M02-04-sysmon.jsonl",
+      "sha256": "f5588e1180d55e8ae61b0e5345a2ae8797e5a1f4fd704498f81c09062d243923",
+      "process_records": 4,
+      "rundll_records": 0,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R01-01\\POC-R01-01-sysmon.jsonl",
+      "sha256": "17923b5337b9409fd68ec37827aff5de0eca967d662d1fe0d4c05fee1518af49",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R02-01\\POC-R02-01-sysmon.jsonl",
+      "sha256": "6a78a15e5309dc874d06777c5ba9f9605a0dd238c95317f5cc3b4dffdf6726ba",
+      "process_records": 2,
+      "rundll_records": 2,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R03-01\\POC-R03-01-sysmon.jsonl",
+      "sha256": "717a1d79653428082f0331d70c792a14bae9d90f4940e374c033715a7028d228",
+      "process_records": 3,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R04-01\\POC-R04-01-sysmon.jsonl",
+      "sha256": "e4cfa6da6281840763a5e0e8649ba1e805d420e452cf83699295031759b57c0e",
+      "process_records": 15,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R05-01\\POC-R05-01-sysmon.jsonl",
+      "sha256": "ab3a8deb7b05011ccdf6633d09f0c7894c5771ec42cfebcbcf28dec2654ba184",
+      "process_records": 4,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R06-01\\POC-R06-01-sysmon.jsonl",
+      "sha256": "28fa96aa2c8eb1b262455ce288b357796b4d2374e20a2af6c7d4de9d7d916d1f",
+      "process_records": 2,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R07-01\\POC-R07-01-sysmon.jsonl",
+      "sha256": "5462dd2ca5e633b23baad23f4e87e1004474e57ca9afbd24ebdb9c9639ae8737",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R08-01\\POC-R08-01-sysmon.jsonl",
+      "sha256": "f3c1b6aeccfd4629fe24d5b3113e864df3a4086f70c29e171d4342c4ca2d29ce",
+      "process_records": 17,
+      "rundll_records": 2,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R09-01\\POC-R09-01-sysmon.jsonl",
+      "sha256": "8daa96ee3cc2b0eff5642632c27844058970cd61fd8279c2e167eaf39057f133",
+      "process_records": 15,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R10-01\\POC-R10-01-sysmon.jsonl",
+      "sha256": "702d2a06fb10e4507325c1919e6dd2154d815e6d0a262ea9bceafb8ced69d379",
+      "process_records": 13,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R10-COMMA-01\\POC-R10-COMMA-01-sysmon.jsonl",
+      "sha256": "4c344a2f12dbb311b9e4f005e6aaa46230b3110c4d1ae40ccac256a1c764be5a",
+      "process_records": 6,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R11-01\\POC-R11-01-sysmon.jsonl",
+      "sha256": "a9e11eff32a287b81a19735cff0d2d251c67891afc88640b61eed2c88dcd51c7",
+      "process_records": 15,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R12-01\\POC-R12-01-sysmon.jsonl",
+      "sha256": "6fcfb00124a59407e902879fa9c977d1133f0eb725c0fe52e53a73257347ba5e",
+      "process_records": 11,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R13-01\\POC-R13-01-sysmon.jsonl",
+      "sha256": "43314ea0b4a20564c94a50ee3010091eb9843df310f49111c21a5b1e4dce8673",
+      "process_records": 5,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R15-01\\POC-R15-01-sysmon.jsonl",
+      "sha256": "bcdd123be522dc0f7705355fb77c7590ccd5b4e59f6488cf1f4595395a22f47b",
+      "process_records": 6,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R16-01\\POC-R16-01-sysmon.jsonl",
+      "sha256": "189f917df0921df0899300dafcaa9bd3ec54545251dd36258fcd182c671594e3",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R16-01-ps-retry\\POC-R16-01-sysmon.jsonl",
+      "sha256": "46b7e500b8fb60f91b767db13632ef0f981ddb9a42913561bd8f6f23883b0407",
+      "process_records": 2,
+      "rundll_records": 2,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\POC-R16-PATH-01\\POC-R16-PATH-01-sysmon.jsonl",
+      "sha256": "008cf600907f6e4a92591ef9be75d45113d86adcab4419c32a135dfa1a92c847",
+      "process_records": 5,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\R01-01\\R01-01-sysmon.jsonl",
+      "sha256": "9327fde816a634f68a1e1b46e46a4b88bf82bf3b09fa485d4cde1f37e58bea5e",
+      "process_records": 2,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\R01-02\\R01-02-sysmon.jsonl",
+      "sha256": "652d82d79c693d4e67ff76088dd9d9c8b25b3fb846888a212919a1fa3fd9ad1e",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\R01-03\\R01-03-sysmon.jsonl",
+      "sha256": "52e3a6242fb9cd9be1e2aee451da08bbcd1e114f04f510d5718269bb086dce75",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\VAR-R1-NAME-01\\VAR-R1-NAME-01-sysmon.jsonl",
+      "sha256": "24de3c28b3533904dc37d9a427fcecb39b2d2159b083b8b99b8ae12fb1071971",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\VAR-R3-PATH-01\\VAR-R3-PATH-01-sysmon.jsonl",
+      "sha256": "a9beadd02cfea76697d3b2550e8f898bacf851998679a49be05dec46f8348081",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\VAR-R7-BASE-01\\VAR-R7-BASE-01-sysmon.jsonl",
+      "sha256": "09661f8c680fecc9b43c3a43df9782722583aa88db1123cc693c21dc9262f70e",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\VAR-R7-ORD-01\\VAR-R7-ORD-01-sysmon.jsonl",
+      "sha256": "bd591015c0bfa1dcbfe849dd83ab78e4f199a22b5b54de0e484b44366ffc0515",
+      "process_records": 3,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "raw\\runs\\VAR-R8-PARENT-01\\VAR-R8-PARENT-01-sysmon.jsonl",
+      "sha256": "8028d7ed629fe621150273d3758d711de5eeebce62004d78f937c9a648c4d447",
+      "process_records": 10,
+      "rundll_records": 2,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win10-client.jsonl",
+      "sha256": "db57a1c6a7160dd26f4d07fcabf5262477a5ce5a8eadb60b1b190fd5fdfe34c6",
+      "process_records": 6,
+      "rundll_records": 6,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win11-client-2023.jsonl",
+      "sha256": "3d690851f2e865ae0577f189f80fbfe1179e697734328645dda95be482b9050b",
+      "process_records": 68,
+      "rundll_records": 68,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win11-client.jsonl",
+      "sha256": "a9fcc0c98200e080435d6e3fa575d091563c9e69cc9a5a7b7806b7562e7e8f14",
+      "process_records": 8,
+      "rundll_records": 8,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win2022-ad.jsonl",
+      "sha256": "8705329312f314784b4baa18b7931c30ec6096500cb164c906c06d271d20edb8",
+      "process_records": 4,
+      "rundll_records": 4,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win2022-azure.jsonl",
+      "sha256": "02e1185492eb5d21823ba0381734b40cc45b045512a81972b41ddf213e0578c8",
+      "process_records": 5,
+      "rundll_records": 5,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win2022-standalone.jsonl",
+      "sha256": "dbb8388beccb5ea519713db1b189012c2f7fcd03ba927d0aa60223d9028ee384",
+      "process_records": 2,
+      "rundll_records": 2,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\nextron_win7-x86.jsonl",
+      "sha256": "250d45bee5e29a4175906d176b7962b05cb7a1550a162d4181c392d0d31c9042",
+      "process_records": 1,
+      "rundll_records": 1,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it01.jsonl",
+      "sha256": "5fef9211700d62b96f45796aacb164d2896986037f74ee991754299728b9e838",
+      "process_records": 23,
+      "rundll_records": 23,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it02.jsonl",
+      "sha256": "73667042976ee8637bb3346559da0fc380c4b71efa1a421a1f6619ef8fda3e30",
+      "process_records": 53,
+      "rundll_records": 53,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it03.jsonl",
+      "sha256": "13cfe689639ae1749dbd3b7ca893b06b927b6d8a4869d0939f158ec2e7997739",
+      "process_records": 22,
+      "rundll_records": 22,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it04.jsonl",
+      "sha256": "7a47d63edaac9adaa49822d5d3352840f3d681b6ad7b5465c15dbc7724d7b40c",
+      "process_records": 23,
+      "rundll_records": 23,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it05.jsonl",
+      "sha256": "405b7978f38f7de2dae4308b090900c51a9c23978b9a1d58805707fde9a4fd7b",
+      "process_records": 22,
+      "rundll_records": 22,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it06.jsonl",
+      "sha256": "0ebe5bce4503efb96f44a72b0cafb45a040687e61d143f4755df0c76dc634ed6",
+      "process_records": 54,
+      "rundll_records": 54,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it07.jsonl",
+      "sha256": "61d2357bf86d64d966acb3a9d6aec5458ea08f6609a1e0ce0570c5b52c776879",
+      "process_records": 23,
+      "rundll_records": 23,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it08.jsonl",
+      "sha256": "8a63ba00f67b5124da43cfbcd52529b863d9330bc854687d8f5d4f97347da30f",
+      "process_records": 45,
+      "rundll_records": 45,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it09.jsonl",
+      "sha256": "16d4bd4796760ca2d741de7b0350b52cc73a3a9fb5e0ad261df43446395781e2",
+      "process_records": 56,
+      "rundll_records": 56,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host1_bestpractice_it10.jsonl",
+      "sha256": "78de26e37bee2439ebf30975e1750eb46715841c7330ff870ff52d7ad408e3c9",
+      "process_records": 66,
+      "rundll_records": 66,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it01.jsonl",
+      "sha256": "958ae91dd019e0afc81f1320ca6c3caf5f6a45c6567b66eedd560b9f97a3a6a5",
+      "process_records": 93,
+      "rundll_records": 90,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it02.jsonl",
+      "sha256": "83ea819e9704a9d3ff87cc81546fb5da48ffbd3c267ab53095017e48d86c6808",
+      "process_records": 84,
+      "rundll_records": 81,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it03.jsonl",
+      "sha256": "13309ecc5bd09b6a9e2144376e23902ad10c0384abd8e16df95093e9b6d09b18",
+      "process_records": 89,
+      "rundll_records": 86,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it04.jsonl",
+      "sha256": "90483a13f48313465590ab93842dd41a1155d500f88cde911bedff0b8547f567",
+      "process_records": 92,
+      "rundll_records": 89,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it05.jsonl",
+      "sha256": "44d0360872753d532598368b64f76ef49acc7928c73544c871620848c9473f51",
+      "process_records": 90,
+      "rundll_records": 87,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it06.jsonl",
+      "sha256": "1fb1b574b7ccef9da36f3e55fa4abad9c08b8925817854e1cc8af8023b5d899f",
+      "process_records": 64,
+      "rundll_records": 64,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it07.jsonl",
+      "sha256": "2b119b48146b2d8f7b691f8080ff0a1290d8fbd42fc8528ab1637be123963339",
+      "process_records": 69,
+      "rundll_records": 69,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it08.jsonl",
+      "sha256": "ff67f76332b090235b1acb994aea8304b7dd3c0ffe475d0de435175802f2471b",
+      "process_records": 71,
+      "rundll_records": 71,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it09.jsonl",
+      "sha256": "bfb9ca4dc0c6f187c2d3c20c81749276df866d7df087a48a9b0b0f40fb17d114",
+      "process_records": 63,
+      "rundll_records": 63,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    },
+    {
+      "file": "dataset_benign_rundll32\\logs\\socbed_host2_bestpractice_it10.jsonl",
+      "sha256": "120ba78f2b83bb18e43e1ed86f446e1827e6b943dd646538cacec89de4e7f6d6",
+      "process_records": 70,
+      "rundll_records": 70,
+      "legacy_alerts_unchanged": true,
+      "legacy_features_unchanged": true
+    }
+  ],
+  "skipped_non_sysmon_files": [
+    {
+      "file": "raw\\runs\\ART-M10\\ART-M10-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\ART-M10\\ART-M10-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\ART-R02\\ART-R02-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\ART-R02\\ART-R02-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\ART-R03\\ART-R03-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\ART-R03\\ART-R03-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\ART-R09\\ART-R09-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\ART-R09\\ART-R09-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\B02-01\\B02-01-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\B02-01\\B02-01-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\B02-02\\B02-02-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\B02-02\\B02-02-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\B02-03\\B02-03-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\B02-03\\B02-03-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\B03-01\\B03-01-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\B03-01\\B03-01-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\B04-01\\B04-01-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\B04-01\\B04-01-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\M01-01\\M01-01-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\M01-01\\M01-01-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\M01-02\\M01-02-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\M01-02\\M01-02-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\M01-03\\M01-03-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\M01-03\\M01-03-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\M02-03\\M02-03-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\M02-03\\M02-03-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\M02-04\\M02-04-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\M02-04\\M02-04-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\R01-01\\R01-01-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\R01-01\\R01-01-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\R01-02\\R01-02-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\R01-02\\R01-02-metadata.jsonl:1: thiếu EventID hợp lệ"
+    },
+    {
+      "file": "raw\\runs\\R01-03\\R01-03-metadata.jsonl",
+      "reason": "C:\\Users\\vanqu\\Hoc_tap\\Ma_doc\\Project\\raw\\runs\\R01-03\\R01-03-metadata.jsonl:1: thiếu EventID hợp lệ"
+    }
+  ],
+  "new_about_rundll_extensions_in_historical_data": [],
+  "limitations": [
+    "10 test shapes include source-derived assumptions, not actual ATH native command lines",
+    "ATH module/version and source master commits not pinned against VM",
+    "M5 is a process-only COM review signal, not proof of remote lateral movement",
+    "M4 path/extension do not prove polyglot bytes or actual ACLs",
+    "Selector checks use Python-preprocessed features; no Sigma backend validation",
+    "No new benign-run FPR or general detection-rate claim"
+  ]
+}

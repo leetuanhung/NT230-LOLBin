@@ -1,0 +1,19 @@
+{
+  "run_id": "POC-M07-01",
+  "review_date": "2026-11-16",
+  "evidence_kind": "Development replay of unchanged captured telemetry, not a new VM run",
+  "original_result": "results.jsonl: no_match",
+  "replay_result": "results-m3-percent-fix.jsonl: M3",
+  "processes": 1,
+  "alerts": 1,
+  "incomplete": 0,
+  "normalization": "doubled_percent_tokens_then_single_percent_decode_html_markers",
+  "raw_sha256": "2F751CEE6B9A96395002F4DDB146D5E277F495632C89A571DC98E59A7815DC2E",
+  "original_results_sha256": "BA9E8AB0EA558C89962232C4BF7422743F2CA6DC7269FB7A084C4513B5113DE0",
+  "replay_results_sha256": "08B92FF8B6696C495633F76C49B5B15E5E6571A97C5FEC29680A78558844C2CA",
+  "unit_tests_passed": 49,
+  "frozen_rundll32_outputs_unchanged": 17,
+  "legacy_r1_r7_m1_m2_unchanged": true,
+  "execution_success": null,
+  "limitations": ["No PowerShell child in capture", "Percent doubling origin unknown", "Alternate normalization does not prove native interpretation", "No independent generalization or specificity measurement"]
+}

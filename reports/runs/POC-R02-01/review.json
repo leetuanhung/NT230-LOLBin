@@ -1,0 +1,21 @@
+{
+  "run_id": "POC-R02-01",
+  "scope": "Attempt detection only; Calculator not observed by user and no calc child in captured EID1.",
+  "summary": {
+    "processes": 2,
+    "alerts": 2,
+    "incomplete": 0
+  },
+  "rule_ids": [
+    "R1"
+  ],
+  "process_guids": [
+    "{6a6236ae-b812-6af9-e101-000000000e00}",
+    "{6a6236ae-b805-6af9-e001-000000000e00}"
+  ],
+  "results_sha256": "2ff01a813bb4ca1f7fd5b5612d23ec0fca007aad571201c213fb73ad3aca2b13",
+  "marker_success": false,
+  "execution_failure_cause": "undetermined",
+  "success_journal_created": false,
+  "note": "Two invocations in one capture; not two independent runs or two marker-success TPs."
+}

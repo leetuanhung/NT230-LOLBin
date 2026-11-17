@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-R7-BASE-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Ordinal comparison baseline - CMD SysWOW64 krnl",
+    "start_local":  "2026-11-15T22:10:23.6430995+07:00",
+    "end_local":  "2026-11-15T22:10:45.8130867+07:00",
+    "telemetry_file":  "VAR-R7-BASE-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

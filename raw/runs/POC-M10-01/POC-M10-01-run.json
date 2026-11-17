@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-M10-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Mshta Atomic 10 - original About VBScript PowerShell command",
+    "start_local":  "2026-11-16T22:32:41.3053744+07:00",
+    "end_local":  "2026-11-16T22:33:22.4862337+07:00",
+    "telemetry_file":  "POC-M10-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

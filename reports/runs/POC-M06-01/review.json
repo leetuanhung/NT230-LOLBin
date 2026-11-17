@@ -1,0 +1,15 @@
+{
+  "run_id": "POC-M06-01",
+  "review_date": "2026-11-16",
+  "source": "User-executed saved detector results, pasted output and raw Sysmon",
+  "processes": 1,
+  "alerts": 1,
+  "incomplete": 0,
+  "root_rule": "M1",
+  "verdict": "detected_attempt_execution_unconfirmed",
+  "execution_success": null,
+  "calculator_observation": "not_reported",
+  "limitations": ["No child ID1 in capture", "TCP connection does not establish HTTP response or script execution", "Capture ends approximately seven seconds after root creation"],
+  "agent_ran_detector": false,
+  "rules_modified": false
+}

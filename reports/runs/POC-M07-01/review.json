@@ -1,0 +1,13 @@
+{
+  "run_id": "POC-M07-01",
+  "review_date": "2026-11-16",
+  "processes": 1,
+  "alerts": 0,
+  "incomplete": 0,
+  "verdict": "missed_attempt_execution_unconfirmed",
+  "expected_root_rule": "M3",
+  "diagnosis": "About host regex matches; single percent decode of %%3Cscript%%20language yields %<script% language, which fails the script tag regex",
+  "limits": ["Percent doubling origin unknown", "Execution failure cause unknown; no child in capture"],
+  "agent_actions": "Read saved results and ran isolated regex/unquote probe; did not rerun detector or PoC",
+  "rules_modified": false
+}

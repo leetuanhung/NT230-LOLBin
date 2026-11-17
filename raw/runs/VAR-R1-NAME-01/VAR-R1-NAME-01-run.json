@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "VAR-R1-NAME-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Basename variant - CMD SysWOW64 sample.init krnl",
+    "start_local":  "2026-11-15T22:21:04.0855628+07:00",
+    "end_local":  "2026-11-15T22:21:12.9737731+07:00",
+    "telemetry_file":  "VAR-R1-NAME-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "POC-M03-01",
+  "scope": "Calculator user report and raw Mshta-CMD-calc GUID chain; root M1 and direct CMD M2 verified",
+  "summary": {
+    "processes": 10,
+    "alerts": 2,
+    "incomplete": 0
+  },
+  "results_sha256": "23397f36c454e44a548f1a5912880333e14e89af2c1fb0ab5237eb0e3cfed291",
+  "marker_confirmed": true,
+  "cleanup_confirmed": false,
+  "executed_hta_hash_received": false,
+  "journal_status": "pending cleanup report; do not infer cleanup or file identity from process alerts"
+}

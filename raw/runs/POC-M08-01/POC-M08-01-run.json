@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-M08-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Mshta Atomic 8 - About JScript - ATH 1.12.0.0",
+    "start_local":  "2026-11-16T22:11:19.3157774+07:00",
+    "end_local":  "2026-11-16T22:11:47.4857304+07:00",
+    "telemetry_file":  "POC-M08-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

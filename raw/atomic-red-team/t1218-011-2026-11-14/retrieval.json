@@ -1,0 +1,26 @@
+{
+  "retrieved_date": "2026-11-14",
+  "requested_branch": "master",
+  "resolved_commit": "a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6",
+  "commit_api": "https://api.github.com/repos/redcanaryco/atomic-red-team/commits/master",
+  "files": {
+    "T1218.011.yaml": {
+      "source_url": "https://raw.githubusercontent.com/redcanaryco/atomic-red-team/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1218.011/T1218.011.yaml",
+      "repository_path": "atomics/T1218.011/T1218.011.yaml",
+      "sha256": "024c9aa5bf9221a211bc818ea6913206414b02a2a2d6a7e092bcef20ca9821da",
+      "bytes": 15725
+    },
+    "T1218.011.md": {
+      "source_url": "https://raw.githubusercontent.com/redcanaryco/atomic-red-team/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1218.011/T1218.011.md",
+      "repository_path": "atomics/T1218.011/T1218.011.md",
+      "sha256": "5f5cdfcb67de3d171185d4ab3cf6a089d794c404a292a7e2640e5ca6663f3488",
+      "bytes": 21176
+    },
+    "LICENSE.txt": {
+      "source_url": "https://raw.githubusercontent.com/redcanaryco/atomic-red-team/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/LICENSE.txt",
+      "repository_path": "LICENSE.txt",
+      "sha256": "65af6027045d23175366eab50e460ab3ee7790e591cb84cc32c78ac63a4c90e1",
+      "bytes": 1078
+    }
+  }
+}

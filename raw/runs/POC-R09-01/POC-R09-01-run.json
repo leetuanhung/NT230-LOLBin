@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R09-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 9 - pcwutl LaunchApplication Notepad",
+    "start_local":  "2026-11-14T22:37:46.8115117+07:00",
+    "end_local":  "2026-11-14T22:38:18.2858489+07:00",
+    "telemetry_file":  "POC-R09-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

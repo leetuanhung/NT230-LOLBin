@@ -1,0 +1,16 @@
+{
+  "run_id": "POC-M09-01",
+  "review_date": "2026-11-16",
+  "results_file": "results-20261116-222026.jsonl",
+  "source": "User-executed saved detector results, pasted output, raw Sysmon and ATH output",
+  "processes": 5,
+  "alerts": 1,
+  "incomplete": 0,
+  "root_rule": "M1",
+  "target_path_class": "unc",
+  "verdict": "detected_attempt_execution_unconfirmed",
+  "execution_success": null,
+  "limitations": ["No PowerShell child in capture", "File bytes not supplied; PE/HTA composition not independently verified", "UNC refers to the same VM, not proof of remote compromise"],
+  "agent_ran_detector": false,
+  "rules_modified": false
+}

@@ -1,0 +1,1301 @@
+{
+  "evidence_kind": "local tests and replay; no PoC execution, no new VM runs",
+  "source_commit": "a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6",
+  "detector_sha256": "fc33379173f7816918de1bc5465f2cfdcb46ec89cc7053714f4b6b70b5dbb3e6",
+  "historical_journals_replayed": 17,
+  "changed_historical_runs": [
+    "ART-R09"
+  ],
+  "historical_reports": [
+    {
+      "run_id": "ART-M10",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-M10",
+            "label": "simulated_abuse",
+            "outcome": "FN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-M10",
+            "label": "simulated_abuse",
+            "outcome": "FN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "ART-R02",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-R02",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-R02",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "ART-R03",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-R03",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-R03",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "ART-R09",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-R09",
+            "label": "simulated_abuse",
+            "outcome": "FN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "ART-R09",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R3"
+            ]
+          }
+        ]
+      },
+      "changed": true
+    },
+    {
+      "run_id": "B02-01",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 0,
+        "excluded_runs": 1,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "B02-01",
+            "label": "benign",
+            "outcome": "excluded",
+            "reason": "run_not_successful"
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 0,
+        "excluded_runs": 1,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "B02-01",
+            "label": "benign",
+            "outcome": "excluded",
+            "reason": "run_not_successful"
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "B02-02",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B02-02",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B02-02",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "B02-03",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B02-03",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B02-03",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "B03-01",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B03-01",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B03-01",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "B04-01",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B04-01",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 1,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "runs": [
+          {
+            "run_id": "B04-01",
+            "label": "benign",
+            "outcome": "TN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "M01-01",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M01-01",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M01-01",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "M01-02",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M01-02",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M01-02",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "M01-03",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M01-03",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M01-03",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "M02-03",
+      "before": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M02-03",
+            "label": "simulated_abuse",
+            "outcome": "FN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M02-03",
+            "label": "simulated_abuse",
+            "outcome": "FN",
+            "alerted": false,
+            "rule_ids": []
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "M02-04",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M02-04",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M2"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "M02-04",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "M2"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "R01-01",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "R01-01",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "R01-01",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "R01-02",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "R01-02",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "R01-02",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    },
+    {
+      "run_id": "R01-03",
+      "before": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "R01-03",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "counts": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "eligible_runs": 1,
+        "excluded_runs": 0,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null
+        },
+        "runs": [
+          {
+            "run_id": "R01-03",
+            "label": "simulated_abuse",
+            "outcome": "TP",
+            "alerted": true,
+            "rule_ids": [
+              "R1"
+            ]
+          }
+        ]
+      },
+      "changed": false
+    }
+  ],
+  "public_benign_summary": {
+    "files": 27,
+    "events": 1289,
+    "process_records": 1266,
+    "eligible_proxy_pairs": 0,
+    "R3_alerted_processes": 0,
+    "limitation": "Source-labelled public benign corpus; no eligible proxy API cases means R3-specific false positive rate is not measured."
+  },
+  "public_benign_files": [
+    {
+      "file": "nextron_win10-client.jsonl",
+      "events": 6,
+      "process_records": 6,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "nextron_win11-client-2023.jsonl",
+      "events": 68,
+      "process_records": 68,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "nextron_win11-client.jsonl",
+      "events": 9,
+      "process_records": 8,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "nextron_win2022-ad.jsonl",
+      "events": 4,
+      "process_records": 4,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "nextron_win2022-azure.jsonl",
+      "events": 5,
+      "process_records": 5,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "nextron_win2022-standalone.jsonl",
+      "events": 2,
+      "process_records": 2,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "nextron_win7-x86.jsonl",
+      "events": 1,
+      "process_records": 1,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it01.jsonl",
+      "events": 24,
+      "process_records": 23,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it02.jsonl",
+      "events": 53,
+      "process_records": 53,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it03.jsonl",
+      "events": 22,
+      "process_records": 22,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it04.jsonl",
+      "events": 23,
+      "process_records": 23,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it05.jsonl",
+      "events": 22,
+      "process_records": 22,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it06.jsonl",
+      "events": 54,
+      "process_records": 54,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it07.jsonl",
+      "events": 23,
+      "process_records": 23,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it08.jsonl",
+      "events": 45,
+      "process_records": 45,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it09.jsonl",
+      "events": 59,
+      "process_records": 56,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host1_bestpractice_it10.jsonl",
+      "events": 69,
+      "process_records": 66,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it01.jsonl",
+      "events": 96,
+      "process_records": 93,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it02.jsonl",
+      "events": 87,
+      "process_records": 84,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it03.jsonl",
+      "events": 92,
+      "process_records": 89,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it04.jsonl",
+      "events": 95,
+      "process_records": 92,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it05.jsonl",
+      "events": 93,
+      "process_records": 90,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it06.jsonl",
+      "events": 64,
+      "process_records": 64,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it07.jsonl",
+      "events": 69,
+      "process_records": 69,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it08.jsonl",
+      "events": 71,
+      "process_records": 71,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it09.jsonl",
+      "events": 63,
+      "process_records": 63,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    },
+    {
+      "file": "socbed_host2_bestpractice_it10.jsonl",
+      "events": 70,
+      "process_records": 70,
+      "eligible_proxy_pairs": 0,
+      "R3_alerted_processes": 0
+    }
+  ],
+  "sixteen_test_fixture_replay": [
+    {
+      "test_number": 1,
+      "subcase": 1,
+      "rule_ids": [
+        "R1"
+      ],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 2,
+      "subcase": 1,
+      "rule_ids": [
+        "R1"
+      ],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 3,
+      "subcase": 1,
+      "rule_ids": [
+        "R1"
+      ],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 4,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 5,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 6,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 7,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 8,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 8,
+      "subcase": 2,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 9,
+      "subcase": 1,
+      "rule_ids": [
+        "R3"
+      ],
+      "proxy_target": "C:\\Windows\\System32\\notepad.exe",
+      "proxy_target_parse_status": "parsed"
+    },
+    {
+      "test_number": 10,
+      "subcase": 1,
+      "rule_ids": [
+        "R1"
+      ],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 11,
+      "subcase": 1,
+      "rule_ids": [
+        "R1"
+      ],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 12,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 13,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 14,
+      "subcase": 1,
+      "rule_ids": [
+        "R1"
+      ],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 15,
+      "subcase": 1,
+      "rule_ids": [],
+      "proxy_target": null,
+      "proxy_target_parse_status": "not_applicable"
+    },
+    {
+      "test_number": 16,
+      "subcase": 1,
+      "rule_ids": [
+        "R3"
+      ],
+      "proxy_target": "'%windir%\\System32\\calc.exe'",
+      "proxy_target_parse_status": "parsed"
+    }
+  ]
+}

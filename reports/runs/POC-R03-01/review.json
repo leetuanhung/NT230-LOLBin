@@ -1,0 +1,13 @@
+{
+  "run_id": "POC-R03-01",
+  "scope": "attempt-only; user accepts deferring marker investigation",
+  "summary": {
+    "processes": 3,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "results_sha256": "65269db1b5f102f73e186de42c600aa4d0905b62234262afbfae21efd4c878d2",
+  "marker_success": false,
+  "execution_failure_cause": "undetermined",
+  "success_journal_created": false
+}

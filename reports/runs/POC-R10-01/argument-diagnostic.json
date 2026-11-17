@@ -1,0 +1,9 @@
+{
+  "run_id": "POC-R10-01",
+  "new_evidence": "raw/assets/d05-poc-detector-readiness-2026-11-15/poc-r10-native-arguments.json",
+  "new_evidence_sha256": "bcbf7b57f420f630ac633c965b0fd2cbc173df5580c77511640466c00da399ec",
+  "conclusion": "Comma is absent in native argv for A/B and present for C on this VM; difference is not inferred solely from Sysmon.",
+  "original_FN_preserved": true,
+  "planned_control": "POC-R10-COMMA-01; same payload/path/export/PowerShell, quote path and trailing comma as in C; not executed yet",
+  "detector_unchanged_sha256": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a"
+}

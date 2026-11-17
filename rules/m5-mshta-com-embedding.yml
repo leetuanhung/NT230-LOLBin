@@ -1,0 +1,27 @@
+title: Lab Mshta COM Embedding Activation Requiring Review
+id: b4b8e8b3-1aee-4348-a706-a130484e2f75
+status: experimental
+description: >-
+  Finds mshta with a first argument equal to -Embedding or /Embedding.
+  Requires detector.detect.features preprocessing. This process-only review
+  signal does not establish incoming network activity or remote DCOM lateral
+  movement and does not implement Elastic's process/network correlation rule.
+references:
+  - https://code-white.com/blog/2018-07-lethalhta/
+  - https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/lateral_movement_dcom_hta
+author: LOLBin Detection student lab
+date: 2026-11-16
+tags:
+  - attack.defense_evasion
+  - attack.t1218.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    features.binary_kind: mshta
+    features.mshta_com_activation: true
+  condition: selection
+falsepositives:
+  - Authorized software or management tools activating the HTA COM object.
+level: medium

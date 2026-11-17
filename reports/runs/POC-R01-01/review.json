@@ -1,0 +1,13 @@
+{
+  "run_id": "POC-R01-01",
+  "scope": "attempt detection only; no Notepad/Calculator marker reported or child in captured EID1",
+  "summary": {
+    "processes": 1,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "results_sha256": "0b31c54176c2ec47d15bb210ab3ac93e9215a5fc62caca97c18f4a6a8790e9aa",
+  "payload_success_confirmed": false,
+  "success_journal_created": false,
+  "compatibility_context": "Atomic source warns this legacy IE GetObject technique may require very old IE; exact VM failure cause unverified"
+}

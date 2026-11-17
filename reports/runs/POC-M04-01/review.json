@@ -1,0 +1,18 @@
+{
+  "run_id": "POC-M04-01",
+  "review_date": "2026-11-16",
+  "source": "User-executed detector results.jsonl, pasted output, raw Sysmon and user-reported ATH output",
+  "processes": 6,
+  "alerts": 2,
+  "incomplete": 0,
+  "root_rule": "M5",
+  "child_rule": "M2",
+  "relationship": "verified_guid",
+  "execution_marker": "PowerShell child command contains ATH TestGuid e08b0030-550a-40a2-a1d0-1f29af598899",
+  "verdict": "detected_simulated_abuse_run",
+  "counting_unit": "One run, two alerts; not two independent true positives",
+  "remote_lateral_movement_verified": false,
+  "limitations": ["Local simulation only", "HTA hash is user-reported; HTA bytes not supplied", "No benign specificity measurement from this run"],
+  "agent_ran_detector": false,
+  "rules_modified": false
+}

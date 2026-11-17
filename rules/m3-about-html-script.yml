@@ -1,0 +1,32 @@
+title: Lab About Inline HTML Script Host Requiring Review
+id: 40a53d65-1a96-46c6-a745-bc721e0be592
+status: experimental
+description: >-
+  Finds About URI HTML script execution in mshta or the specific
+  about/MSHTML/RunHTMLApplication Rundll32 host syntax. Requires features from
+  detector.detect.features including one-pass percent decoding of HTML markers
+  and a scoped alternate view collapsing doubled percent-hex tokens once;
+  this is not a raw-Sysmon selector and does not prove payload execution.
+references:
+  - https://github.com/redcanaryco/AtomicTestHarnesses/blob/master/Windows/TestHarnesses/T1218.005_Mshta/InvokeHTMLApplication.ps1
+  - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.005/T1218.005.md
+author: LOLBin Detection student lab
+date: 2026-11-16
+tags:
+  - attack.defense_evasion
+  - attack.t1218.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    features.html_inline_protocol: about
+    features.html_script_tag: true
+    features.html_host_kind:
+      - mshta
+      - rundll32_mshtml
+  condition: selection
+falsepositives:
+  - Authorized inline HTA scripts with the same protocol and script tags.
+  - Literal doubled-percent text resembling script after alternate normalization.
+level: medium

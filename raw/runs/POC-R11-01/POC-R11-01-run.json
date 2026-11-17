@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R11-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 11 - ordinal 2; actual export DllUnregisterServer",
+    "start_local":  "2026-11-15T19:53:29.7256467+07:00",
+    "end_local":  "2026-11-15T19:53:54.3366711+07:00",
+    "telemetry_file":  "POC-R11-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

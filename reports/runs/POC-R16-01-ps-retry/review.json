@@ -1,0 +1,96 @@
+{
+  "capture_id": "POC-R16-01-ps-retry",
+  "reported_run_id": "POC-R16-01",
+  "scope": "Separate attachment capture after CMD attempt, duplicate raw run_id retained; PowerShell confirmed, source input mismatch remains",
+  "user_observation": "Tôi vừa chạy lại với powershell. Vẫn không có calc",
+  "metadata": {
+    "run_id": "POC-R16-01",
+    "declared_label": "simulated_abuse",
+    "description": "Rundll32 Atomic 16 - zipfldr RouteTheCall original PowerShell input",
+    "start_local": "2026-11-14T23:17:56.6527600+07:00",
+    "end_local": "2026-11-14T23:18:14.2995262+07:00",
+    "telemetry_file": "POC-R16-01-sysmon.jsonl",
+    "verification": "pending_review"
+  },
+  "events": [
+    {
+      "EventID": 1,
+      "UtcTime": "2026-11-14 16:18:11.161",
+      "Computer": "DESKTOP-4PC6QO4",
+      "RuleName": "-",
+      "ProcessGuid": "{6a6236ae-89c3-6af8-bf02-000000000c00}",
+      "ProcessId": "2512",
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+      "Description": "Windows host process (Rundll32)",
+      "Product": "Microsoft® Windows® Operating System",
+      "Company": "Microsoft Corporation",
+      "OriginalFileName": "RUNDLL32.EXE",
+      "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" zipfldr.dll,RouteTheCall '%%windir%%\\System32\\calc.exe'",
+      "CurrentDirectory": "C:\\WINDOWS\\system32\\",
+      "User": "DESKTOP-4PC6QO4\\Quy",
+      "LogonGuid": "{6a6236ae-6613-6af8-ecde-010000000000}",
+      "LogonId": "0x1deec",
+      "TerminalSessionId": "1",
+      "IntegrityLevel": "High",
+      "Hashes": "SHA256=DC41380D0C96ADC5CE1A90DDAC3239ADCE13656ABA821A526580D05D6F3E0283",
+      "ParentProcessGuid": "{6a6236ae-8973-6af8-b502-000000000c00}",
+      "ParentProcessId": "5292",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentCommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" ",
+      "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+    },
+    {
+      "EventID": 1,
+      "UtcTime": "2026-11-14 16:18:00.716",
+      "Computer": "DESKTOP-4PC6QO4",
+      "RuleName": "-",
+      "ProcessGuid": "{6a6236ae-89b8-6af8-be02-000000000c00}",
+      "ProcessId": "7872",
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+      "Description": "Windows host process (Rundll32)",
+      "Product": "Microsoft® Windows® Operating System",
+      "Company": "Microsoft Corporation",
+      "OriginalFileName": "RUNDLL32.EXE",
+      "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" zipfldr.dll,RouteTheCall '%%windir%%\\System32\\calc.exe'",
+      "CurrentDirectory": "C:\\WINDOWS\\system32\\",
+      "User": "DESKTOP-4PC6QO4\\Quy",
+      "LogonGuid": "{6a6236ae-6613-6af8-ecde-010000000000}",
+      "LogonId": "0x1deec",
+      "TerminalSessionId": "1",
+      "IntegrityLevel": "High",
+      "Hashes": "SHA256=DC41380D0C96ADC5CE1A90DDAC3239ADCE13656ABA821A526580D05D6F3E0283",
+      "ParentProcessGuid": "{6a6236ae-8973-6af8-b502-000000000c00}",
+      "ParentProcessId": "5292",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentCommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" ",
+      "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+    }
+  ],
+  "event_counts": {
+    "1": 2,
+    "3": 0
+  },
+  "source_default_target": "'%windir%\\System32\\calc.exe'",
+  "observed_literal_target": "'%%windir%%\\System32\\calc.exe'",
+  "observations": [
+    "Two distinct Rundll32 GUIDs in one capture, both with PowerShell parent and doubled-percent target.",
+    "No calc.exe or CalculatorApp.exe events in this exported window; user reports no GUI marker.",
+    "Original raw run_id POC-R16-01 reused. Local capture_id and folder disambiguate without altering source bytes."
+  ],
+  "conclusions": [
+    "PowerShell parent is confirmed for this capture; previous CMD-parent diagnosis only applies to the first capture.",
+    "Input differs from original default. Neither doubled-percent construction nor exact native failure cause is established from Sysmon.",
+    "Do not assign TP/FN for successful-execution benchmark. Detector output is pending user execution."
+  ],
+  "next_read_only_check": "Compare original literal input, explicit .NET environment expansion and Test-Path in VM. This is filesystem/string diagnosis, not emulation of RouteTheCall.",
+  "references": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-5.1",
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules?view=powershell-5.1"
+  ],
+  "input_hashes": {
+    "raw/runs/POC-R16-01-ps-retry/POC-R16-01-run.json": "917e1b7479b34bd841f6dca82ce413d91f91bd12a50c63944bcd280573644094",
+    "raw/runs/POC-R16-01-ps-retry/POC-R16-01-sysmon.jsonl": "46b7e500b8fb60f91b767db13632ef0f981ddb9a42913561bd8f6f23883b0407"
+  }
+}

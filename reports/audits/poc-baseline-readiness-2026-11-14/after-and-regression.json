@@ -1,0 +1,292 @@
+{
+  "evidence_kind": "local validation; no PoC execution or direct VM access",
+  "updated_source_sha256": "e9591badc22b7562243aab285c95d373e4fefb8d55758387bbc6180214400c8e",
+  "after_cases": [
+    {
+      "input": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-0}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "OriginalFileName": "RUNDLL32.EXE",
+        "CommandLine": "rundll32.exe  C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "ParentProcessGuid": "{FIXTURE-PARENT}",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "fixture-parent"
+      },
+      "result": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-0}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "CommandLine": "rundll32.exe  C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "missing_fields": [],
+        "features": {
+          "binary_kind": "rundll32",
+          "has_url": false,
+          "inline_script": false,
+          "target_path": "C:\\Users\\Student\\lolbins-lab\\library.init",
+          "target_path_class": "user_writable",
+          "rundll_export_style": "named",
+          "parent_name": "cmd.exe",
+          "parent_child_pair": "cmd.exe->rundll32.exe",
+          "no_arguments": false
+        },
+        "alerts": [
+          {
+            "rule_id": "R1",
+            "level": "medium",
+            "match_reason": "module từ đường dẫn user_writable",
+            "evidence": {
+              "Image": "C:\\Windows\\System32\\rundll32.exe",
+              "CommandLine": "rundll32.exe  C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+              "target_path": "C:\\Users\\Student\\lolbins-lab\\library.init",
+              "target_path_class": "user_writable",
+              "export_style": "named",
+              "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+            }
+          }
+        ],
+        "status": "alert"
+      }
+    },
+    {
+      "input": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-1}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "OriginalFileName": "RUNDLL32.EXE",
+        "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "ParentProcessGuid": "{FIXTURE-PARENT}",
+        "ParentImage": "C:\\Windows\\System32\\powershell.exe",
+        "ParentCommandLine": "fixture-parent"
+      },
+      "result": {
+        "EventID": 1,
+        "UtcTime": "2026-11-14 00:00:00.000",
+        "Computer": "FIXTURE-VM",
+        "ProcessGuid": "{FIXTURE-1}",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+        "missing_fields": [],
+        "features": {
+          "binary_kind": "rundll32",
+          "has_url": false,
+          "inline_script": false,
+          "target_path": "C:\\Users\\Student\\lolbins-lab\\library.init",
+          "target_path_class": "user_writable",
+          "rundll_export_style": "named",
+          "parent_name": "powershell.exe",
+          "parent_child_pair": "powershell.exe->rundll32.exe",
+          "no_arguments": false
+        },
+        "alerts": [
+          {
+            "rule_id": "R1",
+            "level": "medium",
+            "match_reason": "module từ đường dẫn user_writable",
+            "evidence": {
+              "Image": "C:\\Windows\\System32\\rundll32.exe",
+              "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" C:\\Users\\Student\\lolbins-lab\\library.init,krnl",
+              "target_path": "C:\\Users\\Student\\lolbins-lab\\library.init",
+              "target_path_class": "user_writable",
+              "export_style": "named",
+              "ParentImage": "C:\\Windows\\System32\\powershell.exe"
+            }
+          }
+        ],
+        "status": "alert"
+      }
+    }
+  ],
+  "historical_run_evaluations_unchanged": [
+    {
+      "run_id": "ART-M10",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 1
+      }
+    },
+    {
+      "run_id": "ART-R02",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "ART-R03",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "ART-R09",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 1
+      }
+    },
+    {
+      "run_id": "B02-01",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "B02-02",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 1,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "B02-03",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 1,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "B03-01",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 1,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "B04-01",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 1,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "M01-01",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "M01-02",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "M01-03",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "M02-03",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 1
+      }
+    },
+    {
+      "run_id": "M02-04",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "R01-01",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "R01-02",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    },
+    {
+      "run_id": "R01-03",
+      "evaluation_unchanged": true,
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      }
+    }
+  ],
+  "sigma_validation": {
+    "yaml_files_parsed": 3,
+    "module_selector_checks": [
+      {
+        "command_shape": "CMD",
+        "module_selector_matches": true
+      },
+      {
+        "command_shape": "PowerShell",
+        "module_selector_matches": true
+      }
+    ],
+    "backend_execution": false
+  }
+}

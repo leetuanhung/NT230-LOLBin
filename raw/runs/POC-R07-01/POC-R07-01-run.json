@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R07-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 7 - setupapi original INF; SCT dependency HTTP 404 confirmed",
+    "start_local":  "2026-11-15T21:24:25.1059213+07:00",
+    "end_local":  "2026-11-15T21:24:36.1919961+07:00",
+    "telemetry_file":  "POC-R07-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

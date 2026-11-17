@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R05-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 5 - ieadvpack LaunchINFSection",
+    "start_local":  "2026-11-15T21:13:10.8578414+07:00",
+    "end_local":  "2026-11-15T21:13:35.3708453+07:00",
+    "telemetry_file":  "POC-R05-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

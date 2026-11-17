@@ -1,0 +1,15 @@
+{
+  "run_id": "POC-R06-01",
+  "scope": "attempt detection only; installation failed dialog reported by user; no calc in captured EID1",
+  "summary": {
+    "processes": 2,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "results_sha256": "a452f8537666523e43611c19e544fd73b47d5b22306b2a5dd915927ae798eab2",
+  "dependency_preflight": "SCT legacy URL HTTP404 confirmed from VM",
+  "dialog_reported": "Installation failed",
+  "payload_success_confirmed": false,
+  "success_journal_created": false,
+  "specific_dialog_cause": "undetermined; preflight404 does not prove exact cause of dialog"
+}

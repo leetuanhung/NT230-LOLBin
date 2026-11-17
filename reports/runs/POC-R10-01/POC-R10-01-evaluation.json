@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "TP": 0,
+    "FP": 0,
+    "TN": 0,
+    "FN": 1
+  },
+  "eligible_runs": 1,
+  "excluded_runs": 0,
+  "metrics": {
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": null
+  },
+  "runs": [
+    {
+      "run_id": "POC-R10-01",
+      "label": "simulated_abuse",
+      "outcome": "FN",
+      "alerted": false,
+      "rule_ids": []
+    }
+  ]
+}

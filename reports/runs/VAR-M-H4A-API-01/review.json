@@ -1,0 +1,22 @@
+{
+  "run_id": "VAR-M-H4A-API-01",
+  "review_date": "2026-11-17",
+  "reference_run": "VAR-M-H4A-BASE-01",
+  "results_file": "results-20261117-102225.jsonl",
+  "processes": 9,
+  "alerts": 2,
+  "incomplete": 0,
+  "root_rule": "M1",
+  "child_rule": "M2",
+  "relationship": "verified_guid",
+  "verdict": "api_variant_marker_and_detection_confirmed",
+  "calculator_opened_user_reported": true,
+  "baseline_source_sha256_user_reported": "833B7E5C68ED06112D87344D6E83E0BE77A6170BADCA79EE5EBADDE82E395E6C",
+  "variant_source_sha256_user_reported": "81BD709EE32358AE4CD83AF250A6DAF210EDB309D1AA562A1124577F84EB25A4",
+  "active_hta_sha256_user_reported": "81BD709EE32358AE4CD83AF250A6DAF210EDB309D1AA562A1124577F84EB25A4",
+  "context_matches_reference": ["Native Mshta command", "Target path", "PowerShell parent ProcessGuid", "User", "Integrity", "CurrentDirectory", "CMD command and direct child relationship"],
+  "limits": ["Sysmon Event ID 1 does not expose COM API invocation", "HTA source and hashes are user-provided, file bytes not supplied to host", "One pair, not an independent generalization or specificity estimate"],
+  "working_files_retained_for_reproducibility": true,
+  "agent_ran_detector": false,
+  "rules_modified": false
+}

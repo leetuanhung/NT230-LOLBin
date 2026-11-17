@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R06-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 6 - syssetup original INF; SCT dependency HTTP 404 confirmed",
+    "start_local":  "2026-11-15T21:19:24.0996504+07:00",
+    "end_local":  "2026-11-15T21:19:40.8802271+07:00",
+    "telemetry_file":  "POC-R06-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

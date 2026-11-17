@@ -1,0 +1,73 @@
+{
+  "run_id": "POC-R16-01",
+  "scope": "Reported marker not observed; executor mismatch relative to original Atomic #16; detector output pending user execution",
+  "source_atomic_guid": "8a7f56ee-10e7-444c-a139-0109438288eb",
+  "source_executor": "powershell",
+  "user_observation": "không có calculator",
+  "capture_metadata": {
+    "run_id": "POC-R16-01",
+    "declared_label": "simulated_abuse",
+    "description": "Rundll32 Atomic 16 - zipfldr RouteTheCall original PowerShell input",
+    "start_local": "2026-11-14T23:08:41.9799507+07:00",
+    "end_local": "2026-11-14T23:09:32.1317940+07:00",
+    "telemetry_file": "POC-R16-01-sysmon.jsonl",
+    "verification": "pending_review"
+  },
+  "event_counts": {
+    "1": 1,
+    "3": 0
+  },
+  "root_event": {
+    "EventID": 1,
+    "UtcTime": "2026-11-14 16:08:48.954",
+    "Computer": "DESKTOP-4PC6QO4",
+    "RuleName": "-",
+    "ProcessGuid": "{6a6236ae-8790-6af8-a502-000000000c00}",
+    "ProcessId": "5568",
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+    "Description": "Windows host process (Rundll32)",
+    "Product": "Microsoft® Windows® Operating System",
+    "Company": "Microsoft Corporation",
+    "OriginalFileName": "RUNDLL32.EXE",
+    "CommandLine": "rundll32.exe  zipfldr.dll,RouteTheCall \"'C:\\WINDOWS\\System32\\calc.exe'\"",
+    "CurrentDirectory": "C:\\Windows\\System32\\",
+    "User": "DESKTOP-4PC6QO4\\Quy",
+    "LogonGuid": "{6a6236ae-6613-6af8-ecde-010000000000}",
+    "LogonId": "0x1deec",
+    "TerminalSessionId": "1",
+    "IntegrityLevel": "High",
+    "Hashes": "SHA256=DC41380D0C96ADC5CE1A90DDAC3239ADCE13656ABA821A526580D05D6F3E0283",
+    "ParentProcessGuid": "{6a6236ae-8055-6af8-5402-000000000c00}",
+    "ParentProcessId": "8576",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "ParentCommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" ",
+    "ParentUser": "DESKTOP-4PC6QO4\\Quy"
+  },
+  "observations": [
+    "Raw ParentImage is cmd.exe and ParentCommandLine is cmd.exe; metadata description naming PowerShell is not proof of actual executor.",
+    "Target contains an expanded C:\\WINDOWS path and literal surrounding single quotes.",
+    "No calc.exe or CalculatorApp.exe process creation is present in this exported window.",
+    "Root event is inside the capture window."
+  ],
+  "hypotheses": [
+    "Target quoting or resolution may contribute to marker failure; no DLL error trace or exit code establishes the cause."
+  ],
+  "detector_verdict": "pending user run; R3 is expected for the observed pair and readable target, not claimed as an observed result",
+  "evaluation_decision": "Do not assign TP or FN for successful-execution benchmark. Marker absent and original-executor fidelity unresolved. No journal/evaluation generated before detector output and review criteria are finalized.",
+  "references": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules?view=powershell-5.1",
+    "https://lolbas-project.github.io/lolbas/Libraries/Zipfldr/"
+  ],
+  "limitations": [
+    "No marker does not prove the binary was blocked or quarantined.",
+    "No child in this capture is not a universal absence claim outside the window.",
+    "No ID3 does not imply collector disabled.",
+    "Raw metadata stays pending_review.",
+    "No source changes or PoC execution by the agent."
+  ],
+  "input_hashes": {
+    "raw/runs/POC-R16-01/POC-R16-01-run.json": "98ab8da32dbab3d0cd93b769c7648e96448a5265bb8ae67277dee0d0517e605a",
+    "raw/runs/POC-R16-01/POC-R16-01-sysmon.jsonl": "189f917df0921df0899300dafcaa9bd3ec54545251dd36258fcd182c671594e3"
+  }
+}

@@ -1,0 +1,27 @@
+title: Lab Mshta Alternate File Source Requiring Review
+id: df6e42e1-6819-42c6-b81f-031b56d060d3
+status: experimental
+description: >-
+  Finds a first filesystem argument with a non-HTA extension in a user-writable
+  or UNC path, or a relative HTA path without known CWD resolution. Requires
+  detector.detect.features preprocessing. Filename extension and path are
+  heuristics, not proof of PE/HTA content, malicious intent, or actual ACLs.
+references:
+  - https://github.com/redcanaryco/AtomicTestHarnesses/blob/master/Windows/TestHarnesses/T1218.005_Mshta/InvokeHTMLApplication.ps1
+author: LOLBin Detection student lab
+date: 2026-11-16
+tags:
+  - attack.defense_evasion
+  - attack.t1218.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    features.binary_kind: mshta
+    features.mshta_source_requires_review: true
+  condition: selection
+falsepositives:
+  - Authorized HTA content stored with another extension on user or UNC paths.
+  - Approved relative HTA launches, including legitimate admin scripts.
+level: medium

@@ -8,10 +8,12 @@ Repository gồm rule baseline có thể giải thích, bộ đánh giá theo t�
 
 - Sysmon v15.22 đã được xác minh với Event ID 1 và Event ID 3 trong Windows VM.
 - Có ba snapshot lab: `01-clean-windows`, `02-sysmon-installed`, `03-scenario-ready`.
-- Detector offline triển khai bốn rule giả thuyết M1, M2, R1, R2.
-- 13 unit tests đang đạt.
+- Detector offline triển khai chín rule giả thuyết M1/M2 và R1–R7; tập Rundll32 có rule cho 16 test nguồn pinned trong fixture, chưa xác nhận đủ bằng VMware.
+- 36 unit tests đạt; 17 command fixtures của 16 test Rundll32 khớp như kỳ vọng. Chỉ kiểm tra Python/replay trên host, không thực thi PoC.
 - Pilot hiện có 16 run đủ điều kiện: `TP=9`, `TN=4`, `FP=0`, `FN=3`; Precision `1.0`, Recall `0.75`, F1 `0.8571`, FPR `0.0`.
 - Đây là kết quả pilot có kiểm soát, không phải tuyên bố hiệu năng tổng quát trên môi trường doanh nghiệp.
+
+Metric pilot trên là kết quả lịch sử theo phiên bản cũ. Replay development bằng R3 mới đổi ART-R09 từ FN sang TP; báo cáo pilot gốc được giữ nguyên, không dùng kết quả re-analysis làm independent evaluation. R4–R7 không đổi outcome của 17 journal so với bản R3. [Trạng thái bộ rule](wiki/methods/rundll32-rule-set-readiness.md) ghi rõ các giới hạn và benign cùng API chưa được đo.
 
 Kết quả máy đọc được nằm tại [reports/pilot-evaluation.json](reports/pilot-evaluation.json); diễn giải và câu hỏi mở nằm tại [wiki/project/current-status.md](wiki/project/current-status.md).
 
@@ -20,7 +22,7 @@ Kết quả máy đọc được nằm tại [reports/pilot-evaluation.json](rep
 | Thư mục | Nội dung |
 |---|---|
 | `detector/` | Detector offline và evaluator theo `run_id` |
-| `rules/` | Rule M1/M2/R1/R2 và đặc tả correlation |
+| `rules/` | Sigma tham khảo M1/M2/R1/R3–R7 và đặc tả correlation R2 |
 | `tools/` | Xuất Sysmon, review run và tự động hóa VM/Atomic |
 | `tests/` | Unit tests cho detector/evaluator |
 | `samples/` | Telemetry giả lập an toàn để kiểm thử |

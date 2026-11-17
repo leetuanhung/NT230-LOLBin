@@ -1,0 +1,17 @@
+{
+  "run_id": "POC-R11-01",
+  "scope": "Marker-success and root+calc EID1/R1 confirmed; Defender detected and quarantined dependency, not an unimpeded or bypass run",
+  "supersedes_pending_warning_in": "review.json",
+  "root_guid": "{6a6236ae-ab55-6af9-8501-000000000e00}",
+  "calc_guid": "{6a6236ae-ab55-6af9-8701-000000000e00}",
+  "summary": {
+    "processes": 15,
+    "alerts": 1,
+    "incomplete": 0
+  },
+  "defender_evidence": "raw/assets/d05-poc-detector-readiness-2026-11-15/poc-r11-01-defender-events.json",
+  "defender_evidence_sha256": "4d46ded40f9adf7df528e26f36fbefc37b3bbbd53f7470380c22382009c9ccec",
+  "conclusion": "Calculator launch and R1 alert observed; Defender 1116 same second as root launch, 1117 reports successful Quarantine at 19:53:54. Detection/launch ordering within initial second unresolved.",
+  "evaluation_scope": "One simulated_abuse run TP from root and calc process evidence; not vendor maliciousness label, no proof full DLL export/registry behavior, no 16-test performance metric.",
+  "preservation": "Raw capture metadata, original results and provisional review unchanged; no protection changes or PoC reruns by agent."
+}

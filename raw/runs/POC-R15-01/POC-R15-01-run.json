@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R15-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 15 - URL FileProtocolHandler Calculator",
+    "start_local":  "2026-11-14T22:51:44.8327101+07:00",
+    "end_local":  "2026-11-14T22:52:06.5206630+07:00",
+    "telemetry_file":  "POC-R15-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

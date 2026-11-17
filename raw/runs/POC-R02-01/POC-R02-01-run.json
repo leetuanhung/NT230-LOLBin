@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "POC-R02-01",
+    "declared_label":  "simulated_abuse",
+    "description":  "Rundll32 Atomic 2 - VBScript RunHTMLApplication calc",
+    "start_local":  "2026-11-15T20:47:23.0718770+07:00",
+    "end_local":  "2026-11-15T20:48:09.4802679+07:00",
+    "telemetry_file":  "POC-R02-01-sysmon.jsonl",
+    "verification":  "pending_review"
+}

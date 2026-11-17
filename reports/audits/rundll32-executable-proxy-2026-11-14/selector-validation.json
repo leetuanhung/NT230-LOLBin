@@ -1,0 +1,121 @@
+{
+  "validation_kind": "YAML parse and regex predicate checks; not Sigma conversion/backend execution",
+  "yaml_files_parsed": 4,
+  "case_count": 19,
+  "cases": [
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication notepad.exe",
+      "expected_R3": true,
+      "python_R3": true,
+      "sigma_regex_predicate": true
+    },
+    {
+      "command": "rundll32.exe zipfldr.dll,RouteTheCall \"C:\\Windows\\System32\\calc.exe\"",
+      "expected_R3": true,
+      "python_R3": true,
+      "sigma_regex_predicate": true
+    },
+    {
+      "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\pcwutl.dll\",LaunchApplication \"C:\\Program Files\\Vendor\\app.exe\" /quiet",
+      "expected_R3": true,
+      "python_R3": true,
+      "sigma_regex_predicate": true
+    },
+    {
+      "command": "RUNDLL32.EXE \"C:/Windows/System32/ZIPFLDR.DLL\" , routethecall \"C:\\Lab\\utility.bin\"",
+      "expected_R3": true,
+      "python_R3": true,
+      "sigma_regex_predicate": true
+    },
+    {
+      "command": "rundll32.exe zipfldr.dll,RouteTheCall \"'%windir%\\System32\\calc.exe'\"",
+      "expected_R3": true,
+      "python_R3": true,
+      "sigma_regex_predicate": true
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication \\\\lab-server\\share\\app.exe",
+      "expected_R3": true,
+      "python_R3": true,
+      "sigma_regex_predicate": true
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,RouteTheCall calc.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe zipfldr.dll,LaunchApplication calc.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe evilpcwutl.dll,LaunchApplication calc.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplicationExtra calc.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe other.dll,LaunchApplication calc.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe shell32.dll,Control_RunDLL pcwutl.dll,LaunchApplication calc.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe url.dll,FileProtocolHandler https://example.invalid/",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe zipfldr.dll,RouteTheCall   ",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication \"\"",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication \"   \"",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication \"C:\\Lab\\app.exe",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    },
+    {
+      "command": "rundll32.exe pcwutl.dll,LaunchApplication \"app.exe\"suffix",
+      "expected_R3": false,
+      "python_R3": false,
+      "sigma_regex_predicate": false
+    }
+  ]
+}

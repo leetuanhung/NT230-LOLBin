@@ -1,0 +1,122 @@
+{
+  "recorded_date": "2026-11-15",
+  "run_date": "2026-11-14",
+  "scope": "User-operated VMware marker runs, not host execution or evidence that all 16 originals passed",
+  "atomic_checkout_reported": "edb5039ae07216bf322fdba07b6f686d7c088a03",
+  "detector_source_sha256_at_recording": "2294baed5a860384ae278d292706af316caa10e9758efeee3db421a4660cf93a",
+  "runs": [
+    {
+      "run_id": "POC-R09-01",
+      "atomic_test": 9,
+      "classification": "original",
+      "executor": "cmd",
+      "reproduction_command": "rundll32.exe pcwutl.dll,LaunchApplication %windir%\\System32\\notepad.exe",
+      "observed_root_events": [
+        {
+          "Computer": "DESKTOP-4PC6QO4",
+          "ProcessGuid": "{6a6236ae-8057-6af8-5702-000000000c00}",
+          "UtcTime": "2026-11-14 15:37:59.004",
+          "CommandLine": "rundll32.exe  pcwutl.dll,LaunchApplication C:\\WINDOWS\\System32\\notepad.exe",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+        }
+      ],
+      "rule_ids": [
+        "R3"
+      ],
+      "artifact_hashes": {
+        "raw/runs/POC-R09-01/POC-R09-01-sysmon.jsonl": "8daa96ee3cc2b0eff5642632c27844058970cd61fd8279c2e167eaf39057f133",
+        "raw/runs/POC-R09-01/POC-R09-01-run.json": "2bc6eac380ff237087fe8c083ada97e739eb41605cd304d01f28f2eeaa16f1b7",
+        "reports/runs/POC-R09-01/results.jsonl": "b199910eb66bf9b5cc7e0fe0d7ba9d9013591da233a1987ba9b70034f01a5a43",
+        "reports/runs/POC-R09-01/POC-R09-01-journal.jsonl": "049c0c0b79a9021b820446b67e5bdc2e2dc0f0a38eca129e6338f8ea86297603",
+        "reports/runs/POC-R09-01/POC-R09-01-evaluation.json": "ca971cfea39494289328b0f7ddeb34b82e5903b5a219ab7b09ce8a75abce56b8"
+      }
+    },
+    {
+      "run_id": "POC-R15-01",
+      "atomic_test": 15,
+      "classification": "original",
+      "executor": "cmd",
+      "reproduction_command": "rundll32.exe url.dll,FileProtocolHandler calc.exe",
+      "observed_root_events": [
+        {
+          "Computer": "DESKTOP-4PC6QO4",
+          "ProcessGuid": "{6a6236ae-8398-6af8-8802-000000000c00}",
+          "UtcTime": "2026-11-14 15:51:52.101",
+          "CommandLine": "rundll32.exe  url.dll,FileProtocolHandler calc.exe",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+        }
+      ],
+      "rule_ids": [
+        "R5"
+      ],
+      "artifact_hashes": {
+        "raw/runs/POC-R15-01/POC-R15-01-sysmon.jsonl": "bcdd123be522dc0f7705355fb77c7590ccd5b4e59f6488cf1f4595395a22f47b",
+        "raw/runs/POC-R15-01/POC-R15-01-run.json": "369d2d0dc3bc4797807110adc598b065ee57912b185b0d9129c96193639060e6",
+        "reports/runs/POC-R15-01/results.jsonl": "86d708175578a7704757aefad73a94acf335d5bd359cabb3f9dd5c4d5937dda4",
+        "reports/runs/POC-R15-01/POC-R15-01-journal.jsonl": "bcc5b8ab664868d179c0dab281ff0641004182ae9b026d475a88b3e5a8d71c33",
+        "reports/runs/POC-R15-01/POC-R15-01-evaluation.json": "7892a143fbed9ed1f72ed8f8650bf88cda823bddaea83fc77decd913ca644ded"
+      }
+    },
+    {
+      "run_id": "POC-R08-01",
+      "atomic_test": 8,
+      "classification": "original-two-commands",
+      "executor": "cmd",
+      "reproduction_command": "rundll32.exe url.dll,OpenURL \"%USERPROFILE%\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta\"\nrundll32.exe URL.dll,FileProtocolHandler \"%USERPROFILE%\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs\"",
+      "observed_root_events": [
+        {
+          "Computer": "DESKTOP-4PC6QO4",
+          "ProcessGuid": "{6a6236ae-907b-6af8-1703-000000000c00}",
+          "UtcTime": "2026-11-14 16:46:51.564",
+          "CommandLine": "rundll32.exe  URL.dll,FileProtocolHandler \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\akteullen.vbs\"",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+        },
+        {
+          "Computer": "DESKTOP-4PC6QO4",
+          "ProcessGuid": "{6a6236ae-9077-6af8-1003-000000000c00}",
+          "UtcTime": "2026-11-14 16:46:47.420",
+          "CommandLine": "rundll32.exe  url.dll,OpenURL \"C:\\Users\\Quy\\lolbins-lab\\atomic-red-team\\atomics\\T1218.011\\src\\index.hta\"",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+        }
+      ],
+      "rule_ids": [
+        "M1",
+        "M2",
+        "R5"
+      ],
+      "artifact_hashes": {
+        "raw/runs/POC-R08-01/POC-R08-01-sysmon.jsonl": "f3c1b6aeccfd4629fe24d5b3113e864df3a4086f70c29e171d4342c4ca2d29ce",
+        "raw/runs/POC-R08-01/POC-R08-01-run.json": "a45c668afcb456ff899e53ccea51d06aa16b3c27c4a08b026d17cd6cbb9d8e63",
+        "reports/runs/POC-R08-01/results.jsonl": "2e4ed41ddba31bf6b869ad32362a68d98c4c2098b5fe601f623599731bbf8bad",
+        "reports/runs/POC-R08-01/POC-R08-01-journal.jsonl": "3a92d10265dcf8adde21ba0646d476a9d3621d2b0cc6e94e0851e58022439a61",
+        "reports/runs/POC-R08-01/POC-R08-01-evaluation.json": "f8cc223898d5b9372fb3e675d03d59ec3396edebc4f7d3b7cf8991f93f7307a5"
+      }
+    },
+    {
+      "run_id": "POC-R16-PATH-01",
+      "atomic_test": 16,
+      "classification": "diagnostic-path-control",
+      "executor": "powershell",
+      "reproduction_command": "rundll32.exe zipfldr.dll,RouteTheCall \"$env:windir\\System32\\calc.exe\"",
+      "observed_root_events": [
+        {
+          "Computer": "DESKTOP-4PC6QO4",
+          "ProcessGuid": "{6a6236ae-8d32-6af8-f202-000000000c00}",
+          "UtcTime": "2026-11-14 16:32:50.490",
+          "CommandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" zipfldr.dll,RouteTheCall C:\\WINDOWS\\System32\\calc.exe",
+          "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        }
+      ],
+      "rule_ids": [
+        "R3"
+      ],
+      "artifact_hashes": {
+        "raw/runs/POC-R16-PATH-01/POC-R16-PATH-01-sysmon.jsonl": "008cf600907f6e4a92591ef9be75d45113d86adcab4419c32a135dfa1a92c847",
+        "raw/runs/POC-R16-PATH-01/POC-R16-PATH-01-run.json": "6fbd5f3f6c0732fcff9381b4f57c16043c223d424fbd185ce944b350def2fb2c",
+        "reports/runs/POC-R16-PATH-01/results.jsonl": "0a8d19f5bb3077e1a8f7ef8ec4dbc1c31e69839a90e31b45361faf02df083378",
+        "reports/runs/POC-R16-PATH-01/POC-R16-PATH-01-journal.jsonl": "5dd99fe5823f03dc3b4edc0c01ffa1449e5ca50f9fc0c1a09463b7c79c6a60f8",
+        "reports/runs/POC-R16-PATH-01/POC-R16-PATH-01-evaluation.json": "48635264bc96331c22bca1a2da51c963911a4653a422614312b498be59a65188"
+      }
+    }
+  ]
+}
