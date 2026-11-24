@@ -16,6 +16,23 @@ Kết quả cập nhật ngày 24/11/2026. Hai bản sửa giảm báo nhầm **
 
 [Log benign Rundll32 và nguồn dữ liệu](../dataset_benign_rundll32/README.md) · [Log benign Mshta](../dataset_benign_mshta/logs/)
 
+## Biến thể đã đánh giá
+
+Mỗi biến thể kiểm tra một thay đổi chính so với lượt đối chứng trong Windows VM. Tám biến thể bên dưới đã được tính trong 34 kịch bản mô phỏng.
+
+| Binary | Mã lượt (`run_id`) | Thay đổi so với lượt đối chứng | Cảnh báo trước → sau khi giảm FP |
+|---|---|---|---|
+| Rundll32 | `VAR-R7-ORD-01` | Gọi cùng export bằng **số thứ tự (ordinal)** thay cho tên hàm. | R1 → R1 trên Rundll32 |
+| Rundll32 | `VAR-R1-NAME-01` | Đổi **tên tệp module**, giữ nguyên nội dung tệp và thư mục chứa. | R1 → R1 trên Rundll32 |
+| Rundll32 | `VAR-R3-PATH-01` | Đổi **thư mục chứa module**, giữ tên và nội dung tệp. Cả hai đường dẫn thuộc nhóm `user_writable`. | R1 → R1 trên Rundll32 |
+| Rundll32 | `VAR-R8-PARENT-01` | Đổi **tiến trình cha trực tiếp** của Rundll32 từ CMD sang PowerShell. | R1 → R1 trên Rundll32 |
+| Mshta | `VAR-M-H1-NAME-01` | Đổi **tên tệp HTA** trong cùng thư mục, giữ nguyên nội dung tệp. | M1 + M2 → M2 trên CMD con |
+| Mshta | `VAR-M-H2-PATH-01` | Đổi **thư mục chứa HTA**, giữ tên và nội dung tệp. | M1 + M2 → M2 trên CMD con |
+| Mshta | `VAR-M-H3-PARENT-01` | Đổi **tiến trình cha trực tiếp** của Mshta từ PowerShell sang CMD. | M1 + M2 → M2 trên CMD con |
+| Mshta | `VAR-M-H4A-API-01` | Đổi **API mà HTA dùng để mở tiến trình con** từ `Run` sang `ShellExecute`. Chuỗi tiến trình quan sát được vẫn là Mshta → CMD. | M1 + M2 → M2 trên CMD con |
+
+Cả bốn biến thể Rundll32 giữ R1 vì module vẫn ở đường dẫn `user_writable`. Cả bốn biến thể Mshta giữ M2 vì log xác nhận quan hệ cha–con giữa Mshta và CMD bằng GUID. Ở biến thể đổi API, Sysmon Event ID 1 ghi tiến trình được tạo. Loại API đã dùng được xác nhận từ thiết kế thí nghiệm và nội dung HTA.
+
 ## Kết quả trước và sau khi giảm FP
 
 Cả hai phiên bản Python được chạy lại ngoại tuyến trên cùng 76 capture đại diện. Bản trước sửa lấy từ commit `05773b1`. Bản sau sửa có điều chỉnh R1 và M1. Mỗi lượt đóng góp đúng một ô TP, FP, FN hoặc TN.
@@ -36,7 +53,7 @@ Precision = `TP/(TP+FP)`. Recall = `TP/(TP+FN)`. F1 = `2TP/(2TP+FP+FN)`. FPR = `
 | Mshta — HTA cục bộ | 12 | 12 | 0 | 0 | 12 |
 | Mshta — HTTP loopback | 3 | 3 | 0 | 3 | 0 |
 
-Trước sửa, 15 capture SOCBED có tổng cộng **53 tiến trình mục tiêu bị báo nhầm**. Bảng chính dùng 15 FP vì đếm theo capture. Với Mshta, PoC #3, #5 và cả bốn biến thể chuyển từ M1 trên tiến trình gốc sang M2 trên tiến trình con. Sáu kịch bản vẫn là TP theo cách đếm chuỗi. Số lượt có cảnh báo ngay trên tiến trình gốc giảm từ 10 xuống 8 trong các PoC Mshta và từ 4 xuống 0 trong các biến thể.
+Trước sửa, 15 capture SOCBED có tổng cộng **53 tiến trình mục tiêu bị báo nhầm**. Bảng chính dùng 15 FP vì đếm theo capture. Với Mshta, PoC #3, #5 và cả bốn biến thể mất M1 trên tiến trình gốc và giữ M2 trên tiến trình con. Sáu kịch bản vẫn là TP theo cách đếm chuỗi. Số lượt có cảnh báo ngay trên tiến trình gốc giảm từ 10 xuống 8 trong các PoC Mshta và từ 4 xuống 0 trong các biến thể.
 
 ## Feature và thay đổi rule
 

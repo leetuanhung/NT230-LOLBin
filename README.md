@@ -17,6 +17,8 @@ Repository gồm detector theo rule có thể giải thích, công cụ thu và 
 
 Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh báo liên quan trên tiến trình mục tiêu hoặc trong chuỗi hậu duệ đã ghép bằng GUID. Các số liệu đến từ replay trên tập log phát triển. Xem bảng TP, FP, FN, TN, Precision, Recall, F1 và FPR cùng giới hạn tái lập trong [báo cáo đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md). [Kết quả pilot](reports/pilot-evaluation.json) được giữ làm mốc lịch sử của pipeline.
 
+[Bảng 8 biến thể](docs/12-ket-qua-danh-gia-rule.md#biến-thể-đã-đánh-giá) mô tả thay đổi của từng lượt so với đối chứng và rule khớp trước, sau khi giảm FP.
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |
