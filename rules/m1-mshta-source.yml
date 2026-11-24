@@ -1,7 +1,7 @@
 title: Lab Mshta Source Requiring Review
 id: cfb73795-3858-4fad-ad8f-89da32cf2e00
 status: experimental
-description: Finds mshta invocations with remote, inline-script, or user-writable HTA sources for lab review.
+description: Finds mshta invocations with URLs or inline script protocols for lab review.
 references:
   - https://attack.mitre.org/techniques/T1218/005/
   - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_mshta_http.yml
@@ -25,17 +25,8 @@ detection:
     CommandLine|contains:
       - 'javascript:'
       - 'vbscript:'
-  selection_user_path:
-    CommandLine|contains:
-      - '\Users\'
-      - '\ProgramData\'
-      - '\Windows\Temp\'
-      - '%TEMP%'
-  selection_hta:
-    CommandLine|contains: '.hta'
-  condition: selection_image and (selection_remote or selection_inline or (selection_user_path and selection_hta))
+  condition: selection_image and (selection_remote or selection_inline)
 falsepositives:
   - Authorized internal HTA applications and administrative scripts.
-  - Vendor tools using user-writable deployment paths.
 level: medium
 

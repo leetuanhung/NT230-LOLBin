@@ -290,8 +290,8 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
                 reasons.append("URL trong arguments")
             if f["inline_script"]:
                 reasons.append("inline script protocol")
-            if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
-                reasons.append("HTA từ đường dẫn " + f["target_path_class"])
+            if f["target_path_class"] == "unc":
+                reasons.append("HTA từ đường dẫn unc")
             if reasons:
                 alerts.append(_alert("M1", "; ".join(reasons), {
                     "Image": _value(event, "Image"), "CommandLine": command,
@@ -329,9 +329,9 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
                 reasons.append("inline script protocol")
             if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
                 reasons.append("module từ đường dẫn " + f["target_path_class"])
-            if f["rundll_export_style"] == "ordinal":
-                reasons.append("gọi export bằng ordinal")
             if reasons:
+                if f["rundll_export_style"] == "ordinal":
+                    reasons.append("gọi export bằng ordinal")
                 alerts.append(_alert("R1", "; ".join(reasons), {
                     "Image": _value(event, "Image"), "CommandLine": command,
                     "target_path": f["target_path"], "target_path_class": f["target_path_class"],

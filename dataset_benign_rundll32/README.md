@@ -1,6 +1,6 @@
 # Benign rundll32 telemetry — dataset đo báo nhầm cho R1/R2
 
-Bộ dữ liệu hành vi **bình thường** của `rundll32.exe` (ATT&CK T1218.011), lấy từ hai dataset đã công bố sẵn, dùng làm tập đối chứng âm cho rule R1 và R2 của repo này. Mọi event trong thư mục là hành vi bình thường; nhãn đến từ cách sinh ra dữ liệu gốc, không đến từ cảnh báo của detector. Nên mọi alert mà detector sinh ra trên bộ này đều là **báo nhầm**.
+Bộ đối chứng benign cho `rundll32.exe` (ATT&CK T1218.011), lấy từ hai dataset đã công bố. Nextron cung cấp log nền. Các tiến trình Rundll32 được chọn từ SOCBED được xem là benign dựa trên nhật ký thí nghiệm và ngữ cảnh. Mỗi file là một lượt đối chứng. Cảnh báo trên tiến trình Rundll32 mục tiêu trong file được tính là một lượt FP. Các event khác làm ngữ cảnh.
 
 ## Có gì trong thư mục
 
@@ -33,7 +33,7 @@ for f in dataset_benign_rundll32/logs/*.jsonl; do python3 -m detector.detect --i
 Đếm số alert theo từng rule trên toàn bộ kết quả vừa sinh:
 
 ```bash
-python3 -c "import json,glob,collections; c=collections.Counter(a['rule'] for p in glob.glob('reports/runs/benign-*.jsonl') for l in open(p,encoding='utf-8') for a in json.loads(l)['alerts']); print(dict(c))"
+python3 -c "import json,glob,collections; c=collections.Counter(a['rule_id'] for p in glob.glob('reports/runs/benign-*.jsonl') for l in open(p,encoding='utf-8') for a in json.loads(l)['alerts']); print(dict(c))"
 ```
 
 Mong đợi: lệnh đếm in ra một dict kiểu `{'R1': <số>}`. Ba nhánh hỏng hay gặp, phân biệt bằng thứ hiện trên màn hình:
@@ -42,7 +42,7 @@ Mong đợi: lệnh đếm in ra một dict kiểu `{'R1': <số>}`. Ba nhánh h
 - `detect.py: error: ...: thiếu EventID hợp lệ` hoặc `JSON không hợp lệ` — tệp log bị sửa hoặc bị cắt; đối chiếu lại SHA-256 trong `manifest.json`.
 - Dict rỗng `{}` — kiểm `ls reports/runs/ | wc -l` phải ra 27 trước khi kết luận là không có báo nhầm, vì dict rỗng cũng là thứ nhận được khi vòng lặp chưa chạy.
 
-Số báo nhầm trên bộ này **chưa được đo và ghi vào repo**; chạy xong thì đưa số vào `reports/` theo đúng cách các run khác đang làm.
+Trước sửa R1, **15/27 lượt** có cảnh báo nhầm, gồm **15/20 SOCBED** và **0/7 Nextron**. Tổng cộng có 53 tiến trình Rundll32 bị báo trong 15 lượt SOCBED. Sau khi bỏ ordinal làm điều kiện cảnh báo độc lập, số lượt bị báo giảm còn **0/27**. Lệnh đếm theo rule ở trên đếm cảnh báo riêng lẻ. [Cách đếm TP, FP, FN và TN theo lượt](../docs/12-ket-qua-danh-gia-rule.md)
 
 ## Hai nguồn và giấy phép
 

@@ -1,6 +1,12 @@
 # 09 — Việc cần làm tiếp theo
 
-Không làm tất cả cùng lúc. Hoàn thành từng mốc rồi mới đi tiếp.
+## Tiến độ hiện tại
+
+Đã thu hai tập benign, xây dựng 12 rule và chạy lại detector trên cùng bộ log trước và sau khi sửa R1/M1. Báo cáo dùng một capture đại diện cho mỗi kịch bản mô phỏng. [Kết quả và phạm vi](12-ket-qua-danh-gia-rule.md)
+
+Các việc còn mở gồm đánh giá trên kịch bản chưa dùng để sửa rule, tìm đối chứng cho ba lượt URL loopback còn báo nhầm và chuẩn bị tập dữ liệu tách theo kịch bản cho Logistic Regression.
+
+Các checklist bên dưới ghi lại kế hoạch khởi động của đồ án.
 
 ## Mốc 1 — Dựng môi trường quan sát
 
@@ -48,7 +54,7 @@ Chi tiết lệnh PoC chỉ viết sau khi lab và quy trình an toàn đã đư
 - [ ] Tính TP/FP/TN/FN, Precision, Recall, F1, FPR.
 - [ ] Phân tích từng FP/FN và đề xuất cải thiện.
 
-## Việc cần làm ngay bây giờ
+## Điểm bắt đầu của lộ trình ban đầu
 
 Chỉ làm **Mốc 1**. Chưa cần viết PoC, chưa cần tải model và chưa cần train machine learning.
 

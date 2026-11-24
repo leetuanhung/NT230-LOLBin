@@ -1,8 +1,8 @@
 # 02 — Phương pháp, dataset và đánh giá
 
-Đây là hướng dẫn phương pháp và thiết kế dự kiến. Thư mục chưa có triển khai hoặc kết quả chứng minh hiệu quả của phương pháp.
+Tài liệu này mô tả phương pháp của detector theo rule đã triển khai và cách chuẩn bị cho đánh giá độc lập. Phiên bản hiện tại đọc log Sysmon ngoại tuyến và có 12 rule cho Mshta và Rundll32. [Kết quả thực nghiệm](12-ket-qua-danh-gia-rule.md)
 
-## Luồng nghiên cứu dự kiến
+## Luồng nghiên cứu
 
 Tình huống → thực thi trong VM → log gốc → dữ liệu chuẩn hóa và nhãn → detector → đánh giá.
 
@@ -16,7 +16,7 @@ Process Monitor là công cụ bổ trợ để quan sát file, Registry và ho�
 
 ## Dataset cần lưu những gì?
 
-**Thiết kế đề xuất**, chưa phải schema hay dữ liệu hiện có:
+Các nhóm thông tin dùng để thu, định danh và kiểm tra chất lượng capture:
 
 | Nhóm | Nội dung |
 |---|---|
@@ -30,9 +30,9 @@ Giữ bản ghi mạng riêng và nối với process khi phân tích. Khi gộp
 
 Không gán mọi process nền thành positive chỉ vì xuất hiện cùng lúc với mô phỏng. Không thấy network event chưa chứng minh không có kết nối: cần kiểm tra collector và bộ lọc trước.
 
-## Rule đầu tiên nên làm gì?
+## Detector theo rule
 
-**Việc dự kiến làm:** so sánh baseline xét tên binary với luật kết hợp argument, path, parent và chuỗi thực thi. Cảnh báo cần có lý do và sự kiện làm bằng chứng. Parent là PowerShell hoặc đường dẫn tạm chỉ là tín hiệu cần ngữ cảnh, không tự động chứng minh tấn công.
+Python nhận diện binary, trích đặc trưng từ dòng lệnh và liên kết sự kiện theo máy và GUID. M2 kiểm tra tiến trình con của Mshta. R2 tương quan lúc Rundll32 khởi chạy với kết nối mạng của cùng tiến trình. Cảnh báo ghi `rule_id`, `level`, `match_reason` và `evidence`. Các điều kiện như gọi export bằng số hoặc đường dẫn HTA cục bộ được giữ làm ngữ cảnh sau khi đối chiếu với benign. [Điều kiện từng rule](../detector/README.md#mười-hai-rule-trong-python) · [Phân tích FP](12-ket-qua-danh-gia-rule.md#feature-và-thay-đổi-rule)
 
 Sigma mô tả luật bằng YAML, gồm nguồn log, điều kiện và metadata; cần công cụ phù hợp để thực thi hoặc chuyển đổi luật. [Sigma Rules](https://sigmahq.io/docs/basics/rules.html)
 
@@ -44,7 +44,7 @@ Mã lần chạy, tên marker, tên scenario và thư mục có chữ chỉ nhã
 
 ## Các chỉ số
 
-Đề xuất đếm một kết quả cho mỗi lần thực thi mục tiêu. Dùng cùng đơn vị khi tính cả TP, FP, TN và FN.
+Đánh giá hiện tại đếm một kết quả cho mỗi kịch bản mô phỏng có capture đại diện và một kết quả cho mỗi lượt benign được chọn. Dùng cùng đơn vị này khi tính TP, FP, TN và FN. Một kịch bản có thể được phát hiện trên tiến trình con dù tiến trình gốc chưa có cảnh báo. [Cách chọn mẫu và tính chỉ số](12-ket-qua-danh-gia-rule.md#bộ-dữ-liệu-và-cách-đếm)
 
 | Ký hiệu | Ý nghĩa |
 |---|---|

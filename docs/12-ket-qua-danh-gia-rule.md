@@ -1,0 +1,60 @@
+# 12 — Đánh giá detector theo kịch bản
+
+Kết quả cập nhật ngày 24/11/2026. Hai bản sửa giảm báo nhầm **Rundll32 từ 15 xuống 0 lượt** và **Mshta từ 15 xuống 3 lượt**. Cả hai giữ nguyên số kịch bản mô phỏng được phát hiện trên tập log đã chọn.
+
+## Bộ dữ liệu và cách đếm
+
+| Nhóm | Mô phỏng lạm dụng | Benign đối chứng |
+|---|---|---|
+| Rundll32 | 16 PoC Atomic và 4 biến thể | 27 capture từ hai bộ công khai, gồm 7 Nextron và 20 SOCBED |
+| Mshta | 10 PoC Atomic và 4 biến thể | 15 lượt trong Windows VM, gồm 12 HTA cục bộ và 3 HTA mở qua HTTP loopback |
+
+- Mỗi kịch bản mô phỏng có một capture đại diện. Các lượt chạy lặp và baseline hỗ trợ không được tính thêm. Với Rundll32 #10, capture đại diện là `POC-R10-COMMA-01`.
+- Một kịch bản mô phỏng là **TP** nếu có ít nhất một cảnh báo trên tiến trình mục tiêu hoặc tiến trình hậu duệ liên kết với nó qua `Computer`, `ProcessGuid` và `ParentProcessGuid`. Nếu không có cảnh báo liên quan, kịch bản là **FN**. Chỉ số này đo khả năng phát hiện dấu hiệu mô phỏng trong log. Việc marker thực sự chạy là quan sát riêng.
+- Một lượt benign là **FP** nếu có ít nhất một tiến trình mục tiêu bị cảnh báo, và là **TN** nếu tất cả tiến trình mục tiêu đều không bị cảnh báo. Mỗi file benign Rundll32 là một đơn vị đánh giá, kể cả khi chứa nhiều lần khởi chạy. Event nền không có nhãn được giữ làm ngữ cảnh.
+- Nhãn benign của Mshta dựa trên chức năng đã kiểm tra của ứng dụng HTA. Các tiến trình Rundll32 được chọn từ SOCBED được xem là benign dựa trên nhật ký thí nghiệm và ngữ cảnh tiến trình. SOCBED không cung cấp nhãn benign xác nhận cho từng tiến trình này.
+
+[Log benign Rundll32 và nguồn dữ liệu](../dataset_benign_rundll32/README.md) · [Log benign Mshta](../dataset_benign_mshta/logs/)
+
+## Kết quả trước và sau khi giảm FP
+
+Cả hai phiên bản Python được chạy lại ngoại tuyến trên cùng 76 capture đại diện. Bản trước sửa lấy từ commit `05773b1`. Bản sau sửa có điều chỉnh R1 và M1. Mỗi lượt đóng góp đúng một ô TP, FP, FN hoặc TN.
+
+| Bộ rule | TP | FP | FN | TN | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Rundll32 trước sửa | 20 | 15 | 0 | 12 | 57,14% | 100% | 72,73% | 55,56% |
+| Rundll32 sau sửa | **20** | **0** | **0** | **27** | **100%** | **100%** | **100%** | **0%** |
+| Mshta trước sửa | 14 | 15 | 0 | 0 | 48,28% | 100% | 65,12% | 100% |
+| Mshta sau sửa | **14** | **3** | **0** | **12** | **82,35%** | **100%** | **90,32%** | **20%** |
+
+Precision = `TP/(TP+FP)`. Recall = `TP/(TP+FN)`. F1 = `2TP/(2TP+FP+FN)`. FPR = `FP/(FP+TN)`.
+
+| Nhóm benign | Số lượt | FP trước sửa | TN trước sửa | FP sau sửa | TN sau sửa |
+|---|---:|---:|---:|---:|---:|
+| Rundll32 — Nextron | 7 | 0 | 7 | 0 | 7 |
+| Rundll32 — SOCBED | 20 | 15 | 5 | 0 | 20 |
+| Mshta — HTA cục bộ | 12 | 12 | 0 | 0 | 12 |
+| Mshta — HTTP loopback | 3 | 3 | 0 | 3 | 0 |
+
+Trước sửa, 15 capture SOCBED có tổng cộng **53 tiến trình mục tiêu bị báo nhầm**. Bảng chính dùng 15 FP vì đếm theo capture. Với Mshta, PoC #3, #5 và cả bốn biến thể chuyển từ M1 trên tiến trình gốc sang M2 trên tiến trình con. Sáu kịch bản vẫn là TP theo cách đếm chuỗi. Số lượt có cảnh báo ngay trên tiến trình gốc giảm từ 10 xuống 8 trong các PoC Mshta và từ 4 xuống 0 trong các biến thể.
+
+## Feature và thay đổi rule
+
+Feature là đặc điểm rút ra từ log. Rule có thể dùng một feature để quyết định cảnh báo hoặc giữ nó làm bằng chứng phục vụ phân tích.
+
+| Rule | Nguồn báo nhầm trước sửa | Điều chỉnh |
+|---|---|---|
+| **R1** | `rundll_export_style=ordinal` biểu diễn lời gọi export bằng số, chẳng hạn `#141`. Các lượt SOCBED dùng ordinal trên `EDGEHTML.dll` trong ngữ cảnh dịch vụ `wsappx`, và chỉ riêng ordinal đã đủ kích R1. | Giữ ordinal trong feature và bằng chứng của cảnh báo khi R1 đã khớp. R1 phát cảnh báo dựa trên script inline hoặc module ở đường dẫn `user_writable`/UNC. |
+| **M1** | `target_path_class=user_writable` biểu diễn phân loại đường dẫn HTA cục bộ. `has_url` cho biết đối số chứa URL. Cả hai đặc điểm đều có thể xuất hiện khi mở ứng dụng HTA hợp lệ. | Giữ đường dẫn HTA cục bộ trong `features`. M1 tiếp tục cảnh báo với URL, script inline và HTA qua UNC. Hai PoC Mshta #6 và #9 vẫn có M1 nhờ nhánh URL và UNC tương ứng. |
+
+`user_writable` là phân loại dựa trên chuỗi đường dẫn. Detector lưu nó mà không kiểm tra quyền ghi thực tế. M1 hiện vẫn cảnh báo ba lượt URL loopback. Việc gỡ riêng các điều kiện độc lập có thể làm mất dấu hiệu trên một tiến trình nếu log chỉ ghi nhận ordinal hoặc đường dẫn HTA cục bộ.
+
+[Bảng điều kiện M1–M5 và R1–R7](../detector/README.md#mười-hai-rule-trong-python)
+
+## Phạm vi kiểm chứng và tiến độ
+
+- Đây là đánh giá phát triển. Cùng tập log đã được dùng để phân tích lỗi và kiểm tra bản sửa. Chưa có kết quả trên tập kiểm thử độc lập. Các tỷ lệ phản ánh các kịch bản và nguồn đã chọn.
+- R2 đã có unit test với sự kiện mạng giả lập. Bộ đánh giá hiện chưa đo được R2 trên ca khớp ngoài bộ giả lập hoặc đo FP cho mọi nhánh của M2–M5 và R2–R7.
+- Hai tập benign JSONL có thể chạy bằng detector Python từ repo. Bản replay đủ 76 capture còn dùng capture phục hồi cục bộ cho Rundll32 #14 (`RUNDLL-BASE-03`), nên bản clone hiện không đủ dữ liệu để tái lập toàn bộ bảng.
+- Detector hiện chạy ngoại tuyến. Logistic Regression vẫn ở giai đoạn thiết kế. Các file Sigma là bản tham khảo và chưa được kiểm chứng trên backend SIEM.
+- [Kết quả pilot cũ](../reports/pilot-evaluation.json) thuộc một phiên bản và tập lượt riêng. Đây là mốc lịch sử của pipeline.

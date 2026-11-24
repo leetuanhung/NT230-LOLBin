@@ -1,5 +1,7 @@
 # Ghi chú tổng quan đồ án phát hiện lạm dụng LOLBins
 
+Tiến độ hiện tại và bảng TP, FP, FN, TN theo kịch bản nằm trong [báo cáo đánh giá rule](12-ket-qua-danh-gia-rule.md). Mục pilot cuối tài liệu ghi lại kết quả của phiên bản thử nghiệm ngày 06/11/2026.
+
 ## 1. Mục tiêu và phạm vi
 
 Đồ án xây dựng quy trình phát hiện hành vi lạm dụng hai chương trình hợp pháp có sẵn trong Windows:
@@ -125,12 +127,14 @@ Detector không được đọc `label`, `run_id`, tên marker hoặc trường 
 
 | Rule | Đối tượng | Điều kiện chính |
 |---|---|---|
-| M1 | `mshta.exe` | Có URL, inline script, hoặc HTA ở đường dẫn user-writable/UNC. |
+| M1 | `mshta.exe` | Có URL, script inline `javascript:`/`vbscript:` hoặc HTA qua UNC. Đường dẫn HTA cục bộ `user_writable` là feature ngữ cảnh. |
 | M2 | Child của `mshta.exe` | `mshta` sinh child thuộc nhóm theo dõi hoặc child nằm trong user profile. |
-| R1 | `rundll32.exe` | Inline script, DLL/CPL/OCX từ user-writable/UNC, hoặc gọi export bằng ordinal. |
+| M3–M5 | Chủ yếu `mshta.exe` | HTML inline qua `about:`, tệp đích bất thường hoặc kích hoạt COM. M3 có nhánh Rundll32/MSHTML. |
+| R1 | `rundll32.exe` | Inline script hoặc module ở `user_writable`/UNC. Ordinal được lưu làm feature và bằng chứng khi R1 đã khớp. |
 | R2 | `rundll32.exe` + EID 3 | Không có arguments và tạo kết nối đến IP công cộng trong 60 giây. |
+| R3–R7 | `rundll32.exe` | Các nhóm API mở chương trình, cài INF, mở tệp qua handler, Control Panel và screensaver. |
 
-Bản thực thi chính nằm trong `detector/detect.py`. Ba file Sigma của M1/M2/R1 chỉ là biểu diễn gần đúng để tham khảo tích hợp SIEM. R2 là correlation rule hai sự kiện nên được đặc tả riêng bằng Markdown.
+Bản thực thi nằm trong `detector/detect.py` và `detector/mshta_rules.py`. Các file Sigma là tài liệu tham khảo. R2 được đặc tả riêng vì cần tương quan hai sự kiện. [Bảng 12 rule](../detector/README.md#mười-hai-rule-trong-python)
 
 ## 8. Dataset và gán nhãn
 
@@ -141,7 +145,7 @@ Bản thực thi chính nằm trong `detector/detect.py`. Ba file Sigma của M1
 - `run_id`: một lần chạy cụ thể.
 - Process event/subtree: telemetry sinh ra trong run.
 
-Một scenario không tương đương một dòng dữ liệu. Khi đánh giá rule, một run có nhiều event hoặc nhiều alert vẫn chỉ được tính một outcome.
+Một kịch bản mô phỏng được đánh giá qua một capture đại diện. Một lượt nhiều event hoặc alert vẫn chỉ đóng góp một kết quả. Với Rundll32 benign, mỗi file Nextron hoặc SOCBED được tính là một lượt đối chứng. [Cách đếm](12-ket-qua-danh-gia-rule.md#bộ-dữ-liệu-và-cách-đếm)
 
 ### 8.2. Nhãn
 
@@ -198,7 +202,7 @@ Logistic Regression chưa được huấn luyện hoặc đánh giá. Vì vậy 
 | F14 | `child_spawn_speed` | EID 1 ↔ EID 1 | Nếu có child: `1 / (1 + Δt)`; nếu không có: `0`. |
 | F15 | `has_network_connection` | EID 1 ↔ EID 3 | Có EID 3 cùng `(Computer, ProcessGuid)` trong cửa sổ thời gian. |
 
-Đây là feature schema đang thiết kế. Detector rule hiện chỉ trích xuất subset cần cho M1/M2/R1/R2, gồm loại binary, URL, inline script, target path/class, kiểu export, parent–child pair và trạng thái không có arguments.
+Đây là schema dự kiến cho Logistic Regression. Detector theo rule đã trích xuất các đặc trưng phục vụ M1–M5 và R1–R7, gồm loại binary, URL, inline script, phân loại đường dẫn, kiểu export, nhóm API và thông tin cha–con. [Đầu ra của detector](../detector/README.md#chạy-dữ-liệu-mẫu)
 
 Khi huấn luyện mô hình:
 
@@ -225,7 +229,7 @@ FPR       = FP / (FP + TN)
 
 Run lỗi, thiếu telemetry hoặc thiếu trường bắt buộc phải được báo là excluded thay vì tự động tính thành FN/TN.
 
-## 12. Trạng thái thực nghiệm đã kiểm chứng
+## 12. Mốc pilot lịch sử
 
 Tính đến ngày 06/11/2026:
 
@@ -237,7 +241,7 @@ Tính đến ngày 06/11/2026:
 
 Các metric này chỉ mô tả pilot có kiểm soát. Chúng không chứng minh detector bắt được mọi cách lạm dụng LOLBin ngoài thực tế.
 
-Ba false negative hiện có:
+Ba false negative được ghi nhận ở phiên bản pilot:
 
 - `M02-03`: `mshta → notepad.exe` nằm ngoài danh sách child M2.
 - `ART-M10`: Atomic `mshta → PowerShell` chưa khớp rule hiện tại.
@@ -248,7 +252,7 @@ Không nên mở rộng rule chỉ để biến các FN này thành TP. Trước
 ## 13. Phần chưa hoàn thành
 
 - Chưa huấn luyện và đánh giá Logistic Regression.
-- Chưa kiểm tra ba Sigma YAML trên pySigma/backend/SIEM cụ thể.
+- Chưa kiểm tra Sigma YAML trên backend SIEM cụ thể.
 - R2 chưa có phép thử phù hợp để chứng minh correlation với IP công cộng trong điều kiện lab an toàn.
 - Benign coverage còn nhỏ; metric chưa đủ để suy rộng.
 - Cần phân tích thêm các FN và thu benign đối chứng cho `pcwutl.dll`, `url.dll`, PowerShell child và những parent hợp lệ.
@@ -264,9 +268,7 @@ Không nên mở rộng rule chỉ để biến các FN này thành TP. Trước
 
 Các trang liên quan trong repository:
 
-- `wiki/methods/feature-engineering.md`
-- `wiki/methods/dataset-and-labeling.md`
-- `wiki/methods/evaluation.md`
-- `wiki/project/current-status.md`
-- `detector/README.md`
+- [Phương pháp, dataset và đánh giá](02-phuong-phap-va-kien-truc.md)
+- [Báo cáo đánh giá theo kịch bản](12-ket-qua-danh-gia-rule.md)
+- [Cách chạy và điều kiện từng rule](../detector/README.md)
 

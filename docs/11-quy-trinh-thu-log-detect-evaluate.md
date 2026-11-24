@@ -311,6 +311,8 @@ reports/pilot-evaluation.json
 
 File tổng hợp có TP/FP/TN/FN, Precision, Recall, F1 và FPR theo run. Luôn báo thêm số run, số scenario, run bị loại và giới hạn dataset.
 
+Tệp pilot trên ghi nhận các lượt journal đủ điều kiện của pipeline. Báo cáo hiện tại chạy lại hai phiên bản detector trên một tập capture đại diện và đối chiếu cảnh báo theo chuỗi tiến trình của từng kịch bản. [Báo cáo theo kịch bản](12-ket-qua-danh-gia-rule.md)
+
 ## 11. Chạy toàn bộ pipeline tự động
 
 Khi không cần demo thao tác thủ công, `tools/vm_lab.py` tự chạy scenario vô hại, xuất/kéo log, chạy detector, tạo journal và evaluator:
@@ -361,4 +363,4 @@ Ghi `run_status=blocked` hoặc `failed`, lưu bằng chứng và dừng. Không
 - [ ] Log nhạy cảm không được đưa lên repository công khai.
 - [ ] Metric được mô tả đúng phạm vi pilot.
 
-Liên quan: [Detector README](../detector/README.md), [Safety](../SAFETY.md), [Dataset và gán nhãn](../wiki/methods/dataset-and-labeling.md), [Đánh giá detector](../wiki/methods/evaluation.md).
+Liên quan: [Detector README](../detector/README.md), [Safety](../SAFETY.md), [Phương pháp và dataset](02-phuong-phap-va-kien-truc.md), [Kết quả đánh giá](12-ket-qua-danh-gia-rule.md).

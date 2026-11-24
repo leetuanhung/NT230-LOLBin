@@ -1,13 +1,13 @@
 title: Lab Rundll32 Invocation Requiring Review
 id: 356e3207-fb17-444f-ae35-c3a176907403
 status: experimental
-description: Finds rundll32 command lines with inline script, ordinal export, or module calls from user-writable locations regardless of filename extension.
+description: Finds rundll32 command lines with inline script or module calls from user-writable locations regardless of filename extension.
 references:
   - https://attack.mitre.org/techniques/T1218/011/
   - https://github.com/SigmaHQ/sigma/blob/master/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_by_ordinal.yml
 author: LOLBin Detection student lab
 date: 2026-11-05
-modified: 2026-11-14
+modified: 2026-11-22
 tags:
   - attack.t1218.011
 logsource:
@@ -21,10 +21,6 @@ detection:
     CommandLine|contains:
       - 'javascript:'
       - 'vbscript:'
-  selection_ordinal:
-    CommandLine|contains:
-      - ',#'
-      - ', #'
   selection_user_path:
     CommandLine|contains:
       - '\Users\'
@@ -33,7 +29,7 @@ detection:
       - '%TEMP%'
   selection_module:
     CommandLine|re: '(?i)^\s*(?:"[^"\r\n]+"|[^\s"]+)\s+(?:"[^"\r\n]+"|[^,"\r\n]+?)\s*,\s*(?:#[0-9]+|[A-Za-z_][\w@?]*)(?:\s|$)'
-  condition: selection_image and (selection_inline or selection_ordinal or (selection_user_path and selection_module))
+  condition: selection_image and (selection_inline or (selection_user_path and selection_module))
 falsepositives:
   - Control Panel actions, software installers, and legitimate administrative tools.
 level: medium

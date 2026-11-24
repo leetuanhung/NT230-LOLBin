@@ -2,34 +2,35 @@
 
 Đồ án phát hiện hành vi lạm dụng `mshta.exe` (T1218.005) và `rundll32.exe` (T1218.011) từ Sysmon Event ID 1/3 trong Windows VM.
 
-Repository gồm rule baseline có thể giải thích, bộ đánh giá theo từng lượt thí nghiệm, công cụ tự động hóa QEMU/KVM và knowledge base Obsidian. Phạm vi thực hành chỉ dùng VM được kiểm soát, snapshot/rollback và marker vô hại; xem [SAFETY.md](SAFETY.md).
+Repository gồm detector theo rule có thể giải thích, công cụ thu và phân tích log, cùng bộ đánh giá theo kịch bản. Thực nghiệm dùng Windows VM có snapshot để phục hồi và marker vô hại. [Phạm vi an toàn](SAFETY.md)
 
 ## Trạng thái hiện tại
 
-- Sysmon v15.22 đã được xác minh với Event ID 1 và Event ID 3 trong Windows VM.
-- Có ba snapshot lab: `01-clean-windows`, `02-sysmon-installed`, `03-scenario-ready`.
-- Detector offline triển khai chín rule giả thuyết M1/M2 và R1–R7; tập Rundll32 có rule cho 16 test nguồn pinned trong fixture, chưa xác nhận đủ bằng VMware.
-- 36 unit tests đạt; 17 command fixtures của 16 test Rundll32 khớp như kỳ vọng. Chỉ kiểm tra Python/replay trên host, không thực thi PoC.
-- Pilot hiện có 16 run đủ điều kiện: `TP=9`, `TN=4`, `FP=0`, `FN=3`; Precision `1.0`, Recall `0.75`, F1 `0.8571`, FPR `0.0`.
-- Đây là kết quả pilot có kiểm soát, không phải tuyên bố hiệu năng tổng quát trên môi trường doanh nghiệp.
+*Cập nhật ngày 24/11/2026.*
 
-Metric pilot trên là kết quả lịch sử theo phiên bản cũ. Replay development bằng R3 mới đổi ART-R09 từ FN sang TP; báo cáo pilot gốc được giữ nguyên, không dùng kết quả re-analysis làm independent evaluation. R4–R7 không đổi outcome của 17 journal so với bản R3. [Trạng thái bộ rule](wiki/methods/rundll32-rule-set-readiness.md) ghi rõ các giới hạn và benign cùng API chưa được đo.
+- Detector Python chạy ngoại tuyến trên Sysmon Event ID 1 (tạo tiến trình) và Event ID 3 (kết nối mạng). Có **12 rule** gồm M1–M5 và R1–R7. Kết quả ghi đặc trưng, rule khớp và bằng chứng từ log. [Chi tiết detector](detector/README.md)
+- Bộ đánh giá gồm **34 kịch bản mô phỏng** và **42 lượt benign**. R1 và M1 đã được điều chỉnh để giảm báo nhầm. Cả 49 unit test đạt.
+- Logistic Regression đang ở giai đoạn thiết kế. Kết quả dưới đây là của detector theo rule.
 
-Kết quả máy đọc được nằm tại [reports/pilot-evaluation.json](reports/pilot-evaluation.json); diễn giải và câu hỏi mở nằm tại [wiki/project/current-status.md](wiki/project/current-status.md).
+| Binary | Kịch bản mô phỏng phát hiện sau sửa | Lượt benign bị báo nhầm trước → sau sửa |
+|---|---:|---:|
+| Rundll32 | 20/20 (16 PoC và 4 biến thể) | 15/27 → **0/27** |
+| Mshta | 14/14 (10 PoC và 4 biến thể) | 15/15 → **3/15** |
+
+Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh báo liên quan trên tiến trình mục tiêu hoặc trong chuỗi hậu duệ đã ghép bằng GUID. Các số liệu đến từ replay trên tập log phát triển. Xem bảng TP, FP, FN, TN, Precision, Recall, F1 và FPR cùng giới hạn tái lập trong [báo cáo đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md). [Kết quả pilot](reports/pilot-evaluation.json) được giữ làm mốc lịch sử của pipeline.
 
 ## Cấu trúc
 
 | Thư mục | Nội dung |
 |---|---|
 | `detector/` | Detector offline và evaluator theo `run_id` |
-| `rules/` | Sigma tham khảo M1/M2/R1/R3–R7 và đặc tả correlation R2 |
+| `rules/` | Sigma tham khảo M1–M5, R1, R3–R7 và đặc tả tương quan R2 |
 | `tools/` | Xuất Sysmon, review run và tự động hóa VM/Atomic |
 | `tests/` | Unit tests cho detector/evaluator |
 | `samples/` | Telemetry giả lập an toàn để kiểm thử |
-| `wiki/` | Knowledge base, nguồn, phương pháp và quyết định dự án |
-| `docs/` | Tài liệu nền tảng, kiến trúc và threat model |
-| `raw/catalog/` | Catalog/hash artifact gốc; raw telemetry không được công khai |
-| `dataset_benign_rundll32/` | Telemetry `rundll32.exe` lành từ dataset đã công bố sẵn, dùng đo báo nhầm R1/R2 |
+| `docs/` | Phương pháp, kiến trúc, threat model và báo cáo đánh giá |
+| `dataset_benign_rundll32/` | 27 capture đối chứng từ Nextron và SOCBED |
+| `dataset_benign_mshta/` | 15 capture HTA lành tính thu trong VM |
 
 ## Chạy nhanh trên máy phân tích
 
@@ -40,10 +41,10 @@ python3 -m unittest discover -s tests -v
 python3 -m detector.detect --input samples/sysmon-synthetic.jsonl
 ```
 
-Tổng hợp lại các run cục bộ nếu bạn có `reports/runs/`:
+Kiểm tra detector trên một file benign đã chia sẻ từ gốc repo:
 
 ```bash
-python3 tools/summarize_runs.py
+python3 -m detector.detect --input dataset_benign_mshta/logs/BEN-M01-01-sysmon.jsonl
 ```
 
 ## Thu telemetry trong Windows VM
@@ -73,17 +74,17 @@ Mỗi `run_id` chỉ được dùng một lần. Công cụ tự chạy test, th
 
 ## Dữ liệu và quyền riêng tư
 
-Raw Sysmon logs, execution logs, VM images, PDF và vendor snapshots không được đưa lên repository công khai. Chúng có thể chứa hostname, username, IP, đường dẫn máy cá nhân hoặc nội dung có giấy phép riêng. Repository chỉ chia sẻ synthetic sample, catalog/hash và metric tổng hợp.
+Repo chia sẻ log giả lập, hai tập benign JSONL và các artifact lab được chọn. Một số log và kết quả PoC đã được theo dõi từ các mốc trước. Giữ log mới, ảnh VM và tài liệu bên thứ ba cục bộ cho đến khi rà soát dữ liệu nhận dạng và quyền phân phối. Bộ đánh giá đầy đủ còn dùng một capture Rundll32 #14 được giữ cục bộ. [Hướng dẫn cộng tác](CONTRIBUTING.md) · [Giới hạn tái lập](docs/12-ket-qua-danh-gia-rule.md#phạm-vi-kiểm-chứng-và-tiến-độ)
 
-Ngoại lệ là `dataset_benign_rundll32/`: toàn bộ event ở đó đến từ hai dataset đã công bố công khai (NextronSystems/evtx-baseline, Apache-2.0; fkie-cad/socbed-eval-acsac-2021, MIT), không phải log thu từ máy cá nhân hay VM của nhóm. Ghi công, giới hạn và cách tái tạo nằm ở [dataset_benign_rundll32/README.md](dataset_benign_rundll32/README.md).
+Nguồn benign Rundll32 là NextronSystems/evtx-baseline (Apache-2.0) và fkie-cad/socbed-eval-acsac-2021 (MIT). Benign Mshta là các lượt nhóm tự thu trong VM, gồm 12 HTA mở cục bộ và 3 lượt qua HTTP loopback. [Nguồn và ghi công Rundll32](dataset_benign_rundll32/README.md) · [Dataset benign Mshta](dataset_benign_mshta/logs/)
 
 ## Đọc tiếp
 
-- [Wiki Home](wiki/index.md)
+- [Kết quả đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md)
 - [Phương pháp và kiến trúc](docs/02-phuong-phap-va-kien-truc.md)
 - [Threat model](docs/06-threat-model.md)
 - [Detector README](detector/README.md)
-- [Dataset hành vi bình thường của rundll32](dataset_benign_rundll32/README.md)
+- [Quy trình thu log và đánh giá](docs/11-quy-trinh-thu-log-detect-evaluate.md)
 - [Hướng dẫn cộng tác](CONTRIBUTING.md)
 - [Ghi chú tổng quan đồ án](docs/10-ghi-chu-tong-quan-do-an.md)
 

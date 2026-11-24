@@ -48,12 +48,18 @@ class DetectorRulesTest(unittest.TestCase):
         self.assertEqual(rows[1]["status"], "no_match")
         self.assertEqual(features(benign)["target_path_class"], "program_files")
 
-    def test_mshta_user_writable_and_inline(self):
+    def test_mshta_local_user_path_is_context_and_inline_still_alerts(self):
+        hta = r'C:\Users\Student\Downloads\demo.hta'
         local = process("{M2}", "C:\\Windows\\System32\\mshta.exe",
-                        'mshta.exe "C:\\Users\\Student\\Downloads\\demo.hta"')
+                        f'mshta.exe "{hta}"')
         inline = process("{M3}", "C:\\Windows\\System32\\mshta.exe",
-                         "mshta.exe javascript:demo")
-        self.assertTrue(all("M1" in rule_ids(r) for r in detect([local, inline])))
+                         f'mshta.exe javascript:demo "{hta}"')
+        local_row, inline_row = detect([local, inline])
+        self.assertEqual(local_row["status"], "no_match")
+        self.assertEqual(local_row["features"]["target_path"], hta)
+        self.assertEqual(local_row["features"]["target_path_class"], "user_writable")
+        self.assertEqual(rule_ids(inline_row), {"M1"})
+        self.assertEqual(inline_row["alerts"][0]["match_reason"], "inline script protocol")
 
     def test_mshta_child_guid_and_fallback(self):
         parent = process("{PARENT}", "C:\\Windows\\System32\\mshta.exe",
@@ -92,7 +98,8 @@ class DetectorRulesTest(unittest.TestCase):
                          "rundll32.exe C:\\Windows\\System32\\shell32.dll,Control_RunDLL")
         rows = detect([local, ordinal, benign])
         self.assertIn("R1", rule_ids(rows[0]))
-        self.assertIn("R1", rule_ids(rows[1]))
+        self.assertEqual(rows[1]["status"], "no_match")
+        self.assertEqual(rows[1]["features"]["rundll_export_style"], "ordinal")
         self.assertEqual(rows[2]["status"], "no_match")
 
     def test_rundll32_network_requires_same_host_guid_and_time(self):
@@ -122,6 +129,8 @@ class DetectorRulesTest(unittest.TestCase):
              r'C:\Users\Student\lab\module', "ordinal"),
             (r'rundll32.exe \\lab-server\share\module.data,Open',
              r'\\lab-server\share\module.data', "named"),
+            (r'rundll32.exe \\lab-server\share\module.data,#1',
+             r'\\lab-server\share\module.data', "ordinal"),
         )
         for command, target, style in cases:
             with self.subTest(command=command):
@@ -129,6 +138,10 @@ class DetectorRulesTest(unittest.TestCase):
                 self.assertEqual(row["features"]["target_path"], target)
                 self.assertEqual(row["features"]["rundll_export_style"], style)
                 self.assertEqual(rule_ids(row), {"R1"})
+                if style == "ordinal":
+                    alert = row["alerts"][0]
+                    self.assertEqual(alert["evidence"]["export_style"], "ordinal")
+                    self.assertIn("gọi export bằng ordinal", alert["match_reason"])
 
     def test_rundll32_named_module_controls_and_malformed_calls(self):
         controls = (
@@ -165,7 +178,7 @@ class DetectorRulesTest(unittest.TestCase):
         self.assertIsNone(row["features"]["target_path"])
         self.assertEqual(row["alerts"][0]["match_reason"], "inline script protocol")
 
-    def test_mshta_atomic3_shape_matches_source_and_direct_cmd_child(self):
+    def test_mshta_atomic3_shape_keeps_source_context_and_alerts_on_cmd_child(self):
         hta = r'C:\Users\Student\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\example.hta'
         parent = process("{HTA}", r'C:\Windows\System32\mshta.exe', f'mshta.exe "{hta}"',
                          parent=r'C:\Windows\System32\powershell.exe')
@@ -174,7 +187,7 @@ class DetectorRulesTest(unittest.TestCase):
         marker = process("{CALC}", r'C:\Windows\System32\calc.exe', 'calc.exe',
                          parent=r'C:\Windows\System32\cmd.exe', parent_guid="{CMD}")
         rows = detect([parent, child, marker])
-        self.assertEqual(rule_ids(rows[0]), {"M1"})
+        self.assertEqual(rows[0]["status"], "no_match")
         self.assertEqual(rows[0]["features"]["target_path"], hta)
         self.assertEqual(rule_ids(rows[1]), {"M2"})
         self.assertEqual(rows[1]["alerts"][0]["evidence"]["relationship"], "verified_guid")
