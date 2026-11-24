@@ -6,8 +6,6 @@ Repository gồm detector theo rule có thể giải thích, công cụ thu và 
 
 ## Trạng thái hiện tại
 
-*Cập nhật ngày 24/11/2026.*
-
 - Detector Python chạy ngoại tuyến trên Sysmon Event ID 1 (tạo tiến trình) và Event ID 3 (kết nối mạng). Có **12 rule** gồm M1–M5 và R1–R7. Kết quả ghi đặc trưng, rule khớp và bằng chứng từ log. [Chi tiết detector](detector/README.md)
 - Bộ đánh giá gồm **34 kịch bản mô phỏng** và **42 lượt benign**. R1 và M1 đã được điều chỉnh để giảm báo nhầm. Cả 49 unit test đạt.
 - Logistic Regression đang ở giai đoạn thiết kế. Kết quả dưới đây là của detector theo rule.
