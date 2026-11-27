@@ -40,7 +40,7 @@ def build_background():
     manifest = json.loads(MANIFEST.read_bytes())
     selected = [case for case in manifest["cases"] if case["label"] == "benign"
                 and (case["binary"] == "mshta" or case["id"] in RUNDLL_CAPTURES)]
-    captures = capture_inputs(selected, None, False)
+    captures = capture_inputs(selected)
     events, scopes = prepare(captures, 1)
     labels = []
     for case, (_, keys) in zip(selected, scopes):

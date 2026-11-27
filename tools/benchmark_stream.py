@@ -137,12 +137,12 @@ def evaluate_replay(events, cases, *, include_cases=False):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--public-only", action="store_true")
-    parser.add_argument("--recovered-capture", type=Path)
+    parser.add_argument("--public-only", action="store_true",
+                        help="Compatibility flag. The repo contains the entire evaluation set.")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_bytes())
-    captures = capture_inputs(manifest["cases"], args.recovered_capture, args.public_only)
+    captures = capture_inputs(manifest["cases"])
     results = [experiment(captures, copies) for copies in (0, 1, 4)]
     report = {"input_captures": len(captures), "experiments": results}
     encoded = json.dumps(report, indent=2) + "\n"

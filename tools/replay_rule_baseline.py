@@ -16,19 +16,12 @@ sys.path.insert(0, str(REPO))
 from detector.evaluate import evaluate
 
 
-def capture_inputs(cases, recovered_capture, public_only):
+def capture_inputs(cases):
     captures = []
     for case in cases:
-        private = case.get("private_copy")
-        public_copy = case.get("public_copy")
-        if private and public_only and not public_copy:
-            continue
-        source = public_copy if private and public_copy and not recovered_capture else case
-        path = recovered_capture if private and recovered_capture else REPO / source["path"]
+        path = REPO / case["path"]
         data = path.read_bytes()
-        if private and source is case and sha256(data).hexdigest() != case["original_sha256"]:
-            raise ValueError(f"SHA-256 tệp gốc không khớp: {path}")
-        if sha256(data.replace(b"\r\n", b"\n")).hexdigest() != source["sha256_lf"]:
+        if sha256(data.replace(b"\r\n", b"\n")).hexdigest() != case["sha256_lf"]:
             raise ValueError(f"SHA-256 nội dung capture không khớp: {path}")
         captures.append((case, path))
     return captures
@@ -107,14 +100,13 @@ def replay(versions, captures):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    capture = parser.add_mutually_exclusive_group()
-    capture.add_argument("--recovered-capture", type=Path, help="Tệp riêng RUNDLL-BASE-03-sysmon.jsonl")
-    capture.add_argument("--public-only", action="store_true", help="Chỉ dùng các bản capture công khai trong Git")
+    parser.add_argument("--public-only", action="store_true",
+                        help="Tương thích với lệnh cũ. Mặc định dùng toàn bộ capture trong repo.")
     parser.add_argument("--output", type=Path, help="Ghi JSON kết quả vào tệp mới")
     args = parser.parse_args()
     try:
         manifest = json.loads(MANIFEST.read_bytes())
-        captures = capture_inputs(manifest["cases"], args.recovered_capture, args.public_only)
+        captures = capture_inputs(manifest["cases"])
         expected_count = 76
         if len(captures) != expected_count or len({case["id"] for case, _ in captures}) != expected_count:
             raise ValueError("Danh mục capture có số lượng hoặc ID không hợp lệ")

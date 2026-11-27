@@ -51,10 +51,10 @@ python3 -m detector.detect --input dataset_benign_mshta/logs/BEN-M01-01-sysmon.j
 Chạy lại phép đánh giá trước và sau trên đủ 76 capture từ bản clone Git có lịch sử đầy đủ:
 
 ```bash
-python3 tools/replay_rule_baseline.py --public-only
+python3 tools/replay_rule_baseline.py
 ```
 
-Bản công khai của log Rundll32 #14 đã được ẩn thông tin nhận dạng và cho cùng kết quả với bản gốc. Xem [hướng dẫn tái lập](docs/12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo).
+Xem [hướng dẫn tái lập](docs/12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo).
 
 ## Hai thí nghiệm trình diễn trong Windows VM
 
@@ -100,7 +100,7 @@ Mỗi `run_id` chỉ được dùng một lần. Công cụ tự chạy test, th
 
 ## Dữ liệu và quyền riêng tư
 
-Repo chia sẻ log giả lập, hai tập benign JSONL và các artifact lab được chọn. Một số log và kết quả PoC đã được theo dõi từ các mốc trước. Giữ log mới, ảnh VM và tài liệu bên thứ ba cục bộ cho đến khi rà soát dữ liệu nhận dạng và quyền phân phối. Bản gốc Rundll32 #14 được giữ riêng, với SHA-256 được ghi trong manifest. [Hướng dẫn cộng tác](CONTRIBUTING.md) · [Giới hạn tái lập](docs/12-ket-qua-danh-gia-rule.md#phạm-vi-kiểm-chứng-và-tiến-độ)
+Repo chia sẻ log giả lập, hai tập benign JSONL và các artifact lab được chọn. Giữ log mới, ảnh VM và tài liệu bên thứ ba cục bộ cho đến khi rà soát dữ liệu nhận dạng và quyền phân phối. [Hướng dẫn cộng tác](CONTRIBUTING.md) · [Giới hạn tái lập](docs/12-ket-qua-danh-gia-rule.md#phạm-vi-kiểm-chứng-và-tiến-độ)
 
 Nguồn benign Rundll32 là NextronSystems/evtx-baseline (Apache-2.0) và fkie-cad/socbed-eval-acsac-2021 (MIT). Benign Mshta là các lượt nhóm tự thu trong VM, gồm 12 HTA mở cục bộ và 3 lượt qua HTTP loopback. [Nguồn và ghi công Rundll32](dataset_benign_rundll32/README.md) · [Danh mục và log benign Mshta](dataset_benign_mshta/DATASET.md)
 
