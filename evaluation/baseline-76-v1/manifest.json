@@ -140,7 +140,11 @@
       "sha256_lf": "3b8b1599c61d67546de6bbd4dcbea91b3eea65ebd609bd05f842741221ea7ef5",
       "target_event_indices": [0, 1],
       "private_copy": true,
-      "original_sha256": "c0e217913c4df626f89cc2af1ff4a96b937de4fc8afc12a7ad9593265770a9e2"
+      "original_sha256": "c0e217913c4df626f89cc2af1ff4a96b937de4fc8afc12a7ad9593265770a9e2",
+      "public_copy": {
+        "path": "evaluation/baseline-76-v1/public-captures/RUNDLL-BASE-03-sysmon.jsonl",
+        "sha256_lf": "fac9770be84a70e974339b24edc4ac15659287a2a55527b19faa49959487ecb0"
+      }
     },
     {
       "id": "POC-R15-01",

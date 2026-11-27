@@ -19,15 +19,16 @@ from detector.evaluate import evaluate
 def capture_inputs(cases, recovered_capture, public_only):
     captures = []
     for case in cases:
-        if case.get("private_copy") and public_only:
+        private = case.get("private_copy")
+        public_copy = case.get("public_copy")
+        if private and public_only and not public_copy:
             continue
-        path = recovered_capture if case.get("private_copy") and recovered_capture else REPO / case["path"]
-        if case.get("private_copy") and not path.is_file():
-            raise ValueError("Thiếu Rundll32 #14. Dùng --recovered-capture PATH hoặc --public-only để chạy 75 capture.")
+        source = public_copy if private and public_copy and not recovered_capture else case
+        path = recovered_capture if private and recovered_capture else REPO / source["path"]
         data = path.read_bytes()
-        if case.get("private_copy") and sha256(data).hexdigest() != case["original_sha256"]:
+        if private and source is case and sha256(data).hexdigest() != case["original_sha256"]:
             raise ValueError(f"SHA-256 tệp gốc không khớp: {path}")
-        if sha256(data.replace(b"\r\n", b"\n")).hexdigest() != case["sha256_lf"]:
+        if sha256(data.replace(b"\r\n", b"\n")).hexdigest() != source["sha256_lf"]:
             raise ValueError(f"SHA-256 nội dung capture không khớp: {path}")
         captures.append((case, path))
     return captures
@@ -108,13 +109,13 @@ def main():
     parser = ArgumentParser(description=__doc__)
     capture = parser.add_mutually_exclusive_group()
     capture.add_argument("--recovered-capture", type=Path, help="Tệp riêng RUNDLL-BASE-03-sysmon.jsonl")
-    capture.add_argument("--public-only", action="store_true", help="Chỉ chạy 75 capture đã có trong Git")
+    capture.add_argument("--public-only", action="store_true", help="Chỉ dùng các bản capture công khai trong Git")
     parser.add_argument("--output", type=Path, help="Ghi JSON kết quả vào tệp mới")
     args = parser.parse_args()
     try:
         manifest = json.loads(MANIFEST.read_bytes())
         captures = capture_inputs(manifest["cases"], args.recovered_capture, args.public_only)
-        expected_count = 75 if args.public_only else 76
+        expected_count = 76
         if len(captures) != expected_count or len({case["id"] for case, _ in captures}) != expected_count:
             raise ValueError("Danh mục capture có số lượng hoặc ID không hợp lệ")
         reports = replay(manifest["versions"], captures)
@@ -122,7 +123,7 @@ def main():
             phase: {binary: report["counts"] for binary, report in binaries.items()}
             for phase, binaries in reports.items()
         }
-        if not args.public_only and actual != manifest["published_counts"]:
+        if actual != manifest["published_counts"]:
             raise ValueError(f"Kết quả khác bảng đã công bố: {actual}")
         if args.output:
             report = {
@@ -131,7 +132,7 @@ def main():
                 "public_only": args.public_only,
                 "snapshot_manifest_sha256": manifest["snapshot_manifest_sha256"],
                 "versions": manifest["versions"],
-                "matches_published_counts": None if args.public_only else True,
+                "matches_published_counts": True,
                 "reports": reports,
             }
             with args.output.open("x", encoding="utf-8") as handle:
@@ -140,8 +141,6 @@ def main():
         parser.error(str(error))
 
     print(f"{manifest['dataset']}: {len(captures)} capture")
-    if args.public_only:
-        print("Tập 75 capture đã công khai, thiếu Rundll32 #14.")
     print(f"{'Version':<8} {'Binary':<9} {'TP':>3} {'FP':>3} {'FN':>3} {'TN':>3} {'Precision':>10} {'Recall':>9} {'F1':>9} {'FPR':>9}")
     for phase, binaries in reports.items():
         for binary, report in binaries.items():

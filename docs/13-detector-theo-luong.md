@@ -15,7 +15,7 @@ python tools/replay_rule_baseline.py
 python tools/benchmark_stream.py
 ```
 
-Bản clone có thể dùng `--public-only` để chạy các capture sẵn có. Để chạy đủ 76 capture, cung cấp log #14 nếu cần theo [hướng dẫn tái lập](12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo). Công cụ benchmark vừa đối chiếu với bản offline trên cùng luồng, vừa tính kết quả theo nhãn kịch bản từ manifest. Capture nguồn được giữ nguyên. Các bản sao trong bộ nhớ được căn lại thời gian, đặt GUID nhất quán, rồi trộn có kiểm soát sự kiện đến muộn và sự kiện lặp.
+Bản clone có đủ 76 capture để replay, gồm bản công khai của Rundll32 #14. [Hướng dẫn tái lập và đối chiếu với bản gốc](12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo). Công cụ benchmark vừa đối chiếu với bản offline trên cùng luồng, vừa tính kết quả theo nhãn kịch bản từ manifest. Capture nguồn được giữ nguyên. Các bản sao trong bộ nhớ được căn lại thời gian, đặt GUID nhất quán, rồi trộn có kiểm soát sự kiện đến muộn và sự kiện lặp.
 
 | Log nền | Số sự kiện nhận | TP | FP | FN | TN | Cảnh báo trùng | RAM Python đỉnh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
