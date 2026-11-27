@@ -65,6 +65,18 @@ python3 tools/replay_rule_baseline.py --public-only
 
 Lượt Alert Demo đầy đủ có **120 tiến trình lành tính** và vẫn ghi nhận **3 cảnh báo nhầm M1**, tổng cộng 9 cảnh báo. [Cách chạy và bằng chứng hai ca kiểm thử](docs/14-hai-ca-kiem-thu-detector.md) · [Kết quả và giới hạn của chế độ luồng](docs/13-detector-theo-luong.md)
 
+### Alert Demo
+
+<!-- Chèn URL GitHub của video Alert Demo trên một dòng riêng tại đây. -->
+
+[Mở video Alert Demo (MP4)](videos/Alert%20Demo.mp4)
+
+### Detector ON OFF
+
+<!-- Chèn URL GitHub của video Detector ON OFF trên một dòng riêng tại đây. -->
+
+[Mở video Detector ON OFF (MP4)](videos/Detector%20ON%20OFF.mp4)
+
 ## Thu telemetry trong Windows VM
 
 Trong VM, Sysmon phải đang chạy và PowerShell được mở với quyền phù hợp:
