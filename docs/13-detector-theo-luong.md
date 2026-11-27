@@ -50,6 +50,8 @@ Lần khởi động lại đầu tiên gặp lỗi đọc JSON. Sau khi cập n
 
 Trong phép thử cảnh báo khi đọc bù, người vận hành mở HTA lành tính Dynamic Buttons qua HTTP loopback khi detector đang dừng. Sau khi bật lại với cùng tệp SQLite, detector phát `M1` mức `medium` với lý do `URL trong arguments`. Dòng lệnh trong cảnh báo chứa mã lượt `resume_demo=20261127-155022` và thời điểm sự kiện `2026-11-27 08:50:22.413` UTC. Mã lượt giúp đối chiếu cảnh báo với đúng lần thử. Đây là FP đã dự kiến của M1 và là bằng chứng đọc bù có thể phát cảnh báo.
 
+Trong lượt quay Detector ON OFF, checkpoint lưu ở `22903` trước khi bật lại. Sau khi bật lại với cùng tệp SQLite, detector phát `M2` mức `high` cho chuỗi `mshta.exe → cmd.exe /c calc.exe` với `relationship=verified_guid`. [Quy trình và bằng chứng lượt quay](14-hai-ca-kiem-thu-detector.md#2-phát-cảnh-báo-sau-khi-bật-lại-detector-kịch-bản-quay-số-5)
+
 ### Hai script thử log nhiễu trong VM
 
 Chạy từ thư mục gốc gói thử nghiệm bằng PowerShell. Hai script dùng cùng bộ xử lý luồng như detector trực tiếp.
@@ -90,3 +92,5 @@ python -X utf8 tools/test_dataset_mixed_stream.py --send demo-feed.jsonl
 ```
 
 Cửa sổ detector in từng dòng `[ALERT]` trong khi replay và in `[DONE]` khi nhận đủ luồng. Có 9 alert/upsert dự kiến, gồm 6 rule match trên 5 chuỗi mô phỏng và 3 alert M1 trên benign loopback. Mỗi lần chạy dùng một tên file mới ở cả hai cửa sổ. Tham số `--interval-ms` điều chỉnh tốc độ trình diễn. File JSONL là đường truyền cục bộ cho replay. Chế độ `detector.live` đọc Sysmon trực tiếp là phép thử riêng.
+
+Lượt quay Alert Demo dùng `--exclude-loopback-benign` để bỏ ba ca loopback đã biết gây cảnh báo nhầm khỏi đầu vào. Kiểm tra lại chế độ này cho thấy **6 cảnh báo đúng trên 5/5 chuỗi** xen kẽ 117 tiến trình lành tính. [Lệnh và bảng đối chiếu hai lượt](14-hai-ca-kiem-thu-detector.md#lượt-quay-alert-demo)

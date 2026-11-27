@@ -18,6 +18,7 @@ RUNDLL_CAPTURES = {
     "nextron_win10-client", "nextron_win7-x86",
     "socbed_host1_bestpractice_it02", "socbed_host1_bestpractice_it08",
 }
+LOOPBACK_CAPTURES = {"BEN-M-URL01-01", "BEN-M-URL02-01", "BEN-M-URL03-01"}
 EXPECTED = {
     "mshta-url-and-child": ["M1", "M2"],
     "rundll32-network": ["R2"],
@@ -25,6 +26,14 @@ EXPECTED = {
     "mshta-inline-html": ["M3"],
     "mshta-relative-hta": ["M4"],
 }
+
+
+def background_scope(events, labels):
+    roots = {(row["computer"], row["process_guid"]) for row in labels}
+    parents = {_key(event, "ParentProcessGuid") for event in events
+               if event["EventID"] == 1 and _key(event) in roots}
+    return [event for event in events if _key(event) in roots
+            or (event["EventID"] == 1 and _key(event) in parents)]
 
 
 def build_background():
@@ -38,13 +47,9 @@ def build_background():
         labels.extend({"computer": host, "process_guid": guid, "capture": case["id"],
                        "binary": case["binary"]} for host, guid in sorted(keys))
     roots = {(row["computer"], row["process_guid"]) for row in labels}
-    parents = {_key(event, "ParentProcessGuid") for event in events
-               if event["EventID"] == 1 and _key(event) in roots}
-    contextual = [event for event in events if _key(event) in roots
-                  or (event["EventID"] == 1 and _key(event) in parents)]
     if len(roots) != 120 or len(labels) != 120:
         raise ValueError("Expected exactly 120 distinct benign processes")
-    return {"labels": labels, "events": contextual}
+    return {"labels": labels, "events": background_scope(events, labels)}
 
 
 def write_json(path, value):
@@ -53,7 +58,7 @@ def write_json(path, value):
         handle.write("\n")
 
 
-def prepare_trial_events(background):
+def prepare_trial_events(background, *, exclude_loopback_benign=False):
     labels, events = background["labels"], background["events"]
     roots = {(row["computer"], row["process_guid"]) for row in labels}
     if len(roots) != 120 or len(labels) != 120:
@@ -61,6 +66,13 @@ def prepare_trial_events(background):
     target_events = [event for event in events if event["EventID"] == 1 and _key(event) in roots]
     if len(target_events) != 120 or {_key(event) for event in target_events} != roots:
         raise ValueError("Background data does not contain all labeled process events")
+    if exclude_loopback_benign:
+        labels = [row for row in labels if row["capture"] not in LOOPBACK_CAPTURES]
+        if len(labels) != 117:
+            raise ValueError("Expected exactly three benign loopback processes to exclude")
+        events = background_scope(events, labels)
+        roots = {(row["computer"], row["process_guid"]) for row in labels}
+        target_events = [event for event in target_events if _key(event) in roots]
     # Anchor the short simulated chains in the densest ten seconds of benign activity.
     timestamps = sorted(_utc(event["UtcTime"]).timestamp() for event in target_events)
     start = max(timestamps, key=lambda t: sum(t <= other <= t + 10.05 for other in timestamps))
@@ -85,20 +97,25 @@ def prepare_trial_events(background):
     return mixed, cases, overlap
 
 
-def run_trial(background):
-    mixed, cases, overlap = prepare_trial_events(background)
+def run_trial(background, *, exclude_loopback_benign=False):
+    mixed, cases, overlap = prepare_trial_events(
+        background, exclude_loopback_benign=exclude_loopback_benign
+    )
     labels = background["labels"]
+    known_fps = LOOPBACK_CAPTURES
+    if exclude_loopback_benign:
+        labels = [row for row in labels if row["capture"] not in LOOPBACK_CAPTURES]
+        known_fps = set()
     report = evaluate_replay(mixed, cases, include_cases=True)
     rules = report.pop("case_rules")
     report["chains"] = [{"case": name, "matched_rules": actual, "expected_rules": expected}
                         for (name, expected), actual in zip(EXPECTED.items(), rules)]
     report["benign_alerts"] = [{"capture": row["capture"], "rules": matched}
                               for row, matched in zip(labels, rules[len(EXPECTED):]) if matched]
-    report["benign_processes"] = 120
+    report["benign_processes"] = len(labels)
     report["benign_processes_during_chains"] = overlap
-    known_fps = {"BEN-M-URL01-01", "BEN-M-URL02-01", "BEN-M-URL03-01"}
     report["passed"] = (
-        report["stream"] == {"TP": 5, "FP": 3, "TN": 117, "FN": 0}
+        report["stream"] == {"TP": 5, "FP": len(known_fps), "TN": 117, "FN": 0}
         and all(row["matched_rules"] == row["expected_rules"] for row in report["chains"])
         and {row["capture"] for row in report["benign_alerts"]} == known_fps
         and all(row["rules"] == ["M1"] for row in report["benign_alerts"])
@@ -109,8 +126,8 @@ def run_trial(background):
     return report
 
 
-def send_demo(database, path, interval_ms):
-    events, _, _ = prepare_trial_events(database)
+def send_demo(database, path, interval_ms, *, exclude_loopback_benign=False):
+    events, _, _ = prepare_trial_events(database, exclude_loopback_benign=exclude_loopback_benign)
     arrivals = replay_arrivals(events)
     with path.open("r+b") as feed:
         if feed.seek(0, 2):
@@ -132,18 +149,23 @@ def main():
     mode.add_argument("--prepare-background", action="store_true", help="Build the subset from the audited repo")
     mode.add_argument("--send", type=Path, help="Send events to the demo detector instead of scoring them")
     parser.add_argument("--interval-ms", type=int, default=80, help="Delay between records in the demo")
+    parser.add_argument("--exclude-loopback-benign", action="store_true",
+                        help="Omit the three labeled benign loopback captures for the recording")
     args = parser.parse_args()
     try:
         if args.prepare_background:
+            if args.exclude_loopback_benign:
+                parser.error("--exclude-loopback-benign applies to playback or scoring")
             write_json(args.background, build_background())
             return 0
         database = json.loads(args.background.read_bytes()) if args.background.is_file() else build_background()
         if args.send:
             if args.interval_ms < 0:
                 raise ValueError("--interval-ms must be nonnegative")
-            send_demo(database, args.send, args.interval_ms)
+            send_demo(database, args.send, args.interval_ms,
+                      exclude_loopback_benign=args.exclude_loopback_benign)
             return 0
-        report = run_trial(database)
+        report = run_trial(database, exclude_loopback_benign=args.exclude_loopback_benign)
         write_json(args.output, report)
         print(json.dumps(report, indent=2))
         return 0 if report["passed"] else 1

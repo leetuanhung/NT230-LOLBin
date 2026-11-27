@@ -56,7 +56,14 @@ python3 tools/replay_rule_baseline.py --public-only
 
 Để tái lập bảng 76 capture, cung cấp thêm `--recovered-capture` trỏ tới log Rundll32 #14 theo [hướng dẫn tái lập](docs/12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo).
 
-Trong Windows VM, demo hai cửa sổ phát hiện **5/5 chuỗi mô phỏng** trong luồng chứa **120 tiến trình benign**. Thử nghiệm Notepad xác nhận bộ đọc Sysmon tiếp tục qua đoạn log phát sinh khi detector dừng. [Cách chạy hai ca kiểm thử](docs/14-hai-ca-kiem-thu-detector.md) · [Kết quả và giới hạn của chế độ luồng](docs/13-detector-theo-luong.md)
+## Hai thí nghiệm trình diễn trong Windows VM
+
+| Video | Thí nghiệm | Kết quả |
+|---|---|---|
+| `Alert Demo.mp4` | Phát lại log Sysmon của 117 tiến trình lành tính xen với 5 chuỗi mô phỏng. | Phát hiện **5/5 chuỗi**, với **6 cảnh báo đúng**. Lượt quay loại khỏi đầu vào 3 ca HTA loopback đã biết gây cảnh báo nhầm. |
+| `Detector ON OFF.mp4` | Dừng bộ đọc Sysmon rồi bật lại với cùng tệp SQLite. | Sau khi bật lại, detector phát **M2 `high`** và xác minh bằng GUID rằng `mshta.exe` là tiến trình cha của `cmd.exe /c calc.exe`. |
+
+Lượt Alert Demo đầy đủ có **120 tiến trình lành tính** và vẫn ghi nhận **3 cảnh báo nhầm M1**, tổng cộng 9 cảnh báo. [Cách chạy và bằng chứng hai ca kiểm thử](docs/14-hai-ca-kiem-thu-detector.md) · [Kết quả và giới hạn của chế độ luồng](docs/13-detector-theo-luong.md)
 
 ## Thu telemetry trong Windows VM
 

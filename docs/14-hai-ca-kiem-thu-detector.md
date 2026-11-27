@@ -20,7 +20,46 @@ Script dựng 120 tiến trình lành tính từ dữ liệu đã có trong Git 
 
 **Kết quả đã quan sát trong VM:** 9 cảnh báo, gồm 6 lần khớp rule trên 5 chuỗi mô phỏng và 3 cảnh báo nhầm M1 đã biết trên HTA lành tính qua HTTP loopback. Detector tiếp nhận 132 bản ghi gốc, xử lý 11 bản ghi đến lệch thứ tự và nhận diện 8 bản ghi lặp mà không phát cảnh báo trùng. Đây là phép phát lại dữ liệu.
 
-## 2. Đọc bù sự kiện Notepad sau khi bật lại detector
+### Lượt quay Alert Demo
+
+Dùng tên JSONL mới ở cả hai cửa sổ. Ví dụ, chạy `python -X utf8 -m detector.stream --follow demo-video-clean.jsonl` ở PowerShell A. Sau khi hiện `[READY]`, chạy ở PowerShell B:
+
+```powershell
+python -X utf8 tools/test_dataset_mixed_stream.py --send demo-video-clean.jsonl --exclude-loopback-benign --interval-ms 150
+```
+
+Tùy chọn này bỏ ba ca HTA loopback khỏi đầu vào của lượt quay. Script giữ **117 tiến trình lành tính**, trong đó 31 tiến trình có thời điểm khởi chạy nằm trong khoảng diễn ra các chuỗi mô phỏng. M1 vẫn khớp chuỗi Mshta nhận URL mô phỏng. Rule detector giữ nguyên.
+
+| Lượt replay | Tiến trình benign | Chuỗi mô phỏng được phát hiện | Cảnh báo đúng | Cảnh báo nhầm | Tổng cảnh báo |
+|---|---:|---:|---:|---:|---:|
+| Đầy đủ | 120 | 5/5 | 6 | 3 | 9 |
+| Lượt quay | 117 | 5/5 | 6 | 0 | 6 |
+
+Khi kiểm tra lại lệnh quay, detector in `[DONE] 6 alert/upsert`. Sáu cảnh báo gồm M1, M2, M3, M4, R1 và R2. Detector nhận 124 bản ghi riêng biệt, ghi nhận 11 bản ghi đến lệch thứ tự và nhận diện 8 bản ghi gửi lặp. Kết quả 0 cảnh báo nhầm áp dụng cho đầu vào đã chọn của lượt quay.
+
+## 2. Phát cảnh báo sau khi bật lại detector (kịch bản quay số 5)
+
+Video Detector ON OFF ghi lại việc bộ đọc tiếp tục xử lý log của kênh Sysmon thật. Trong VM, cần PowerShell 7.6 trở lên, Sysmon đang ghi Event ID 1 và tài khoản có quyền đọc kênh Sysmon. Chạy từ thư mục detector:
+
+```powershell
+python -X utf8 -m detector.live --state detector-on-off.sqlite
+```
+
+1. Chờ `Reading the local Sysmon channel.`, rồi nhấn Ctrl+C.
+2. Dùng lệnh trạng thái bên dưới để xem vị trí đọc đã lưu. Trong thời gian detector dừng, Sysmon tiếp tục ghi sự kiện của lượt thử.
+3. Bật lại detector bằng đúng lệnh trên với cùng tệp SQLite. Khi quay lượt mới từ đầu, dùng tên SQLite mới cho cả hai lần bật.
+
+```powershell
+python -X utf8 -m detector.live --state detector-on-off.sqlite --status
+```
+
+**Kết quả quan sát trong VM ngày 27/11/2026.** Khi detector dừng, `--status` trả về `cursor.id=22903`, `accepted=72` và thời điểm bookmark `13:16:10.0129259 UTC`. Các lần xem trạng thái trong lúc dừng đều đọc cùng checkpoint. Sau khi bật lại, detector in `action=upsert`, `rule_id=M2`, `level=high` cho sự kiện lúc `13:16:40.064 UTC`.
+
+Bằng chứng của M2 ghi tiến trình cha `mshta.exe`, tiến trình con `cmd.exe` có đối số `/c calc.exe`, và `relationship=verified_guid`. Detector đã ghép tiến trình con với bản ghi cha bằng GUID. Output ghi nhận lần phát cảnh báo khi bật lại. Số Atomic test cụ thể chưa được xác nhận từ dòng lệnh của tiến trình cha.
+
+[Đối chiếu các lượt kiểm chứng live trước đó](13-detector-theo-luong.md#kiểm-chứng-trong-vm-d05)
+
+### Đối chứng Notepad đã thực hiện
 
 Trong VM, cần PowerShell 7.6 trở lên, Sysmon đang ghi Event ID 1 và tài khoản có quyền đọc kênh Sysmon. Ở PowerShell A, chạy:
 
