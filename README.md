@@ -7,17 +7,17 @@ Repository gồm detector theo rule có thể giải thích, công cụ thu và 
 ## Trạng thái hiện tại
 
 - Detector Python có chế độ offline và theo luồng cho Sysmon Event ID 1 (tạo tiến trình) và Event ID 3 (kết nối mạng). Cả hai dùng chung **12 rule** gồm M1–M5 và R1–R7, với bằng chứng đi kèm cảnh báo. [Chi tiết detector](detector/README.md)
-- Bộ đánh giá gồm **34 kịch bản mô phỏng** và **42 lượt benign**. R1 và M1 đã được điều chỉnh để giảm báo nhầm. Cả 49 unit test đạt.
+- Bộ đánh giá gồm **26 PoC gốc, 8 biến thể và 42 capture benign**. R1 và M1 đã được điều chỉnh để giảm báo nhầm. Cả 55 unit test đạt.
 - Phiên bản nộp dùng detector theo rule. Phần Logistic Regression được giữ trong tài liệu nghiên cứu.
 
-| Binary | Kịch bản mô phỏng phát hiện sau sửa | Lượt benign bị báo nhầm trước → sau sửa |
-|---|---:|---:|
-| Rundll32 | 20/20 (16 PoC và 4 biến thể) | 15/27 → **0/27** |
-| Mshta | 14/14 (10 PoC và 4 biến thể) | 15/15 → **3/15** |
+| Binary | PoC phát hiện sau sửa | Biến thể phát hiện sau sửa | Lượt benign bị báo nhầm trước → sau sửa |
+|---|---:|---:|---:|
+| Rundll32 | 16/16 | 4/4 | 15/27 → **0/27** |
+| Mshta | 10/10 | 4/4 | 15/15 → **3/15** |
 
 Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh báo liên quan trên tiến trình mục tiêu hoặc trong chuỗi hậu duệ đã ghép bằng GUID. Các số liệu đến từ replay trên tập log phát triển. Xem bảng TP, FP, FN, TN, Precision, Recall, F1 và FPR trong [báo cáo đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md). [Kết quả pilot](reports/pilot-evaluation.json) được giữ làm mốc lịch sử của pipeline.
 
-[Bảng 8 biến thể](docs/12-ket-qua-danh-gia-rule.md#biến-thể-đã-đánh-giá) mô tả thay đổi của từng lượt so với đối chứng và rule khớp trước, sau khi giảm FP.
+[Kết quả từng PoC](docs/12-ket-qua-danh-gia-rule.md#kết-quả-từng-poc) · [Bảng 8 biến thể](docs/12-ket-qua-danh-gia-rule.md#biến-thể-đã-đánh-giá)
 
 ## Cấu trúc
 
@@ -87,7 +87,7 @@ Mỗi `run_id` chỉ được dùng một lần. Công cụ tự chạy test, th
 
 Repo chia sẻ log giả lập, hai tập benign JSONL và các artifact lab được chọn. Một số log và kết quả PoC đã được theo dõi từ các mốc trước. Giữ log mới, ảnh VM và tài liệu bên thứ ba cục bộ cho đến khi rà soát dữ liệu nhận dạng và quyền phân phối. Bộ đánh giá đầy đủ còn dùng một capture Rundll32 #14 được giữ cục bộ. [Hướng dẫn cộng tác](CONTRIBUTING.md) · [Giới hạn tái lập](docs/12-ket-qua-danh-gia-rule.md#phạm-vi-kiểm-chứng-và-tiến-độ)
 
-Nguồn benign Rundll32 là NextronSystems/evtx-baseline (Apache-2.0) và fkie-cad/socbed-eval-acsac-2021 (MIT). Benign Mshta là các lượt nhóm tự thu trong VM, gồm 12 HTA mở cục bộ và 3 lượt qua HTTP loopback. [Nguồn và ghi công Rundll32](dataset_benign_rundll32/README.md) · [Dataset benign Mshta](dataset_benign_mshta/logs/)
+Nguồn benign Rundll32 là NextronSystems/evtx-baseline (Apache-2.0) và fkie-cad/socbed-eval-acsac-2021 (MIT). Benign Mshta là các lượt nhóm tự thu trong VM, gồm 12 HTA mở cục bộ và 3 lượt qua HTTP loopback. [Nguồn và ghi công Rundll32](dataset_benign_rundll32/README.md) · [Danh mục và log benign Mshta](dataset_benign_mshta/DATASET.md)
 
 ## Đọc tiếp
 

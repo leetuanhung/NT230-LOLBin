@@ -14,7 +14,40 @@ Kết quả cập nhật ngày 24/11/2026. Hai bản sửa giảm báo nhầm **
 - Một lượt benign là **FP** nếu có ít nhất một tiến trình mục tiêu bị cảnh báo, và là **TN** nếu tất cả tiến trình mục tiêu đều không bị cảnh báo. Mỗi file benign Rundll32 là một đơn vị đánh giá, kể cả khi chứa nhiều lần khởi chạy. Event nền không có nhãn được giữ làm ngữ cảnh.
 - Nhãn benign của Mshta dựa trên chức năng đã kiểm tra của ứng dụng HTA. Các tiến trình Rundll32 được chọn từ SOCBED được xem là benign dựa trên nhật ký thí nghiệm và ngữ cảnh tiến trình. SOCBED không cung cấp nhãn benign xác nhận cho từng tiến trình này.
 
-[Log benign Rundll32 và nguồn dữ liệu](../dataset_benign_rundll32/README.md) · [Log benign Mshta](../dataset_benign_mshta/logs/)
+[Log benign Rundll32 và nguồn dữ liệu](../dataset_benign_rundll32/README.md) · [Danh mục và log benign Mshta](../dataset_benign_mshta/DATASET.md)
+
+## Kết quả từng PoC
+
+Cả 26 PoC có cảnh báo liên quan trong hai lần replay. Bảng liệt kê rule khớp trên tiến trình mục tiêu hoặc hậu duệ đã nối bằng GUID. ID nhóm theo bộ Atomic, nên một lượt có thể khớp rule của binary khác trong cùng chuỗi.
+
+| PoC | Capture đại diện | Rule trước sửa | Rule sau sửa |
+|---|---|---|---|
+| POC-R01 | POC-R01-01 | R1 | R1 |
+| POC-R02 | POC-R02-01 | R1 | R1 |
+| POC-R03 | POC-R03-01 | R1 | R1 |
+| POC-R04 | POC-R04-01 | R4 | R4 |
+| POC-R05 | POC-R05-01 | R4 | R4 |
+| POC-R06 | POC-R06-01 | R4 | R4 |
+| POC-R07 | POC-R07-01 | R4 | R4 |
+| POC-R08 | POC-R08-01 | M1, M2, R5 | M2, R5 |
+| POC-R09 | POC-R09-01 | R3 | R3 |
+| POC-R10 | POC-R10-COMMA-01 | R1 | R1 |
+| POC-R11 | POC-R11-01 | R1 | R1 |
+| POC-R12 | POC-R12-01 | R6 | R6 |
+| POC-R13 | POC-R13-01 | R7 | R7 |
+| POC-R14 | RUNDLL-BASE-03 | R1 | R1 |
+| POC-R15 | POC-R15-01 | R5 | R5 |
+| POC-R16 | POC-R16-01 | R3 | R3 |
+| POC-M01 | POC-M01-01 | M1 | M1 |
+| POC-M02 | POC-M02-01 | M1 | M1 |
+| POC-M03 | POC-M03-01 | M1, M2 | M2 |
+| POC-M04 | POC-M04-01 | M2, M5 | M2, M5 |
+| POC-M05 | POC-M05-01 | M1, M2 | M2 |
+| POC-M06 | POC-M06-01 | M1 | M1 |
+| POC-M07 | POC-M07-01 | M3 | M3 |
+| POC-M08 | POC-M08-01 | M3 | M3 |
+| POC-M09 | POC-M09-01 | M1 | M1 |
+| POC-M10 | POC-M10-01 | M3 | M3 |
 
 ## Biến thể đã đánh giá
 
