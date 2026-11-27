@@ -69,13 +69,9 @@ Lượt Alert Demo đầy đủ có **120 tiến trình lành tính** và vẫn 
 
 https://github.com/user-attachments/assets/079f94ba-3132-475f-9eec-3cb5d26007e5
 
-[Mở video Alert Demo (MP4)](videos/Alert%20Demo.mp4)
-
 ### Detector ON OFF
 
 https://github.com/user-attachments/assets/85eaf890-957b-4617-9809-e24356c7cc52
-
-[Mở video Detector ON OFF (MP4)](videos/Detector%20ON%20OFF.mp4)
 
 ## Thu telemetry trong Windows VM
 
