@@ -6,16 +6,16 @@ Repository gồm detector theo rule có thể giải thích, công cụ thu và 
 
 ## Trạng thái hiện tại
 
-- Detector Python chạy ngoại tuyến trên Sysmon Event ID 1 (tạo tiến trình) và Event ID 3 (kết nối mạng). Có **12 rule** gồm M1–M5 và R1–R7. Kết quả ghi đặc trưng, rule khớp và bằng chứng từ log. [Chi tiết detector](detector/README.md)
+- Detector Python có chế độ offline và theo luồng cho Sysmon Event ID 1 (tạo tiến trình) và Event ID 3 (kết nối mạng). Cả hai dùng chung **12 rule** gồm M1–M5 và R1–R7, với bằng chứng đi kèm cảnh báo. [Chi tiết detector](detector/README.md)
 - Bộ đánh giá gồm **34 kịch bản mô phỏng** và **42 lượt benign**. R1 và M1 đã được điều chỉnh để giảm báo nhầm. Cả 49 unit test đạt.
-- Logistic Regression đang ở giai đoạn thiết kế. Kết quả dưới đây là của detector theo rule.
+- Phiên bản nộp dùng detector theo rule. Phần Logistic Regression được giữ trong tài liệu nghiên cứu.
 
 | Binary | Kịch bản mô phỏng phát hiện sau sửa | Lượt benign bị báo nhầm trước → sau sửa |
 |---|---:|---:|
 | Rundll32 | 20/20 (16 PoC và 4 biến thể) | 15/27 → **0/27** |
 | Mshta | 14/14 (10 PoC và 4 biến thể) | 15/15 → **3/15** |
 
-Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh báo liên quan trên tiến trình mục tiêu hoặc trong chuỗi hậu duệ đã ghép bằng GUID. Các số liệu đến từ replay trên tập log phát triển. Xem bảng TP, FP, FN, TN, Precision, Recall, F1 và FPR cùng giới hạn tái lập trong [báo cáo đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md). [Kết quả pilot](reports/pilot-evaluation.json) được giữ làm mốc lịch sử của pipeline.
+Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh báo liên quan trên tiến trình mục tiêu hoặc trong chuỗi hậu duệ đã ghép bằng GUID. Các số liệu đến từ replay trên tập log phát triển. Xem bảng TP, FP, FN, TN, Precision, Recall, F1 và FPR trong [báo cáo đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md). [Kết quả pilot](reports/pilot-evaluation.json) được giữ làm mốc lịch sử của pipeline.
 
 [Bảng 8 biến thể](docs/12-ket-qua-danh-gia-rule.md#biến-thể-đã-đánh-giá) mô tả thay đổi của từng lượt so với đối chứng và rule khớp trước, sau khi giảm FP.
 
@@ -23,7 +23,7 @@ Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh 
 
 | Thư mục | Nội dung |
 |---|---|
-| `detector/` | Detector offline và evaluator theo `run_id` |
+| `detector/` | Detector offline, detector theo luồng, bộ đọc Sysmon và evaluator theo `run_id` |
 | `rules/` | Sigma tham khảo M1–M5, R1, R3–R7 và đặc tả tương quan R2 |
 | `tools/` | Xuất Sysmon, review run và tự động hóa VM/Atomic |
 | `tests/` | Unit tests cho detector/evaluator |
@@ -31,6 +31,7 @@ Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh 
 | `docs/` | Phương pháp, kiến trúc, threat model và báo cáo đánh giá |
 | `dataset_benign_rundll32/` | 27 capture đối chứng từ Nextron và SOCBED |
 | `dataset_benign_mshta/` | 15 capture HTA lành tính thu trong VM |
+| `evaluation/baseline-76-v1/` | Danh mục capture và phiên bản detector để tái lập bảng trước/sau |
 
 ## Chạy nhanh trên máy phân tích
 
@@ -46,6 +47,16 @@ Kiểm tra detector trên một file benign đã chia sẻ từ gốc repo:
 ```bash
 python3 -m detector.detect --input dataset_benign_mshta/logs/BEN-M01-01-sysmon.jsonl
 ```
+
+Chạy lại phép đánh giá trước và sau trên 75 capture có sẵn trong bản clone Git đầy đủ:
+
+```bash
+python3 tools/replay_rule_baseline.py --public-only
+```
+
+Để tái lập bảng 76 capture, cung cấp thêm `--recovered-capture` trỏ tới log Rundll32 #14 theo [hướng dẫn tái lập](docs/12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo).
+
+Trong Windows VM, demo hai cửa sổ phát hiện **5/5 chuỗi mô phỏng** trong luồng chứa **120 tiến trình benign**. Thử nghiệm Notepad xác nhận bộ đọc Sysmon tiếp tục qua đoạn log phát sinh khi detector dừng. [Cách chạy hai ca kiểm thử](docs/14-hai-ca-kiem-thu-detector.md) · [Kết quả và giới hạn của chế độ luồng](docs/13-detector-theo-luong.md)
 
 ## Thu telemetry trong Windows VM
 

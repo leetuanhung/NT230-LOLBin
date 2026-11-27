@@ -1,0 +1,102 @@
+{
+  "input_captures": 76,
+  "experiments": [
+    {
+      "benign_copies": 0,
+      "events": 475,
+      "arrivals": 503,
+      "offline": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      },
+      "stream": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      },
+      "missing_rule_matches": 0,
+      "extra_rule_matches": 0,
+      "level_mismatches": 0,
+      "identical_alert_repeats": 0,
+      "updates": 0,
+      "retractions": 0,
+      "p95_alert_batch_processing_ms": 2.782,
+      "peak_retained_records_at_batch_end": 425,
+      "stream_peak_python_bytes": 324448,
+      "stream_stats": {
+        "accepted": 470,
+        "out_of_order": 92,
+        "duplicate_records": 33,
+        "expired_records": 267
+      }
+    },
+    {
+      "benign_copies": 1,
+      "events": 1928,
+      "arrivals": 2042,
+      "offline": {
+        "TP": 34,
+        "FP": 3,
+        "TN": 39,
+        "FN": 0
+      },
+      "stream": {
+        "TP": 34,
+        "FP": 3,
+        "TN": 39,
+        "FN": 0
+      },
+      "missing_rule_matches": 0,
+      "extra_rule_matches": 0,
+      "level_mismatches": 0,
+      "identical_alert_repeats": 0,
+      "updates": 1,
+      "retractions": 0,
+      "p95_alert_batch_processing_ms": 2.011,
+      "peak_retained_records_at_batch_end": 1517,
+      "stream_peak_python_bytes": 1106227,
+      "stream_stats": {
+        "accepted": 1921,
+        "duplicate_records": 121,
+        "out_of_order": 290,
+        "m2_parent_field_only": 1,
+        "expired_records": 1917
+      }
+    },
+    {
+      "benign_copies": 4,
+      "events": 6287,
+      "arrivals": 6657,
+      "offline": {
+        "TP": 34,
+        "FP": 12,
+        "TN": 156,
+        "FN": 0
+      },
+      "stream": {
+        "TP": 34,
+        "FP": 12,
+        "TN": 156,
+        "FN": 0
+      },
+      "missing_rule_matches": 0,
+      "extra_rule_matches": 0,
+      "level_mismatches": 0,
+      "identical_alert_repeats": 0,
+      "updates": 0,
+      "retractions": 0,
+      "p95_alert_batch_processing_ms": 1.607,
+      "peak_retained_records_at_batch_end": 5461,
+      "stream_peak_python_bytes": 4346625,
+      "stream_stats": {
+        "accepted": 6274,
+        "duplicate_records": 383,
+        "out_of_order": 874,
+        "expired_records": 6258
+      }
+    }
+  ]
+}

@@ -68,10 +68,28 @@ Feature là đặc điểm rút ra từ log. Rule có thể dùng một feature 
 
 [Bảng điều kiện M1–M5 và R1–R7](../detector/README.md#mười-hai-rule-trong-python)
 
+## Tái lập bảng kết quả từ repo
+
+Dùng bản clone Git có lịch sử chứa `05773b1` và `b201880`, với Python 3.10 trở lên. Công cụ lấy hai phiên bản detector từ Git và xác minh SHA-256 của từng capture theo [manifest đánh giá](../evaluation/baseline-76-v1/manifest.json). Với 75 log trong Git, SHA-256 được tính sau khi chuẩn hóa CRLF thành LF để Windows và Linux dùng cùng manifest.
+
+Từ thư mục gốc repo, chạy 75 capture có sẵn:
+
+```powershell
+python tools/replay_rule_baseline.py --public-only
+```
+
+Để chạy đủ 76 capture, nhận riêng tệp `RUNDLL-BASE-03-sysmon.jsonl` rồi trỏ đến đường dẫn của tệp. Công cụ kiểm tra SHA-256 gốc của tệp trước khi dùng:
+
+```powershell
+python tools/replay_rule_baseline.py --recovered-capture "C:/Logs/RUNDLL-BASE-03-sysmon.jsonl" --output baseline-replay.json
+```
+
+Trên máy đang có tệp ở vị trí cục bộ ghi trong manifest, có thể bỏ `--recovered-capture`. Bảng in ra gồm bốn hàng trước/sau và mọi chỉ số đã công bố. Tùy chọn `--output` lưu thêm JSON với kết quả theo kịch bản và rule khớp vào một tệp mới. Chế độ 75 capture bỏ đúng Rundll32 #14, nên tổng mô phỏng Rundll32 là 19 thay vì 20. Phép đánh giá chỉ đọc log hiện có.
+
 ## Phạm vi kiểm chứng và tiến độ
 
 - Đây là đánh giá phát triển. Cùng tập log đã được dùng để phân tích lỗi và kiểm tra bản sửa. Chưa có kết quả trên tập kiểm thử độc lập. Các tỷ lệ phản ánh các kịch bản và nguồn đã chọn.
 - R2 đã có unit test với sự kiện mạng giả lập. Bộ đánh giá hiện chưa đo được R2 trên ca khớp ngoài bộ giả lập hoặc đo FP cho mọi nhánh của M2–M5 và R2–R7.
-- Hai tập benign JSONL có thể chạy bằng detector Python từ repo. Bản replay đủ 76 capture còn dùng capture phục hồi cục bộ cho Rundll32 #14 (`RUNDLL-BASE-03`), nên bản clone hiện không đủ dữ liệu để tái lập toàn bộ bảng.
-- Detector hiện chạy ngoại tuyến. Logistic Regression vẫn ở giai đoạn thiết kế. Các file Sigma là bản tham khảo và chưa được kiểm chứng trên backend SIEM.
+- Bản clone có sẵn 75 capture. Người có log phục hồi riêng của Rundll32 #14 (`RUNDLL-BASE-03`) có thể tái lập đủ bảng theo hướng dẫn trên.
+- Bảng 76 capture được đo bằng replay ngoại tuyến. Phần đọc Sysmon gần thời gian thực được kiểm chứng riêng trong Windows VM. Các file Sigma là bản tham khảo và chưa được kiểm chứng trên backend SIEM. [Kết quả của chế độ luồng](13-detector-theo-luong.md)
 - [Kết quả pilot cũ](../reports/pilot-evaluation.json) thuộc một phiên bản và tập lượt riêng. Đây là mốc lịch sử của pipeline.
