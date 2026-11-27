@@ -1,0 +1,211 @@
+"""Correlate Sysmon events across batches using the offline rule engine."""
+
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+from hashlib import sha256
+import heapq
+import json
+from pathlib import Path
+import sys
+from time import sleep
+
+from .detect import _event_id, _key, _utc, evaluate_process
+
+R2_SECONDS = 60
+DEMO_END = {"replay_finished": True}
+
+
+class StreamDetector:
+    def __init__(self, *, parent_seconds=3600, lateness_seconds=10, max_records=50000):
+        if parent_seconds < R2_SECONDS or lateness_seconds < 0 or max_records < 1:
+            raise ValueError("Invalid context retention settings")
+        self.settings = dict(parent_seconds=parent_seconds, lateness_seconds=lateness_seconds,
+                             max_records=max_records)
+        self.watermark = None
+        self.processes = {}
+        self.children = defaultdict(set)
+        self.networks = defaultdict(dict)
+        self.records = {}
+        self.expiry = []
+        self.serial = 0
+        self.alerts = {}
+        self.stats = Counter()
+
+    def _remember(self, token, event, timestamp):
+        event_id, key, fingerprint = token
+        self.records[token] = (event, timestamp)
+        self.serial += 1
+        retention = self.settings["parent_seconds"] if event_id == 1 else R2_SECONDS
+        heapq.heappush(self.expiry, (timestamp + retention + self.settings["lateness_seconds"], self.serial, token))
+        if event_id == 1:
+            self.processes[key] = event
+            parent = _key(event, "ParentProcessGuid")
+            if parent:
+                self.children[parent].add(key)
+        else:
+            self.networks[key][fingerprint] = event
+
+    def _evict(self, token):
+        event_id, key, fingerprint = token
+        event, _ = self.records.pop(token)
+        if event_id == 1:
+            del self.processes[key]
+            self.alerts.pop(key, None)
+            parent = _key(event, "ParentProcessGuid")
+            if parent:
+                self.children[parent].remove(key)
+                if not self.children[parent]:
+                    del self.children[parent]
+        else:
+            del self.networks[key][fingerprint]
+            if not self.networks[key]:
+                del self.networks[key]
+
+    def _evaluate(self, key, rule=None):
+        event = self.processes[key]
+        row = evaluate_process(event, self.processes.get(_key(event, "ParentProcessGuid")),
+                               self.networks.get(key, {}).values())
+        if rule in (None, "M2") and not self.processes.get(_key(event, "ParentProcessGuid")):
+            if any(alert["rule_id"] == "M2" for alert in row["alerts"]):
+                self.stats["m2_parent_field_only"] += 1
+        old = self.alerts.get(key, {})
+        new = {a["rule_id"]: a for a in row["alerts"] if rule is None or rule == a["rule_id"]}
+        for rule_id in sorted(set(new) | {r for r in old if rule is None or r == rule}):
+            previous, current = old.get(rule_id), new.get(rule_id)
+            if previous == current:
+                continue
+            if current is None:
+                del old[rule_id]
+            else:
+                old[rule_id] = current
+            alert_id = sha256(json.dumps([*key, rule_id]).encode()).hexdigest()
+            yield dict(alert_id=alert_id, action="upsert" if current else "retract",
+                       Computer=row["Computer"], ProcessGuid=row["ProcessGuid"], UtcTime=row["UtcTime"],
+                       rule_id=rule_id, alert=current)
+        if old:
+            self.alerts[key] = old
+        else:
+            self.alerts.pop(key, None)
+
+    def ingest(self, events):
+        changes = []
+        for event in events:
+            event_id, key = _event_id(event), _key(event)
+            time = _utc(str(event.get("UtcTime") or ""))
+            if event_id not in (1, 3) or not key or not time:
+                self.stats["invalid_or_unsupported"] += 1
+                continue
+            timestamp = time.timestamp()
+            if self.watermark is not None and timestamp < self.watermark - self.settings["lateness_seconds"]:
+                self.stats["too_late"] += 1
+                continue
+            if self.watermark is not None and timestamp < self.watermark:
+                self.stats["out_of_order"] += 1
+            self.watermark = max(self.watermark, timestamp) if self.watermark is not None else timestamp
+            self._expire()
+            fingerprint = None if event_id == 1 else sha256(
+                json.dumps(event, sort_keys=True).encode()).hexdigest()
+            token = (event_id, key, fingerprint)
+            if token in self.records:
+                self.stats["duplicate_records"] += 1
+                continue
+            while len(self.records) >= self.settings["max_records"]:
+                _, _, oldest = heapq.heappop(self.expiry)
+                self._evict(oldest)
+                self.stats["capacity_evictions"] += 1
+            self._remember(token, event, timestamp)
+            self.stats["accepted"] += 1
+            if event_id == 1:
+                changes.extend(self._evaluate(key))
+                for child in sorted(self.children.get(key, set())):
+                    if child != key:
+                        changes.extend(self._evaluate(child, "M2"))
+            elif key in self.processes and "R2" not in self.alerts.get(key, {}):
+                changes.extend(self._evaluate(key, "R2"))
+        return changes
+
+    def _expire(self):
+        while self.expiry and self.expiry[0][0] < self.watermark:
+            _, _, token = heapq.heappop(self.expiry)
+            self._evict(token)
+            self.stats["expired_records"] += 1
+
+    def snapshot(self):
+        return dict(settings=self.settings, watermark=self.watermark,
+                    records=[[event_id, list(key), fingerprint, event, timestamp]
+                             for (event_id, key, fingerprint), (event, timestamp) in self.records.items()],
+                    alerts=[[list(key), alerts] for key, alerts in self.alerts.items()], stats=dict(self.stats))
+
+    @classmethod
+    def restore(cls, snapshot):
+        engine = cls(**snapshot["settings"])
+        engine.watermark = snapshot["watermark"]
+        engine.stats.update(snapshot["stats"])
+        for event_id, key, fingerprint, event, time in snapshot["records"]:
+            engine._remember((event_id, tuple(key), fingerprint), event, time)
+        engine.alerts = {tuple(key): alerts for key, alerts in snapshot["alerts"]}
+        return engine
+
+
+def follow_demo(path):
+    """Watch a newly created file for one producer's replay events."""
+    engine = StreamDetector()
+    alert_count = 0
+    with path.open("xb"):
+        pass
+    print(f"[READY] Chờ luồng replay tại {path}", flush=True)
+    with path.open("rb") as feed:
+        while True:
+            position = feed.tell()
+            line = feed.readline()
+            if not line.endswith(b"\n"):
+                feed.seek(position)
+                sleep(0.05)
+                continue
+            event = json.loads(line)
+            if event == DEMO_END:
+                break
+            for change in engine.ingest([event]):
+                alert = change["alert"]
+                if alert:
+                    evidence = alert["evidence"]
+                    image = evidence.get("Image") or evidence.get("child_Image") or change["ProcessGuid"]
+                    print(f"[ALERT {change['rule_id']}] {alert['level']} | {image} | "
+                          f"{alert['match_reason']}", flush=True)
+                    alert_count += 1
+                else:
+                    print(f"[RETRACT {change['rule_id']}] {change['ProcessGuid']}", flush=True)
+    print(f"[DONE] {alert_count} alert/upsert | {json.dumps(engine.stats)}", flush=True)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--follow", type=Path, help="Read a paced demo from a new JSONL file")
+    args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error("--batch-size must be positive")
+    if args.follow:
+        try:
+            follow_demo(args.follow)
+        except KeyboardInterrupt:
+            return
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        return
+    engine = StreamDetector()
+    batch = []
+    for line in sys.stdin:
+        if line.strip():
+            batch.append(json.loads(line))
+        if len(batch) >= args.batch_size:
+            for change in engine.ingest(batch):
+                print(json.dumps(change, ensure_ascii=True), flush=True)
+            batch.clear()
+    for change in engine.ingest(batch):
+        print(json.dumps(change, ensure_ascii=True), flush=True)
+    print(json.dumps(engine.stats), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

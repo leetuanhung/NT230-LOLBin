@@ -1,0 +1,650 @@
+{
+  "dataset": "baseline-76-v1",
+  "snapshot_manifest_sha256": "59b29d4b792012b171a3bd0328038a7529aaa616de5133d3931ff40f17e963a4",
+  "versions": {
+    "before": "05773b1b7decf53ed26af3f7d4a9886af2b9c9b0",
+    "after": "b20188088ac2754686f211bf895657f1ff93b653"
+  },
+  "published_counts": {
+    "before": {
+      "rundll32": {
+        "TP": 20,
+        "FP": 15,
+        "FN": 0,
+        "TN": 12
+      },
+      "mshta": {
+        "TP": 14,
+        "FP": 15,
+        "FN": 0,
+        "TN": 0
+      }
+    },
+    "after": {
+      "rundll32": {
+        "TP": 20,
+        "FP": 0,
+        "FN": 0,
+        "TN": 27
+      },
+      "mshta": {
+        "TP": 14,
+        "FP": 3,
+        "FN": 0,
+        "TN": 12
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "POC-R01-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R01-01/POC-R01-01-sysmon.jsonl",
+      "sha256_lf": "b9f8162b3ccc2854d6b1777ac823c3acfcff705834a1ba4d48f49258dbaa33d7",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-R02-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R02-01/POC-R02-01-sysmon.jsonl",
+      "sha256_lf": "f63a3244279456fc7d75a04f86dd0229a20763ab08ae80a51ee310027c51f8fd",
+      "target_event_indices": [0, 12]
+    },
+    {
+      "id": "POC-R03-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R03-01/POC-R03-01-sysmon.jsonl",
+      "sha256_lf": "b70d66e8505b440a4c204166c12651151066eb101b0e609879fc2c983a5a4f6a",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-R04-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R04-01/POC-R04-01-sysmon.jsonl",
+      "sha256_lf": "3d1d37065f8bf833d83c8e3ba784a7bb1f3b3d974a5323babb4b697dcfb0b0a3",
+      "target_event_indices": [11]
+    },
+    {
+      "id": "POC-R05-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R05-01/POC-R05-01-sysmon.jsonl",
+      "sha256_lf": "abb95a689b0e4c5664f6f29e36ae150523aa6f7f2626e5795f4d6412636d3877",
+      "target_event_indices": [5]
+    },
+    {
+      "id": "POC-R06-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R06-01/POC-R06-01-sysmon.jsonl",
+      "sha256_lf": "497013e34ca5a9a0ae60cb17f07c9bebb604e1278728732709d1ab8c9fbff063",
+      "target_event_indices": [1]
+    },
+    {
+      "id": "POC-R07-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R07-01/POC-R07-01-sysmon.jsonl",
+      "sha256_lf": "fb2d2594c15cc65ee172862a5b6226afb5963322f9ecf74517a13576c7ec3461",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-R08-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R08-01/POC-R08-01-sysmon.jsonl",
+      "sha256_lf": "c7373fafbee1a4eaa2e4f24455103491f0b795691577a2eab204ef3993061940",
+      "target_event_indices": [3, 11]
+    },
+    {
+      "id": "POC-R09-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R09-01/POC-R09-01-sysmon.jsonl",
+      "sha256_lf": "e4b2acdf4f7ba3407d03ed26cd33329214fee7a2dee2172862cdd93e03e10cd4",
+      "target_event_indices": [3]
+    },
+    {
+      "id": "POC-R11-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R11-01/POC-R11-01-sysmon.jsonl",
+      "sha256_lf": "52b823dd78b3ad296b64d759948a1e9d4153bd58778c85537d3828f1bd52ca35",
+      "target_event_indices": [21]
+    },
+    {
+      "id": "POC-R12-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R12-01/POC-R12-01-sysmon.jsonl",
+      "sha256_lf": "ca1c0d0bb765bdbb0687779552bc9e083ac3c6fb13bf50732b86ee6d6fa33fcd",
+      "target_event_indices": [7]
+    },
+    {
+      "id": "POC-R13-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R13-01/POC-R13-01-sysmon.jsonl",
+      "sha256_lf": "085bc156b54bc0504f5d1b2d1e0697b72135027ed25fff9a136e65bee223fdce",
+      "target_event_indices": [3]
+    },
+    {
+      "id": "RUNDLL-BASE-03",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/assets/rundll32-base03-recovered-2026-11-19/RUNDLL-BASE-03-sysmon.jsonl",
+      "sha256_lf": "3b8b1599c61d67546de6bbd4dcbea91b3eea65ebd609bd05f842741221ea7ef5",
+      "target_event_indices": [0, 1],
+      "private_copy": true,
+      "original_sha256": "c0e217913c4df626f89cc2af1ff4a96b937de4fc8afc12a7ad9593265770a9e2"
+    },
+    {
+      "id": "POC-R15-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R15-01/POC-R15-01-sysmon.jsonl",
+      "sha256_lf": "32c12cbf703ff4416a08fb8edccbd7c2a8ebb7a451b83054ebb07a43582ed74a",
+      "target_event_indices": [5]
+    },
+    {
+      "id": "POC-R16-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R16-01/POC-R16-01-sysmon.jsonl",
+      "sha256_lf": "ec47ff9bf4e4880271ade599a4e1076ebf9bc67b1ebdc9e17f688f8935cc64b1",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-M01-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M01-01/POC-M01-01-sysmon.jsonl",
+      "sha256_lf": "167de100472ebf82302545740d249461a434ec4cc22ff8ad12ad311e7d222be9",
+      "target_event_indices": [7]
+    },
+    {
+      "id": "POC-M02-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M02-01/POC-M02-01-sysmon.jsonl",
+      "sha256_lf": "d3f14ab5e97bbae1f67dca5458d77a64351150092b457186ef7f1a14be4531fe",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-M03-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M03-01/POC-M03-01-sysmon.jsonl",
+      "sha256_lf": "fc7671253e8443e2f96b00bb56115e7fdfae815ba63b25a08f1c0532a356eb56",
+      "target_event_indices": [10]
+    },
+    {
+      "id": "POC-M04-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M04-01/POC-M04-01-sysmon.jsonl",
+      "sha256_lf": "b153470cda1a5ab5338ea9d6b80580629da83a8850a2d81ad8fc225448fef720",
+      "target_event_indices": [5]
+    },
+    {
+      "id": "POC-M05-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M05-01/POC-M05-01-sysmon.jsonl",
+      "sha256_lf": "47464be0eaa750b5c958ca83d442862cca5118301261b5672267d67097b34aaa",
+      "target_event_indices": [3]
+    },
+    {
+      "id": "POC-M06-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M06-01/POC-M06-01-sysmon.jsonl",
+      "sha256_lf": "685d0ea0352f53a787c4d172f0bcec673f849350c27e140d47b5117e8311c43c",
+      "target_event_indices": [2]
+    },
+    {
+      "id": "POC-M07-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M07-01/POC-M07-01-sysmon.jsonl",
+      "sha256_lf": "a930c6d3ea7c7219ddde5ef11aea152cde3fe20cdc642acdb57bc9fdf169fd52",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-M08-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M08-01/POC-M08-01-sysmon.jsonl",
+      "sha256_lf": "7c0a79c0b8a3eddd25b444b525d4781a8aa6c83f8f358ab6f1af44c25f556991",
+      "target_event_indices": [39]
+    },
+    {
+      "id": "POC-M09-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M09-01/POC-M09-01-sysmon.jsonl",
+      "sha256_lf": "c698f19a969b4e1c317dbfa7bd6a79c0369c739ee0eee6cad58c38e1afbe6b7a",
+      "target_event_indices": [3]
+    },
+    {
+      "id": "POC-M10-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-M10-01/POC-M10-01-sysmon.jsonl",
+      "sha256_lf": "03a4aea29c502a9d60f189c158a1f99367d3e93cef294638b05af545ce69e1ed",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "POC-R10-COMMA-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/POC-R10-COMMA-01/POC-R10-COMMA-01-sysmon.jsonl",
+      "sha256_lf": "0e98754a84070ff32b79d5334929db0ce1ed2f19cfe5d5775d6386dc312a6c09",
+      "target_event_indices": [5]
+    },
+    {
+      "id": "VAR-R7-ORD-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-R7-ORD-01/VAR-R7-ORD-01-sysmon.jsonl",
+      "sha256_lf": "b5d08032362d9803af6aa4f2085d19069123224e240c97f88fcfd4c239417c2c",
+      "target_event_indices": [1]
+    },
+    {
+      "id": "VAR-R1-NAME-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-R1-NAME-01/VAR-R1-NAME-01-sysmon.jsonl",
+      "sha256_lf": "548146cb6e47435e9e929df283d92890ab82cb930a35153c28898b1a0c3ee4d1",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "VAR-R3-PATH-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-R3-PATH-01/VAR-R3-PATH-01-sysmon.jsonl",
+      "sha256_lf": "a61b0e3163d0fbe19fb083d887e49b7df8d11e980780ece52d1c225d270af5f2",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "VAR-R8-PARENT-01",
+      "binary": "rundll32",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-R8-PARENT-01/VAR-R8-PARENT-01-sysmon.jsonl",
+      "sha256_lf": "2528df7836d5884a88b0355a4055a5ad35fa42c4c15502839dbc242503d9da58",
+      "target_event_indices": [16]
+    },
+    {
+      "id": "VAR-M-H1-NAME-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-M-H1-NAME-01/VAR-M-H1-NAME-01-sysmon.jsonl",
+      "sha256_lf": "122dd24dba3e1b5e05b0ddbd38d324a34bf98345a8c0ab709ae0c8ea4e18f67e",
+      "target_event_indices": [9]
+    },
+    {
+      "id": "VAR-M-H2-PATH-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-M-H2-PATH-01/VAR-M-H2-PATH-01-sysmon.jsonl",
+      "sha256_lf": "dde35358a60670d39b9980bb444853f88aa3377fa7ce45f61a7e3bcd8e169480",
+      "target_event_indices": [11]
+    },
+    {
+      "id": "VAR-M-H3-PARENT-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-M-H3-PARENT-01/VAR-M-H3-PARENT-01-sysmon.jsonl",
+      "sha256_lf": "10ef296bade28ccd7e22ccc9e05932480d1fe5531dfd94fd0a1619ab981fb8c3",
+      "target_event_indices": [11]
+    },
+    {
+      "id": "VAR-M-H4A-API-01",
+      "binary": "mshta",
+      "label": "simulated_abuse",
+      "path": "raw/runs/VAR-M-H4A-API-01/VAR-M-H4A-API-01-sysmon.jsonl",
+      "sha256_lf": "f33d8d1b66d45a5d0bf594703178286a5b37e3a32a2ab639112beb1f9f89ea08",
+      "target_event_indices": [8]
+    },
+    {
+      "id": "nextron_win10-client",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win10-client.jsonl",
+      "sha256_lf": "97f2a8e3f3dedb7e1458b80eec6e1ce0d827d316430f6243a5d7aa2ea6d01ad2",
+      "target_event_indices": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "id": "nextron_win11-client",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win11-client.jsonl",
+      "sha256_lf": "a381183f5fae0df7917277aab136a721069bde5ae43b3e4525544c964614970a",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 7, 8]
+    },
+    {
+      "id": "nextron_win2022-ad",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win2022-ad.jsonl",
+      "sha256_lf": "f91924f49ef55628953788e0b496876d4f83af4d043d8cfcbeb311881e83b221",
+      "target_event_indices": [0, 1, 2, 3]
+    },
+    {
+      "id": "nextron_win11-client-2023",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win11-client-2023.jsonl",
+      "sha256_lf": "8baf1e269718c80940ac84e2f542b87953181a64fb5a293740322f305244ef03",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]
+    },
+    {
+      "id": "nextron_win2022-azure",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win2022-azure.jsonl",
+      "sha256_lf": "cdb33b525930cead485606cf68da4c65684431e08f07de618cf236823a08aab3",
+      "target_event_indices": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "nextron_win2022-standalone",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win2022-standalone.jsonl",
+      "sha256_lf": "20d1e0a43a2291dfec6130d2bef26d47b3b9f501d52a20d3cd3d89e12d9e203a",
+      "target_event_indices": [0, 1]
+    },
+    {
+      "id": "nextron_win7-x86",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/nextron_win7-x86.jsonl",
+      "sha256_lf": "ac6bff677a185800016d324b34e2f110c54232f422f54ac51568ef84b85a1507",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it01",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it01.jsonl",
+      "sha256_lf": "43abafa90b91a5b096609eb244296e8f6cbb457a928fc67a0c7ce92c7408c363",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it02",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it02.jsonl",
+      "sha256_lf": "0d946d45fb35a676b7ce81b87577953b892327c8e72626e084e499b8ee0bea7b",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it03",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it03.jsonl",
+      "sha256_lf": "1774d4a2bbda40d7cfa60f66b42c6e779493d00d49e841f2701d3eb29cb8e3a8",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it04",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it04.jsonl",
+      "sha256_lf": "7fd7525d415fadbeacd649e302875d0b8a04fb49a4226a3a3963ab6fa99692f5",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it05",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it05.jsonl",
+      "sha256_lf": "ddc70628dd267a92eadb3a46d0675ce62292584fe03ac1b9fd5774dcbf25028c",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it06",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it06.jsonl",
+      "sha256_lf": "ddf4ed232e2704473f270d4beb08eaf3517251d7c4e8a1c03ace0b4d4be4fe2c",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it07",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it07.jsonl",
+      "sha256_lf": "0430a7b4b247a1e934bb801bd70848c59a485a06f01dc8a43e4a89edb99fff24",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it08",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it08.jsonl",
+      "sha256_lf": "3dff62b416aa00766e098510b9e4a832c251ac71c97205b66d6a362d8df789bb",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it09",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it09.jsonl",
+      "sha256_lf": "aee5b8ff001c68dc92502312401a5afef53833cc717326dc1dcf50a85d043c5e",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]
+    },
+    {
+      "id": "socbed_host1_bestpractice_it10",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host1_bestpractice_it10.jsonl",
+      "sha256_lf": "e5a57fdda31e5cd9f59b12222f6b8dc6f9e788eab9eb94a69e8ae5f86acd0152",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it01",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it01.jsonl",
+      "sha256_lf": "f6d400ca97a09a509acbf3708952dbb40d54be27273e702ba79d9b41744fc2a7",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 92, 94, 95]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it02",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it02.jsonl",
+      "sha256_lf": "01735305e4d8481fcd8c2746a9803a96223cade90525d77511e73b8d14fc24c2",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 74, 75, 76, 77, 78, 79, 81, 82, 84, 85, 86]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it03",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it03.jsonl",
+      "sha256_lf": "27044ac74dac1909df005d29d23a3cf6f8eb59a51f01496070ce98da1dd9f80c",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 90, 91]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it04",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it04.jsonl",
+      "sha256_lf": "4d21adbee9eada7a677dad53edeaceb78b0c1a2c786319e14865befdf2c4e168",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 90, 91, 93, 94]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it05",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it05.jsonl",
+      "sha256_lf": "86b3ed83f906cfcd87cbf440c81b98bee00b3f11d379be513f9ef4160377f966",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it06",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it06.jsonl",
+      "sha256_lf": "f5308beda7a807f4f125ac9ccd2dde8ec1c5238ddad388e039e51d813f15bc93",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it07",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it07.jsonl",
+      "sha256_lf": "cb46b5fa7a4832344a5806352d68718867394924ed3617a61dc513fac5a554e9",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it08",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it08.jsonl",
+      "sha256_lf": "b111290356b0d414636e53b64e5e49d57eacd158fcccfd0c7a42e31cd8572769",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it09",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it09.jsonl",
+      "sha256_lf": "bc054cd21593c449cb0032d85d7fdbb162c8417a563503bc480fc7400e1cf274",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]
+    },
+    {
+      "id": "socbed_host2_bestpractice_it10",
+      "binary": "rundll32",
+      "label": "benign",
+      "path": "dataset_benign_rundll32/logs/socbed_host2_bestpractice_it10.jsonl",
+      "sha256_lf": "25346d020e634d5c46a0ff098bf159d851e0a45b9edd00051343b12bc3ac65f3",
+      "target_event_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69]
+    },
+    {
+      "id": "BEN-M01-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M01-01-sysmon.jsonl",
+      "sha256_lf": "40d48166837c1b8431d9cf4a3ad5018ce34926804c7fef357026275c1f010104",
+      "target_event_indices": [2]
+    },
+    {
+      "id": "BEN-M02-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M02-01-sysmon.jsonl",
+      "sha256_lf": "040d2b251d4c7ee59cb02af465b6e08ccf26dddfbd12c682d24b75eb1424873f",
+      "target_event_indices": [1]
+    },
+    {
+      "id": "BEN-M03-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M03-01-sysmon.jsonl",
+      "sha256_lf": "9f7164f70fa38f813c7e0f41634ea3e60bc60c1119127458d0aa04e126bd3751",
+      "target_event_indices": [8]
+    },
+    {
+      "id": "BEN-M04-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M04-01-sysmon.jsonl",
+      "sha256_lf": "262bf08baade521d5d62fc4146e34646203dd6880d1eeb6a13231599debc5eae",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "BEN-M05-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M05-01-sysmon.jsonl",
+      "sha256_lf": "6318035486586b15836582207cd18d57c19731ca792dd61df59daf23f50d18d5",
+      "target_event_indices": [1]
+    },
+    {
+      "id": "BEN-M06-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M06-01-sysmon.jsonl",
+      "sha256_lf": "502c594da8a40ffab2281d0cc359096c1a20b40c4ee6f1222b06e90a5a5c65f7",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "BEN-M07-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M07-01-sysmon.jsonl",
+      "sha256_lf": "3c33c7507b6423b8878f458d6b3da2ffeecc1a64aeb9d51172bc9ba3a38b0830",
+      "target_event_indices": [3]
+    },
+    {
+      "id": "BEN-M08-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M08-01-sysmon.jsonl",
+      "sha256_lf": "37169b04e32bf3554cb60e68ebebf7df32ae4b86b2fd4892bb1e90f902a3075b",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "BEN-M09-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M09-01-sysmon.jsonl",
+      "sha256_lf": "737b259f5b11400a57d3fb1e7efea42f34fe4583727a35e13ff1af2d6b885bb7",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "BEN-M10-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M10-01-sysmon.jsonl",
+      "sha256_lf": "37b18514d3419b4dcc73a1ec058ad8a13b2a51a94c1d9c33b5a0f4a7aaf3f66b",
+      "target_event_indices": [6]
+    },
+    {
+      "id": "BEN-M11-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M11-01-sysmon.jsonl",
+      "sha256_lf": "68fbe8bb5a81f3c72bd25da079310d4805f4d32e19d598dd5c6065cc9b5e21eb",
+      "target_event_indices": [39]
+    },
+    {
+      "id": "BEN-M12-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M12-01-sysmon.jsonl",
+      "sha256_lf": "59c060951be685fb8701f00b364c8539cd08ec67fdc9cefeab81034cb4d41e93",
+      "target_event_indices": [0]
+    },
+    {
+      "id": "BEN-M-URL01-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M-URL01-01-sysmon.jsonl",
+      "sha256_lf": "d21587e42cb4d3bd25ebd335e05f9bb918a05196cfa59d0774bba4d4d4490615",
+      "target_event_indices": [6]
+    },
+    {
+      "id": "BEN-M-URL02-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M-URL02-01-sysmon.jsonl",
+      "sha256_lf": "2ae122ec8de41e772a36dede8b80066f62a12095870124399447df77d5066cef",
+      "target_event_indices": [2]
+    },
+    {
+      "id": "BEN-M-URL03-01",
+      "binary": "mshta",
+      "label": "benign",
+      "path": "dataset_benign_mshta/logs/BEN-M-URL03-01-sysmon.jsonl",
+      "sha256_lf": "bf4b4da57c03fe03fe5a326c09d08e0e35dc4cab7a924586b7ef5b9d0b1f6a1a",
+      "target_event_indices": [4]
+    }
+  ]
+}

@@ -268,136 +268,142 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
         elif key and _event_id(event) == 3:
             networks.setdefault(key, []).append(event)
 
-    results: list[dict[str, Any]] = []
-    for event in records:
-        if _event_id(event) != 1:
-            continue
-        item = {"EventID": 1, "UtcTime": _value(event, "UtcTime"),
-                "Computer": _value(event, "Computer"),
-                "ProcessGuid": _value(event, "ProcessGuid"),
-                "Image": _value(event, "Image"), "CommandLine": _value(event, "CommandLine")}
-        item["missing_fields"] = [name for name in PROCESS_FIELDS if not _value(event, name)]
-        f = features(event)
-        item["features"] = f
-        alerts: list[dict[str, Any]] = []
-        kind = f["binary_kind"]
-        command = _value(event, "CommandLine")
-        args = _arguments(command)
+    return [
+        evaluate_process(event, processes.get(_key(event, "ParentProcessGuid")),
+                         networks.get(_key(event), ()))
+        for event in records if _event_id(event) == 1
+    ]
 
-        if kind == "mshta" and command:
-            reasons = []
-            if f["has_url"]:
-                reasons.append("URL trong arguments")
-            if f["inline_script"]:
-                reasons.append("inline script protocol")
-            if f["target_path_class"] == "unc":
-                reasons.append("HTA từ đường dẫn unc")
-            if reasons:
-                alerts.append(_alert("M1", "; ".join(reasons), {
-                    "Image": _value(event, "Image"), "CommandLine": command,
-                    "target_path": f["target_path"], "target_path_class": f["target_path_class"],
-                }))
 
-        parent_key = _key(event, "ParentProcessGuid")
-        parent_event = processes.get(parent_key) if parent_key else None
-        parent_is_mshta = (
-            _binary_kind(parent_event) == "mshta" if parent_event
-            else f["parent_name"] == "mshta.exe"
-        )
-        child_name = _basename(_value(event, "Image"))
-        child_original_name = _basename(_value(event, "OriginalFileName"))
-        child_in_user_path = _path_class(_value(event, "Image")) == "user_writable"
-        if parent_is_mshta and (
-            child_name in CHILD_NAMES or child_original_name in CHILD_NAMES or child_in_user_path
-        ):
-            relation = "verified_guid" if parent_event else "parent_field_only"
-            alerts.append(_alert("M2", "mshta tạo child cần xem xét", {
-                "ParentImage": _value(event, "ParentImage"), "ParentProcessGuid": _value(event, "ParentProcessGuid"),
-                "child_Image": _value(event, "Image"), "child_CommandLine": command,
-                "relationship": relation,
-            }, level="high" if parent_event else "medium"))
+def evaluate_process(
+    event: dict[str, Any],
+    parent_event: dict[str, Any] | None,
+    connections: Iterable[dict[str, Any]],
+) -> dict[str, Any]:
+    """Apply the same rules to a process and its available context."""
+    item = {"EventID": 1, "UtcTime": _value(event, "UtcTime"),
+            "Computer": _value(event, "Computer"),
+            "ProcessGuid": _value(event, "ProcessGuid"),
+            "Image": _value(event, "Image"), "CommandLine": _value(event, "CommandLine")}
+    item["missing_fields"] = [name for name in PROCESS_FIELDS if not _value(event, name)]
+    f = features(event)
+    item["features"] = f
+    alerts: list[dict[str, Any]] = []
+    kind = f["binary_kind"]
+    command = _value(event, "CommandLine")
+    args = _arguments(command)
 
-        for rule_id, reason, evidence in supplementary_alerts(kind, f):
-            alerts.append(_alert(rule_id, reason, {
+    if kind == "mshta" and command:
+        reasons = []
+        if f["has_url"]:
+            reasons.append("URL trong arguments")
+        if f["inline_script"]:
+            reasons.append("inline script protocol")
+        if f["target_path_class"] == "unc":
+            reasons.append("HTA từ đường dẫn unc")
+        if reasons:
+            alerts.append(_alert("M1", "; ".join(reasons), {
                 "Image": _value(event, "Image"), "CommandLine": command,
-                "ParentImage": _value(event, "ParentImage"), **evidence,
+                "target_path": f["target_path"], "target_path_class": f["target_path_class"],
             }))
 
-        if kind == "rundll32" and command:
-            reasons = []
-            if f["inline_script"]:
-                reasons.append("inline script protocol")
-            if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
-                reasons.append("module từ đường dẫn " + f["target_path_class"])
-            if reasons:
-                if f["rundll_export_style"] == "ordinal":
-                    reasons.append("gọi export bằng ordinal")
-                alerts.append(_alert("R1", "; ".join(reasons), {
-                    "Image": _value(event, "Image"), "CommandLine": command,
-                    "target_path": f["target_path"], "target_path_class": f["target_path_class"],
-                    "export_style": f["rundll_export_style"], "ParentImage": _value(event, "ParentImage"),
-                }))
+    parent_is_mshta = (
+        _binary_kind(parent_event) == "mshta" if parent_event
+        else f["parent_name"] == "mshta.exe"
+    )
+    child_name = _basename(_value(event, "Image"))
+    child_original_name = _basename(_value(event, "OriginalFileName"))
+    child_in_user_path = _path_class(_value(event, "Image")) == "user_writable"
+    if parent_is_mshta and (
+        child_name in CHILD_NAMES or child_original_name in CHILD_NAMES or child_in_user_path
+    ):
+        relation = "verified_guid" if parent_event else "parent_field_only"
+        alerts.append(_alert("M2", "mshta tạo child cần xem xét", {
+            "ParentImage": _value(event, "ParentImage"), "ParentProcessGuid": _value(event, "ParentProcessGuid"),
+            "child_Image": _value(event, "Image"), "child_CommandLine": command,
+            "relationship": relation,
+        }, level="high" if parent_event else "medium"))
 
-        if kind == "rundll32" and f["no_arguments"]:
-            start = _utc(_value(event, "UtcTime"))
-            for connection in networks.get(_key(event), []):
-                when = _utc(_value(connection, "UtcTime"))
-                ip = _value(connection, "DestinationIp")
-                initiated = _value(connection, "Initiated").casefold()
-                if (start and when and 0 <= (when - start).total_seconds() <= 60
-                        and _external_ip(ip) and initiated in {"true", "1"}):
-                    alerts.append(_alert("R2", "rundll32 không có arguments tạo kết nối tới IP công cộng", {
-                        "ProcessGuid": _value(event, "ProcessGuid"), "DestinationIp": ip,
-                        "DestinationPort": _value(connection, "DestinationPort"),
-                        "network_UtcTime": _value(connection, "UtcTime"),
-                    }, level="high"))
-                    break
+    for rule_id, reason, evidence in supplementary_alerts(kind, f):
+        alerts.append(_alert(rule_id, reason, {
+            "Image": _value(event, "Image"), "CommandLine": command,
+            "ParentImage": _value(event, "ParentImage"), **evidence,
+        }))
 
-        if (kind == "rundll32"
-                and (f["rundll_module_name"], (f["rundll_export_name"] or "").casefold()) in EXECUTABLE_PROXIES
-                and f["rundll_proxy_target_parse_status"] == "parsed"):
-            alerts.append(_alert("R3", "rundll32 dùng export proxy để mở chương trình", {
+    if kind == "rundll32" and command:
+        reasons = []
+        if f["inline_script"]:
+            reasons.append("inline script protocol")
+        if f["target_path"] and f["target_path_class"] in {"user_writable", "unc"}:
+            reasons.append("module từ đường dẫn " + f["target_path_class"])
+        if reasons:
+            if f["rundll_export_style"] == "ordinal":
+                reasons.append("gọi export bằng ordinal")
+            alerts.append(_alert("R1", "; ".join(reasons), {
                 "Image": _value(event, "Image"), "CommandLine": command,
-                "module_name": f["rundll_module_name"], "module_path": f["target_path"],
+                "target_path": f["target_path"], "target_path_class": f["target_path_class"],
+                "export_style": f["rundll_export_style"], "ParentImage": _value(event, "ParentImage"),
+            }))
+
+    if kind == "rundll32" and f["no_arguments"]:
+        start = _utc(_value(event, "UtcTime"))
+        for connection in connections:
+            when = _utc(_value(connection, "UtcTime"))
+            ip = _value(connection, "DestinationIp")
+            initiated = _value(connection, "Initiated").casefold()
+            if (start and when and 0 <= (when - start).total_seconds() <= 60
+                    and _external_ip(ip) and initiated in {"true", "1"}):
+                alerts.append(_alert("R2", "rundll32 không có arguments tạo kết nối tới IP công cộng", {
+                    "ProcessGuid": _value(event, "ProcessGuid"), "DestinationIp": ip,
+                    "DestinationPort": _value(connection, "DestinationPort"),
+                    "network_UtcTime": _value(connection, "UtcTime"),
+                }, level="high"))
+                break
+
+    if (kind == "rundll32"
+            and (f["rundll_module_name"], (f["rundll_export_name"] or "").casefold()) in EXECUTABLE_PROXIES
+            and f["rundll_proxy_target_parse_status"] == "parsed"):
+        alerts.append(_alert("R3", "rundll32 dùng export proxy để mở chương trình", {
+            "Image": _value(event, "Image"), "CommandLine": command,
+            "module_name": f["rundll_module_name"], "module_path": f["target_path"],
+            "export_name": f["rundll_export_name"],
+            "export_arguments": f["rundll_export_arguments"],
+            "proxy_target": f["rundll_proxy_target"],
+            "proxy_target_path_class": f["rundll_proxy_target_path_class"],
+            "target_parse_status": f["rundll_proxy_target_parse_status"],
+            "ParentImage": _value(event, "ParentImage"),
+        }))
+
+    if kind == "rundll32" and f["rundll_handler_target_parse_status"] == "parsed":
+        handler = f["rundll_handler_kind"]
+        extension = f["rundll_handler_target_extension"]
+        target_class = f["rundll_handler_target_path_class"]
+        rule = None
+        if handler == "inf" and extension == ".inf":
+            rule = ("R4", "rundll32 gọi API cài INF với target INF")
+        elif handler == "file" and extension in ACTIVE_FILE_EXTENSIONS:
+            rule = ("R5", "rundll32 dùng URL handler mở script hoặc executable cục bộ")
+        elif handler == "control_panel" and extension and (
+                extension != ".cpl" or target_class in {"user_writable", "unc"}):
+            rule = ("R6", "rundll32 Control Panel nhận module khác CPL hoặc CPL ở user path/UNC")
+        elif handler == "screensaver" and extension == ".scr":
+            rule = ("R7", "rundll32 gọi InstallScreenSaver với target SCR")
+        if rule:
+            alerts.append(_alert(*rule, {
+                "Image": _value(event, "Image"), "CommandLine": command,
+                "module_path": f["target_path"], "module_name": f["rundll_module_name"],
                 "export_name": f["rundll_export_name"],
                 "export_arguments": f["rundll_export_arguments"],
-                "proxy_target": f["rundll_proxy_target"],
-                "proxy_target_path_class": f["rundll_proxy_target_path_class"],
-                "target_parse_status": f["rundll_proxy_target_parse_status"],
+                "handler_kind": handler, "handler_target": f["rundll_handler_target"],
+                "handler_target_path_class": target_class,
+                "handler_target_extension": extension,
+                "target_parse_status": f["rundll_handler_target_parse_status"],
                 "ParentImage": _value(event, "ParentImage"),
             }))
 
-        if kind == "rundll32" and f["rundll_handler_target_parse_status"] == "parsed":
-            handler = f["rundll_handler_kind"]
-            extension = f["rundll_handler_target_extension"]
-            target_class = f["rundll_handler_target_path_class"]
-            rule = None
-            if handler == "inf" and extension == ".inf":
-                rule = ("R4", "rundll32 gọi API cài INF với target INF")
-            elif handler == "file" and extension in ACTIVE_FILE_EXTENSIONS:
-                rule = ("R5", "rundll32 dùng URL handler mở script hoặc executable cục bộ")
-            elif handler == "control_panel" and extension and (
-                    extension != ".cpl" or target_class in {"user_writable", "unc"}):
-                rule = ("R6", "rundll32 Control Panel nhận module khác CPL hoặc CPL ở user path/UNC")
-            elif handler == "screensaver" and extension == ".scr":
-                rule = ("R7", "rundll32 gọi InstallScreenSaver với target SCR")
-            if rule:
-                alerts.append(_alert(*rule, {
-                    "Image": _value(event, "Image"), "CommandLine": command,
-                    "module_path": f["target_path"], "module_name": f["rundll_module_name"],
-                    "export_name": f["rundll_export_name"],
-                    "export_arguments": f["rundll_export_arguments"],
-                    "handler_kind": handler, "handler_target": f["rundll_handler_target"],
-                    "handler_target_path_class": target_class,
-                    "handler_target_extension": extension,
-                    "target_parse_status": f["rundll_handler_target_parse_status"],
-                    "ParentImage": _value(event, "ParentImage"),
-                }))
-
-        item["alerts"] = alerts
-        item["status"] = "alert" if alerts else ("incomplete" if item["missing_fields"] else "no_match")
-        results.append(item)
-    return results
+    item["alerts"] = alerts
+    item["status"] = "alert" if alerts else ("incomplete" if item["missing_fields"] else "no_match")
+    return item
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
