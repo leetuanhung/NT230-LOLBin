@@ -57,6 +57,20 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(engine.ingest([self.parent]), [])
         self.assertEqual(engine.stats["too_late"], 1)
 
+    def test_local_url_m1_appears_when_child_or_external_network_arrives(self):
+        parent = process("LOCALURL", "mshta.exe", "mshta.exe http://127.0.0.1:8765/app.hta")
+        child = process("CHILD", "cmd.exe", "cmd.exe /c calc.exe", parent="mshta.exe",
+                        parent_guid="LOCALURL", time="2026-11-05 08:00:02")
+        engine = StreamDetector()
+        self.assertEqual(engine.ingest([parent]), [])
+        changes = engine.ingest([child])
+        self.assertTrue(any(change["rule_id"] == "M1" for change in changes))
+
+        engine = StreamDetector()
+        self.assertEqual(engine.ingest([parent]), [])
+        changes = engine.ingest([network("LOCALURL", "8.8.8.8")])
+        self.assertTrue(any(change["rule_id"] == "M1" for change in changes))
+
     def test_durable_resume_preserves_parent_and_deduplicates(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "state.sqlite"

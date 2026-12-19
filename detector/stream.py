@@ -63,8 +63,10 @@ class StreamDetector:
 
     def _evaluate(self, key, rule=None):
         event = self.processes[key]
+        child_events = [self.processes[child] for child in self.children.get(key, ())
+                        if child in self.processes]
         row = evaluate_process(event, self.processes.get(_key(event, "ParentProcessGuid")),
-                               self.networks.get(key, {}).values())
+                               self.networks.get(key, {}).values(), child_events)
         if rule in (None, "M2") and not self.processes.get(_key(event, "ParentProcessGuid")):
             if any(alert["rule_id"] == "M2" for alert in row["alerts"]):
                 self.stats["m2_parent_field_only"] += 1
@@ -117,11 +119,16 @@ class StreamDetector:
             self.stats["accepted"] += 1
             if event_id == 1:
                 changes.extend(self._evaluate(key))
+                parent_key = _key(event, "ParentProcessGuid")
+                if parent_key and parent_key != key and parent_key in self.processes:
+                    changes.extend(self._evaluate(parent_key, "M1"))
                 for child in sorted(self.children.get(key, set())):
                     if child != key:
                         changes.extend(self._evaluate(child, "M2"))
-            elif key in self.processes and "R2" not in self.alerts.get(key, {}):
-                changes.extend(self._evaluate(key, "R2"))
+            elif key in self.processes:
+                changes.extend(self._evaluate(key, "M1"))
+                if "R2" not in self.alerts.get(key, {}):
+                    changes.extend(self._evaluate(key, "R2"))
         return changes
 
     def _expire(self):

@@ -61,6 +61,97 @@ class DetectorRulesTest(unittest.TestCase):
         self.assertEqual(rule_ids(inline_row), {"M1"})
         self.assertEqual(inline_row["alerts"][0]["match_reason"], "inline script protocol")
 
+    def test_mshta_loopback_and_local_host_urls_require_context(self):
+        cases = (
+            ("http://127.0.0.1:8765/app.hta", "loopback"),
+            ("http://localhost:8765/app.hta", "loopback"),
+            ("http://[::1]:8765/app.hta", "loopback"),
+            ("http://DESKTOP-BA846HL:8765/app.hta", "local_hostname"),
+            ("http://lab-vm:8765/app.hta", "local_hostname"),
+        )
+        for url, scope in cases:
+            with self.subTest(url=url):
+                row = detect([process("{LOCAL-URL}", "C:\\Windows\\System32\\mshta.exe",
+                                      f"mshta.exe {url}")])[0]
+                self.assertEqual(row["status"], "no_match")
+                self.assertEqual(row["features"]["mshta_url_scope"], scope)
+                self.assertTrue(row["features"]["mshta_url_requires_context"])
+
+        public = detect([process("{PUBLIC-URL}", "C:\\Windows\\System32\\mshta.exe",
+                                 "mshta.exe https://example.com/admin.hta")])[0]
+        self.assertIn("M1", rule_ids(public))
+        self.assertEqual(public["features"]["mshta_url_scope"], "public")
+        self.assertFalse(public["features"]["mshta_url_requires_context"])
+
+    def test_mshta_local_url_is_corroborated_by_suspicious_child(self):
+        parent = process("{LOCAL-PARENT}", "C:\\Windows\\System32\\mshta.exe",
+                         "mshta.exe http://127.0.0.1:8765/app.hta")
+        child = process("{SUSPICIOUS-CHILD}", "C:\\Windows\\System32\\cmd.exe",
+                        "cmd.exe /c calc.exe", parent="C:\\Windows\\System32\\mshta.exe",
+                        parent_guid="{LOCAL-PARENT}")
+        rows = detect([parent, child])
+        self.assertIn("M1", rule_ids(rows[0]))
+        corroboration = rows[0]["alerts"][0]["evidence"]["corroboration"]
+        self.assertTrue(corroboration["corroborated"])
+        self.assertEqual(corroboration["suspicious_children"][0]["Image"],
+                         "C:\\Windows\\System32\\cmd.exe")
+        self.assertIn("M2", rule_ids(rows[1]))
+
+        unrelated = dict(child, Computer="OTHER-VM")
+        self.assertNotIn("M1", rule_ids(detect([parent, unrelated])[0]))
+
+        notepad = process("{ORDINARY-CHILD}", "C:\\Windows\\System32\\notepad.exe",
+                          "notepad.exe", parent="C:\\Windows\\System32\\mshta.exe",
+                          parent_guid="{LOCAL-PARENT}")
+        self.assertNotIn("M1", rule_ids(detect([parent, notepad])[0]))
+
+        parent["TerminalSessionId"] = "1"
+        child["TerminalSessionId"] = "2"
+        self.assertNotIn("M1", rule_ids(detect([parent, child])[0]))
+
+    def test_mshta_local_url_is_corroborated_by_external_eid3_only(self):
+        parent = process("{LOCAL-NET}", "C:\\Windows\\System32\\mshta.exe",
+                         "mshta.exe http://127.0.0.1:8765/app.hta")
+        external = network("{LOCAL-NET}", "8.8.8.8")
+        row = detect([parent, external])[0]
+        self.assertIn("M1", rule_ids(row))
+        connections = row["alerts"][0]["evidence"]["corroboration"]["external_connections"]
+        self.assertEqual([item["DestinationIp"] for item in connections], ["8.8.8.8"])
+
+        for foreign in (
+            network("{OTHER-PROCESS}", "8.8.8.8"),
+            network("{LOCAL-NET}", "10.0.0.5"),
+            network("{LOCAL-NET}", "8.8.8.8", host="OTHER-VM"),
+            network("{LOCAL-NET}", "8.8.8.8", time="2026-11-05 07:59:00.000"),
+            dict(network("{LOCAL-NET}", "8.8.8.8"), Computer=""),
+            dict(network("{LOCAL-NET}", "8.8.8.8"), ProcessGuid=""),
+        ):
+            with self.subTest(connection=foreign):
+                self.assertNotIn("M1", rule_ids(detect([parent, foreign])[0]))
+
+    def test_private_ip_url_remains_alert_for_p03_tradeoff(self):
+        # P03 has only the mshta EventID 1 in its captured telemetry: no child
+        # EventID 1 and no EventID 3. Suppressing a literal private IP would
+        # therefore turn P03 into a non-alert. This is the documented trade-off.
+        row = detect([process("{P03-LIKE}", "C:\\Windows\\System32\\mshta.exe",
+                              'mshta.exe http://10.88.0.1:18080/poc.hta')])[0]
+        self.assertIn("M1", rule_ids(row))
+        self.assertEqual(row["features"]["mshta_url_scope"], "private")
+        self.assertFalse(row["features"]["mshta_url_requires_context"])
+        self.assertFalse(row["alerts"][0]["evidence"]["url_context_required"])
+
+    def test_eid1_eid3_join_requires_exact_nonempty_process_key(self):
+        bare = process("{BARE-KEY}", "C:\\Windows\\System32\\rundll32.exe", "rundll32.exe")
+        good = detect([bare, network("{BARE-KEY}", "8.8.8.8")])[0]
+        self.assertIn("R2", rule_ids(good))
+        for bad in (
+            dict(network("{BARE-KEY}", "8.8.8.8"), ProcessGuid=""),
+            dict(network("{BARE-KEY}", "8.8.8.8"), Computer=""),
+            network("{BARE-KEY}", "8.8.8.8", host="OTHER-VM"),
+        ):
+            with self.subTest(connection=bad):
+                self.assertNotIn("R2", rule_ids(detect([bare, bad])[0]))
+
     def test_mshta_child_guid_and_fallback(self):
         parent = process("{PARENT}", "C:\\Windows\\System32\\mshta.exe",
                          'mshta.exe "C:\\Program Files\\Vendor\\admin.hta"')

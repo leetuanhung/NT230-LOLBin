@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import sys
 from typing import Any, Iterable
+from urllib.parse import urlsplit
 
 if __package__:
     from .mshta_rules import supplementary_alerts, supplementary_features
@@ -31,7 +32,10 @@ CHILD_NAMES = {
     "cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe",
     "rundll32.exe", "regsvr32.exe", "certutil.exe", "bitsadmin.exe",
 }
+CORROBORATING_CHILD_NAMES = CHILD_NAMES | {"msbuild.exe"}
+LOCAL_HOST_SUFFIXES = (".localhost", ".local", ".localdomain", ".lan", ".internal")
 URL_RE = re.compile(r"(?i)\b(?:https?|ftp)://[^\s\"']+")
+HTTP_URL_RE = re.compile(r"(?i)\bhttps?://[^\s\"']+")
 HTA_RE = re.compile(r'(?i)"([^"\r\n]+\.hta)"|([^\s"\r\n]+\.hta)')
 RUNDLL_CALL_RE = re.compile(
     r'(?i)^(?:"(?P<quoted>[^"\r\n]+)"|(?P<plain>[^,"\r\n]+?))'
@@ -127,6 +131,70 @@ def _utc(value: str) -> datetime | None:
 def _key(event: dict[str, Any], guid_field: str = "ProcessGuid") -> tuple[str, str] | None:
     host, guid = _value(event, "Computer"), _value(event, guid_field)
     return (host.casefold(), guid.casefold()) if host and guid else None
+
+
+def _same_process(event: dict[str, Any], other: dict[str, Any]) -> bool:
+    """Require an exact non-empty Computer + ProcessGuid match."""
+    event_key = _key(event)
+    return event_key is not None and event_key == _key(other)
+
+
+def _is_child_of(parent: dict[str, Any], child: dict[str, Any]) -> bool:
+    parent_key = _key(parent)
+    child_key = _key(child)
+    child_parent_key = _key(child, "ParentProcessGuid")
+    return (
+        parent_key is not None and child_key is not None
+        and child_parent_key == parent_key and child_key != parent_key
+    )
+
+
+def _same_session(parent: dict[str, Any], child: dict[str, Any]) -> bool:
+    parent_session = _value(parent, "TerminalSessionId")
+    child_session = _value(child, "TerminalSessionId")
+    return not parent_session or not child_session or parent_session == child_session
+
+
+def _url_scope(url: str) -> str:
+    """Classify a URL host without DNS resolution or network access."""
+    try:
+        host = (urlsplit(url).hostname or "").strip().rstrip(".").casefold()
+    except ValueError:
+        return "public"
+    if not host:
+        return "public"
+    if host == "localhost" or host.endswith(".localhost"):
+        return "loopback"
+    if host.endswith(LOCAL_HOST_SUFFIXES):
+        return "local_hostname"
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return "local_hostname" if "." not in host else "public"
+    if address.is_loopback:
+        return "loopback"
+    if not address.is_global:
+        return "private"
+    return "public"
+
+
+def _http_url_scope(arguments: str) -> str | None:
+    scopes = [_url_scope(url) for url in HTTP_URL_RE.findall(arguments)]
+    for scope in ("public", "private", "loopback", "local_hostname"):
+        if scope in scopes:
+            return scope
+    return None
+
+
+def _mshta_url_context(arguments: str) -> tuple[bool, str | None]:
+    """Return whether URL-only M1 should wait for context, and the host scope."""
+    urls = HTTP_URL_RE.findall(arguments)
+    all_urls = URL_RE.findall(arguments)
+    if not urls or len(urls) != len(all_urls):
+        return False, None
+    scope = _http_url_scope(arguments)
+    return scope in {"loopback", "local_hostname"}, scope
+
 
 
 def _external_ip(value: str) -> bool:
@@ -249,6 +317,10 @@ def features(event: dict[str, Any]) -> dict[str, Any]:
         "no_arguments": bool(_value(event, "CommandLine")) and not args,
     }
     result.update(supplementary_features(kind, args, _path_class))
+    if kind == "mshta":
+        requires_context, url_scope = _mshta_url_context(args)
+        result["mshta_url_scope"] = url_scope
+        result["mshta_url_requires_context"] = requires_context
     return result
 
 
@@ -256,21 +328,80 @@ def _alert(rule_id: str, reason: str, evidence: dict[str, Any], *, level: str = 
     return {"rule_id": rule_id, "level": level, "match_reason": reason, "evidence": evidence}
 
 
+def _mshta_corroboration(
+    event: dict[str, Any], features: dict[str, Any],
+    children: Iterable[dict[str, Any]], connections: Iterable[dict[str, Any]],
+) -> dict[str, Any]:
+    """Collect context that turns a local/loopback URL into an M1 signal."""
+    child_hits = []
+    for child in children:
+        if not _is_child_of(event, child) or not _same_session(event, child):
+            continue
+        name = _basename(_value(child, "Image"))
+        original = _basename(_value(child, "OriginalFileName"))
+        if name in CORROBORATING_CHILD_NAMES or original in CORROBORATING_CHILD_NAMES:
+            child_hits.append({
+                "Image": _value(child, "Image"),
+                "ProcessGuid": _value(child, "ProcessGuid"),
+                "CommandLine": _value(child, "CommandLine"),
+            })
+
+    start = _utc(_value(event, "UtcTime"))
+    connection_hits = []
+    for connection in connections:
+        initiated = _value(connection, "Initiated").casefold()
+        ip = _value(connection, "DestinationIp")
+        when = _utc(_value(connection, "UtcTime"))
+        if initiated not in {"true", "1"} or not _external_ip(ip):
+            continue
+        if not (start and when and when >= start):
+            continue
+        connection_hits.append({
+            "DestinationIp": ip,
+            "DestinationPort": _value(connection, "DestinationPort"),
+            "UtcTime": _value(connection, "UtcTime"),
+        })
+
+    other_signals = []
+    if features.get("inline_script"):
+        other_signals.append("inline_script")
+    if features.get("target_path_class") == "unc":
+        other_signals.append("unc_hta")
+    if features.get("html_script_tag"):
+        other_signals.append("M3_html_script")
+    if features.get("mshta_source_requires_review"):
+        other_signals.append("M4_source_review")
+    if features.get("mshta_com_activation"):
+        other_signals.append("M5_com_activation")
+
+    return {
+        "corroborated": bool(child_hits or connection_hits or other_signals),
+        "suspicious_children": child_hits,
+        "external_connections": connection_hits,
+        "other_rule_signals": other_signals,
+    }
+
+
+
 def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     """Evaluate process rules and correlate network events by host + GUID."""
     records = list(events)
     processes: dict[tuple[str, str], dict[str, Any]] = {}
     networks: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    children: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for event in records:
         key = _key(event)
         if key and _event_id(event) == 1:
             processes.setdefault(key, event)
+            parent_key = _key(event, "ParentProcessGuid")
+            if parent_key and parent_key != key:
+                children.setdefault(parent_key, []).append(event)
         elif key and _event_id(event) == 3:
             networks.setdefault(key, []).append(event)
 
     return [
         evaluate_process(event, processes.get(_key(event, "ParentProcessGuid")),
-                         networks.get(_key(event), ()))
+                         networks.get(_key(event), ()), children.get(_key(event), ()))
         for event in records if _event_id(event) == 1
     ]
 
@@ -279,8 +410,11 @@ def evaluate_process(
     event: dict[str, Any],
     parent_event: dict[str, Any] | None,
     connections: Iterable[dict[str, Any]],
+    children: Iterable[dict[str, Any]] = (),
 ) -> dict[str, Any]:
     """Apply the same rules to a process and its available context."""
+    connection_list = [c for c in connections if _same_process(event, c)]
+    child_list = [c for c in children if _event_id(c) == 1]
     item = {"EventID": 1, "UtcTime": _value(event, "UtcTime"),
             "Computer": _value(event, "Computer"),
             "ProcessGuid": _value(event, "ProcessGuid"),
@@ -295,8 +429,16 @@ def evaluate_process(
 
     if kind == "mshta" and command:
         reasons = []
-        if f["has_url"]:
-            reasons.append("URL trong arguments")
+        url_requires_context = bool(f.get("mshta_url_requires_context"))
+        corroboration = (
+            _mshta_corroboration(event, f, child_list, connection_list)
+            if url_requires_context else None
+        )
+        if f["has_url"] and (not url_requires_context or corroboration["corroborated"]):
+            reasons.append(
+                "URL nội bộ kèm tín hiệu tương quan" if url_requires_context
+                else "URL trong arguments"
+            )
         if f["inline_script"]:
             reasons.append("inline script protocol")
         if f["target_path_class"] == "unc":
@@ -305,6 +447,9 @@ def evaluate_process(
             alerts.append(_alert("M1", "; ".join(reasons), {
                 "Image": _value(event, "Image"), "CommandLine": command,
                 "target_path": f["target_path"], "target_path_class": f["target_path_class"],
+                "url_scope": f.get("mshta_url_scope"),
+                "url_context_required": url_requires_context,
+                "corroboration": corroboration,
             }))
 
     parent_is_mshta = (
@@ -347,7 +492,7 @@ def evaluate_process(
 
     if kind == "rundll32" and f["no_arguments"]:
         start = _utc(_value(event, "UtcTime"))
-        for connection in connections:
+        for connection in connection_list:
             when = _utc(_value(connection, "UtcTime"))
             ip = _value(connection, "DestinationIp")
             initiated = _value(connection, "Initiated").casefold()
