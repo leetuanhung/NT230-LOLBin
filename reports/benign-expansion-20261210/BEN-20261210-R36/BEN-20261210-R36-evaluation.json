@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "FN": 0,
+    "FP": 1,
+    "TN": 0,
+    "TP": 0
+  },
+  "eligible_runs": 1,
+  "excluded_runs": 0,
+  "metrics": {
+    "f1": 0.0,
+    "fpr": 1.0,
+    "precision": 0.0,
+    "recall": null
+  },
+  "runs": [
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "R5"
+      ],
+      "run_id": "BEN-20261210-R36"
+    }
+  ]
+}

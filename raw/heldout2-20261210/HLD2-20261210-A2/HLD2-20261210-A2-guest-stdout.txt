@@ -1,0 +1,17 @@
+Exported 18 events to C:\ProgramData\LOLBinLab\heldout2\HLD2-20261210-A2-sysmon.jsonl
+LABSTART=2026-12-10T20:37:03.6473589+07:00
+LISTENER_OK=True
+RUN_ERROR=
+EXPORT_ERROR=
+MARKER_a1-ok.txt=False
+MARKER_a1-child.txt=False
+MARKER_a2-ok.txt=True
+MARKER_a2-child.txt=True
+MARKER_a3-ok.txt=False
+MARKER_a3-child.txt=False
+MARKER_a4-ok.txt=False
+MARKER_a5-ok.txt=False
+MARKER_a5-child.txt=False
+MARKER_clock-ok.txt=False
+MARKER_a6-copy.txt=False
+DONE

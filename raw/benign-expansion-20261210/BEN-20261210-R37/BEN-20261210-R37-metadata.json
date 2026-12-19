@@ -1,0 +1,53 @@
+{
+  "block_reason": null,
+  "class": "rundll32",
+  "collected_utc": "2026-12-11T10:48:45.391264+00:00",
+  "detect_error": "",
+  "expectation": "possible R5 alert (active extension, deliberate probe)",
+  "guest_error": "",
+  "guest_stdout": "Exported 9 events to C:\\ProgramData\\BenignExpansion\\BEN-20261210-R37-sysmon.jsonl\nLABSTART=2026-12-11T17:48:33.3826820+07:00\r\nLISTENER_OK=True\r\nREQUEST_SEEN=False\r\nNET_OK=True\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nDONE\r\n",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {
+    "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-r37-hta.txt": true
+  },
+  "markers_ok": true,
+  "name": "FileProtocolHandler benign.hta",
+  "net_ok": true,
+  "network": "none",
+  "network_required": false,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": false,
+  "request_seen": false,
+  "run_id": "BEN-20261210-R37",
+  "scenario": "FileProtocolHandler mở HTA benign local (R5 probe).",
+  "screenshot": "BEN-20261210-R37-desktop.ppm",
+  "selector": {
+    "contains": "benign.hta",
+    "image": "rundll32.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T10:48:32.405677+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-11T17:48:33.3826820+07:00",
+    "listener_ok": true,
+    "markers": {
+      "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-r37-hta.txt": true
+    },
+    "net_ok": true,
+    "request_seen": false,
+    "run_error": "",
+    "run_id": "BEN-20261210-R37",
+    "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-R37-sysmon.jsonl"
+  }
+}

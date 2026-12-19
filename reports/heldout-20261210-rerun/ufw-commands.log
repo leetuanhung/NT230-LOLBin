@@ -1,0 +1,6 @@
+# UFW command log — P03 rerun attempt
+# 2026-12-10T19:58:15+07:00
+$ sudo -n ufw allow in on virbr-vruser to any port 18080 proto tcp
+sudo: interactive authentication is required
+exit=1
+# Rule was NOT added; no delete was required.

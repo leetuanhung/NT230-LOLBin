@@ -1,0 +1,12 @@
+{
+  "changes_made": "none; firewall/root config not modified",
+  "guest_firewall_profiles": "Domain/Private/Public all Enabled=False",
+  "guest_tcp_18080": false,
+  "guest_tcp_53": true,
+  "host_bind_tested": "0.0.0.0:18080",
+  "host_local_http_status": "200",
+  "host_ufw": "active",
+  "root_cause": "Host UFW default-deny INPUT blocks guest->host TCP/18080; TCP/53 is allowed (libvirt DNS rule).",
+  "run_id": "HLD-20261210R-P03",
+  "ufw_block_evidence": "[UFW BLOCK] IN=virbr-vruser ... SRC=10.88.0.10 DST=10.88.0.1 PROTO=TCP DPT=18080"
+}

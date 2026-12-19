@@ -1,0 +1,49 @@
+{
+  "block_reason": "network_not_reached",
+  "class": "background",
+  "collected_utc": "2026-12-11T15:32:16.181583+00:00",
+  "detect_error": "",
+  "expectation": "excluded if no internet",
+  "guest_error": "",
+  "guest_stdout": "Exported 8 events to C:\\ProgramData\\BenignExpansion\\BEN-20261210-G06-sysmon.jsonl\nLABSTART=2026-12-11T22:31:45.6101306+07:00\r\nLISTENER_OK=True\r\nREQUEST_SEEN=False\r\nNET_OK=False\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nDONE\r\n",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {},
+  "markers_ok": true,
+  "name": "Edge external https://example.com/",
+  "net_ok": false,
+  "network": "external HTTP(S)",
+  "network_required": true,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": false,
+  "request_seen": false,
+  "run_id": "BEN-20261210-G06",
+  "scenario": "Edge headless mở example.com (external).",
+  "screenshot": "BEN-20261210-G06-desktop.ppm",
+  "selector": {
+    "contains": "https://example.com/",
+    "image": "msedge.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T15:31:43.370956+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-11T22:31:45.6101306+07:00",
+    "listener_ok": true,
+    "markers": {},
+    "net_ok": false,
+    "request_seen": false,
+    "run_error": "",
+    "run_id": "BEN-20261210-G06",
+    "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-G06-sysmon.jsonl"
+  }
+}

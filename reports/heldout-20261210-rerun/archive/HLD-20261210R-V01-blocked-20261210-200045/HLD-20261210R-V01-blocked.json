@@ -1,0 +1,10 @@
+{
+  "label": "simulated_abuse",
+  "note": "No results.jsonl/journal.jsonl/evaluation.json was fabricated.",
+  "outcome": "not_run",
+  "process_guids": [],
+  "reason": "No interactive TuHu session; scheduled task 0x41303; no mshta process/ProcessGuid",
+  "run_id": "HLD-20261210R-V01",
+  "run_status": "blocked_prerequisite",
+  "telemetry_status": "not_collected"
+}

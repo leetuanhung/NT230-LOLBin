@@ -1,0 +1,53 @@
+{
+  "block_reason": null,
+  "class": "mshta",
+  "collected_utc": "2026-12-11T16:04:05.093437+00:00",
+  "detect_error": "",
+  "expectation": "no alert",
+  "guest_error": "",
+  "guest_stdout": "Exported 4 events to C:\\ProgramData\\BenignExpansion\\BEN-20261210-M34-sysmon.jsonl\nLABSTART=2026-12-11T23:03:55.0438464+07:00\r\nLISTENER_OK=True\r\nREQUEST_SEEN=False\r\nNET_OK=True\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nDONE\r\n",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {
+    "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-m34-ok.txt": true
+  },
+  "markers_ok": true,
+  "name": "Windows Temp JScript HTA",
+  "net_ok": true,
+  "network": "none",
+  "network_required": false,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": false,
+  "request_seen": false,
+  "run_id": "BEN-20261210-M34",
+  "scenario": "JScript HTA trong Windows\\Temp.",
+  "screenshot": "BEN-20261210-M34-desktop.ppm",
+  "selector": {
+    "contains": "m34.hta",
+    "image": "mshta.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T16:03:54.494805+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-11T23:03:55.0438464+07:00",
+    "listener_ok": true,
+    "markers": {
+      "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-m34-ok.txt": true
+    },
+    "net_ok": true,
+    "request_seen": false,
+    "run_error": "",
+    "run_id": "BEN-20261210-M34",
+    "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-M34-sysmon.jsonl"
+  }
+}

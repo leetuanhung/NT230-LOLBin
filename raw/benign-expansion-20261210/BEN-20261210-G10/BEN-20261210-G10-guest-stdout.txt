@@ -1,0 +1,8 @@
+Exported 5 events to C:\ProgramData\BenignExpansion\BEN-20261210-G10-sysmon.jsonl
+LABSTART=2026-12-11T22:40:32.0554182+07:00
+LISTENER_OK=True
+REQUEST_SEEN=False
+NET_OK=True
+RUN_ERROR=This command cannot be run due to the error: The system cannot find the file specified.
+EXPORT_ERROR=
+DONE

@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "FN": 0,
+    "FP": 0,
+    "TN": 1,
+    "TP": 0
+  },
+  "eligible_runs": 1,
+  "excluded_runs": 0,
+  "metrics": {
+    "f1": null,
+    "fpr": 0.0,
+    "precision": null,
+    "recall": null
+  },
+  "runs": [
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M11"
+    }
+  ]
+}

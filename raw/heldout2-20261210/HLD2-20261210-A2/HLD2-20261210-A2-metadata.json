@@ -1,0 +1,61 @@
+{
+  "collected_utc": "2026-12-10T13:37:18.929691+00:00",
+  "detect_error": "",
+  "guest_error": "",
+  "guest_stdout": "Exported 18 events to C:\\ProgramData\\LOLBinLab\\heldout2\\HLD2-20261210-A2-sysmon.jsonl\nLABSTART=2026-12-10T20:37:03.6473589+07:00\r\nLISTENER_OK=True\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nMARKER_a1-ok.txt=False\r\nMARKER_a1-child.txt=False\r\nMARKER_a2-ok.txt=True\r\nMARKER_a2-child.txt=True\r\nMARKER_a3-ok.txt=False\r\nMARKER_a3-child.txt=False\r\nMARKER_a4-ok.txt=False\r\nMARKER_a5-ok.txt=False\r\nMARKER_a5-child.txt=False\r\nMARKER_clock-ok.txt=False\r\nMARKER_a6-copy.txt=False\r\nDONE\r\n",
+  "label": "simulated_abuse",
+  "label_source": "predefined controlled scenario",
+  "markers": {
+    "a1-child.txt": false,
+    "a1-ok.txt": false,
+    "a2-child.txt": true,
+    "a2-ok.txt": true,
+    "a3-child.txt": false,
+    "a3-ok.txt": false,
+    "a4-ok.txt": false,
+    "a5-child.txt": false,
+    "a5-ok.txt": false,
+    "a6-copy.txt": false,
+    "clock-ok.txt": false
+  },
+  "markers_ok": true,
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "run_id": "HLD2-20261210-A2",
+  "scenario": "mshta loopback HTTP HTA plus cmd child",
+  "screenshot": "HLD2-20261210-A2-desktop.png",
+  "selector": {
+    "contains": "poc2.hta",
+    "image": "mshta.exe"
+  },
+  "snapshot": "07-heldout2-baseline-20261210",
+  "started_utc": "2026-12-10T13:37:02.757939+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-10T20:37:03.6473589+07:00",
+    "listener_ok": true,
+    "markers": {
+      "a1-child.txt": false,
+      "a1-ok.txt": false,
+      "a2-child.txt": true,
+      "a2-ok.txt": true,
+      "a3-child.txt": false,
+      "a3-ok.txt": false,
+      "a4-ok.txt": false,
+      "a5-child.txt": false,
+      "a5-ok.txt": false,
+      "a6-copy.txt": false,
+      "clock-ok.txt": false
+    },
+    "run_error": "",
+    "run_id": "HLD2-20261210-A2",
+    "sysmon_export": "C:\\ProgramData\\LOLBinLab\\heldout2\\HLD2-20261210-A2-sysmon.jsonl"
+  }
+}

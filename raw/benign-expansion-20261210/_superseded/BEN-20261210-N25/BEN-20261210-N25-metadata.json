@@ -1,0 +1,39 @@
+{
+  "block_reason": "guest_error,no_sysmon_export,no_detector_results,target_process_missing,marker_missing,listener_request_missing,network_not_reached",
+  "class": "network",
+  "collected_utc": "2026-12-11T15:19:42.971072+00:00",
+  "detect_error": "",
+  "expectation": "no alert",
+  "guest_error": "Guest command timed out",
+  "guest_stdout": "",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {},
+  "markers_ok": false,
+  "name": "PowerShell download and notepad",
+  "net_ok": null,
+  "network": "internal HTTP 10.88.0.10",
+  "network_required": true,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": true,
+  "request_seen": null,
+  "run_id": "BEN-20261210-N25",
+  "scenario": "PowerShell tải file private rồi mở notepad (child bình thường).",
+  "screenshot": "BEN-20261210-N25-desktop.ppm",
+  "selector": {
+    "contains": "http://10.88.0.10:18083/n25.txt",
+    "image": "powershell.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T15:16:41.618840+00:00",
+  "status": {}
+}

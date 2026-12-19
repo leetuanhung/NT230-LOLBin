@@ -1,0 +1,8 @@
+Exported 11 events to C:\ProgramData\BenignExpansion\BEN-20261210-G03-sysmon.jsonl
+LABSTART=2026-12-11T22:25:28.2158785+07:00
+LISTENER_OK=True
+REQUEST_SEEN=False
+NET_OK=True
+RUN_ERROR=
+EXPORT_ERROR=
+DONE

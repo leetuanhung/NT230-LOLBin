@@ -1,0 +1,77 @@
+{
+ "upstream": "SigmaHQ/sigma",
+ "pinned_commit": "97a340da810a1dc0a0f937caf462c912a9923528",
+ "pinned_commit_date": "2026-12-10T14:54:32Z",
+ "pinned_commit_message": "Merge PR #6566 from @swachchhanda000 - FIx office installation false positives",
+ "fetched_utc": "2026-12-10",
+ "fetched_with": "curl raw.githubusercontent.com + api.github.com (git trees API)",
+ "files": [
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_mshta_http.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_mshta_http.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_mshta_http.yml",
+   "sha256": "8930fa3632fec016d1fb6940bfbe48139b255855eba26e5784da57db3dc77922"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_mshta_javascript.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_mshta_javascript.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_mshta_javascript.yml",
+   "sha256": "8c6064c1479c823bf0a5fe2e94f123210d0ca567c5186f84c919e6597168821a"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_mshta_inline_vbscript.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_mshta_inline_vbscript.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_mshta_inline_vbscript.yml",
+   "sha256": "ddde15abf9201d46a61405028237093ea725001860b835d4e6ed4ee4670317c9"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_mshta_susp_child_processes.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_mshta_susp_child_processes.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_mshta_susp_child_processes.yml",
+   "sha256": "5a12f32794940a258fe7a8febbe7a7008eec25dac5154ef4ab32bca74a192076"
+  },
+  {
+   "file": "baseline-sigma/rules/net_connection_win_rundll32_net_connections.yml",
+   "sigma_repo_path": "rules/windows/network_connection/net_connection_win_rundll32_net_connections.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/network_connection/net_connection_win_rundll32_net_connections.yml",
+   "sha256": "eb22c396d43e207c3bcd5e97425d30ba4b31111127bce2e85863a1fb53c3d2d2"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_rundll32_obfuscated_ordinal_call.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_rundll32_obfuscated_ordinal_call.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_rundll32_obfuscated_ordinal_call.yml",
+   "sha256": "a0a4c687a6a17ba4fa01860a0629422cfa37659744cfb52b4fd64376cb5c6e5d"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_rundll32_by_ordinal.yml",
+   "sigma_repo_path": "rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_by_ordinal.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_by_ordinal.yml",
+   "sha256": "0f805da3d0b59f46edc2034698aba4deb525ea96f819ba6b650985a132523946"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_rundll32_mshtml_runhtmlapplication.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_rundll32_mshtml_runhtmlapplication.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_rundll32_mshtml_runhtmlapplication.yml",
+   "sha256": "61b53c6e7eedd34a5edf7e5e32434401845a6a9f4a7852ad845cab6a748e2b9d"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_rundll32_susp_activity.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_rundll32_susp_activity.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_rundll32_susp_activity.yml",
+   "sha256": "c75c393984ff8e181a515d46e4597e04b1dcbe1400cb44ff514b08c325796c2e"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_rundll32_installscreensaver.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_rundll32_installscreensaver.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_rundll32_installscreensaver.yml",
+   "sha256": "28fd1ceb1afd8e720dfc58181d803eefd4be165f1e2317e02169822a2cb51c49"
+  },
+  {
+   "file": "baseline-sigma/rules/proc_creation_win_rundll32_uncommon_dll_extension.yml",
+   "sigma_repo_path": "rules/windows/process_creation/proc_creation_win_rundll32_uncommon_dll_extension.yml",
+   "source_url": "https://github.com/SigmaHQ/sigma/blob/97a340da810a1dc0a0f937caf462c912a9923528/rules/windows/process_creation/proc_creation_win_rundll32_uncommon_dll_extension.yml",
+   "sha256": "e4070f6d124350ec3a923c9a3a381b93acc375ac9921ec713532cc2e6f6081aa"
+  }
+ ],
+ "note": "YAML giữ nguyên 100% nội dung upstream (không sửa); provenance ghi sha256 từng file."
+}

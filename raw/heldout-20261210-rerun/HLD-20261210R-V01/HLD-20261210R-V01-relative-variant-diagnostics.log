@@ -1,0 +1,6 @@
+﻿START 2026-12-10T20:02:25.6485813+07:00
+VARIANT=absolute ARG="C:\Users\Public\lolbin-heldout\payload_rel.hta" EXITED=True MARKER=True CHILD=True SESSION=
+VARIANT=bare ARG=payload_rel.hta EXITED=True MARKER=False CHILD=False SESSION=
+VARIANT=dotquoted ARG=".\payload_rel.hta" EXITED=True MARKER=False CHILD=False SESSION=
+VARIANT=dotbare ARG=.\payload_rel.hta EXITED=True MARKER=False CHILD=False SESSION=
+END 2026-12-10T20:02:42.0939834+07:00

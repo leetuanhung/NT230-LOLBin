@@ -1,0 +1,62 @@
+{
+  "block_reason": "marker_missing,network_not_reached",
+  "class": "network",
+  "collected_utc": "2026-12-11T10:33:47.688049+00:00",
+  "detect_error": "",
+  "excluded_note": "host reachability rechecked after UFW 18080 reopen; 18084 still blocked",
+  "expectation": "excluded if payload not loaded",
+  "guest_error": "",
+  "guest_stdout": "Exported 13 events to C:\\ProgramData\\BenignExpansion\\BEN-20261210-N23-sysmon.jsonl\nLABSTART=2026-12-11T17:33:28.2166210+07:00\r\nLISTENER_OK=True\r\nREQUEST_SEEN=False\r\nNET_OK=False\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nDONE\r\n",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {
+    "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n23-ok.txt": false
+  },
+  "markers_ok": false,
+  "name": "mshta 10.88.0.1 blocked",
+  "net_ok": false,
+  "network": "internal HTTP 10.88.0.1",
+  "network_required": true,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": false,
+  "request_seen": false,
+  "rerun_probe_20261211": {
+    "decision": "not rerun: case targets 18084, which remains blocked; 18080 is the only reopened port",
+    "guest_probe_20261211": {
+      "10.88.0.1:18080": "HTTP 200",
+      "10.88.0.1:18084": "timeout (curl exit 28)"
+    },
+    "ufw_rule_added_by_user": "allow in on virbr-vruser to any port 18080 proto tcp"
+  },
+  "run_id": "BEN-20261210-N23",
+  "scenario": "mshta HTA private 10.88.0.1:18084 (network chặn).",
+  "screenshot": "BEN-20261210-N23-desktop.ppm",
+  "selector": {
+    "contains": "http://10.88.0.1:18084/",
+    "image": "mshta.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T10:33:27.780010+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-11T17:33:28.2166210+07:00",
+    "listener_ok": true,
+    "markers": {
+      "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n23-ok.txt": false
+    },
+    "net_ok": false,
+    "request_seen": false,
+    "run_error": "",
+    "run_id": "BEN-20261210-N23",
+    "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N23-sysmon.jsonl"
+  }
+}

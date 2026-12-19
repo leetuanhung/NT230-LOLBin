@@ -1,0 +1,17 @@
+Exported 8 events to C:\ProgramData\LOLBinLab\heldout2\HLD2-20261210-A4-sysmon.jsonl
+LABSTART=2026-12-10T20:39:58.0541994+07:00
+LISTENER_OK=True
+RUN_ERROR=This command cannot be run due to the error: Access is denied.
+EXPORT_ERROR=
+MARKER_a1-ok.txt=False
+MARKER_a1-child.txt=False
+MARKER_a2-ok.txt=False
+MARKER_a2-child.txt=False
+MARKER_a3-ok.txt=False
+MARKER_a3-child.txt=False
+MARKER_a4-ok.txt=False
+MARKER_a5-ok.txt=False
+MARKER_a5-child.txt=False
+MARKER_clock-ok.txt=False
+MARKER_a6-copy.txt=False
+DONE

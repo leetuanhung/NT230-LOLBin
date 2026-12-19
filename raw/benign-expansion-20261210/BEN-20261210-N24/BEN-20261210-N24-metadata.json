@@ -1,0 +1,49 @@
+{
+  "block_reason": null,
+  "class": "network",
+  "collected_utc": "2026-12-11T10:35:02.319687+00:00",
+  "detect_error": "",
+  "expectation": "no alert",
+  "guest_error": "",
+  "guest_stdout": "Exported 22 events to C:\\ProgramData\\BenignExpansion\\BEN-20261210-N24-sysmon.jsonl\nLABSTART=2026-12-11T17:34:41.7134865+07:00\r\nLISTENER_OK=True\r\nREQUEST_SEEN=True\r\nNET_OK=True\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nDONE\r\n",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {},
+  "markers_ok": true,
+  "name": "curl loopback private",
+  "net_ok": true,
+  "network": "loopback HTTP 127.0.0.1",
+  "network_required": true,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": true,
+  "request_seen": true,
+  "run_id": "BEN-20261210-N24",
+  "scenario": "curl đọc text qua loopback 127.0.0.1.",
+  "screenshot": "BEN-20261210-N24-desktop.ppm",
+  "selector": {
+    "contains": "http://127.0.0.1:18083/n24.txt",
+    "image": "curl.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T10:34:40.835510+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-11T17:34:41.7134865+07:00",
+    "listener_ok": true,
+    "markers": {},
+    "net_ok": true,
+    "request_seen": true,
+    "run_error": "",
+    "run_id": "BEN-20261210-N24",
+    "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N24-sysmon.jsonl"
+  }
+}

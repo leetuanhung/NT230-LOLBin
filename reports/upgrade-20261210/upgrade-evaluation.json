@@ -1,0 +1,1904 @@
+{
+  "changes": [
+    "M1: loopback/localhost/single-label host URL-only alerts now require child, external EID3, or another existing mshta signal.",
+    "M1: public URLs still alert on URL alone.",
+    "M1: literal private-IP URLs remain alert by design; see tradeoff.",
+    "R2/M1: EID1 and EID3 are joined only by exact non-empty Computer + ProcessGuid."
+  ],
+  "dev_76": {
+    "after": {
+      "by_binary": {
+        "mshta": {
+          "counts": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 15,
+            "TP": 14
+          },
+          "eligible_runs": 29,
+          "metrics": {
+            "f1": 1.0,
+            "fpr": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "rundll32": {
+          "counts": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 27,
+            "TP": 20
+          },
+          "eligible_runs": 47,
+          "metrics": {
+            "f1": 1.0,
+            "fpr": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "cases": [
+        {
+          "binary": "rundll32",
+          "id": "POC-R01-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R02-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R03-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R04-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R05-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R06-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R07-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R08-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2",
+            "R5"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R09-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R3"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R11-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R12-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R6"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R13-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R7"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "RUNDLL-BASE-03",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R15-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R16-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R3"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M01-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M02-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M03-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M04-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2",
+            "M5"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M05-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M06-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M07-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M3"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M08-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M3"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M09-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M10-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M3"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R10-COMMA-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R7-ORD-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R1-NAME-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R3-PATH-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R8-PARENT-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H1-NAME-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H2-PATH-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H3-PARENT-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H4A-API-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win10-client",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win11-client",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win2022-ad",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win11-client-2023",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win2022-azure",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win2022-standalone",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win7-x86",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it02",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it03",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it04",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it05",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it06",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it07",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it08",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it09",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it10",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it02",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it03",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it04",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it05",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it06",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it07",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it08",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it09",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it10",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M01-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M02-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M03-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M04-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M05-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M06-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M07-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M08-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M09-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M10-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M11-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M12-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M-URL01-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M-URL02-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M-URL03-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        }
+      ],
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 42,
+        "TP": 34
+      },
+      "metrics": {
+        "f1": 1.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "before": {
+      "by_binary": {
+        "mshta": {
+          "counts": {
+            "FN": 0,
+            "FP": 3,
+            "TN": 12,
+            "TP": 14
+          },
+          "eligible_runs": 29,
+          "metrics": {
+            "f1": 0.9032258064516129,
+            "fpr": 0.2,
+            "precision": 0.8235294117647058,
+            "recall": 1.0
+          }
+        },
+        "rundll32": {
+          "counts": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 27,
+            "TP": 20
+          },
+          "eligible_runs": 47,
+          "metrics": {
+            "f1": 1.0,
+            "fpr": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "cases": [
+        {
+          "binary": "rundll32",
+          "id": "POC-R01-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R02-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R03-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R04-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R05-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R06-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R07-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R4"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R08-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2",
+            "R5"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R09-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R3"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R11-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R12-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R6"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R13-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R7"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "RUNDLL-BASE-03",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R15-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R16-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R3"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M01-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M02-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M03-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M04-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2",
+            "M5"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M05-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M06-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M07-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M3"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M08-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M3"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M09-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "POC-M10-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M3"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "POC-R10-COMMA-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R7-ORD-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R1-NAME-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R3-PATH-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "VAR-R8-PARENT-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H1-NAME-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H2-PATH-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H3-PARENT-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "VAR-M-H4A-API-01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win10-client",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win11-client",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win2022-ad",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win11-client-2023",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win2022-azure",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win2022-standalone",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "nextron_win7-x86",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it02",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it03",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it04",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it05",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it06",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it07",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it08",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it09",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host1_bestpractice_it10",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it02",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it03",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it04",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it05",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it06",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it07",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it08",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it09",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "rundll32",
+          "id": "socbed_host2_bestpractice_it10",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M01-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M02-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M03-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M04-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M05-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M06-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M07-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M08-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M09-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M10-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M11-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M12-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M-URL01-01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M-URL02-01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": "mshta",
+          "id": "BEN-M-URL03-01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        }
+      ],
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 39,
+        "TP": 34
+      },
+      "metrics": {
+        "f1": 0.9577464788732394,
+        "fpr": 0.07142857142857142,
+        "precision": 0.918918918918919,
+        "recall": 1.0
+      }
+    },
+    "capture_count": 76,
+    "changed_cases": [
+      {
+        "after": {
+          "binary": "mshta",
+          "id": "BEN-M-URL01-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        "before": {
+          "binary": "mshta",
+          "id": "BEN-M-URL01-01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        "id": "BEN-M-URL01-01"
+      },
+      {
+        "after": {
+          "binary": "mshta",
+          "id": "BEN-M-URL02-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        "before": {
+          "binary": "mshta",
+          "id": "BEN-M-URL02-01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        "id": "BEN-M-URL02-01"
+      },
+      {
+        "after": {
+          "binary": "mshta",
+          "id": "BEN-M-URL03-01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        "before": {
+          "binary": "mshta",
+          "id": "BEN-M-URL03-01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        "id": "BEN-M-URL03-01"
+      }
+    ],
+    "dataset": "baseline-76-v1",
+    "delta": {
+      "FN": 0,
+      "FP": -3,
+      "TN": 3,
+      "TP": 0
+    }
+  },
+  "evaluation_kind": "post_tuning",
+  "generated_utc": "2026-12-10T13:21:17.739200+00:00",
+  "held_out": false,
+  "heldout_11": {
+    "after": {
+      "cases": [
+        {
+          "binary": null,
+          "id": "HLD-20261210-B01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B02",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B03",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B04",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B05",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B06",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B07",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-V02",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-P01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-P02",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210R-P03",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        }
+      ],
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 4
+      },
+      "metrics": {
+        "f1": 1.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "before": {
+      "cases": [
+        {
+          "binary": null,
+          "id": "HLD-20261210-B01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B02",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B03",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B04",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B05",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B06",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-B07",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-V02",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-P01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210-P02",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "binary": null,
+          "id": "HLD-20261210R-P03",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        }
+      ],
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 4
+      },
+      "metrics": {
+        "f1": 0.7272727272727273,
+        "fpr": 0.42857142857142855,
+        "precision": 0.5714285714285714,
+        "recall": 1.0
+      }
+    },
+    "case_count": 11,
+    "changed_cases": [
+      {
+        "after": {
+          "binary": null,
+          "id": "HLD-20261210-B01",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        "before": {
+          "binary": null,
+          "id": "HLD-20261210-B01",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        "id": "HLD-20261210-B01"
+      },
+      {
+        "after": {
+          "binary": null,
+          "id": "HLD-20261210-B02",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        "before": {
+          "binary": null,
+          "id": "HLD-20261210-B02",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        "id": "HLD-20261210-B02"
+      },
+      {
+        "after": {
+          "binary": null,
+          "id": "HLD-20261210-B03",
+          "label": "benign",
+          "outcome": "TN",
+          "reason": null,
+          "rule_ids": []
+        },
+        "before": {
+          "binary": null,
+          "id": "HLD-20261210-B03",
+          "label": "benign",
+          "outcome": "FP",
+          "reason": null,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        "id": "HLD-20261210-B03"
+      }
+    ],
+    "delta": {
+      "FN": 0,
+      "FP": -3,
+      "TN": 3,
+      "TP": 0
+    }
+  },
+  "new_detector": {
+    "sha256": {
+      "detect.py": "048498498830bb0947e6bb500383d428f11756f174c1e1e58c68197bd275a0b8",
+      "mshta_rules.py": "e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4",
+      "stream.py": "1191d7daba54cf60c87c04f0894d02cae1a3200680a10a21773a8c81bad44bc7"
+    },
+    "source": "working tree"
+  },
+  "old_detector": {
+    "sha256": {
+      "detect.py": "e9303f93adece5a83b7399afe17c50369b9cfac869bfa174309f3d70280b43a7",
+      "mshta_rules.py": "e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4"
+    },
+    "source": "git HEAD:ea1824fec57c38b87a6cbea6001baec32a5c64c7"
+  },
+  "repo_head": "ea1824fec57c38b87a6cbea6001baec32a5c64c7",
+  "summary": {
+    "loopback_fp_resolved": [
+      "BEN-M-URL01-01",
+      "BEN-M-URL02-01",
+      "BEN-M-URL03-01",
+      "HLD-20261210-B01",
+      "HLD-20261210-B02",
+      "HLD-20261210-B03"
+    ],
+    "p03_outcome_after": {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD-20261210R-P03"
+    },
+    "p03_outcome_before": {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD-20261210R-P03"
+    },
+    "tps_lost": []
+  },
+  "test_command": "python3 -m unittest discover -s tests",
+  "tests": {
+    "count": 61,
+    "status": "pass"
+  },
+  "tradeoff": {
+    "decision": "Gate loopback/localhost/single-label host URLs; keep literal private-IP URLs alerting. P03 remains TP (M1); the three loopback benign cases become TN.",
+    "p03_telemetry": "P03 has one mshta EventID 1 and no child EventID 1 or EventID 3. Gating literal private-IP URLs would make P03 a non-alert.",
+    "strict_private_variant": "If literal private-IP URLs were also gated, P03 would lose its only M1 signal and become FN on the 11-case set (TP3/FN1); this variant was not selected."
+  },
+  "warning": "Post-tuning evaluation, not held-out. Both the 76-case dev set and the 11-case VM set were used to design and check this change."
+}

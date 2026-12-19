@@ -1,0 +1,12 @@
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-aabd-6b1a-7b00-000000001400}"], "run_id": "HLD2-20261210-A1", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-ab02-6b1a-7f00-000000001400}"], "run_id": "HLD2-20261210-A2", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-ab6c-6b1a-7f00-000000001400}"], "run_id": "HLD2-20261210-A3", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{BLOCKED-HLD2-20261210-A4}"], "run_id": "HLD2-20261210-A4", "run_status": "blocked", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-abee-6b1a-7f00-000000001400}"], "run_id": "HLD2-20261210-A5", "run_status": "blocked", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-ac35-6b1a-7800-000000001400}"], "run_id": "HLD2-20261210-A6", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-ac9f-6b1a-7f00-000000001400}"], "run_id": "HLD2-20261210-B1", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-ace2-6b1a-7f00-000000001400}"], "run_id": "HLD2-20261210-B2", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-ad26-6b1a-7f00-000000001400}"], "run_id": "HLD2-20261210-B3", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-ad66-6b1a-7800-000000001400}"], "run_id": "HLD2-20261210-B4", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-ada9-6b1a-7a00-000000001400}"], "run_id": "HLD2-20261210-B5", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-ae10-6b1a-7a00-000000001400}"], "run_id": "HLD2-20261210-B6", "run_status": "success", "telemetry_status": "complete"}

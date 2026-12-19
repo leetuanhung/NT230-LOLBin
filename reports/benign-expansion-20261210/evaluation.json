@@ -1,0 +1,1571 @@
+{
+  "baseline": {
+    "domstate": "shut off",
+    "snapshot_current": "08-benign-baseline-20261210",
+    "snapshot_parent": "07-heldout2-baseline-20261210",
+    "snapshot_tree": "01-clean-windows\n  |\n  +- 02-sysmon-installed\n      |\n      +- 03-scenario-ready\n          |\n          +- 04-lab-baseline-20261114\n              |\n              +- 05-vr-host-connected\n                  |\n                  +- 06-heldout-baseline-20261210\n                      |\n                      +- 07-heldout2-baseline-20261210\n                          |\n                          +- 08-benign-baseline-20261210"
+  },
+  "by_class": {
+    "background": {
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 13,
+        "TP": 0
+      },
+      "eligible": 13,
+      "excluded": 5,
+      "fp_cases": [],
+      "fpr_wilson_95": {
+        "confidence": 0.95,
+        "k": 0,
+        "lower": 0.0,
+        "method": "wilson",
+        "n": 13,
+        "p": 0.0,
+        "upper": 0.22809537235419838
+      },
+      "metrics": {
+        "f1": null,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": null
+      },
+      "planned": 18
+    },
+    "mshta": {
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 34,
+        "TP": 0
+      },
+      "eligible": 34,
+      "excluded": 1,
+      "fp_cases": [],
+      "fpr_wilson_95": {
+        "confidence": 0.95,
+        "k": 0,
+        "lower": 0.0,
+        "method": "wilson",
+        "n": 34,
+        "p": 0.0,
+        "upper": 0.10151455415332376
+      },
+      "metrics": {
+        "f1": null,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": null
+      },
+      "planned": 35
+    },
+    "network": {
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 14,
+        "TP": 0
+      },
+      "eligible": 18,
+      "excluded": 7,
+      "fp_cases": [
+        "BEN-20261210-N14",
+        "BEN-20261210-N15",
+        "BEN-20261210-N16",
+        "BEN-20261210-N20"
+      ],
+      "fpr_wilson_95": {
+        "confidence": 0.95,
+        "k": 4,
+        "lower": 0.09000928108601694,
+        "method": "wilson",
+        "n": 18,
+        "p": 0.2222222222222222,
+        "upper": 0.45214584316212625
+      },
+      "metrics": {
+        "f1": 0.0,
+        "fpr": 0.2222222222222222,
+        "precision": 0.0,
+        "recall": null
+      },
+      "planned": 25
+    },
+    "rundll32": {
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 42,
+        "TP": 0
+      },
+      "eligible": 45,
+      "excluded": 0,
+      "fp_cases": [
+        "BEN-20261210-R36",
+        "BEN-20261210-R37",
+        "BEN-20261210-R45"
+      ],
+      "fpr_wilson_95": {
+        "confidence": 0.95,
+        "k": 3,
+        "lower": 0.022932032599250987,
+        "method": "wilson",
+        "n": 45,
+        "p": 0.06666666666666667,
+        "upper": 0.17856601963591895
+      },
+      "metrics": {
+        "f1": 0.0,
+        "fpr": 0.06666666666666667,
+        "precision": 0.0,
+        "recall": null
+      },
+      "planned": 45
+    }
+  },
+  "collected_cases": 123,
+  "counts": {
+    "FN": 0,
+    "FP": 7,
+    "TN": 103,
+    "TP": 0
+  },
+  "eligible_runs": 110,
+  "evaluation_kind": "benign_expansion_fpr",
+  "excluded_cases": [
+    {
+      "class": "mshta",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "marker_missing",
+      "run_id": "BEN-20261210-M25",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-10T23:25:08.1364540+07:00",
+        "listener_ok": true,
+        "markers": {
+          "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-m25-ok.txt": false
+        },
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-M25",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-M25-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "marker_missing,listener_request_missing,network_not_reached",
+      "run_id": "BEN-20261210-N06",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:11:14.4926152+07:00",
+        "listener_ok": true,
+        "markers": {
+          "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n06-http.txt": false
+        },
+        "net_ok": false,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N06",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N06-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "listener_request_missing",
+      "run_id": "BEN-20261210-N07",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:12:57.5889293+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N07",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N07-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "marker_missing,listener_request_missing",
+      "run_id": "BEN-20261210-N08",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:14:06.0163668+07:00",
+        "listener_ok": true,
+        "markers": {
+          "C:\\Users\\Public\\benign-expansion\\markers\\n08.png": false
+        },
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N08",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N08-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "listener_request_missing",
+      "run_id": "BEN-20261210-N13",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:20:55.5853865+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N13",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N13-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "network_not_reached",
+      "run_id": "BEN-20261210-N21",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:30:52.7851741+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": false,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N21",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N21-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "network_not_reached",
+      "run_id": "BEN-20261210-N22",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:32:07.6958301+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": false,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N22",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N22-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "network",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "marker_missing,network_not_reached",
+      "run_id": "BEN-20261210-N23",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T17:33:28.2166210+07:00",
+        "listener_ok": true,
+        "markers": {
+          "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n23-ok.txt": false
+        },
+        "net_ok": false,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-N23",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N23-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "background",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "network_not_reached",
+      "run_id": "BEN-20261210-G06",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T22:31:45.6101306+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": false,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-G06",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-G06-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "background",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "network_not_reached",
+      "run_id": "BEN-20261210-G07",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T22:33:41.6394839+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": false,
+        "request_seen": false,
+        "run_error": "",
+        "run_id": "BEN-20261210-G07",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-G07-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "background",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "target_process_missing,run_error",
+      "run_id": "BEN-20261210-G10",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T22:40:32.0554182+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "This command cannot be run due to the error: The system cannot find the file specified.",
+        "run_id": "BEN-20261210-G10",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-G10-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "background",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "target_process_missing,run_error",
+      "run_id": "BEN-20261210-G11",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T22:42:08.5622964+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "This command cannot be run due to the error: The system cannot find the file specified.",
+        "run_id": "BEN-20261210-G11",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-G11-sysmon.jsonl"
+      }
+    },
+    {
+      "class": "background",
+      "detect_error": "",
+      "guest_error": "",
+      "reason": "target_process_missing,run_error",
+      "run_id": "BEN-20261210-G18",
+      "status": {
+        "export_error": "",
+        "lab_start": "2026-12-11T22:57:26.9795850+07:00",
+        "listener_ok": true,
+        "markers": {},
+        "net_ok": true,
+        "request_seen": false,
+        "run_error": "This command cannot be run due to the error: The system cannot find the file specified.",
+        "run_id": "BEN-20261210-G18",
+        "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-G18-sysmon.jsonl"
+      }
+    }
+  ],
+  "excluded_runs": 13,
+  "fp_cases": [
+    "BEN-20261210-R36",
+    "BEN-20261210-R37",
+    "BEN-20261210-R45",
+    "BEN-20261210-N14",
+    "BEN-20261210-N15",
+    "BEN-20261210-N16",
+    "BEN-20261210-N20"
+  ],
+  "fp_count_by_class": {
+    "network": 4,
+    "rundll32": 3
+  },
+  "fp_list": [
+    {
+      "class": "rundll32",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" url.dll,FileProtocolHandler C:\\Windows\\System32\\notepad.exe",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ProcessGuid": "{2cf1f759-d4bb-6b1b-7a00-000000001400}",
+          "UtcTime": "2026-12-11 10:47:23.291",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" url.dll,FileProtocolHandler C:\\Windows\\System32\\notepad.exe",
+                "Image": "C:\\Windows\\System32\\rundll32.exe",
+                "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "export_arguments": "C:\\Windows\\System32\\notepad.exe",
+                "export_name": "FileProtocolHandler",
+                "handler_kind": "file",
+                "handler_target": "C:\\Windows\\System32\\notepad.exe",
+                "handler_target_extension": ".exe",
+                "handler_target_path_class": "windows",
+                "module_name": "url.dll",
+                "module_path": "url.dll",
+                "target_parse_status": "parsed"
+              },
+              "level": "medium",
+              "match_reason": "rundll32 dùng URL handler mở script hoặc executable cục bộ",
+              "rule_id": "R5"
+            }
+          ]
+        }
+      ],
+      "name": "FileProtocolHandler notepad.exe",
+      "rule_ids": [
+        "R5"
+      ],
+      "run_id": "BEN-20261210-R36",
+      "scenario": "FileProtocolHandler mở notepad.exe (R5 probe)."
+    },
+    {
+      "class": "rundll32",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" url.dll,FileProtocolHandler C:\\Users\\Public\\benign-expansion\\files\\benign.hta",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ProcessGuid": "{2cf1f759-d501-6b1b-7a00-000000001400}",
+          "UtcTime": "2026-12-11 10:48:33.546",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" url.dll,FileProtocolHandler C:\\Users\\Public\\benign-expansion\\files\\benign.hta",
+                "Image": "C:\\Windows\\System32\\rundll32.exe",
+                "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "export_arguments": "C:\\Users\\Public\\benign-expansion\\files\\benign.hta",
+                "export_name": "FileProtocolHandler",
+                "handler_kind": "file",
+                "handler_target": "C:\\Users\\Public\\benign-expansion\\files\\benign.hta",
+                "handler_target_extension": ".hta",
+                "handler_target_path_class": "user_writable",
+                "module_name": "url.dll",
+                "module_path": "url.dll",
+                "target_parse_status": "parsed"
+              },
+              "level": "medium",
+              "match_reason": "rundll32 dùng URL handler mở script hoặc executable cục bộ",
+              "rule_id": "R5"
+            }
+          ]
+        }
+      ],
+      "name": "FileProtocolHandler benign.hta",
+      "rule_ids": [
+        "R5"
+      ],
+      "run_id": "BEN-20261210-R37",
+      "scenario": "FileProtocolHandler mở HTA benign local (R5 probe)."
+    },
+    {
+      "class": "rundll32",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" desk.cpl,InstallScreenSaver C:\\Windows\\System32\\scrnsave.scr",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ProcessGuid": "{2cf1f759-d746-6b1b-7a00-000000001400}",
+          "UtcTime": "2026-12-11 10:58:14.988",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" desk.cpl,InstallScreenSaver C:\\Windows\\System32\\scrnsave.scr",
+                "Image": "C:\\Windows\\System32\\rundll32.exe",
+                "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "export_arguments": "C:\\Windows\\System32\\scrnsave.scr",
+                "export_name": "InstallScreenSaver",
+                "handler_kind": "screensaver",
+                "handler_target": "C:\\Windows\\System32\\scrnsave.scr",
+                "handler_target_extension": ".scr",
+                "handler_target_path_class": "windows",
+                "module_name": "desk.cpl",
+                "module_path": "desk.cpl",
+                "target_parse_status": "parsed"
+              },
+              "level": "medium",
+              "match_reason": "rundll32 gọi InstallScreenSaver với target SCR",
+              "rule_id": "R7"
+            }
+          ]
+        }
+      ],
+      "name": "screensaver install proxy",
+      "rule_ids": [
+        "R7"
+      ],
+      "run_id": "BEN-20261210-R45",
+      "scenario": "desk.cpl,InstallScreenSaver với scrnsave.scr (R7 probe)."
+    },
+    {
+      "class": "network",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n14.hta\"",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\mshta.exe",
+          "ProcessGuid": "{2cf1f759-ced3-6b1b-7a00-000000001400}",
+          "UtcTime": "2026-12-11 10:22:11.913",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n14.hta\"",
+                "Image": "C:\\Windows\\System32\\mshta.exe",
+                "corroboration": null,
+                "target_path": "http://10.88.0.10:18083/ben-20261210-n14.hta",
+                "target_path_class": "url",
+                "url_context_required": false,
+                "url_scope": "private"
+              },
+              "level": "medium",
+              "match_reason": "URL trong arguments",
+              "rule_id": "M1"
+            }
+          ]
+        }
+      ],
+      "name": "mshta HTTP 10.88.0.10",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N14",
+      "scenario": "mshta HTA private không child (M1 trade-off)."
+    },
+    {
+      "class": "network",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n15.hta\"",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\mshta.exe",
+          "ProcessGuid": "{2cf1f759-cf38-6b1b-7a00-000000001400}",
+          "UtcTime": "2026-12-11 10:23:52.664",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n15.hta\"",
+                "Image": "C:\\Windows\\System32\\mshta.exe",
+                "corroboration": null,
+                "target_path": "http://10.88.0.10:18083/ben-20261210-n15.hta",
+                "target_path_class": "url",
+                "url_context_required": false,
+                "url_scope": "private"
+              },
+              "level": "medium",
+              "match_reason": "URL trong arguments",
+              "rule_id": "M1"
+            }
+          ]
+        }
+      ],
+      "name": "mshta HTTP 10.88.0.10",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N15",
+      "scenario": "mshta HTA private thứ hai không child."
+    },
+    {
+      "class": "network",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n16.hta\"",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\mshta.exe",
+          "ProcessGuid": "{2cf1f759-cf7a-6b1b-7a00-000000001400}",
+          "UtcTime": "2026-12-11 10:24:58.432",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n16.hta\"",
+                "Image": "C:\\Windows\\System32\\mshta.exe",
+                "corroboration": null,
+                "target_path": "http://10.88.0.10:18083/ben-20261210-n16.hta",
+                "target_path_class": "url",
+                "url_context_required": false,
+                "url_scope": "private"
+              },
+              "level": "medium",
+              "match_reason": "URL trong arguments",
+              "rule_id": "M1"
+            }
+          ]
+        }
+      ],
+      "name": "mshta HTTP 10.88.0.10",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N16",
+      "scenario": "mshta HTA private thứ ba không child."
+    },
+    {
+      "class": "network",
+      "events": [
+        {
+          "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://127.0.0.1:18083/ben-20261210-n20.hta\"",
+          "Computer": "DESKTOP-BA846HL",
+          "EventID": 1,
+          "Image": "C:\\Windows\\System32\\mshta.exe",
+          "ProcessGuid": "{2cf1f759-d09c-6b1b-7c00-000000001400}",
+          "UtcTime": "2026-12-11 10:29:48.832",
+          "alerts": [
+            {
+              "evidence": {
+                "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://127.0.0.1:18083/ben-20261210-n20.hta\"",
+                "Image": "C:\\Windows\\System32\\mshta.exe",
+                "corroboration": {
+                  "corroborated": true,
+                  "external_connections": [],
+                  "other_rule_signals": [],
+                  "suspicious_children": [
+                    {
+                      "CommandLine": "\"C:\\Windows\\System32\\cmd.exe\" /c echo N20>C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n20-child.txt",
+                      "Image": "C:\\Windows\\System32\\cmd.exe",
+                      "ProcessGuid": "{2cf1f759-d09d-6b1b-7d00-000000001400}"
+                    }
+                  ]
+                },
+                "target_path": "http://127.0.0.1:18083/ben-20261210-n20.hta",
+                "target_path_class": "url",
+                "url_context_required": true,
+                "url_scope": "loopback"
+              },
+              "level": "medium",
+              "match_reason": "URL nội bộ kèm tín hiệu tương quan",
+              "rule_id": "M1"
+            }
+          ]
+        }
+      ],
+      "name": "mshta HTTP 127.0.0.1",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N20",
+      "scenario": "mshta HTA loopback chạy cmd echo benign."
+    }
+  ],
+  "fpr_wilson_95": {
+    "confidence": 0.95,
+    "k": 7,
+    "lower": 0.031164518014477616,
+    "method": "wilson",
+    "n": 110,
+    "p": 0.06363636363636363,
+    "upper": 0.125557461882102
+  },
+  "freeze": {
+    "current_sha256": {
+      "detect.py": "048498498830bb0947e6bb500383d428f11756f174c1e1e58c68197bd275a0b8",
+      "evaluate.py": "ad2cb5cb432bf6d142a7a8ef3483965a7edb08a3e03551803425cff6a1ce88f7",
+      "export-sysmon.ps1": "053b851b66984412fbd0d56570de8d2d5b164f089cb8407a2cf8d8600fe71ca9",
+      "mshta_rules.py": "e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4",
+      "stream.py": "1191d7daba54cf60c87c04f0894d02cae1a3200680a10a21773a8c81bad44bc7"
+    },
+    "expected_sha256": {
+      "detector/detect.py": "048498498830bb0947e6bb500383d428f11756f174c1e1e58c68197bd275a0b8",
+      "detector/evaluate.py": "ad2cb5cb432bf6d142a7a8ef3483965a7edb08a3e03551803425cff6a1ce88f7",
+      "detector/mshta_rules.py": "e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4",
+      "detector/stream.py": "1191d7daba54cf60c87c04f0894d02cae1a3200680a10a21773a8c81bad44bc7",
+      "git diff sha256": "a2886cc837399cb83bc4c4f7c2ea2c913b019ac24640a975d726541fc3c50575",
+      "tools/export-sysmon.ps1": "053b851b66984412fbd0d56570de8d2d5b164f089cb8407a2cf8d8600fe71ca9"
+    },
+    "git_diff_matches_freeze": true,
+    "git_diff_sha256": "a2886cc837399cb83bc4c4f7c2ea2c913b019ac24640a975d726541fc3c50575",
+    "hashes_match": true
+  },
+  "generated_utc": "2026-12-11T16:20:38.091305+00:00",
+  "metrics": {
+    "f1": 0.0,
+    "fpr": 0.06363636363636363,
+    "precision": 0.0,
+    "recall": null
+  },
+  "missing_cases": [],
+  "note": "All runs are benign controlled scenarios. Detector frozen before the first run; no rule change.",
+  "planned_cases": 123,
+  "runs": [
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M01"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M02"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M03"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M04"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M05"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M06"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M07"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M08"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M09"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M10"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M11"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M12"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M13"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M14"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M15"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M16"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M17"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M18"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M19"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M20"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M21"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M22"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M23"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M24"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-M25"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M26"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M27"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M28"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M29"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M30"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R01"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R02"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R03"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R04"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R05"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R06"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R07"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R08"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R09"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R10"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R11"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R12"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R13"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R14"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R15"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R16"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R17"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R18"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R19"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R20"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R21"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R22"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R23"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R24"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R25"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R26"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R27"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R28"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R29"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R30"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R31"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R32"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R33"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R34"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R35"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "R5"
+      ],
+      "run_id": "BEN-20261210-R36"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "R5"
+      ],
+      "run_id": "BEN-20261210-R37"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R38"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R39"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R40"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R41"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R42"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R43"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-R44"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "R7"
+      ],
+      "run_id": "BEN-20261210-R45"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N01"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N02"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N03"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N04"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N05"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N06"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N07"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N08"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N09"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N10"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N11"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N12"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N13"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N14"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N15"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N16"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N17"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N18"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N19"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "BEN-20261210-N20"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N21"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N22"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-N23"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N24"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-N25"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G01"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G02"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G03"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G05"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G04"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-G06"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-G07"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G08"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G09"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-G10"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-G11"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G12"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G13"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G14"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G15"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G16"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-G17"
+    },
+    {
+      "label": "benign",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "BEN-20261210-G18"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M31"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M32"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M33"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M34"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "BEN-20261210-M35"
+    }
+  ],
+  "snapshot": "08-benign-baseline-20261210"
+}

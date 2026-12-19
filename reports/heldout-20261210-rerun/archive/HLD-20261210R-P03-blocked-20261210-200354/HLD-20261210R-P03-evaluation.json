@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "FN": 0,
+    "FP": 0,
+    "TN": 0,
+    "TP": 0
+  },
+  "eligible_runs": 0,
+  "excluded_runs": 1,
+  "metrics": {
+    "f1": null,
+    "fpr": null,
+    "precision": null,
+    "recall": null
+  },
+  "runs": [
+    {
+      "label": "simulated_abuse",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "HLD-20261210R-P03"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "block_reason": "network_not_reached",
+  "class": "network",
+  "collected_utc": "2026-12-11T16:18:52.304489+00:00",
+  "detect_error": "",
+  "expectation": "no alert",
+  "guest_error": "",
+  "guest_stdout": "Exported 13 events to C:\\ProgramData\\BenignExpansion\\BEN-20261210-N25-sysmon.jsonl\nLABSTART=2026-12-11T23:18:38.0789350+07:00\r\nLISTENER_OK=True\r\nREQUEST_SEEN=True\r\nNET_OK=False\r\nRUN_ERROR=\r\nEXPORT_ERROR=\r\nDONE\r\n",
+  "label": "benign",
+  "label_source": "predefined controlled benign scenario",
+  "markers": {
+    "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n25-http.txt": true
+  },
+  "markers_ok": true,
+  "name": "PowerShell download and notepad",
+  "net_ok": false,
+  "network": "internal HTTP 10.88.0.10",
+  "network_required": true,
+  "parent": "powershell.exe (QGA session 0)",
+  "preflight": {
+    "PRE_BAD": "none",
+    "PRE_HOST": "DESKTOP-BA846HL",
+    "PRE_IP10": "True",
+    "PRE_LABDIR": "False",
+    "PRE_SYSMON": "Running",
+    "PRE_SYSMONLOG": "True",
+    "_output": "PRE_HOST=DESKTOP-BA846HL\r\nPRE_SYSMON=Running\r\nPRE_SYSMONLOG=True\r\nPRE_IP10=True\r\nPRE_BAD=none\r\nPRE_LABDIR=False\r\n"
+  },
+  "request_required": true,
+  "request_seen": true,
+  "run_id": "BEN-20261210-N25",
+  "scenario": "PowerShell tải file private rồi mở notepad (child bình thường).",
+  "screenshot": "BEN-20261210-N25-desktop.ppm",
+  "selector": {
+    "contains": "http://10.88.0.10:18083/n25.txt",
+    "image": "powershell.exe"
+  },
+  "snapshot": "08-benign-baseline-20261210",
+  "started_utc": "2026-12-11T16:18:36.710673+00:00",
+  "status": {
+    "export_error": "",
+    "lab_start": "2026-12-11T23:18:38.0789350+07:00",
+    "listener_ok": true,
+    "markers": {
+      "C:\\Users\\Public\\benign-expansion\\markers\\ben-20261210-n25-http.txt": true
+    },
+    "net_ok": false,
+    "request_seen": true,
+    "run_error": "",
+    "run_id": "BEN-20261210-N25",
+    "sysmon_export": "C:\\ProgramData\\BenignExpansion\\BEN-20261210-N25-sysmon.jsonl"
+  }
+}

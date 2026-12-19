@@ -1,0 +1,76 @@
+{"Computer": "capture", "ProcessGuid": "POC-R01-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R02-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R03-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R04-01", "alerts": [{"rule_id": "R4"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R05-01", "alerts": [{"rule_id": "R4"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R06-01", "alerts": [{"rule_id": "R4"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R07-01", "alerts": [{"rule_id": "R4"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R08-01", "alerts": [{"rule_id": "M2"}, {"rule_id": "R5"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R09-01", "alerts": [{"rule_id": "R3"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R11-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R12-01", "alerts": [{"rule_id": "R6"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R13-01", "alerts": [{"rule_id": "R7"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "RUNDLL-BASE-03", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R15-01", "alerts": [{"rule_id": "R5"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R16-01", "alerts": [{"rule_id": "R3"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M01-01", "alerts": [{"rule_id": "M1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M02-01", "alerts": [{"rule_id": "M1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M03-01", "alerts": [{"rule_id": "M2"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M04-01", "alerts": [{"rule_id": "M2"}, {"rule_id": "M5"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M05-01", "alerts": [{"rule_id": "M2"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M06-01", "alerts": [{"rule_id": "M1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M07-01", "alerts": [{"rule_id": "M3"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M08-01", "alerts": [{"rule_id": "M3"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M09-01", "alerts": [{"rule_id": "M1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-M10-01", "alerts": [{"rule_id": "M3"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "POC-R10-COMMA-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-R7-ORD-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-R1-NAME-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-R3-PATH-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-R8-PARENT-01", "alerts": [{"rule_id": "R1"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-M-H1-NAME-01", "alerts": [{"rule_id": "M2"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-M-H2-PATH-01", "alerts": [{"rule_id": "M2"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-M-H3-PARENT-01", "alerts": [{"rule_id": "M2"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "VAR-M-H4A-API-01", "alerts": [{"rule_id": "M2"}], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win10-client", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win11-client", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win2022-ad", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win11-client-2023", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win2022-azure", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win2022-standalone", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "nextron_win7-x86", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it02", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it03", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it04", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it05", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it06", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it07", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it08", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it09", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host1_bestpractice_it10", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it02", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it03", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it04", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it05", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it06", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it07", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it08", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it09", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "socbed_host2_bestpractice_it10", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M01-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M02-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M03-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M04-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M05-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M06-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M07-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M08-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M09-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M10-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M11-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M12-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M-URL01-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M-URL02-01", "alerts": [], "missing_fields": []}
+{"Computer": "capture", "ProcessGuid": "BEN-M-URL03-01", "alerts": [], "missing_fields": []}

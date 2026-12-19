@@ -1,0 +1,24 @@
+{
+  "aggregate_11_created": true,
+  "aggregate_11_path": "reports/heldout-20261210-rerun/heldout-evaluation-11.json",
+  "aggregate_12_created": false,
+  "aggregate_12_reason": "P03 rerun succeeded (TP, M1) and replaces the old blocked P03; V01 remains blocked because mshta does not execute an HTA from a relative path in this environment even in TuHu session 1 with the correct working directory. Aggregate contains 10 original eligible cases + P03 rerun = 11 cases; V01 rerun is excluded, not FN.",
+  "freeze_head": "ea1824fec57c38b87a6cbea6001baec32a5c64c7",
+  "old_aggregate_sha256": "e725ecf6d2a3cfce096a1f23ee0635c671dd1131d5fd409a83caa55642cc1041",
+  "p03": {
+    "outcome": "TP",
+    "reason": "User opened UFW TCP/18080; guest 10.88.0.10 got TCP/HTTP 200 from host 10.88.0.1:18080; mshta marker True; journal success; M1 alert",
+    "replaces": "HLD-20261210-P03",
+    "rule_ids": ["M1"],
+    "run_id": "HLD-20261210R-P03",
+    "status": "success"
+  },
+  "snapshot": "06-heldout-baseline-20261210",
+  "status": "partial",
+  "v01": {
+    "reason": "InteractiveToken task ran as DESKTOP-BA846HL\\TuHu in session 1 with CurrentDirectory C:\\Users\\Public\\lolbin-heldout; mshta EventID 1 and ProcessGuid exist, but marker False. In-session controls: absolute path True; payload_rel.hta, \".\\payload_rel.hta\", .\\payload_rel.hta all False. Absolute path was not substituted into the recorded run.",
+    "replaces": null,
+    "run_id": "HLD-20261210R-V01",
+    "status": "blocked"
+  }
+}

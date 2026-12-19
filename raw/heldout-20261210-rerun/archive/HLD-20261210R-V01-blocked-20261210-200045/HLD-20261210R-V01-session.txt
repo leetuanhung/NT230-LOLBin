@@ -1,0 +1,6 @@
+ SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE
+>services                                            0  Disc
+ console                                             1  Conn
+CS_USER=
+LOGONUI=True
+EXPLORER=False
