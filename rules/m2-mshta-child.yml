@@ -27,6 +27,8 @@ detection:
       - '\regsvr32.exe'
       - '\certutil.exe'
       - '\bitsadmin.exe'
+      - '\msbuild.exe'
+      - '\schtasks.exe'
   condition: selection_parent and selection_child
 falsepositives:
   - Printer and vendor HTA workflows may create similar child processes.

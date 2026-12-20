@@ -1,0 +1,24 @@
+title: Lab Rundll32 Comsvcs MiniDump
+id: 5f0f0c0e-6a3b-4d55-9c1a-7d0b8f1f2a68
+status: experimental
+description: Comsvcs MiniDump called by name or ordinal 24 with arguments. Requires the project parser; not a raw Sysmon rule.
+references:
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.011
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_creation
+  definition: Requires JSON process records emitted by detector.detect, including nested features fields.
+detection:
+  selection:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: memory_dump
+  condition: selection
+falsepositives:
+- Authorized process crash-dump collection by administrators.
+level: high

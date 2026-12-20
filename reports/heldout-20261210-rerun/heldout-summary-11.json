@@ -1,0 +1,206 @@
+{
+  "aggregate": {
+    "counts": {
+      "FN": 0,
+      "FP": 3,
+      "TN": 4,
+      "TP": 4
+    },
+    "eligible_runs": 11,
+    "excluded_runs": 0,
+    "metrics": {
+      "f1": 0.7272727272727273,
+      "fpr": 0.42857142857142855,
+      "precision": 0.5714285714285714,
+      "recall": 1.0
+    },
+    "runs": [
+      {
+        "alerted": true,
+        "label": "benign",
+        "outcome": "FP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD-20261210-B01"
+      },
+      {
+        "alerted": true,
+        "label": "benign",
+        "outcome": "FP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD-20261210-B02"
+      },
+      {
+        "alerted": true,
+        "label": "benign",
+        "outcome": "FP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD-20261210-B03"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD-20261210-B04"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD-20261210-B05"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD-20261210-B06"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD-20261210-B07"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "R1"
+        ],
+        "run_id": "HLD-20261210-V02"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "M2"
+        ],
+        "run_id": "HLD-20261210-P01"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "R5"
+        ],
+        "run_id": "HLD-20261210-P02"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD-20261210R-P03"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD-20261210-B01"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD-20261210-B02"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD-20261210-B03"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD-20261210-B04"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD-20261210-B05"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD-20261210-B06"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD-20261210-B07"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "R1"
+      ],
+      "run_id": "HLD-20261210-V02"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M2"
+      ],
+      "run_id": "HLD-20261210-P01"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "R5"
+      ],
+      "run_id": "HLD-20261210-P02"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD-20261210R-P03"
+    }
+  ],
+  "excluded_pending": "HLD-20261210R-V01 is blocked and not included in the 11-case aggregate",
+  "note": "10 original eligible runs + P03 rerun; no 12-case aggregate because V01 did not succeed"
+}

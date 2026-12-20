@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Deck scenes</title>
+<link rel="stylesheet" href="../src/style.css">
+<style>
+html, body { background: transparent !important; margin: 0; overflow: hidden; }
+#host { position: absolute; left: 0; top: -48px; background: transparent !important; overflow: hidden; }
+#host .ent-label, .tag-pill { font-size: 13px !important; } #host .ent-label { padding: 2px 9px; } #host .tag-pill { height: 24px; padding: 0 9px; }
+#host .ent-label svg, #host .tag-pill svg { display: none; } #host .link-label span { font-size: 12px !important; padding: 1px 6px; }
+*, *::before, *::after { animation-duration: .001s !important; transition: none !important; }
+.shot .pkt, .shot .ent-label, .shot .ent-tags, .shot .link-label > span { visibility: hidden !important; }
+</style><div id="host"></div>
+<script type="module">
+// ?id=<scene>  draws one scene without its labels, for a transparent screenshot.
+// ?pkt=<kind>&glyph=<text>  draws one packet, three times its size, for the moving copies.
+// ?all         writes the label boxes of every scene as JSON; build_deck.py turns them into real text.
+import { Stage } from '../src/stage.js';
+import { SCENES } from './scenes.js';
+const q = new URLSearchParams(location.search), host = document.getElementById('host');
+const draw = (s) => {
+  host.replaceChildren(); host.style.width = `${s.w}px`; host.style.height = `${s.h + 60}px`;
+  const st = new Stage(host); st.paused = true; st.show(s); st.fit();
+  st.clearPackets();
+  st.flows.forEach((f) => { st.spawn(f); const p = st.packets.at(-1), [x, y] = st.pointAt(f.path, f.path.len * (f.at ?? .5)); p.g.setAttribute('transform', `translate(${x},${y})`); });
+  return st;
+};
+await document.fonts.ready;
+if (q.has('all')) {
+  const out = {};
+  for (const [id, s] of Object.entries(SCENES)) {
+    const st = draw(s), at = ([x, y]) => [st.view.ox + x * st.view.k, st.view.oy + y * st.view.k - 48];
+    await new Promise((r) => setTimeout(r, 30));
+    const box = (e, kind) => { const b = e.getBoundingClientRect(), tone = [...e.classList].find((c) => c.startsWith('tone-')); return { kind, text: e.textContent, x: b.x, y: b.y, w: b.width, h: b.height, tone: tone?.slice(5) || 'paper' }; };
+    out[id] = { w: s.w, h: s.h, scale: st.view.k, flows: st.flows.map((f) => ({ kind: f.kind || 'msg', glyph: f.glyph || '', at: f.at ?? .5, length: f.path.len, points: f.path.pts.map(at) })), labels: [...host.querySelectorAll('.ent-label')].filter((e) => !e.hidden).map((e) => box(e, e.classList.contains('is-zone') ? 'zone' : 'label')).concat([...host.querySelectorAll('.tag-pill')].map((e) => box(e, 'tag')), [...host.querySelectorAll('.link-label')].filter((e) => !e.hidden).flatMap((e) => [...e.querySelectorAll(':scope > span')].map((x) => box(x, 'link')))) };
+  }
+  document.body.innerHTML = ''; const pre = document.createElement('pre'); pre.id = 'out'; pre.textContent = JSON.stringify(out); document.body.append(pre);
+} else if (q.has('pkt')) {
+  host.style.cssText = 'width:120px;height:90px;top:0';
+  const st = new Stage(host); st.paused = true; st.grid.remove(); st.fit = () => {};
+  st.spawn({ kind: q.get('pkt'), glyph: q.get('glyph') || undefined, path: { pts: [[0, 0]], len: 1 } });
+  st.world.style.transform = 'translate(60px, 45px) scale(3)';
+} else { host.classList.add('shot'); draw(SCENES[q.get('id')]); }
+</script>

@@ -57,22 +57,66 @@ Sau khi đã cài Sysmon và xác nhận Event ID 1/3 được thu, chạy Power
 
 Chuyển bản xuất sang máy phân tích theo quy trình lab của bạn, rồi dùng `--input`. Script xuất Event ID 1 và 3, giữ các field gốc và thêm `EventID`, `UtcTime`, `Computer`; file đích phải chưa tồn tại. Script đã được dùng trong các pilot run của Windows VM. Sysmon Event ID 3 mặc định tắt; phải kiểm tra cấu hình trước khi dùng rule R2. [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
-## Mười hai rule trong Python
+<a id="mười-hai-rule-trong-python"></a>
 
-| Rule | Điều kiện | Raw fields chính | Nguồn tham khảo |
-|---|---|---|---|
-| M1 | `mshta` có URL, `javascript:`/`vbscript:` inline hoặc HTA qua UNC | `Image`, `OriginalFileName`, `CommandLine` | [MITRE T1218.005](https://attack.mitre.org/techniques/T1218/005/), [Sigma mshta URL](https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_mshta_http.yml) |
-| M2 | `mshta` tạo một child thuộc nhóm theo dõi hoặc child từ user profile | `Image`, `ParentImage`, `ParentProcessGuid`, `ProcessGuid`, `Computer` | [Sigma mshta child](https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_mshta_susp_child_processes.yml), [Elastic](https://github.com/elastic/detection-rules/blob/main/rules/windows/defense_evasion_mshta_susp_child.toml), [Splunk](https://research.splunk.com/endpoint/4aa5d062-e893-11eb-9eb2-acde48001122/) |
-| M3 | About URI có HTML script tag, trong Mshta hoặc đúng cú pháp Rundll32/MSHTML/RunHTMLApplication | EID 1, parsed `html_*`; decode percent một lần cho HTML markers | [ATH source](https://github.com/redcanaryco/AtomicTestHarnesses/blob/master/Windows/TestHarnesses/T1218.005_Mshta/InvokeHTMLApplication.ps1) |
-| M4 | First filesystem target khác `.hta` ở user/UNC, hoặc HTA có path tương đối | EID 1, parsed `mshta_source_*`; không đọc file/ACL | [Rule Sigma M4](../rules/m4-mshta-alternate-file-source.yml) |
-| M5 | Mshta có first argument `-Embedding` hoặc `/Embedding` | EID 1, `mshta_com_activation`; không xác nhận remote DCOM | [Elastic DCOM reference](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/lateral_movement_dcom_hta) |
-| R1 | `rundll32` gọi inline script hoặc module từ user-writable/UNC; module không bị giới hạn đuôi file | `Image`, `OriginalFileName`, `CommandLine`, `ParentImage` | [MITRE T1218.011](https://attack.mitre.org/techniques/T1218/011/), [Sigma ordinal hunt](https://github.com/SigmaHQ/sigma/blob/master/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_by_ordinal.yml) |
-| R2 | `rundll32` không có arguments và tạo kết nối đến IP công cộng trong 60 giây | EID 1 + EID 3: `Computer`, `ProcessGuid`, `UtcTime`, `DestinationIp`, `DestinationPort` | [Elastic rundll32 network correlation](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_unusual_network_connection_via_rundll32) |
-| R3 | `rundll32` gọi đúng `pcwutl.dll/LaunchApplication` hoặc `zipfldr.dll/RouteTheCall`, có argument đích đầu tiên không rỗng và đọc được | `Image`, `OriginalFileName`, `CommandLine`, `ParentImage` | [Rule Sigma R3](../rules/r3-rundll32-executable-proxy.yml) |
-| R4 | Đúng cặp API cài INF, đúng vị trí target và extension .inf | EID 1, module/export/arguments | [Rule Sigma R4](../rules/r4-rundll32-inf-proxy.yml) |
-| R5 | url.dll OpenURL/FileProtocolHandler nhận local script/executable ở target đầu tiên | EID 1, target extension riêng | [Rule Sigma R5](../rules/r5-rundll32-file-proxy.yml) |
-| R6 | shell32 Control_RunDLL/AsUser nhận target khác CPL, hoặc CPL ở user path/UNC | EID 1, target/path class riêng | [Rule Sigma R6](../rules/r6-rundll32-control-panel.yml) |
-| R7 | desk.cpl InstallScreenSaver nhận target .scr | EID 1, target extension riêng | [Rule Sigma R7](../rules/r7-rundll32-screensaver.yml) |
+## Hai mươi sáu rule trong Python
+
+"Vị trí đáng ngờ" gồm thư mục người dùng, UNC, NTFS stream và **vị trí bất thường**: gốc ổ đĩa, ổ khác, thư mục kiểu `C:\PerfLogs`, file đặt thẳng trong `C:\Windows` và các thư mục con ghi được của nó. Đường dẫn được bỏ tiền tố `\\?\` và gộp `..` trước khi phân loại.
+
+| Rule | Điều kiện | Dữ liệu |
+|---|---|---|
+| M1 | `mshta` có URL (URL loopback/nội bộ cần thêm ngữ cảnh), `javascript:`/`vbscript:` inline, HTA qua UNC hoặc `file://máy/...`, hoặc HTA ở thư mục người dùng kết nối IP công cộng trong 60 giây | EID 1, 3 |
+| M2 | `mshta` tạo child thuộc nhóm theo dõi hoặc child từ user profile | EID 1 |
+| M3 | About URI có HTML script tag, trong Mshta hoặc cú pháp Rundll32/MSHTML/RunHTMLApplication | EID 1 |
+| M4 | File khác `.hta` ở user/UNC, HTA có path tương đối, file ở vị trí bất thường/NTFS stream, hoặc file mở từ cache trình duyệt và thư | EID 1 |
+| M5 | Mshta có first argument `-Embedding` hoặc `/Embedding` | EID 1 |
+| M6 | `mshta` bị đổi tên (`high`) hoặc chạy ngoài thư mục hệ thống (`medium`) | EID 1, `OriginalFileName` |
+| M7 | `mshta` nạp `scrobj.dll`, hoặc DLL từ vị trí đáng ngờ; `high` nếu DLL không có chữ ký hợp lệ | EID 7 |
+| M8 | `mshta` ghi file thực thi hoặc script trong 60 giây | EID 11 |
+| M9 | `mshta` có tiến trình cha là ứng dụng Office hoặc OneNote | EID 1 |
+| M10 | `mshta` có tiến trình cha là WMI, dịch vụ, WinRM, MMC hoặc spooler | EID 1 |
+| R1 | `rundll32` gọi inline script, `RunHTMLApplication`, hoặc module ở vị trí đáng ngờ, kể cả khi không đọc được export hoặc module tương đối theo `CurrentDirectory` | EID 1 |
+| R2 | `rundll32` không có arguments và tạo kết nối đến IP công cộng trong 60 giây | EID 1, 3 |
+| R3 | `pcwutl` LaunchApplication, `zipfldr` RouteTheCall; `advpack`/`ieadvpack` RegisterOCX với target không phải OCX/DLL hoặc ở vị trí đáng ngờ | EID 1 |
+| R4 | API cài INF, đúng vị trí target và đuôi `.inf` | EID 1 |
+| R5 | `url`/`ieframe`/`shdocvw` mở script/executable; `ShellExec_RunDLL` mở script, trình thông dịch hoặc executable ở vị trí đáng ngờ; `shimgvw`, `scrobj`, `mshtml PrintHTML` nhận URL/UNC | EID 1 |
+| R6 | `shell32` Control_RunDLL/AsUser nhận target khác CPL, hoặc CPL ở vị trí đáng ngờ | EID 1 |
+| R7 | `desk.cpl` InstallScreenSaver nhận target `.scr` | EID 1 |
+| R8 | `comsvcs.dll` MiniDump theo tên hoặc ordinal, có arguments; `high` | EID 1 |
+| R9 | `dfshim.dll` (ClickOnce) nhận URL, UNC, Temp hoặc Public | EID 1 |
+| R10 | `rundll32` bị đổi tên hoặc chạy ngoài thư mục hệ thống | EID 1, `OriginalFileName` |
+| R11 | `rundll32` tạo child là trình thông dịch, LOLBin hoặc file ở thư mục người dùng | EID 1 |
+| R12 | `rundll32` nạp DLL từ vị trí đáng ngờ; `high` nếu DLL không có chữ ký hợp lệ | EID 7 |
+| R13 | `rundll32` ghi file thực thi, script hoặc `.dmp` trong 60 giây | EID 11 |
+| R14 | `rundll32` chạy không có arguments, dù có kết nối mạng hay không | EID 1 |
+| R15 | `rundll32` có tiến trình cha là WMI, dịch vụ, WinRM, MMC hoặc spooler | EID 1 |
+| R16 | `rundll32` gọi DLL không có đường dẫn và thiếu export, hoặc module có đuôi không phải thư viện | EID 1 |
+
+### Mức `low`: có ghi lại, không báo động
+
+Một dấu hiệu yếu đứng một mình được đưa vào `low_signals`, tách khỏi `alerts`, nên **không tính là cảnh báo** khi đánh giá. Chế độ luồng phát nó với `action: "note"` và tự nâng thành cảnh báo khi có thêm bằng chứng.
+
+| Rule | Chỉ là tín hiệu `low` khi |
+|---|---|
+| M1 | HTA từ IP private hoặc UNC nội bộ, không có child đáng ngờ, kết nối công cộng hay tín hiệu khác. Ổ chia sẻ quản trị (`C$`) vẫn cảnh báo |
+| M2 | Child là `cmd /c` chạy đúng một lệnh `ipconfig`, `ping`, `hostname` hoặc `ver` |
+| M4 | Trang `.htm`/`.html` trong thư mục người dùng, ngoài Temp và Public |
+| R1, R12 | DLL được nạp có chữ ký hợp lệ **và** tên file trùng `OriginalFileName`. DLL hệ thống bị đổi tên vẫn cảnh báo |
+| R7 | File `.scr` nằm trong System32 hoặc SysWOW64 |
+| R9 | URL ClickOnce trỏ tới máy nội bộ |
+| R15 | Module là DLL hệ thống đã biết và tiến trình cha không phải spooler |
+
+Nguồn tham khảo: [T1218.005](https://attack.mitre.org/techniques/T1218/005/), [T1218.011](https://attack.mitre.org/techniques/T1218/011/), [Rule Sigma](../rules/README.md), [Elastic](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_unusual_network_connection_via_rundll32).
+
+### Những gì cần biết về bản 19/12/2026
+
+- Một bảng `RUNDLL_APIS` khớp API theo tên, hậu tố A/W hoặc ordinal. Ordinal đọc từ bảng export của Windows 11 build 26100 trong VM và **phụ thuộc bản Windows**.
+- **M7, M8, R12, R13 cần Sysmon Event ID 7 và 11.** Cấu hình mẫu: [sysmon-lab-config.xml](../tools/sysmon-lab-config.xml), đã được Sysmon 15.22 trong VM chấp nhận. Capture VM cũ không xuất hai event này, nên bốn rule không được đánh giá trên đó.
+- Bằng chứng ngoài unit test của bốn rule này chỉ có capture công khai OTRF: M7 và M8 ở `cmd_mshta_javascript_getobject_sct`, R13 ở `psh_lsass_memory_dump_comsvcs`. R12 chưa khớp ca mô phỏng nào.
+- Ca A5 của held-out v2 và một số ca benign mở rộng đã được xem khi thiết kế, nên hai bộ đó không còn là held-out cho bản này. Trên 39 file log tấn công công khai không nằm trong tập phát triển, bản 21 rule bắt 30, **Recall 76,9%** (khoảng tin cậy 95%: 61,7–87,4%); xem [đợt 1](../reports/external-attacks-20261219/README.md), [đợt 2](../reports/external-attacks2-20261219/README.md). Phần benign của held-out v3 cho 9 báo nhầm trên 49 ca (18,37%); xem [báo cáo](../docs/15-bao-cao-do-an.md) mục 6.10.
+- **R14 và M9 được thêm ở vòng 2** từ các ca bỏ sót trên log công khai. Lần chấm cuối của bản 23 rule trên dữ liệu mới: Recall 15/18 (83,3%), báo nhầm 0/31 ca thường ngày và 12/19 ca sát ranh giới. [Kết quả vòng 2](../reports/round2-20261219/README.md)
+- **M10, R15, R16 và mức `low` được thêm ở vòng 3.** Lần chấm của bản 26 rule trên dữ liệu mới: bắt 9/10 file log tấn công (khoảng tin cậy 95%: 59,6–98,2%), báo nhầm 8/50 ca benign (16%). Cái giá là ca P03 của held-out v1 chỉ còn ở mức `low`. [Kết quả vòng 3](../reports/round3-20261219/README.md)
+- Chưa phát hiện: HTA cục bộ ở thư mục người dùng không có hành vi tiếp theo, `.url` ở thư mục thường, `davclnt.dll`, `rundll32` có arguments kết nối ra ngoài (benign có 23 kết nối kiểu này).
 
 Đường dẫn HTA cục bộ `user_writable` vẫn có trong `features.target_path` và `features.target_path_class`. Riêng đặc điểm này không tạo M1. `rundll_export_style=ordinal` cũng được giữ làm ngữ cảnh. Xem [feature và thay đổi rule](../docs/12-ket-qua-danh-gia-rule.md#feature-và-thay-đổi-rule).
 

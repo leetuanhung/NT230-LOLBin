@@ -1,5 +1,5 @@
 <#
-Read-only export of Sysmon Event IDs 1 and 3 to the detector's flat JSONL format.
+Read-only export of Sysmon Event IDs 1, 3, 7 and 11 to the detector's flat JSONL format.
 Run inside a Windows VM with Sysmon installed. The output file must not exist.
 #>
 param(
@@ -15,7 +15,7 @@ if (Test-Path -LiteralPath $OutputPath) {
 
 $events = Get-WinEvent -FilterHashtable @{
     LogName = $logName
-    Id = @(1, 3)
+    Id = @(1, 3, 7, 11)
     StartTime = $StartTime
 } -ErrorAction Stop
 

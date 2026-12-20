@@ -1,0 +1,14 @@
+Held-out v2 freeze — 2026-12-10
+Repo: <repo>
+HEAD: ea1824fec57c38b87a6cbea6001baec32a5c64c7
+Frozen tree: /tmp/heldout2-frozen
+git diff sha256: a2886cc837399cb83bc4c4f7c2ea2c913b019ac24640a975d726541fc3c50575
+Working tree at freeze: detector/detect.py, detector/stream.py, tests/test_detector.py, tests/test_stream.py modified; untracked docs/15-bao-cao-do-an.md, raw/heldout-20261210*, reports/heldout-20261210*, reports/upgrade-20261210/
+Detector runs from the frozen tree; no detector changes after freeze.
+
+sha256:
+048498498830bb0947e6bb500383d428f11756f174c1e1e58c68197bd275a0b8 detector/detect.py
+ad2cb5cb432bf6d142a7a8ef3483965a7edb08a3e03551803425cff6a1ce88f7 detector/evaluate.py
+1191d7daba54cf60c87c04f0894d02cae1a3200680a10a21773a8c81bad44bc7 detector/stream.py
+e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4 detector/mshta_rules.py
+053b851b66984412fbd0d56570de8d2d5b164f089cb8407a2cf8d8600fe71ca9 tools/export-sysmon.ps1

@@ -1,0 +1,16 @@
+Held-out freeze — 2026-12-10
+Repo: <repo>
+HEAD: ea1824fec57c38b87a6cbea6001baec32a5c64c7
+Frozen tree: /tmp/lolbin-frozen-ea1824fe (git archive HEAD)
+Working tree at freeze time: only untracked docs/15-bao-cao-do-an.md (no tracked modifications)
+Detector runs from the frozen tree, not the working tree.
+
+sha256:
+828a9ac685096530d93d561a32f9fc9e106fa6fff1ee7fd293f87a45db0c21bd  evaluation/baseline-76-v1/manifest.json
+e9303f93adece5a83b7399afe17c50369b9cfac869bfa174309f3d70280b43a7  detector/detect.py
+ad2cb5cb432bf6d142a7a8ef3483965a7edb08a3e03551803425cff6a1ce88f7  detector/evaluate.py
+e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4  detector/mshta_rules.py
+08f17c476c20bd238cfcbe6067f5694e671cd73d4643a3f949106bdeafca44f2  detector/stream.py
+13dcaf4a3f1862b4d97714ea5c3569d6cf4130818211e1727b1d0a8b3f4b3bfe  detector/live.py
+053b851b66984412fbd0d56570de8d2d5b164f089cb8407a2cf8d8600fe71ca9  tools/export-sysmon.ps1
+383050404a29939214d0508f58b352c119da6393c2caf374a7c1497fb8803e6f  tools/vm_lab.py

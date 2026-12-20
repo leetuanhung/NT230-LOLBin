@@ -1,0 +1,10 @@
+<Sysmon schemaversion="4.82">
+  <!-- Config toi gian cho benign-collector:
+       - Chi bat ProcessCreate (Event ID 1) - du cho detector EID1/EID3 baseline.
+       - Danh sach excluderong = log moi process creation.
+       - Cac loai event khong co section trong file nay SE KHONG duoc log. -->
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude">
+    </ProcessCreate>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,30 @@
+title: Lab Office Application Opens Mshta
+id: 4d9a6b12-7e35-49f8-b0c2-93ae5d7c6f28
+status: experimental
+description: M9. mshta.exe whose parent is an Office application or OneNote.
+references:
+- https://attack.mitre.org/techniques/T1218/005/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\mshta.exe'
+    ParentImage|endswith:
+    - '\winword.exe'
+    - '\excel.exe'
+    - '\powerpnt.exe'
+    - '\outlook.exe'
+    - '\onenote.exe'
+    - '\onenotem.exe'
+    - '\msaccess.exe'
+    - '\mspub.exe'
+    - '\visio.exe'
+  condition: selection
+falsepositives:
+- Internal documents that link to an HTA.
+level: medium

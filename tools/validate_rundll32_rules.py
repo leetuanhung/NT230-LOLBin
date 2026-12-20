@@ -20,7 +20,7 @@ from detector.evaluate import evaluate, read_jsonl_results
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NEW_RULES = {'R4', 'R5', 'R6', 'R7'}
+NEW_RULES = {'R4', 'R5', 'R6', 'R7', 'R8', 'R9'}
 
 
 def digest(path):
@@ -41,7 +41,7 @@ def nested(row, field):
 
 
 def selector_matches(selector, row):
-    # Small explicit subset used by R4-R7; this is not a Sigma backend.
+    # Small explicit subset used by R4-R9; this is not a Sigma backend.
     for key, expected in selector.items():
         field, _, modifier = key.partition('|')
         actual = nested(row, field)
@@ -124,7 +124,10 @@ def main():
         ('url.dll,OpenURL arbitrary.hta', ['R5']),
         ('url.dll,FileProtocolHandler utility.exe', ['R5']),
         ('url.dll,FileProtocolHandler https://example.invalid/tool.exe', []),
-        ('url.dll,FileProtocolHandler file:///C:/Lab/script.vbs', []),
+        ('url.dll,FileProtocolHandler file:///C:/Lab/script.vbs', ['R5']),
+        ('url.dll,FileProtocolHandler http://example.invalid/page.hta', ['R5']),
+        ('ieframe.dll,OpenURL C:\\Users\\Public\\link.url', ['R5']),
+        ('ieframe.dll,OpenURL C:\\Users\\Student\\Desktop\\link.url', []),
         ('url.dll,OpenURL readme.txt script.vbs', []),
         ('url.dll,OpenURL "script.vbs"suffix', []),
         ('url.dll,OpenURL ""', []),
@@ -141,6 +144,11 @@ def main():
         ('desk.cpl,InstallScreenSaver example.scr.txt', []),
         ('desk.cpl,InstallScreenSaver readme.txt example.scr', []),
         ('other.dll,InstallScreenSaver example.scr', []),
+        ('comsvcs.dll,MiniDump 1234 out.dmp full', ['R8']),
+        ('comsvcs.dll,#24 1234 out.dmp full', ['R8']),
+        ('comsvcs.dll,MiniDump', []),
+        ('dfshim.dll,ShOpenVerbApplication https://example.invalid/a.application', ['R9']),
+        ('dfshim.dll,ShOpenVerbShortcut C:\\Users\\Student\\Start\\a.appref-ms', []),
     ]
     for tail, expected in controls:
         command = 'rundll32.exe ' + tail
@@ -168,7 +176,8 @@ def main():
         for row, old in zip(current, previous):
             assert old['alerts'] == [a for a in row['alerts'] if a['rule_id'] not in NEW_RULES]
             kind = row['features']['rundll_handler_kind']
-            rid = {'inf':'R4', 'file':'R5', 'control_panel':'R6', 'screensaver':'R7'}.get(kind)
+            rid = {'inf':'R4', 'file':'R5', 'control_panel':'R6', 'screensaver':'R7',
+                   'memory_dump':'R8', 'clickonce':'R9'}.get(kind)
             if rid: eligible[rid] += 1
             new_alerts = [a for a in row['alerts'] if a['rule_id'] in NEW_RULES]
             if new_alerts: examples.append({'ProcessGuid':row['ProcessGuid'], 'CommandLine':row['CommandLine'], 'rule_ids':[a['rule_id'] for a in new_alerts]})

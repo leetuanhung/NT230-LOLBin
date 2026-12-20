@@ -247,7 +247,7 @@
         "M3"
       ],
       "atomic_guid": "e7e3a525-7612-4d68-a5d3-c4649181b8af",
-      "expected_child_rules": [],
+      "expected_child_rules": ["R11"],
       "atomic_test": 7
     },
     {

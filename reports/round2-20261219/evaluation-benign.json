@@ -1,0 +1,917 @@
+{
+  "all": {
+    "counts": {
+      "TP": 0,
+      "FP": 12,
+      "TN": 38,
+      "FN": 0,
+      "excluded": 0
+    },
+    "recall": null,
+    "precision": null,
+    "fpr": 0.24,
+    "wilson_95": {
+      "recall": null,
+      "fpr": [
+        0.143,
+        0.3741
+      ]
+    }
+  },
+  "by_binary": {
+    "mshta": {
+      "counts": {
+        "TP": 0,
+        "FP": 5,
+        "TN": 13,
+        "FN": 0,
+        "excluded": 0
+      },
+      "recall": null,
+      "precision": null,
+      "fpr": 0.2777777777777778,
+      "wilson_95": {
+        "recall": null,
+        "fpr": [
+          0.125,
+          0.5087
+        ]
+      }
+    },
+    "rundll32": {
+      "counts": {
+        "TP": 0,
+        "FP": 7,
+        "TN": 25,
+        "FN": 0,
+        "excluded": 0
+      },
+      "recall": null,
+      "precision": null,
+      "fpr": 0.21875,
+      "wilson_95": {
+        "recall": null,
+        "fpr": [
+          0.1102,
+          0.3875
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "run_id": "HLD4-B-M01",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Dong ho lam viec",
+      "event_ids": {
+        "1": 6,
+        "3": 0,
+        "7": 77,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M02",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Doi don vi do",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 76,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M03",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Doc bang gia tu CSV",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 76,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M04",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Danh ba nhan vien XML",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 79,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M05",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Xem may in da cai",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 82,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M06",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Phieu bao hanh luu HTML",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 76,
+        "11": 2
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M07",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Nhac lich hop",
+      "event_ids": {
+        "1": 2,
+        "3": 2,
+        "7": 76,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M08",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Ung dung ke toan 32-bit",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 85,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M09",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Sao luu file van ban",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 77,
+        "11": 2
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M10",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Xem phien ban Windows",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 77,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M11",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Cong thong tin loopback",
+      "event_ids": {
+        "1": 1,
+        "3": 2,
+        "7": 84,
+        "11": 2
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M12",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Trang dat com tren may chu noi bo",
+      "event_ids": {
+        "1": 1,
+        "3": 2,
+        "7": 84,
+        "11": 2
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "reasons": [
+        "M1: URL trong arguments"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M13",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Form tren o chia se ke toan",
+      "event_ids": {
+        "1": 3,
+        "3": 1,
+        "7": 77,
+        "11": 1
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "reasons": [
+        "M1: HTA từ đường dẫn unc"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M14",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Cong cu IT kiem tra ket noi",
+      "event_ids": {
+        "1": 13,
+        "3": 0,
+        "7": 83,
+        "11": 1
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "M2"
+      ],
+      "reasons": [
+        "M2: mshta tạo child cần xem xét"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M15",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "HTA giai nen tu email trong Temp",
+      "event_ids": {
+        "1": 4,
+        "3": 0,
+        "7": 76,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M16",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Trang huong dan duoi html mo bang mshta",
+      "event_ids": {
+        "1": 5,
+        "3": 0,
+        "7": 77,
+        "11": 1
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "M4"
+      ],
+      "reasons": [
+        "M4: mshta nhận file khác HTA ở user/UNC hoặc HTA có đường dẫn tương đối"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M17",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Tao script khoi dong cho phan mem",
+      "event_ids": {
+        "1": 6,
+        "3": 0,
+        "7": 77,
+        "11": 2
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "M8"
+      ],
+      "reasons": [
+        "M8: mshta ghi file thực thi, script hoặc memory dump"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-M18",
+      "label": "benign",
+      "binary": "mshta",
+      "description": "Mo HTA tu thu muc hien hanh",
+      "event_ids": {
+        "1": 5,
+        "3": 0,
+        "7": 76,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R01",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo cai dat man hinh",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 49,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R02",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo tuy chon nguon dien",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 51,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R03",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo tuy chon Internet",
+      "event_ids": {
+        "1": 6,
+        "3": 0,
+        "7": 49,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R04",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo tay cam tro choi",
+      "event_ids": {
+        "1": 2,
+        "3": 0,
+        "7": 39,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R05",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Them phan cung",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 49,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R06",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo cai dat quay so",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 35,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R07",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Ten may tinh",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 33,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R08",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Trung tam bao mat",
+      "event_ids": {
+        "1": 2,
+        "3": 0,
+        "7": 51,
+        "11": 1
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R09",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Tuy chon thu muc",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 17,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R10",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Thanh tac vu",
+      "event_ids": {
+        "1": 1,
+        "3": 1,
+        "7": 17,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R11",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo thu muc phong chu",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 17,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R12",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo thu muc may in",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 17,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R13",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Khoa man hinh bang loi tat",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 15,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R14",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Cai may in bang trinh huong dan",
+      "event_ids": {
+        "1": 6,
+        "3": 40,
+        "7": 49,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R15",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Hop in trang thu",
+      "event_ids": {
+        "1": 2,
+        "3": 1,
+        "7": 143,
+        "11": 15
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R16",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Gioi thieu Windows",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 27,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R17",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Xu ly tac vu nen cho may ranh",
+      "event_ids": {
+        "1": 2,
+        "3": 0,
+        "7": 18,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R18",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo thu muc Documents bang FileProtocolHandler",
+      "event_ids": {
+        "1": 7,
+        "3": 0,
+        "7": 47,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R19",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo huong dan PDF noi bo",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 44,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R20",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "DLL giao dien cua ke toan trong Program Files",
+      "event_ids": {
+        "1": 4,
+        "3": 0,
+        "7": 19,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R21",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Nguoi dung go rundll32 trong hop Run",
+      "event_ids": {
+        "1": 32,
+        "3": 0,
+        "7": 60,
+        "11": 0
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R14"
+      ],
+      "reasons": [
+        "R14: rundll32 chạy không có arguments"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R22",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Phan mem hoa don cap nhat trong AppData",
+      "event_ids": {
+        "1": 2,
+        "3": 0,
+        "7": 19,
+        "11": 0
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R1",
+        "R12"
+      ],
+      "reasons": [
+        "R12: rundll32 nạp DLL từ vị trí đáng ngờ",
+        "R1: module từ đường dẫn user_writable"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R23",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Plugin dung chung trong ProgramData",
+      "event_ids": {
+        "1": 8,
+        "3": 3,
+        "7": 19,
+        "11": 0
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R1",
+        "R12"
+      ],
+      "reasons": [
+        "R12: rundll32 nạp DLL từ vị trí đáng ngờ",
+        "R1: module từ đường dẫn user_writable"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R24",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Cai trinh dieu khien INF da tai ve",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 18,
+        "11": 0
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R4"
+      ],
+      "reasons": [
+        "R4: rundll32 gọi API cài INF với target INF"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R25",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo loi tat web trong Downloads",
+      "event_ids": {
+        "1": 5,
+        "3": 0,
+        "7": 61,
+        "11": 2
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R26",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo phan mem bang ShellExec",
+      "event_ids": {
+        "1": 3,
+        "3": 0,
+        "7": 21,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R27",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Control Panel cua hang trong Program Files",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 27,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R28",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo may tinh cam tay bang FileProtocolHandler",
+      "event_ids": {
+        "1": 2,
+        "3": 0,
+        "7": 46,
+        "11": 0
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R5"
+      ],
+      "reasons": [
+        "R5: rundll32 dùng URL handler mở script hoặc executable cục bộ"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R29",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Cai bao ve man hinh cua Windows",
+      "event_ids": {
+        "1": 1,
+        "3": 1,
+        "7": 51,
+        "11": 2
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R7"
+      ],
+      "reasons": [
+        "R7: rundll32 gọi InstallScreenSaver với target SCR"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R30",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Nap DLL tu o chia se noi bo",
+      "event_ids": {
+        "1": 2,
+        "3": 2,
+        "7": 19,
+        "11": 0
+      },
+      "outcome": "FP",
+      "rule_ids": [
+        "R1",
+        "R12"
+      ],
+      "reasons": [
+        "R12: rundll32 nạp DLL từ vị trí đáng ngờ",
+        "R1: module từ đường dẫn unc"
+      ],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R31",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Lam moi bo nho tuong thich sau khi cai phan mem",
+      "event_ids": {
+        "1": 1,
+        "3": 0,
+        "7": 16,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    },
+    {
+      "run_id": "HLD4-B-R32",
+      "label": "benign",
+      "binary": "rundll32",
+      "description": "Mo ung dung ClickOnce tu thu muc Documents",
+      "event_ids": {
+        "1": 2,
+        "3": 0,
+        "7": 36,
+        "11": 0
+      },
+      "outcome": "TN",
+      "rule_ids": [],
+      "reasons": [],
+      "stream_matches_offline": true
+    }
+  ]
+}

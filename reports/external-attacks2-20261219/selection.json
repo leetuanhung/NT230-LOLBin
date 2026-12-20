@@ -1,0 +1,2066 @@
+[
+ {
+  "id": "EX2-E001",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E002",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/Malware/sideloading_injection_persistence_run_key.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E003",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/PanacheSysmon_vs_AtomicRedTeam01.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E004",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/WinDefender_Events_1117_1116_AtomicRedTeam.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E005",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/panache_sysmon_vs_EDRTestingScript.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E006",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Command and Control/DE_RDP_Tunnel_5156.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E007",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Command and Control/DE_RDP_Tunneling_4624.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E008",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Command and Control/DE_RDP_Tunneling_TerminalServices-RemoteConnectionManagerOperational_1149.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E009",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Command and Control/DE_sysmon-3-rdp-tun.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E010",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Command and Control/bits_openvpn.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E011",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Command and Control/tunna_iis_rdp_smb_tunneling_sysmon_3.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E012",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/4794_DSRM_password_change_t1098.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E013",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/ACL_ForcePwd_SPNAdd_User_Computer_Accounts.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E014",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_4624_4625_LogonType2_LogonProc_chrome.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E015",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_DCSync_4662.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E016",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_Mimikatz_Memssp_Default_Logs_Sysmon_11.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E017",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_PetiPotam_etw_rpc_efsr_5_6.evtx",
+  "size": 10555392
+ },
+ {
+  "id": "EX2-E018",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_chrome_firefox_opera_4663.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E019",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_hashdump_4663_4656_lsass_access.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E020",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_keefarce_keepass_credump.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E021",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_keepass_KeeThief_Get-KeePassDatabaseKey.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E022",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_protectedstorage_5145_rpc_masterkey.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E023",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_sysmon_hashdump_cmd_meterpreter.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E024",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/CA_teamviewer-dumper_sysmon_10.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E025",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/LsassSilentProcessExit_process_exit_monitor_3001_lsass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E026",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/MSSQL_multiple_failed_logon_EventID_18456.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E027",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E028",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/Sysmon13_MachineAccount_Password_Hash_Changed_via_LsarSetSecret.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E029",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/Sysmon_13_Local_Admin_Password_Changed.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E030",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/Zerologon_CVE-2020-1472_DFIR_System_NetLogon_Error_EventID_5805.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E031",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/Zerologon_VoidSec_CVE-2020-1472_4626_LT3_Anonym_follwedby_4742_DC_Anony_DC.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E032",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/babyshark_mimikatz_powershell.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E033",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/dc_applog_ntdsutil_dfir_325_326_327.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E034",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E035",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/etw_rpc_zerologon.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E036",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/kerberos_pwd_spray_4771.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E037",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/phish_windows_credentials_powershell_scriptblockLog_4104.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E038",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/ppl_bypass_ppldump_knowdll_hijack_sysmon_security.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E039",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/remote_pwd_reset_rpc_mimikatz_postzerologon_target_DC.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E040",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/remote_sam_registry_access_via_backup_operator_priv.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E041",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon17_18_kekeo_tsssp_default_np.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E042",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_10_11_lsass_memdump.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E043",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E044",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E045",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_13_keylogger_directx.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E046",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_2x10_lsass_with_different_pid_RtlCreateProcessReflection.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E047",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_3_10_Invoke-Mimikatz_hosted_Github.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E048",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_rdrleakdiag_lsass_dump.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E049",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/tutto_malseclogon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E050",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_104_system_log_cleared.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E051",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_1102_security_log_cleared.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E052",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E053",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_EventLog_Service_Crashed.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E054",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_Fake_ComputerAccount_4720.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E055",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_KernelDebug_and_TestSigning_ON_Security_4826.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E056",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_Powershell_CLM_Disabled_Sysmon_12.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E057",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_ProcessHerpaderping_Sysmon_11_10_1_7.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E058",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_UAC_Disabled_Sysmon_12_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E059",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_WinEventLogSvc_Crash_System_7036.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E060",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E061",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_renamed_psexec_service_sysmon_17_18.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E062",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_suspicious_remote_eventlog_svc_access_5145.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E063",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DE_xp_cmdshell_enabled_MSSQL_EID_15457.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E064",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E065",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/Sysmon 7  Update Session Orchestrator Dll Hijack.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E066",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/Sysmon 7 dllhijack_cdpsshims_CDPSvc.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E067",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/Sysmon_10_Evasion_Suspicious_NtOpenProcess_CallTrace.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E068",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/Sysmon_12_DE_AntiForensics_MRU_DeleteKey.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E069",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/Win_4985_T1186_Process_Doppelganging.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E070",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E071",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/de_PsScriptBlockLogging_disabled_sysmon12_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E072",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/de_hiding_files_via_attrib_cmdlet.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E073",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/de_portforward_netsh_rdp_sysmon_13_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E074",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/de_powershell_execpolicy_changed_sysmon_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E075",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/de_sysmon_13_VBA_Security_AccessVBOM.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E076",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/de_unmanagedpowershell_psinject_sysmon_7_8_10.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E077",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E078",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/evasion_codeinj_odzhan_spoolsv_sysmon_10_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E079",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/faxhell_sysmon_7_1_18_3_bindshell_dllhijack.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E080",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/meterpreter_migrate_to_explorer_sysmon_8.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E081",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/process_suspend_sysmon_10_ga_800.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E082",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/sideloading_wwlib_sysmon_7_1_11.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E083",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/sysmon_10_1_ppid_spoofing.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E084",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/sysmon_13_rdp_settings_tampering.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E085",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Defense Evasion/sysmon_2_11_evasion_timestomp_MACE.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E086",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/4799_remote_local_groups_enumeration.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E087",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/Discovery_Remote_System_NamedPipes_Sysmon_18.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E088",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/dicovery_4661_net_group_domain_admins_target.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E089",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_UEFI_Settings_rweverything_sysmon_6.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E090",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_bloodhound.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E091",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_enum_shares_target_sysmon_3_18.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E092",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_local_user_or_group_windows_security_4799_4798.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E093",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_meterpreter_ps_cmd_process_listing_sysmon_10.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E094",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_psloggedon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E095",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_sysmon_18_Invoke_UserHunter_NetSessionEnum_DC-srvsvc.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E096",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Discovery/discovery_sysmon_3_Invoke_UserHunter_SourceMachine.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E097",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E098",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/Exec_via_cpl_Application_Experience_EventID_17_ControlPanelApplet.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E099",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/Sysmon_Exec_CompiledHTML.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E100",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E101",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/evasion_execution_imageload_wuauclt_lolbas.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E102",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_driveby_cve-2018-15982_sysmon_1_10.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E103",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_msxsl_xsl_sysmon_1_7.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E104",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_7_jscript9_defense_evasion.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E105",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_ftp.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E106",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_lolbin_pcalua.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E107",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E108",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_lobin_regsvr32_sct.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E109",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_wmic_xsl_internet_sysmon_3_1_11.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E110",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/execution_evasion_visual_studio_prebuild_event.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E111",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/revshell_cmd_svchost_sysmon_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E112",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/rogue_msi_url_1040_1042.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E113",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/susp_explorer_exec.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E114",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E115",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E116",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_exec_from_vss_persistence.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E117",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_lolbin_bohops_vshadow_exec.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E118",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_vbs_sharpshooter_stageless_meterpreter.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E119",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_zipexec.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E120",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/temp_scheduled_task_4698_4699.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E121",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/windows_bits_4_59_60_lolbas desktopimgdownldr.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E122",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/DFIR_RDP_Client_TimeZone_RdpCoreTs_104_example.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E123",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E124",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_4624_mimikatz_sekurlsa_pth_source_machine.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E125",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_5145_Remote_FileCopy.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E126",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_ImageLoad_NFSH_Sysmon_7.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E127",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_NewShare_Added_Sysmon_12_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E128",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E129",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_REMCOM_5145_TargetHost.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E130",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_Remote_Service01_5145_svcctl.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E131",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_Remote_Service02_7045.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E132",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_ScheduledTask_ATSVC_target_host.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E133",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_WMIC_4648_rpcss.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E134",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_WMI_4624_4688_TargetHost.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E135",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_add_new_namedpipe_tp_nullsession_registry_turla_like_ttp.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E136",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_dcom_shwnd_shbrwnd_mmc20_failed_traces_system_10016.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E137",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_impacket_docmexec_mmc_sysmon_01.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E138",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_regsvc_DirectoryServiceExtPt_Lsass_NTDS_AdamXpn.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E139",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_renamed_psexecsvc_5145.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E140",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E141",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_sysmon_3_12_13_1_SharpRDP.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E142",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_sysmon_3_DCOM_ShellBrowserWindow_ShellWindows.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E143",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E144",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_sysmon_remote_task_src_powershell.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E145",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_tsclient_startup_folder.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E146",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_typical_IIS_webshell_sysmon_1_10_traces.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E147",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_winrm_exec_sysmon_1_winrshost.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E148",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_winrm_target_wrmlogs_91_wsmanShellStarted_poorLog.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E149",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E150",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_wmiexec_impacket_sysmon_whoami.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E151",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_xp_cmdshell_MSSQL_Events.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E152",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/MSSQL_15281_xp_cmdshell_exec_failed_attempt.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E153",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/RemotePowerShell_MS_Windows-Remote_Management_EventID_169.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E154",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/dfir_rdpsharp_target_RdpCoreTs_168_68_131.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E155",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/lateral_movement_startup_3_11.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E156",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/lm_remote_registry_sysmon_1_13_3.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E157",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/lm_sysmon_18_remshell_over_namedpipe.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E158",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/net_share_drive_5142.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E159",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/powercat_revShell_sysmon_1_3.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E160",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/remote task update 4624 4702 same logonid.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E161",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/remote_file_copy_system_proc_file_write_sysmon_11.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E162",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/sharprdp_sysmon_7_mstscax.dll.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E163",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/smb_bi_auth_conn_spoolsample.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E164",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/smbmap_upload_exec_sysmon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E165",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/spoolsample_5145.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E166",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/sysmon_1_exec_via_sql_xpcmdshell.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E167",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/wmi_remote_registry_sysmon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E168",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/emotet/exec_emotet_ps_4104.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E169",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/emotet/exec_emotet_ps_800_get-item.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E170",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/emotet/exec_emotet_ps_800_invoke-item.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E171",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/emotet/exec_emotet_ps_800_new-item.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E172",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/emotet/exec_emotet_ps_800_new-object.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E173",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/emotet/exec_emotet_sysmon_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E174",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/rdpcorets_148_mst120_bluekeep_rpdscan_full.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E175",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/DACL_DCSync_Right_Powerview_ Add-DomainObjectAcl.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E176",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/Network_Service_Guest_added_to_admins_4732.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E177",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/Persistence_Shime_Microsoft-Windows-Application-Experience_Program-Telemetry_500.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E178",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E179",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/evasion_persis_hidden_run_keyvalue_sysmon_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E180",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persist_bitsadmin_Microsoft-Windows-Bits-Client-Operational.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E181",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persist_firefox_comhijack_sysmon_11_13_7_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E182",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persist_turla_outlook_backdoor_comhijack.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E183",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persist_valid_account_guest_rid_hijack.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E184",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E185",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_accessibility_features_osk_sysmon1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E186",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_hidden_local_account_sysmon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E187",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_pendingGPO_sysmon_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E188",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_security_dcshadow_4742.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E189",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_startup_UserShellStartup_Folder_Changed_sysmon_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E190",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/persistence_sysmon_11_13_1_shime_appfix.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E191",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/sysmon_13_1_persistence_via_winlogon_shell.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E192",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E193",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/sysmon_1_smss_child_proc_bootexecute_setupexecute.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E194",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/sysmon_20_21_1_CommandLineEventConsumer.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E195",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/sysmon_local_account_creation_and_added_admingroup_12_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E196",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Persistence/wmighost_sysmon_20_21_1.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E197",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/4624 LT3 AnonymousLogon Localhost - JuicyPotato.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E198",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/4765_sidhistory_add_t1178.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E199",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E200",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E201",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Invoke_TokenDuplication_UAC_Bypass4624.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E202",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/NTLM2SelfRelay-med0x2e-security_4624_4688.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E203",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/PrivEsc_CVE-2020-1313_Sysmon_13_UScheduler_Cmdline.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E204",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E205",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/PrivEsc_NetSvc_SessionToken_Retrival_via_localSMB_Auth_5145.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E206",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/PrivEsc_SeImpersonatePriv_enabled_back_for_upnp_localsvc_4698.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E207",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/RogueWinRM.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E208",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Runas_4624_4648_Webshell_CreateProcessAsUserA.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E209",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_13_1_UACBypass_SDCLTBypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E210",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E211",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_22.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E212",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_23.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E213",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_30.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E214",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_32.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E215",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_33.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E216",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_34.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E217",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_36_FileCreate.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E218",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_37_FileCreate.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E219",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_38.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E220",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_39.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E221",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_41.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E222",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_43.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E223",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_45.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E224",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_53.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E225",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_54.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E226",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_56.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E227",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_63.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E228",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_UACME_64.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E229",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/Sysmon_uacme_58.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E230",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/System_7045_namedpipe_privesc.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E231",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/UACME_59_Sysmon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E232",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/UACME_61_Changepk.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E233",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/eop_appcontainer_il_broker_filewrite.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E234",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_KrbRelayUp_windows_4624.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E235",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_registry_symlink_CVE-2020-1377.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E236",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_roguepotato_sysmon_17_18.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E237",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E238",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E239",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E240",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_spoolsv_spl_file_write_sysmon11.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E241",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_sysmon_cve_20201030_spooler.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E242",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privesc_unquoted_svc_sysmon_1_11.evtx",
+  "size": 1118208
+ },
+ {
+  "id": "EX2-E243",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/privexchange_dirkjan.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E244",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/samaccount_spoofing_CVE-2021-42287_CVE-2021-42278_DC_securitylogs.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E245",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/security_4624_4673_token_manip.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E246",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_11_1_15_WScriptBypassUAC.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E247",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_11_1_7_uacbypass_cliconfg.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E248",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_11_7_1_uacbypass_windirectory_mocking.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E249",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_13_1_12_11_perfmonUACBypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E250",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_13_1_compmgmtlauncherUACBypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E251",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E252",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_11_exec_as_system_via_schedtask.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E253",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_13_11_cmstp_ini_uacbypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E254",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_13_UACBypass_AppPath_Control.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E255",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_7_11_mcx2prov_uacbypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E256",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_7_11_migwiz.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E257",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_7_11_sysprep_uacbypass.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E258",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_1_7_elevate_uacbypass_sysprep.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E259",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_privesc_from_admin_to_system_handle_inheritance.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E260",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_privesc_psexec_dwell.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E261",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E262",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Privilege Escalation/win10_4703_SeDebugPrivilege_enabled.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-E263",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "UACME_59_Sysmon.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M001",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMI spwaning PowerShell process - WMImplant.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M002",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMIexec process execution.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M003",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0004-Privilege Escalation/T1546-Image File Execution Options Injection/ID1-CMD executed via sticky key call.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M004",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0005-Defense Evasion/T1027-Obfuscated Files or Information/ID1-CrackMapExec payload execution.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M005",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID1-SYSMON driver unload (FilterManager).evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M006",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0006-Credential Access/T1003-Credential dumping/ID1-12-13-Wdigest authentication activation.evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M007",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0006-Credential Access/T1003-Credential dumping/ID1-LSASS dump with LSASSY (SYSMON).evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-M008",
+  "repo": "mdecrevoisier/EVTX-to-MITRE-Attack",
+  "commit": "474856008f037ccd42753f02a631b42690195829",
+  "path": "TA0007-Discovery/T1087-Account discovery/ID1-SPN discovery (SYSMON process).evtx",
+  "size": 69632
+ },
+ {
+  "id": "EX2-S001",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon.log",
+  "size": 14235927,
+  "splunk_detections": [
+   "dump_lsass_via_comsvcs_dll"
+  ]
+ },
+ {
+  "id": "EX2-S002",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1048.003/cve-2023-23397/webdav_windows-sysmon.log",
+  "size": 9680,
+  "splunk_detections": [
+   "windows_rundll32_webdav_request",
+   "windows_rundll32_webdav_with_network_connection"
+  ]
+ },
+ {
+  "id": "EX2-S003",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1055/cobalt_strike/windows-sysmon.log",
+  "size": 156544278,
+  "splunk_detections": [
+   "rundll32_with_no_command_line_arguments_with_network"
+  ]
+ },
+ {
+  "id": "EX2-S004",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.005/vbs_wscript/sysmon.log",
+  "size": 10297824,
+  "splunk_detections": [
+   "wscript_or_cscript_suspicious_child_process"
+  ]
+ },
+ {
+  "id": "EX2-S005",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1105/atomic_red_team/winrar.log",
+  "size": 84233,
+  "splunk_detections": [
+   "winrar_spawning_shell_application"
+  ]
+ },
+ {
+  "id": "EX2-S006",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1112/shimcache_flush/sysmon.log",
+  "size": 5475825,
+  "splunk_detections": [
+   "rundll32_shimcache_flush"
+  ]
+ },
+ {
+  "id": "EX2-S007",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.002/atomic_red_team/windows-sysmon.log",
+  "size": 18195076,
+  "splunk_detections": [
+   "rundll32_control_rundll_hunt",
+   "rundll32_control_rundll_world_writable_directory"
+  ]
+ },
+ {
+  "id": "EX2-S008",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1547.012/printnightmare/windows-sysmon.log",
+  "size": 36652574,
+  "splunk_detections": [
+   "spoolsv_spawning_rundll32",
+   "spoolsv_suspicious_process_access"
+  ]
+ },
+ {
+  "id": "EX2-S009",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1560.001/archive_utility/windows-sysmon.log",
+  "size": 24954216,
+  "splunk_detections": [
+   "anomalous_usage_of_7zip"
+  ]
+ },
+ {
+  "id": "EX2-S010",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/macro/windows-sysmon_icedid.log",
+  "size": 4483860,
+  "splunk_detections": [
+   "windows_office_product_spawned_rundll32_with_no_dll"
+  ]
+ },
+ {
+  "id": "EX2-S011",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/onenote_spear_phishing/sysmon.log",
+  "size": 57543928,
+  "splunk_detections": [
+   "windows_spearphishing_attachment_onenote_spawn_mshta"
+  ]
+ },
+ {
+  "id": "EX2-S012",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1574.002/lotus_blossom_chrysalis/windows-sysmon.log",
+  "size": 9226,
+  "splunk_detections": [
+   "windows_rundll32_execution_with_log_dll"
+  ]
+ },
+ {
+  "id": "EX2-S013",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/conti/conti_leak/windows-sysmon.log",
+  "size": 18039815,
+  "splunk_detections": [
+   "rundll32_lockworkstation"
+  ]
+ },
+ {
+  "id": "EX2-S014",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/icedid/inf_icedid/windows-sysmon.log",
+  "size": 151967508,
+  "splunk_detections": [
+   "rundll32_create_remote_thread_to_a_process",
+   "rundll32_process_creating_exe_dll_files",
+   "suspicious_icedid_rundll32_cmdline",
+   "suspicious_rundll32_plugininit",
+   "windows_uncommon_remote_thread_creation_in_browser_process"
+  ]
+ },
+ {
+  "id": "EX2-S015",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/qakbot/remote_thread/sysmon_wermgr_remote.log",
+  "size": 112932,
+  "splunk_detections": [
+   "windows_uncommon_remote_thread_creation_in_browser_process"
+  ]
+ },
+ {
+  "id": "EX2-S016",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/trickbot/spear_phish/windows-sysmon.log",
+  "size": 23015297,
+  "splunk_detections": [
+   "mshta_spawning_rundll32_or_regsvr32_process"
+  ]
+ }
+]

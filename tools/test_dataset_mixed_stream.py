@@ -21,7 +21,7 @@ RUNDLL_CAPTURES = {
 LOOPBACK_CAPTURES = {"BEN-M-URL01-01", "BEN-M-URL02-01", "BEN-M-URL03-01"}
 EXPECTED = {
     "mshta-url-and-child": ["M1", "M2"],
-    "rundll32-network": ["R2"],
+    "rundll32-network": ["R14", "R2"],
     "rundll32-user-path": ["R1"],
     "mshta-inline-html": ["M3"],
     "mshta-relative-hta": ["M4"],
@@ -102,10 +102,8 @@ def run_trial(background, *, exclude_loopback_benign=False):
         background, exclude_loopback_benign=exclude_loopback_benign
     )
     labels = background["labels"]
-    known_fps = LOOPBACK_CAPTURES
     if exclude_loopback_benign:
         labels = [row for row in labels if row["capture"] not in LOOPBACK_CAPTURES]
-        known_fps = set()
     report = evaluate_replay(mixed, cases, include_cases=True)
     rules = report.pop("case_rules")
     report["chains"] = [{"case": name, "matched_rules": actual, "expected_rules": expected}
@@ -115,10 +113,9 @@ def run_trial(background, *, exclude_loopback_benign=False):
     report["benign_processes"] = len(labels)
     report["benign_processes_during_chains"] = overlap
     report["passed"] = (
-        report["stream"] == {"TP": 5, "FP": len(known_fps), "TN": 117, "FN": 0}
+        report["stream"] == {"TP": 5, "FP": 0, "TN": len(labels), "FN": 0}
         and all(row["matched_rules"] == row["expected_rules"] for row in report["chains"])
-        and {row["capture"] for row in report["benign_alerts"]} == known_fps
-        and all(row["rules"] == ["M1"] for row in report["benign_alerts"])
+        and not report["benign_alerts"]
         and not any(report[field] for field in ("missing_rule_matches", "extra_rule_matches",
                                                "level_mismatches", "identical_alert_repeats"))
         and not any(report["stream_stats"].get(field) for field in ("too_late", "capacity_evictions"))

@@ -1,0 +1,37 @@
+title: Lab Rundll32 Spawns Interpreter Or User Path Binary
+id: 8e2d4a17-5b6c-4f0e-9d3b-61c7a9e0d411
+status: experimental
+description: R11. Child process of rundll32 that usually needs review.
+references:
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith: '\rundll32.exe'
+  selection_child:
+    Image|endswith:
+    - '\cmd.exe'
+    - '\powershell.exe'
+    - '\pwsh.exe'
+    - '\wscript.exe'
+    - '\cscript.exe'
+    - '\regsvr32.exe'
+    - '\certutil.exe'
+    - '\bitsadmin.exe'
+    - '\msbuild.exe'
+    - '\schtasks.exe'
+    - '\mshta.exe'
+  selection_user_path:
+    Image|contains:
+    - '\Users\'
+    - '\ProgramData\'
+  condition: selection_parent and (selection_child or selection_user_path)
+falsepositives:
+- MSI custom actions and administrators using ShellExec_RunDLL.
+level: medium

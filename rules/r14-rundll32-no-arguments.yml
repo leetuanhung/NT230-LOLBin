@@ -1,0 +1,24 @@
+title: Lab Rundll32 Without Arguments
+id: b3f0c7de-5a41-4c1b-8a57-2f6d1e90c314
+status: experimental
+description: R14. rundll32 started with no module or export, a common injection host.
+references:
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|endswith:
+    - 'rundll32'
+    - 'rundll32.exe'
+    - 'rundll32.exe"'
+  condition: selection
+falsepositives:
+- Software that starts rundll32 as an empty host process; none seen in the lab benign data.
+level: medium

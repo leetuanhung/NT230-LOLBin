@@ -1,0 +1,30 @@
+snapshot-current: 08-benign-baseline-20261210
+domstate: shut off
+
+snapshot-info 08:
+Name:           08-benign-baseline-20261210
+Domain:         Win11-Malware
+Current:        yes
+State:          shutoff
+Location:       internal
+Parent:         07-heldout2-baseline-20261210
+Children:       0
+Descendants:    0
+Metadata:       yes
+
+snapshot tree:
+01-clean-windows
+  |
+  +- 02-sysmon-installed
+      |
+      +- 03-scenario-ready
+          |
+          +- 04-lab-baseline-20261114
+              |
+              +- 05-vr-host-connected
+                  |
+                  +- 06-heldout-baseline-20261210
+                      |
+                      +- 07-heldout2-baseline-20261210
+                          |
+                          +- 08-benign-baseline-20261210

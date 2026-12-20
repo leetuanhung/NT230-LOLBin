@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $channel = 'Microsoft-Windows-Sysmon/Operational'
 $pathType = [System.Diagnostics.Eventing.Reader.PathType]::LogName
-$filter = '*[System[(EventID=1 or EventID=3)]]'
+$filter = '*[System[(EventID=1 or EventID=3 or EventID=7 or EventID=11)]]'
 $query = [System.Diagnostics.Eventing.Reader.EventLogQuery]::new($channel, $pathType, $filter)
 $bookmark = $null
 $anchor = $null

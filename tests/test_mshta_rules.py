@@ -45,7 +45,8 @@ class MshtaSupplementaryRulesTest(unittest.TestCase):
         event = json.loads((root / "raw/runs/POC-M07-01/POC-M07-01-sysmon.jsonl").read_text(encoding="utf-8-sig"))
         original = json.dumps(event, sort_keys=True)
         row = detect([event])[0]
-        self.assertEqual(rule_ids(row), {"M3"})
+        # The lab started this run through WMI, so R15 matches its launcher as well.
+        self.assertEqual(rule_ids(row), {"M3", "R15"})
         self.assertEqual(row["CommandLine"], event["CommandLine"])
         self.assertEqual(json.dumps(event, sort_keys=True), original)
 
@@ -59,7 +60,7 @@ class MshtaSupplementaryRulesTest(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         rows = [json.loads(line) for line in completed.stdout.splitlines()]
         self.assertEqual(len(rows), 7)
-        self.assertEqual(sum(len(row["alerts"]) for row in rows), 4)
+        self.assertEqual(sum(len(row["alerts"]) for row in rows), 5)
 
     def test_ten_source_shapes_and_alternative_path_controls(self):
         fixture = json.loads((FIXTURES / "mshta-atomic-10-commands.json").read_text(encoding="utf-8"))
@@ -141,7 +142,7 @@ class MshtaSupplementaryRulesTest(unittest.TestCase):
         self.assertEqual(rule_ids(row), {"M4"})
         self.assertEqual(row["features"]["mshta_source_path_class"], "relative")
         unc = detect([process("{UNC}", MSHTA, r'mshta.exe "\\server\share\admin.hta"')])[0]
-        self.assertEqual(rule_ids(unc), {"M1"})
+        self.assertEqual((rule_ids(unc), [a["rule_id"] for a in unc["low_signals"]]), (set(), ["M1"]))
         controls = (
             r'mshta.exe "C:\Program Files\Vendor\admin.hta"',
             r'mshta.exe "C:\Windows\System32\vendor.bin"',
@@ -175,7 +176,7 @@ class MshtaSupplementaryRulesTest(unittest.TestCase):
         self.assertTrue(all(not row["alerts"] for row in detect(controls)))
         renamed = process("{RENAMED}", r'C:\Lab\renamed.exe', 'renamed.exe "about:<script>window.close();</script>"', original="MSHTA.EXE")
         renamed.update(label="benign", run_id="unrelated", scenario_id="not-an-atomic-test")
-        self.assertEqual(rule_ids(detect([renamed])[0]), {"M3"})
+        self.assertEqual(rule_ids(detect([renamed])[0]), {"M3", "M6"})
 
     def test_all_seventeen_rundll32_outputs_equal_pre_change_snapshot(self):
         frozen = json.loads((FIXTURES / "rundll32-before-mshta-rules.json").read_text(encoding="utf-8"))

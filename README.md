@@ -1,14 +1,31 @@
 # LOLBin Abuse Detection
 
-Đồ án phát hiện hành vi lạm dụng `mshta.exe` (T1218.005) và `rundll32.exe` (T1218.011) từ Sysmon Event ID 1/3 trong Windows VM.
+Đồ án phát hiện hành vi lạm dụng `mshta.exe` (T1218.005) và `rundll32.exe` (T1218.011) từ Sysmon Event ID 1, 3, 7 và 11 trong Windows VM.
 
 Repository gồm detector theo rule có thể giải thích, công cụ thu và phân tích log, cùng bộ đánh giá theo kịch bản. Thực nghiệm dùng Windows VM có snapshot để phục hồi và marker vô hại. [Phạm vi an toàn](SAFETY.md)
 
 ## Trạng thái hiện tại
 
-- Detector Python có chế độ offline và theo luồng cho Sysmon Event ID 1 (tạo tiến trình) và Event ID 3 (kết nối mạng). Cả hai dùng chung **12 rule** gồm M1–M5 và R1–R7, với bằng chứng đi kèm cảnh báo. [Chi tiết detector](detector/README.md)
-- Bộ đánh giá gồm **26 PoC gốc, 8 biến thể và 42 capture benign**. R1 và M1 đã được điều chỉnh để giảm báo nhầm. Cả 55 unit test đạt.
+- Detector Python có chế độ offline và theo luồng cho Sysmon Event ID 1 (tạo tiến trình), 3 (kết nối mạng), 7 (nạp DLL) và 11 (tạo file). Cả hai dùng chung **26 rule** gồm M1–M10 và R1–R16, với bằng chứng đi kèm cảnh báo. Dấu hiệu yếu đứng một mình chỉ được ghi ở mức `low`, không báo động. [Chi tiết detector](detector/README.md)
+- Tập phát triển gồm **26 PoC gốc, 8 biến thể và 42 capture benign**. Dữ liệu chấm riêng gồm log tấn công do bên thứ ba thu và các bộ benign thu sau khi khóa detector.
 - Phiên bản nộp dùng detector theo rule. Phần Logistic Regression được giữ trong tài liệu nghiên cứu.
+
+### Kết quả trên dữ liệu mới
+
+Detector, danh sách dữ liệu và nhãn được khóa trước khi chấm; mỗi bộ chỉ chấm một lần.
+
+| Bản 26 rule, vòng 3 | Kết quả | Khoảng tin cậy 95% | Mục tiêu |
+|---|---:|---|---|
+| Log tấn công công khai được phát hiện | **9/10 (90%)** | 59,6–98,2% | ≥ 85%, mẫu còn nhỏ nên chưa khẳng định |
+| Ca lành tính bị báo nhầm | **8/50 (16%)** | 8,3–28,5% | ≤ 10%, **chưa đạt** |
+
+Cả 25 ca lành tính thường ngày không bị báo nhầm; 8 ca nhầm thuộc nhóm sát ranh giới của rule và quản trị từ xa.
+
+**[Những gì đã cập nhật và toàn bộ kết quả đánh giá](docs/16-cap-nhat-va-ket-qua-danh-gia.md)** · [Báo cáo đồ án](docs/15-bao-cao-do-an.md) · [Bản giải thích bằng hình](visualize/README.md)
+
+### Kết quả trên tập phát triển
+
+Bảng dưới là kết quả của bản 12 rule khi công bố tháng 11. Bản 26 rule vẫn phát hiện 26/26 PoC và 8/8 biến thể, và không còn báo nhầm trên 42 capture benign. Đây là dữ liệu đã dùng để chỉnh rule nên không đo khả năng tổng quát.
 
 | Binary | PoC phát hiện sau sửa | Biến thể phát hiện sau sửa | Lượt benign bị báo nhầm trước → sau sửa |
 |---|---:|---:|---:|
@@ -24,13 +41,15 @@ Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh 
 | Thư mục | Nội dung |
 |---|---|
 | `detector/` | Detector offline, detector theo luồng, bộ đọc Sysmon và evaluator theo `run_id` |
-| `rules/` | Sigma tham khảo M1–M5, R1, R3–R7 và đặc tả tương quan R2 |
+| `rules/` | Sigma tham khảo M1–M10, R1, R3–R16 và đặc tả tương quan R2 |
 | `tools/` | Xuất Sysmon, review run và tự động hóa VM/Atomic |
 | `tests/` | Unit tests cho detector/evaluator |
 | `samples/` | Telemetry giả lập an toàn để kiểm thử |
 | `docs/` | Phương pháp, kiến trúc, threat model và báo cáo đánh giá |
 | `dataset_benign_rundll32/` | 27 capture đối chứng từ Nextron và SOCBED |
 | `dataset_benign_mshta/` | 15 capture HTA lành tính thu trong VM |
+| `reports/` | Kết quả, quy trình chấm và hash của từng vòng đánh giá |
+| `visualize/` | Trang web và slide isometric giải thích đồ án |
 | `evaluation/baseline-76-v1/` | Danh mục capture và phiên bản detector để tái lập bảng trước/sau |
 
 ## Chạy nhanh trên máy phân tích
@@ -106,6 +125,7 @@ Nguồn benign Rundll32 là NextronSystems/evtx-baseline (Apache-2.0) và fkie-c
 
 ## Đọc tiếp
 
+- [Cập nhật và kết quả đánh giá mới nhất](docs/16-cap-nhat-va-ket-qua-danh-gia.md)
 - [Kết quả đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md)
 - [Phương pháp và kiến trúc](docs/02-phuong-phap-va-kien-truc.md)
 - [Threat model](docs/06-threat-model.md)

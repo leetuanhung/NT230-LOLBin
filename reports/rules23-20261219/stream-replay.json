@@ -1,0 +1,141 @@
+{
+  "input_captures": 76,
+  "experiments": [
+    {
+      "benign_copies": 0,
+      "events": 475,
+      "arrivals": 503,
+      "offline": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      },
+      "stream": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      },
+      "missing_rule_matches": 0,
+      "extra_rule_matches": 0,
+      "level_mismatches": 0,
+      "identical_alert_repeats": 0,
+      "updates": 2,
+      "retractions": 0,
+      "p95_alert_batch_processing_ms": 2.348,
+      "peak_retained_records_at_batch_end": 425,
+      "stream_peak_python_bytes": 286933,
+      "stream_stats": {
+        "accepted": 470,
+        "out_of_order": 92,
+        "duplicate_records": 33,
+        "expired_records": 267
+      },
+      "matched_rule_counts": {
+        "R4": 4,
+        "R5": 3,
+        "R3": 2,
+        "M1": 4,
+        "M3": 3,
+        "R1": 12,
+        "M2": 8,
+        "M5": 1,
+        "R6": 1,
+        "R11": 3,
+        "R7": 1
+      }
+    },
+    {
+      "benign_copies": 1,
+      "events": 1928,
+      "arrivals": 2042,
+      "offline": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 42,
+        "FN": 0
+      },
+      "stream": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 42,
+        "FN": 0
+      },
+      "missing_rule_matches": 0,
+      "extra_rule_matches": 0,
+      "level_mismatches": 0,
+      "identical_alert_repeats": 0,
+      "updates": 2,
+      "retractions": 0,
+      "p95_alert_batch_processing_ms": 2.781,
+      "peak_retained_records_at_batch_end": 1517,
+      "stream_peak_python_bytes": 958138,
+      "stream_stats": {
+        "accepted": 1921,
+        "duplicate_records": 121,
+        "out_of_order": 290,
+        "m2_parent_field_only": 1,
+        "expired_records": 1917
+      },
+      "matched_rule_counts": {
+        "R4": 4,
+        "R5": 3,
+        "R3": 2,
+        "M1": 4,
+        "M3": 3,
+        "R1": 12,
+        "M2": 8,
+        "M5": 1,
+        "R6": 1,
+        "R11": 3,
+        "R7": 1
+      }
+    },
+    {
+      "benign_copies": 4,
+      "events": 6287,
+      "arrivals": 6657,
+      "offline": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 168,
+        "FN": 0
+      },
+      "stream": {
+        "TP": 34,
+        "FP": 0,
+        "TN": 168,
+        "FN": 0
+      },
+      "missing_rule_matches": 0,
+      "extra_rule_matches": 0,
+      "level_mismatches": 0,
+      "identical_alert_repeats": 0,
+      "updates": 1,
+      "retractions": 0,
+      "p95_alert_batch_processing_ms": 2.619,
+      "peak_retained_records_at_batch_end": 5461,
+      "stream_peak_python_bytes": 4187922,
+      "stream_stats": {
+        "accepted": 6274,
+        "duplicate_records": 383,
+        "out_of_order": 874,
+        "expired_records": 6258
+      },
+      "matched_rule_counts": {
+        "R4": 4,
+        "R5": 3,
+        "R3": 2,
+        "M1": 4,
+        "M3": 3,
+        "R1": 12,
+        "M2": 8,
+        "M5": 1,
+        "R6": 1,
+        "R11": 3,
+        "R7": 1
+      }
+    }
+  ]
+}

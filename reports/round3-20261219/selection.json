@@ -1,0 +1,1311 @@
+[
+ {
+  "id": "EX4-S001",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/apt_simulations/ActiveMQ_exploit_Lockbit_Ransomware/windows-sysmon.log",
+  "size": 20699440
+ },
+ {
+  "id": "EX4-S002",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1001/snapattack/snapattack.log",
+  "size": 1953
+ },
+ {
+  "id": "EX4-S003",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.001/snapattack/snapattack.log",
+  "size": 58587
+ },
+ {
+  "id": "EX4-S004",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.002/snapattack/snapattack.log",
+  "size": 7063
+ },
+ {
+  "id": "EX4-S005",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.003/snapattack/snapattack.log",
+  "size": 7772
+ },
+ {
+  "id": "EX4-S006",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.004/snapattack/snapattack.log",
+  "size": 4872
+ },
+ {
+  "id": "EX4-S007",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.005/snapattack/snapattack.log",
+  "size": 1621
+ },
+ {
+  "id": "EX4-S008",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003.006/snapattack/snapattack.log",
+  "size": 2992
+ },
+ {
+  "id": "EX4-S009",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1003/snapattack/snapattack.log",
+  "size": 1501
+ },
+ {
+  "id": "EX4-S010",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1006/snapattack/snapattack.log",
+  "size": 2186
+ },
+ {
+  "id": "EX4-S011",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1011/snapattack/snapattack.log",
+  "size": 3292
+ },
+ {
+  "id": "EX4-S012",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1012/snapattack/snapattack.log",
+  "size": 1171
+ },
+ {
+  "id": "EX4-S013",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1016.001/snapattack/snapattack.log",
+  "size": 5030
+ },
+ {
+  "id": "EX4-S014",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1018/atomic_red_team/windows-sysmon.log",
+  "size": 51733783
+ },
+ {
+  "id": "EX4-S015",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1020/snapattack/snapattack.log",
+  "size": 2712
+ },
+ {
+  "id": "EX4-S016",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1021.002/snapattack/snapattack.log",
+  "size": 4514
+ },
+ {
+  "id": "EX4-S017",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1021.004/snapattack/snapattack.log",
+  "size": 1462
+ },
+ {
+  "id": "EX4-S018",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1021/snapattack/snapattack.log",
+  "size": 7762
+ },
+ {
+  "id": "EX4-S019",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1022/snapattack/snapattack.log",
+  "size": 1226
+ },
+ {
+  "id": "EX4-S020",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1027.009/snapattack/snapattack.log",
+  "size": 1521
+ },
+ {
+  "id": "EX4-S021",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1027.010/snapattack/snapattack.log",
+  "size": 5657
+ },
+ {
+  "id": "EX4-S022",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1027/snapattack/snapattack.log",
+  "size": 4935
+ },
+ {
+  "id": "EX4-S023",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1030/snapattack/snapattack.log",
+  "size": 2666
+ },
+ {
+  "id": "EX4-S024",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1033/snapattack/snapattack.log",
+  "size": 6055
+ },
+ {
+  "id": "EX4-S025",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1036.005/snapattack/snapattack.log",
+  "size": 4840
+ },
+ {
+  "id": "EX4-S026",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1036/snapattack/snapattack.log",
+  "size": 5504
+ },
+ {
+  "id": "EX4-S027",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1037.001/logonscript_reg/sysmon.log",
+  "size": 26519653
+ },
+ {
+  "id": "EX4-S028",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1037.005/snapattack/snapattack.log",
+  "size": 2260
+ },
+ {
+  "id": "EX4-S029",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1040/windows_network_sniffing_tools/snapattack_windows.log",
+  "size": 2380
+ },
+ {
+  "id": "EX4-S030",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1047/execution_scrcons/windows-sysmon.log",
+  "size": 20686548
+ },
+ {
+  "id": "EX4-S031",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1047/snapattack/snapattack.log",
+  "size": 2492
+ },
+ {
+  "id": "EX4-S032",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1048.003/long_dns_queries/windows-sysmon.log",
+  "size": 35488685
+ },
+ {
+  "id": "EX4-S033",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1048.003/nslookup_exfil/sysmon.log",
+  "size": 41144253
+ },
+ {
+  "id": "EX4-S034",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1053/snapattack/snapattack.log",
+  "size": 10240
+ },
+ {
+  "id": "EX4-S035",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1055/snapattack/snapattack.log",
+  "size": 11610
+ },
+ {
+  "id": "EX4-S036",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1057/snapattack/snapattack.log",
+  "size": 38286
+ },
+ {
+  "id": "EX4-S037",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.001/atomic_red_team/windows-sysmon.log",
+  "size": 38928903
+ },
+ {
+  "id": "EX4-S038",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log",
+  "size": 32626602
+ },
+ {
+  "id": "EX4-S039",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.001/obfuscated_powershell/windows-sysmon.log",
+  "size": 54722634
+ },
+ {
+  "id": "EX4-S040",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.001/snapattack/snapattack.log",
+  "size": 136925
+ },
+ {
+  "id": "EX4-S041",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.003/snapattack/snapattack.log",
+  "size": 1549
+ },
+ {
+  "id": "EX4-S042",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.005/discord_dnsquery/sysmon.log",
+  "size": 47506001
+ },
+ {
+  "id": "EX4-S043",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.005/snapattack/snapattack.log",
+  "size": 7866
+ },
+ {
+  "id": "EX4-S044",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.006/snapattack/snapattack.log",
+  "size": 2666
+ },
+ {
+  "id": "EX4-S045",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059.007/snapattack/snapattack.log",
+  "size": 4400
+ },
+ {
+  "id": "EX4-S046",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1059/snapattack/snapattack.log",
+  "size": 22465
+ },
+ {
+  "id": "EX4-S047",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1068/snapattack/snapattack.log",
+  "size": 22207
+ },
+ {
+  "id": "EX4-S048",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1068/windows_suspicious_child_of_consent_exe/snapattack_windows.log",
+  "size": 2189
+ },
+ {
+  "id": "EX4-S049",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1069.001/atomic_red_team/windows-sysmon.log",
+  "size": 85029761
+ },
+ {
+  "id": "EX4-S050",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1069/snapattack/snapattack.log",
+  "size": 1464
+ },
+ {
+  "id": "EX4-S051",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1070/fsutil_file_zero/windows-sysmon.log",
+  "size": 56528080
+ },
+ {
+  "id": "EX4-S052",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1071.001/snapattack/snapattack.log",
+  "size": 4100
+ },
+ {
+  "id": "EX4-S053",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1071.004/snapattack/snapattack.log",
+  "size": 2462
+ },
+ {
+  "id": "EX4-S054",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1074/snapattack/snapattack.log",
+  "size": 2336
+ },
+ {
+  "id": "EX4-S055",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1078.001/snapattack/snapattack.log",
+  "size": 1503
+ },
+ {
+  "id": "EX4-S056",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1078.003/snapattack/snapattack.log",
+  "size": 3106
+ },
+ {
+  "id": "EX4-S057",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1078/snapattack/snapattack.log",
+  "size": 10278
+ },
+ {
+  "id": "EX4-S058",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1082/snapattack/snapattack.log",
+  "size": 2146
+ },
+ {
+  "id": "EX4-S059",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1087.002/blackmatter_schcache/windows-sysmon.log",
+  "size": 52562846
+ },
+ {
+  "id": "EX4-S060",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1087.002/snapattack/snapattack.log",
+  "size": 2904
+ },
+ {
+  "id": "EX4-S061",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1090/snapattack/snapattack.log",
+  "size": 10354
+ },
+ {
+  "id": "EX4-S062",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1112/snapattack/snapattack.log",
+  "size": 24894
+ },
+ {
+  "id": "EX4-S063",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1119/snapattack/snapattack.log",
+  "size": 6396
+ },
+ {
+  "id": "EX4-S064",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1119/windows_dir_piped_to_findstr_activity/snapattack_windows.log",
+  "size": 1632
+ },
+ {
+  "id": "EX4-S065",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1127/atomic_red_team/windows-sysmon.log",
+  "size": 25935032
+ },
+ {
+  "id": "EX4-S066",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1128/snapattack/snapattack.log",
+  "size": 1247
+ },
+ {
+  "id": "EX4-S067",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1129/snapattack/snapattack.log",
+  "size": 9674
+ },
+ {
+  "id": "EX4-S068",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1133/snapattack/snapattack.log",
+  "size": 3082
+ },
+ {
+  "id": "EX4-S069",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1136.002/snapattack/snapattack.log",
+  "size": 4008
+ },
+ {
+  "id": "EX4-S070",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1136/snapattack/snapattack.log",
+  "size": 1750
+ },
+ {
+  "id": "EX4-S071",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1137.006/snapattack/snapattack.log",
+  "size": 6813
+ },
+ {
+  "id": "EX4-S072",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1140/snapattack/snapattack.log",
+  "size": 2345
+ },
+ {
+  "id": "EX4-S073",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1187/snapattack/snapattack.log",
+  "size": 9833
+ },
+ {
+  "id": "EX4-S074",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1189/dyn_dns_site/windows-sysmon.log",
+  "size": 26449592
+ },
+ {
+  "id": "EX4-S075",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1190/snapattack/snapattack.log",
+  "size": 42369
+ },
+ {
+  "id": "EX4-S076",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1203/snapattack/snapattack.log",
+  "size": 7626
+ },
+ {
+  "id": "EX4-S077",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1204.002/snapattack/snapattack.log",
+  "size": 22372
+ },
+ {
+  "id": "EX4-S078",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1204/snapattack/snapattack.log",
+  "size": 4266
+ },
+ {
+  "id": "EX4-S079",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1207/snapattack/snapattack.log",
+  "size": 2990
+ },
+ {
+  "id": "EX4-S080",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1210/snapattack/snapattack.log",
+  "size": 2258
+ },
+ {
+  "id": "EX4-S081",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1217/snapattack/snapattack.log",
+  "size": 1565
+ },
+ {
+  "id": "EX4-S082",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.005/atomic_red_team/windows-sysmon.log",
+  "size": 33033884
+ },
+ {
+  "id": "EX4-S083",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.007/snapattack/snapattack.log",
+  "size": 4390
+ },
+ {
+  "id": "EX4-S084",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.010/snapattack/snapattack.log",
+  "size": 1599
+ },
+ {
+  "id": "EX4-S085",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/atomic_red_team/windows-sysmon.log",
+  "size": 23784139
+ },
+ {
+  "id": "EX4-S086",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.014/snapattack/snapattack.log",
+  "size": 3623
+ },
+ {
+  "id": "EX4-S087",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218/snapattack/snapattack.log",
+  "size": 2962
+ },
+ {
+  "id": "EX4-S088",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1219/snapattack/snapattack.log",
+  "size": 20743
+ },
+ {
+  "id": "EX4-S089",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1222/snapattack/snapattack.log",
+  "size": 1718
+ },
+ {
+  "id": "EX4-S090",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1482/discovery/windows-sysmon.log",
+  "size": 22263883
+ },
+ {
+  "id": "EX4-S091",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1482/snapattack/snapattack.log",
+  "size": 4624
+ },
+ {
+  "id": "EX4-S092",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1484.001/snapattack/snapattack.log",
+  "size": 11949
+ },
+ {
+  "id": "EX4-S093",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1485/snapattack/snapattack.log",
+  "size": 1586
+ },
+ {
+  "id": "EX4-S094",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1490/snapattack/snapattack.log",
+  "size": 1304
+ },
+ {
+  "id": "EX4-S095",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1491.001/snapattack/snapattack.log",
+  "size": 1996
+ },
+ {
+  "id": "EX4-S096",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1491/snapattack/snapattack.log",
+  "size": 4252
+ },
+ {
+  "id": "EX4-S097",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1497/snapattack/snapattack.log",
+  "size": 2161
+ },
+ {
+  "id": "EX4-S098",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1505.003/snapattack/snapattack.log",
+  "size": 14999
+ },
+ {
+  "id": "EX4-S099",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1505.003/windows-sysmon.log",
+  "size": 99525045
+ },
+ {
+  "id": "EX4-S100",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1505.003/windows-sysmon_proxylogon.log",
+  "size": 131186817
+ },
+ {
+  "id": "EX4-S101",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1505/snapattack/snapattack.log",
+  "size": 4214
+ },
+ {
+  "id": "EX4-S102",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1518/snapattack/snapattack.log",
+  "size": 2424
+ },
+ {
+  "id": "EX4-S103",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1526/snapattack/snapattack.log",
+  "size": 4156
+ },
+ {
+  "id": "EX4-S104",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1542.001/snapattack/snapattack.log",
+  "size": 4150
+ },
+ {
+  "id": "EX4-S105",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1542.003/snapattack/snapattack.log",
+  "size": 1255
+ },
+ {
+  "id": "EX4-S106",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1543.003/snapattack/snapattack.log",
+  "size": 9977
+ },
+ {
+  "id": "EX4-S107",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1546.001/txtfile_reg/sysmon.log",
+  "size": 23150332
+ },
+ {
+  "id": "EX4-S108",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1546.002/scrnsave_reg/sysmon.log",
+  "size": 51298255
+ },
+ {
+  "id": "EX4-S109",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1546.003/atomic_red_team/windows-sysmon.log",
+  "size": 21708778
+ },
+ {
+  "id": "EX4-S110",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1546.008/snapattack/snapattack.log",
+  "size": 1614
+ },
+ {
+  "id": "EX4-S111",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1546.009/snapattack/registry.log",
+  "size": 1109
+ },
+ {
+  "id": "EX4-S112",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1546.009/snapattack/snapattack.log",
+  "size": 1584
+ },
+ {
+  "id": "EX4-S113",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1547.001/snapattack/snapattack.log",
+  "size": 1384
+ },
+ {
+  "id": "EX4-S114",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1547.009/snapattack/snapattack.log",
+  "size": 2456
+ },
+ {
+  "id": "EX4-S115",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1547.012/print_reg/sysmon.log",
+  "size": 28115621
+ },
+ {
+  "id": "EX4-S116",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1547.012/printnightmare/mimikatz-windows-sysmon.log",
+  "size": 119929781
+ },
+ {
+  "id": "EX4-S117",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1547.012/snapattack/snapattack.log",
+  "size": 2032
+ },
+ {
+  "id": "EX4-S118",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1548.002/slui/windows-sysmon.log",
+  "size": 22271474
+ },
+ {
+  "id": "EX4-S119",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1548/darkside_cmstp_com/windows-sysmon.log",
+  "size": 189888667
+ },
+ {
+  "id": "EX4-S120",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1548/uac_bypass/windows-sysmon.log",
+  "size": 25603330
+ },
+ {
+  "id": "EX4-S121",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1548/uac_bypass/windows-sysmon2.log",
+  "size": 23729614
+ },
+ {
+  "id": "EX4-S122",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1552/snapattack/snapattack.log",
+  "size": 3809
+ },
+ {
+  "id": "EX4-S123",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1553.002/snapattack/snapattack.log",
+  "size": 3314
+ },
+ {
+  "id": "EX4-S124",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1555.003/snapattack/snapattack.log",
+  "size": 9525
+ },
+ {
+  "id": "EX4-S125",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1556.002/snapattack/snapattack.log",
+  "size": 1254
+ },
+ {
+  "id": "EX4-S126",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1558.003/rubeus/windows-sysmon.log",
+  "size": 22377812
+ },
+ {
+  "id": "EX4-S127",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1560.002/snapattack/snapattack.log",
+  "size": 1981
+ },
+ {
+  "id": "EX4-S128",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1562.001/snapattack/snapattack.log",
+  "size": 1215
+ },
+ {
+  "id": "EX4-S129",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1562.001/win_app_defender_disabling/windows-sysmon.log",
+  "size": 20091826
+ },
+ {
+  "id": "EX4-S130",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1562.004/atomic_red_team/windows-sysmon.log",
+  "size": 25558185
+ },
+ {
+  "id": "EX4-S131",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1562.004/snapattack/snapattack.log",
+  "size": 1644
+ },
+ {
+  "id": "EX4-S132",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1562.009/snapattack/snapattack.log",
+  "size": 1208
+ },
+ {
+  "id": "EX4-S133",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1562/snapattack/snapattack.log",
+  "size": 9019
+ },
+ {
+  "id": "EX4-S134",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1564/snapattack/snapattack.log",
+  "size": 1499
+ },
+ {
+  "id": "EX4-S135",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/datasets/windows-sysmon.log",
+  "size": 91182945
+ },
+ {
+  "id": "EX4-S136",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/datasets2/windows-sysmon.log",
+  "size": 32185000
+ },
+ {
+  "id": "EX4-S137",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/macro/windows-sysmon.log",
+  "size": 38942255
+ },
+ {
+  "id": "EX4-S138",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/macro/windows-sysmon_cabinf.log",
+  "size": 27770630
+ },
+ {
+  "id": "EX4-S139",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/office_doc_abuses_rels/sysmon.log",
+  "size": 41338452
+ },
+ {
+  "id": "EX4-S140",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566.001/phishing_pdf_uri/sysmon.log",
+  "size": 22854558
+ },
+ {
+  "id": "EX4-S141",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1566/snapattack/snapattack.log",
+  "size": 2472
+ },
+ {
+  "id": "EX4-S142",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1567.002/snapattack/snapattack.log",
+  "size": 7762
+ },
+ {
+  "id": "EX4-S143",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1567/snapattack/snapattack.log",
+  "size": 4126
+ },
+ {
+  "id": "EX4-S144",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1569/snapattack/snapattack.log",
+  "size": 3654
+ },
+ {
+  "id": "EX4-S145",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1570/snapattack/snapattack.log",
+  "size": 4122
+ },
+ {
+  "id": "EX4-S146",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1572/snapattack/snapattack.log",
+  "size": 10344
+ },
+ {
+  "id": "EX4-S147",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1574.002/snapattack/snapattack.log",
+  "size": 15402
+ },
+ {
+  "id": "EX4-S148",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1574.008/snapattack/snapattack.log",
+  "size": 7666
+ },
+ {
+  "id": "EX4-S149",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1574/snapattack/snapattack.log",
+  "size": 5835
+ },
+ {
+  "id": "EX4-S150",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1589.001/snapattack/snapattack.log",
+  "size": 1214
+ },
+ {
+  "id": "EX4-S151",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1590/snapattack/snapattack.log",
+  "size": 2626
+ },
+ {
+  "id": "EX4-S152",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1595.001/snapattack/snapattack.log",
+  "size": 1192
+ },
+ {
+  "id": "EX4-S153",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1595/snapattack/snapattack.log",
+  "size": 1541
+ },
+ {
+  "id": "EX4-S154",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1608.001/snapattack/snapattack.log",
+  "size": 4790
+ },
+ {
+  "id": "EX4-S155",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1608/snapattack/snapattack.log",
+  "size": 17998
+ },
+ {
+  "id": "EX4-S156",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/t1547.014/active_setup_stubpath/sysmon.log",
+  "size": 24717320
+ },
+ {
+  "id": "EX4-S157",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/honeypots/casper/datasets1/windows-sysmon.log",
+  "size": 53141361
+ },
+ {
+  "id": "EX4-S158",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/agent_tesla/agent_tesla_tor_dns_query/sysmon.log",
+  "size": 23992113
+ },
+ {
+  "id": "EX4-S159",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/azorult/sysmon.log",
+  "size": 52036939
+ },
+ {
+  "id": "EX4-S160",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/brute_ratel/brute_duplicate_token/sysmon.log",
+  "size": 22067671
+ },
+ {
+  "id": "EX4-S161",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/brute_ratel/create_remote_thread/sysmon.log",
+  "size": 32940148
+ },
+ {
+  "id": "EX4-S162",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/brute_ratel/loading_samlib/sysmon.log",
+  "size": 33820051
+ },
+ {
+  "id": "EX4-S163",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/brute_ratel/wallpaper_via_transcodedwallpaper/sysmon.log",
+  "size": 99365410
+ },
+ {
+  "id": "EX4-S164",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/chaos_ransomware/spread_in_root_drives/sysmon.log",
+  "size": 45456905
+ },
+ {
+  "id": "EX4-S165",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/chaos_ransomware/sysmon.log",
+  "size": 26538613
+ },
+ {
+  "id": "EX4-S166",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/clop/clop_a/windows-sysmon.log",
+  "size": 79224673
+ },
+ {
+  "id": "EX4-S167",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/clop/clop_b/windows-sysmon.log",
+  "size": 165946292
+ },
+ {
+  "id": "EX4-S168",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/conti/conti-cobalt/windows-sysmon.log",
+  "size": 37310459
+ },
+ {
+  "id": "EX4-S169",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/fin7/fin7_js_2/sysmon.log",
+  "size": 128145113
+ },
+ {
+  "id": "EX4-S170",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/fin7/fin7_macro_js_1/sysmon.log",
+  "size": 42563930
+ },
+ {
+  "id": "EX4-S171",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/icedid/phish_icedid/windows-sysmon.log",
+  "size": 78388167
+ },
+ {
+  "id": "EX4-S172",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/icedid/simulated_icedid/windows-sysmon.log",
+  "size": 60947187
+ },
+ {
+  "id": "EX4-S173",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/olympic_destroyer/sysmon.log",
+  "size": 42480765
+ },
+ {
+  "id": "EX4-S174",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/prestige_ransomware/sysmon.log",
+  "size": 24024557
+ },
+ {
+  "id": "EX4-S175",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/qakbot/qbot2/sysmon.log",
+  "size": 27039519
+ },
+ {
+  "id": "EX4-S176",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/qakbot/qbot_3/sysmon.log",
+  "size": 89747306
+ },
+ {
+  "id": "EX4-S177",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/qakbot/qbot_wermgr/sysmon_wermgr.log",
+  "size": 40653469
+ },
+ {
+  "id": "EX4-S178",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/qakbot/qbot_wermgr2/sysmon_wermgr2.log",
+  "size": 92248337
+ },
+ {
+  "id": "EX4-S179",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/qakbot/sysmon.log",
+  "size": 41681561
+ },
+ {
+  "id": "EX4-S180",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/ransomware_ttp/data1/windows-sysmon.log",
+  "size": 61417025
+ },
+ {
+  "id": "EX4-S181",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/remcos/remcos/windows-sysmon.log",
+  "size": 20316493
+ },
+ {
+  "id": "EX4-S182",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/remcos/remcos_agent/sysmon.log",
+  "size": 25314523
+ },
+ {
+  "id": "EX4-S183",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/revil/inf1/windows-sysmon.log",
+  "size": 54333175
+ },
+ {
+  "id": "EX4-S184",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/revil/inf2/windows-sysmon.log",
+  "size": 88651126
+ },
+ {
+  "id": "EX4-S185",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/swift_slicer/sysmon.log",
+  "size": 76113411
+ },
+ {
+  "id": "EX4-S186",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/malware/winpeas/sysmon.log",
+  "size": 104085081
+ },
+ {
+  "id": "EX4-S187",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/suspicious_behaviour/local_llms/sysmon_local_llms.log",
+  "size": 32724052
+ }
+]

@@ -25,7 +25,13 @@ detection:
     CommandLine|contains:
       - 'javascript:'
       - 'vbscript:'
-  condition: selection_image and (selection_remote or selection_inline)
+  # Python keeps these URLs when a child, public connection or other signal supports them.
+  filter_loopback:
+    CommandLine|contains:
+      - '://127.0.0.1'
+      - '://localhost'
+      - '://[::1]'
+  condition: selection_image and ((selection_remote and not filter_loopback) or selection_inline)
 falsepositives:
   - Authorized internal HTA applications and administrative scripts.
 level: medium

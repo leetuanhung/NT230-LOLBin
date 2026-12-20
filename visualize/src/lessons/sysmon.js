@@ -1,0 +1,66 @@
+import { tag, panel, term, B, F, P } from '../kit.js';
+
+const D = (...open) => [['EID 1', 'violet'], ['EID 3', 'blue'], ['EID 7', 'gold'], ['EID 11', 'green']].map(([label, tone]) => ({ label, tone, open: open.includes(label) }));
+const cast = (o = {}) => ({
+  app: P('window', 0, 0, 'mshta.exe', 'windows', { bar: 'BaoCao.hta', ...o.app }),
+  cam: P('camera', 0, 12, 'Sysmon', 'camera', o.cam),
+  log: P('cabinet', 0, 23, 'Nhật ký Sysmon', 'database', { drawers: D(), ...o.log }),
+  ...o.extra,
+});
+const L = (extra = {}, o = {}) => ({ see: { from: 'app', to: 'cam', style: 'dashed', tone: 'blue' }, save: { from: 'cam', to: 'log' }, ...o, ...extra });
+const rec = (n, caption) => [{ route: ['see', 'save'], kind: 'event', glyph: n, caption }];
+
+export default {
+  id: 'sysmon', title: 'Sysmon nhìn thấy gì?',
+  summary: 'Bốn loại sự kiện, một mã định danh, và chỗ mù mà nhóm chỉ phát hiện ra sau khi đã đo.',
+  minutes: 9, level: 'beginner',
+  metrics: ['seen', 'chain'],
+  legend: [['event', 'bản ghi Sysmon (số = Event ID)'], ['msg', 'hoạt động của chương trình'], ['file', 'file được tạo']],
+  goals: [
+    { text: 'Bốn Event ID mà detector dùng', step: 5 },
+    { text: 'ProcessGuid nối các bản ghi ra sao', step: 6 },
+    { text: 'Vì sao thiếu log thì không thể kết luận “an toàn”', step: 8 },
+  ],
+  steps: [
+    { short: 'Camera', chapter: 'setup', title: 'Một camera trong Windows',
+      body: [`${term('Sysmon')} là công cụ của Microsoft. Nó chạy ngầm và ghi lại hoạt động của từng chương trình.`, 'Sysmon không chặn và không phán xét. Nó chỉ ghi chép để phần mềm khác phân tích sau.'],
+      metrics: { seen: '—', chain: '—' },
+      scene: { entities: cast(), links: L(), flows: rec('eye') } },
+    { short: 'Event 1', chapter: 'technique', title: 'Event 1: ai vừa chạy?',
+      body: ['Mỗi khi một chương trình khởi động, Sysmon ghi một bản ghi <b>Event ID 1</b>.', 'Bản ghi có đường dẫn, <b>dòng lệnh đầy đủ</b>, thư mục đang đứng, tiến trình cha và tên gốc của file.'],
+      metrics: { seen: '1' }, changes: ['+ ngăn EID 1 mở ra'],
+      scene: { entities: cast({ log: { drawers: D('EID 1') }, extra: { p: panel('Event ID 1 · tạo tiến trình', 'terminal', [], { w: 320, chart: { type: 'compare', head: ['Trường', 'Ví dụ'], rows: [['Image', 'System32\\mshta.exe'], ['CommandLine', 'mshta BaoCao.hta'], ['ParentImage', 'explorer.exe'], ['OriginalFileName', 'MSHTA.EXE'], ['ProcessGuid', '{…-0A1B}']] } }) } }), links: L(), flows: rec('1') } },
+    { short: 'Event 3', chapter: 'technique', title: 'Event 3: gọi đi đâu?',
+      body: ['Khi chương trình mở kết nối mạng, Sysmon ghi <b>Event ID 3</b> với địa chỉ và cổng đích.', 'Nhờ vậy detector phân biệt được máy chủ nội bộ với địa chỉ công cộng trên Internet.'],
+      metrics: { seen: '1, 3' }, changes: ['+ máy chủ ở xa', '+ ngăn EID 3'],
+      scene: { entities: cast({ log: { drawers: D('EID 3') }, extra: { net: B(12, 4, 'máy chủ\nở xa', 'globe', 'blue') } }), links: L({ n: { from: 'app', to: 'net' } }), flows: [{ route: ['n'], kind: 'msg', back: true }, ...rec('3', 'IP, cổng')] } },
+    { short: 'Event 7', chapter: 'technique', title: 'Event 7: nạp DLL nào?',
+      body: ['<b>Event ID 7</b> cho biết DLL nào thực sự được nạp vào chương trình, kèm chữ ký của nó.', 'Dòng lệnh có thể viết vòng vo để đánh lừa. Bản ghi nạp DLL thì cho thấy đúng file đã dùng.'],
+      metrics: { seen: '1, 3, 7' }, changes: ['+ DLL được nạp', '+ ngăn EID 7'],
+      callout: { kind: 'tip', text: 'Event 7 rất nhiều: 49 ca benign của bộ v3 tạo ra hơn 2.700 bản ghi. Phải lọc theo chương trình.' },
+      scene: { entities: cast({ log: { drawers: D('EID 7') }, extra: { dll: P('brick', 11, 1, 'DLL được nạp', 'puzzle', { text: 'mshtml', tone: 'gold' }) } }), links: L({ d: { from: 'dll', to: 'app' } }), flows: [{ route: ['d'], kind: 'msg' }, ...rec('7', 'DLL + chữ ký')] } },
+    { short: 'Event 11', chapter: 'technique', title: 'Event 11: để lại gì?',
+      body: ['<b>Event ID 11</b> ghi mỗi file mới được tạo.', 'Một cửa sổ HTA vừa mở đã ghi ra file <b>.exe</b> hay <b>.js</b> là điều đáng xem, dù dòng lệnh trông bình thường.'],
+      metrics: { seen: '1, 3, 7, 11' }, changes: ['+ file vừa được ghi', '+ ngăn EID 11'],
+      scene: { entities: cast({ log: { drawers: D('EID 11') }, extra: { f: P('doc', 11, 2, 'file vừa ghi ra', 'fileCode', { ext: '.js', tone: 'gold' }) } }), links: L({ d: { from: 'app', to: 'f' } }), flows: [{ route: ['d'], kind: 'file' }, ...rec('11', 'đường dẫn file')] } },
+    { short: 'Bốn góc nhìn', chapter: 'insight', title: 'Bốn bản ghi, một câu chuyện',
+      body: ['Riêng từng bản ghi thì khó kết luận. Ghép lại, ta biết chương trình nào chạy, gọi đi đâu, nạp gì và để lại gì.', 'Muốn ghép được, cần biết chắc các bản ghi thuộc cùng một tiến trình.'],
+      scene: { entities: cast({ log: { drawers: D('EID 1', 'EID 3', 'EID 7', 'EID 11') } }), links: L(), flows: [1, 3, 7, 11].map((n) => ({ route: ['see', 'save'], kind: 'event', glyph: String(n), every: 2.6 })) } },
+    { short: 'ProcessGuid', chapter: 'technique', title: 'Sợi chỉ nối mọi bản ghi',
+      body: [`Windows dùng lại số PID, nên hai tiến trình khác nhau có thể trùng PID. Sysmon cấp thêm ${term('ProcessGuid')}, mã không trùng cho từng tiến trình.`, 'Detector nối bản ghi khi <b>cả tên máy lẫn ProcessGuid</b> đều khớp. Thiếu một trong hai thì không nối.'],
+      metrics: { chain: 'nối được' }, changes: ['+ cây tiến trình dựng từ ProcessGuid'],
+      scene: { entities: cast({ log: { drawers: D('EID 1') }, extra: { p: panel('Chuỗi dựng từ ProcessGuid', 'branch', [], { w: 330, chart: { type: 'tree', rows: [{ text: 'explorer.exe', icon: 'windows' }, { text: 'mshta.exe', depth: 1, tone: 'orange', note: 'Guid …-0A1B' }, { text: 'kết nối 10.0.0.5', depth: 2, tone: 'blue', icon: 'globe', note: 'cùng Guid' }, { text: 'cmd.exe', depth: 2, tone: 'red', note: 'ParentGuid …-0A1B' }] } }) } }), links: L({}, { save: { from: 'cam', to: 'log', mark: 'link', markTone: 'violet' } }), flows: rec('link') } },
+    { short: 'Điểm mù', chapter: 'problem', title: 'Camera bật, nhưng che một ống kính',
+      body: ['Khi rà lại, nhóm thấy cấu hình Sysmon của ba bộ dữ liệu tháng 12 <b>không ghi Event 3 nào</b>. Phần kết nối mạng có mục khai báo nhưng không có điều kiện, nên không bản ghi nào lọt vào.', 'Event 7 cũng không được ghi. Không ai nhận ra lúc thu, vì log vẫn đầy Event 1.'],
+      metrics: { seen: 'chỉ 1', chain: 'thiếu mạng' },
+      callout: { kind: 'warn', text: 'Không thấy kết nối trong log khác với không có kết nối.' },
+      scene: { entities: cast({ cam: { rec: false, badge: { tone: 'amber', icon: 'alert' }, tags: [tag('không ghi 3 và 7', 'red', 'eyeOff')] }, log: { drawers: D('EID 1') }, extra: { net: B(12, 4, 'máy chủ\nở xa', 'globe', 'blue') } }), links: L({ n: { from: 'app', to: 'net' } }), flows: [{ route: ['n'], kind: 'msg', back: true }, { route: ['see', 'save'], kind: 'event', glyph: '1' }] } },
+    { short: 'Sửa cấu hình', chapter: 'solution', title: 'Bộ v3 có đủ bốn loại',
+      body: ['Nhóm viết cấu hình mới, kiểm tra trong máy ảo rồi mới thu bộ <b>benign v3</b>. Lần này cả bốn loại sự kiện đều có mặt.', 'Với các bộ cũ, báo cáo ghi rõ: rule cần Event 3, 7 hay 11 là <b>chưa được đánh giá</b>, không tính là “không báo nhầm”.'],
+      metrics: { seen: '1, 3, 7, 11', chain: 'nối được' }, changes: ['~ cấu hình Sysmon', '+ kiểm tra số bản ghi từng loại'],
+      scene: { entities: cast({ cam: { halo: 'green' }, log: { drawers: D('EID 1', 'EID 3', 'EID 7', 'EID 11') }, extra: { p: panel('Số bản ghi trong bộ v3', 'chart', [], { w: 310, chart: { type: 'bars', bars: [{ label: 'Event 1', value: 120 / 2740, tone: 'violet', note: '120' }, { label: 'Event 3', value: 18 / 2740, tone: 'blue', note: '18' }, { label: 'Event 7', value: 1, tone: 'gold', note: '2740' }, { label: 'Event 11', value: 126 / 2740, tone: 'green', note: '126' }] } }) } }), links: L(), flows: [1, 3, 7, 11].map((n) => ({ route: ['see', 'save'], kind: 'event', glyph: String(n), every: 2.6 })) } },
+    { short: 'Tóm tắt', chapter: 'recap', title: 'Tóm tắt',
+      body: ['Detector dùng bốn loại bản ghi: tạo tiến trình, kết nối mạng, nạp DLL và tạo file. ProcessGuid cùng tên máy nối chúng thành một chuỗi.', 'Trước khi tin một con số, hãy kiểm tra log có đủ loại sự kiện mà rule cần hay không.'],
+      scene: { entities: cast({ log: { drawers: D('EID 1', 'EID 3', 'EID 7', 'EID 11') }, extra: { an: F(0, 34, 'analyst', 'Người phân tích', 'search') } }), links: L({ r: { from: 'log', to: 'an' } }), flows: [{ route: ['see', 'save', 'r'], kind: 'event', glyph: '1' }] } },
+  ],
+};

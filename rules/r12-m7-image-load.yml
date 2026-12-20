@@ -1,0 +1,38 @@
+title: Lab Mshta Or Rundll32 Loads DLL From Reviewable Location
+id: b7a1c2d9-7e44-4b7a-a7f3-0d5e8c9b1f12
+status: experimental
+description: M7 and R12. Image load from a user, UNC or temporary path, or scrobj.dll in mshta.
+references:
+- https://attack.mitre.org/techniques/T1218/005/
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.005
+- attack.t1218.011
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection_image:
+    Image|endswith:
+    - '\mshta.exe'
+    - '\rundll32.exe'
+  selection_path:
+  - ImageLoaded|contains:
+    - '\Users\'
+    - '\ProgramData\'
+    - '\Windows\Temp\'
+    - '\PerfLogs\'
+  - ImageLoaded|startswith: '\\'
+  selection_scriptlet:
+    Image|endswith: '\mshta.exe'
+    ImageLoaded|endswith: '\scrobj.dll'
+  filter_defender:
+    ImageLoaded|contains: '\Microsoft\Windows Defender\'
+    Signed: 'true'
+    SignatureStatus: Valid
+  condition: (selection_image and selection_path and not filter_defender) or selection_scriptlet
+falsepositives:
+- Per-user applications and security products that load their own DLL.
+level: medium

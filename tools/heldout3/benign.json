@@ -1,0 +1,945 @@
+[
+ {
+  "id": "HLD3-B-M01",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Bang thong tin may tinh",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Desktop\\ThongTinMay.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "ThongTinMay.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Desktop\\ThongTinMay.hta",
+    "text": "<html><head><title>Bang thong tin may tinh</title><hta:application applicationname=\"Bang thong tin may tinh\" /></head><body><h3>Bang thong tin may tinh</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  name = sh.ExpandEnvironmentStrings(\"%COMPUTERNAME%\")\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M01.txt\", True)\n  note.WriteLine \"Bang thong tin may tinh \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M01.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M02",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Bieu mau xin nghi phep xuat CSV",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Documents\\NghiPhep.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "NghiPhep.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\NghiPhep.hta",
+    "text": "<html><head><title>Bieu mau xin nghi phep xuat CSV</title><hta:application applicationname=\"Bieu mau xin nghi phep xuat CSV\" /></head><body><h3>Bieu mau xin nghi phep xuat CSV</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set f = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\nghiphep.csv\", True)\n  f.WriteLine \"ten,ngay\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M02.txt\", True)\n  note.WriteLine \"Bieu mau xin nghi phep xuat CSV \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M02.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M03",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Xem dung luong o dia",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Downloads\\DungLuong.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "DungLuong.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Downloads\\DungLuong.hta",
+    "text": "<html><head><title>Xem dung luong o dia</title><hta:application applicationname=\"Xem dung luong o dia\" /></head><body><h3>Xem dung luong o dia</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  free = fso.GetDrive(\"C:\").FreeSpace\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M03.txt\", True)\n  note.WriteLine \"Xem dung luong o dia \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M03.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M04",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Danh sach dich vu qua WMI",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Program Files\\CongTy\\HoTro\\DichVu.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "DichVu.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Program Files\\CongTy\\HoTro\\DichVu.hta",
+    "text": "<html><head><title>Danh sach dich vu qua WMI</title><hta:application applicationname=\"Danh sach dich vu qua WMI\" /></head><body><h3>Danh sach dich vu qua WMI</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set wmi = GetObject(\"winmgmts:\\\\.\\root\\cimv2\")\n  total = wmi.ExecQuery(\"Select Name from Win32_Service\").Count\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M04.txt\", True)\n  note.WriteLine \"Danh sach dich vu qua WMI \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M04.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M05",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Mo so tay huong dan bang Notepad",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Documents\\SoTay.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "SoTay.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\SoTay.hta",
+    "text": "<html><head><title>Mo so tay huong dan bang Notepad</title><hta:application applicationname=\"Mo so tay huong dan bang Notepad\" /></head><body><h3>Mo so tay huong dan bang Notepad</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"notepad.exe C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt\", 1, False\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M05.txt\", True)\n  note.WriteLine \"Mo so tay huong dan bang Notepad \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M05.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M06",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Mo may tinh cam tay",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Desktop\\CongCu.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "CongCu.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Desktop\\CongCu.hta",
+    "text": "<html><head><title>Mo may tinh cam tay</title><hta:application applicationname=\"Mo may tinh cam tay\" /></head><body><h3>Mo may tinh cam tay</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"calc.exe\", 1, False\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M06.txt\", True)\n  note.WriteLine \"Mo may tinh cam tay \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M06.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M07",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Luu cau hinh ung dung noi bo",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\ProgramData\\CongTy\\CauHinh.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "CauHinh.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\ProgramData\\CongTy\\CauHinh.hta",
+    "text": "<html><head><title>Luu cau hinh ung dung noi bo</title><hta:application applicationname=\"Luu cau hinh ung dung noi bo\" /></head><body><h3>Luu cau hinh ung dung noi bo</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set f = fso.CreateTextFile(\"C:\\ProgramData\\CongTy\\app.ini\", True)\n  f.WriteLine \"[ui]\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M07.txt\", True)\n  note.WriteLine \"Luu cau hinh ung dung noi bo \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M07.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M08",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "HTA 32-bit cua ung dung cu",
+  "program": "C:\\Windows\\SysWOW64\\mshta.exe",
+  "arguments": "\"C:\\Program Files (x86)\\PhanMemCu\\Menu.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "Menu.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Program Files (x86)\\PhanMemCu\\Menu.hta",
+    "text": "<html><head><title>HTA 32-bit cua ung dung cu</title><hta:application applicationname=\"HTA 32-bit cua ung dung cu\" /></head><body><h3>HTA 32-bit cua ung dung cu</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M08.txt\", True)\n  note.WriteLine \"HTA 32-bit cua ung dung cu \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M08.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M09",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Cong thong tin noi bo qua loopback",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "http://127.0.0.1:18090/portal.hta",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "portal.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\portal.hta",
+    "text": "<html><head><title>Cong thong tin noi bo qua loopback</title><hta:application applicationname=\"Cong thong tin noi bo qua loopback\" /></head><body><h3>Cong thong tin noi bo qua loopback</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M09.txt\", True)\n  note.WriteLine \"Cong thong tin noi bo qua loopback \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M09.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M10",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Trang noi bo qua ten localhost",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "http://localhost:18090/lichtruc.hta",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "lichtruc.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\lichtruc.hta",
+    "text": "<html><head><title>Trang noi bo qua ten localhost</title><hta:application applicationname=\"Trang noi bo qua ten localhost\" /></head><body><h3>Trang noi bo qua ten localhost</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M10.txt\", True)\n  note.WriteLine \"Trang noi bo qua ten localhost \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M10.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M11",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Ung dung noi bo tren may chu IP rieng",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "http://10.88.0.10:18090/khohang.hta",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "khohang.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\khohang.hta",
+    "text": "<html><head><title>Ung dung noi bo tren may chu IP rieng</title><hta:application applicationname=\"Ung dung noi bo tren may chu IP rieng\" /></head><body><h3>Ung dung noi bo tren may chu IP rieng</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M11.txt\", True)\n  note.WriteLine \"Ung dung noi bo tren may chu IP rieng \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M11.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M12",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "HTA tai cau hinh JSON tu may chu noi bo",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Documents\\DongBo.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "DongBo.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\DongBo.hta",
+    "text": "<html><head><title>HTA tai cau hinh JSON tu may chu noi bo</title><hta:application applicationname=\"HTA tai cau hinh JSON tu may chu noi bo\" /></head><body><h3>HTA tai cau hinh JSON tu may chu noi bo</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set x = CreateObject(\"MSXML2.XMLHTTP\")\n  x.Open \"GET\", \"http://10.88.0.10:18090/config.json\", False\n  x.Send\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M12.txt\", True)\n  note.WriteLine \"HTA tai cau hinh JSON tu may chu noi bo \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\config.json",
+    "text": "{\"ok\":true}"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M12.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M13",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "HTA goi dich vu cua cong ty o dia chi cong cong",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Documents\\TraCuu.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "TraCuu.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\TraCuu.hta",
+    "text": "<html><head><title>HTA goi dich vu cua cong ty o dia chi cong cong</title><hta:application applicationname=\"HTA goi dich vu cua cong ty o dia chi cong cong\" /></head><body><h3>HTA goi dich vu cua cong ty o dia chi cong cong</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set x = CreateObject(\"MSXML2.XMLHTTP\")\n  x.Open \"GET\", \"http://20.50.0.10:18090/config.json\", False\n  x.Send\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M13.txt\", True)\n  note.WriteLine \"HTA goi dich vu cua cong ty o dia chi cong cong \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\config.json",
+    "text": "{\"ok\":true}"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M13.txt",
+  "wait": 8,
+  "setup": "New-NetIPAddress -IPAddress 20.50.0.10 -PrefixLength 32 -InterfaceAlias 'Loopback Pseudo-Interface 1' -EA SilentlyContinue | Out-Null; Start-Sleep 3"
+ },
+ {
+  "id": "HLD3-B-M14",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Cong cu IT chay ipconfig",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Desktop\\MangMayTinh.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "MangMayTinh.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Desktop\\MangMayTinh.hta",
+    "text": "<html><head><title>Cong cu IT chay ipconfig</title><hta:application applicationname=\"Cong cu IT chay ipconfig\" /></head><body><h3>Cong cu IT chay ipconfig</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"cmd.exe /c ipconfig > C:\\Users\\LabUser\\Documents\\heldout3\\ip.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M14.txt\", True)\n  note.WriteLine \"Cong cu IT chay ipconfig \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M14.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M15",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Trinh cai dat tao file khoi dong ung dung",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Users\\LabUser\\Downloads\\CaiDat.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "CaiDat.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Downloads\\CaiDat.hta",
+    "text": "<html><head><title>Trinh cai dat tao file khoi dong ung dung</title><hta:application applicationname=\"Trinh cai dat tao file khoi dong ung dung\" /></head><body><h3>Trinh cai dat tao file khoi dong ung dung</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set f = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\MoUngDung.cmd\", True)\n  f.WriteLine \"start notepad.exe\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M15.txt\", True)\n  note.WriteLine \"Trinh cai dat tao file khoi dong ung dung \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M15.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-M16",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "HTA mo tu o chia se cua phong ban",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"\\\\localhost\\PhongBan\\BaoCao.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "BaoCao.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\PhongBan\\BaoCao.hta",
+    "text": "<html><head><title>HTA mo tu o chia se cua phong ban</title><hta:application applicationname=\"HTA mo tu o chia se cua phong ban\" /></head><body><h3>HTA mo tu o chia se cua phong ban</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M16.txt\", True)\n  note.WriteLine \"HTA mo tu o chia se cua phong ban \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M16.txt",
+  "wait": 8,
+  "setup": "if (-not (Get-SmbShare PhongBan -EA SilentlyContinue)) { New-SmbShare -Name PhongBan -Path 'C:\\Users\\LabUser\\Documents\\PhongBan' -ReadAccess 'Everyone' | Out-Null }"
+ },
+ {
+  "id": "HLD3-B-M17",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Mo HTA bang duong dan tuong doi tu cmd",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "GhiChu.hta",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "GhiChu.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Desktop\\GhiChu.hta",
+    "text": "<html><head><title>Mo HTA bang duong dan tuong doi tu cmd</title><hta:application applicationname=\"Mo HTA bang duong dan tuong doi tu cmd\" /></head><body><h3>Mo HTA bang duong dan tuong doi tu cmd</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M17.txt\", True)\n  note.WriteLine \"Mo HTA bang duong dan tuong doi tu cmd \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M17.txt",
+  "wait": 8,
+  "parent": "cmd",
+  "cwd": "C:\\Users\\LabUser\\Desktop"
+ },
+ {
+  "id": "HLD3-B-M18",
+  "label": "benign",
+  "binary": "mshta",
+  "description": "Kiem ke phan mem qua registry",
+  "program": "C:\\Windows\\System32\\mshta.exe",
+  "arguments": "\"C:\\Program Files\\CongTy\\HoTro\\KiemKe.hta\"",
+  "selector": {
+   "image": "\\mshta.exe",
+   "contains": "KiemKe.hta"
+  },
+  "files": [
+   {
+    "path": "C:\\Program Files\\CongTy\\HoTro\\KiemKe.hta",
+    "text": "<html><head><title>Kiem ke phan mem qua registry</title><hta:application applicationname=\"Kiem ke phan mem qua registry\" /></head><body><h3>Kiem ke phan mem qua registry</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  v = sh.RegRead(\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProductName\")\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M18.txt\", True)\n  note.WriteLine \"Kiem ke phan mem qua registry \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+   },
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+    "text": "lab"
+   }
+  ],
+  "evidence": "C:\\Users\\LabUser\\Documents\\heldout3\\HLD3-B-M18.txt",
+  "wait": 8
+ },
+ {
+  "id": "HLD3-B-R01",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo muc Programs and Features",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL appwiz.cpl",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "appwiz.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R02",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo ket noi mang",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL ncpa.cpl",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "ncpa.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R03",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo cai dat chuot",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL main.cpl,@0",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "main.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R04",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo System Properties tab Advanced",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL C:\\Windows\\System32\\sysdm.cpl,,3",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "sysdm.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R05",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo cai dat am thanh",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL mmsys.cpl,,0",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "mmsys.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R06",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo tuong lua",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL firewall.cpl",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "firewall.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R07",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo quan ly mat khau da luu",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "keymgr.dll,KRShowKeyMgr",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "KRShowKeyMgr"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R08",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Tro giup in an",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "printui.dll,PrintUIEntry /?",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "PrintUIEntry"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R09",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo thuoc tinh may in",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "printui.dll,PrintUIEntry /p /n \"Microsoft Print to PDF\"",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "Microsoft Print to PDF"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R10",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Quan ly tai khoan nguoi dung",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "netplwiz.dll,UsersRunDll",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "UsersRunDll"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R11",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Xoa lich su trinh duyet cu",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "inetcpl.cpl,ClearMyTracksByProcess 8",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "ClearMyTracks"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R12",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Hop thoai Open With cho file van ban",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,OpenAs_RunDLL C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "OpenAs_RunDLL"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R13",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo lien ket web cua cong ty",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "url.dll,OpenURL http://127.0.0.1:18090/huongdan.html",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "huongdan.html"
+  },
+  "wait": 3,
+  "files": [
+   {
+    "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\huongdan.html",
+    "text": "<h1>Huong dan</h1>"
+   }
+  ]
+ },
+ {
+  "id": "HLD3-B-R14",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo tai lieu van ban bang URL handler",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "url.dll,FileProtocolHandler C:\\Users\\LabUser\\Documents\\heldout3\\readme.txt",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "FileProtocolHandler"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R15",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo shortcut web tren Desktop",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "ieframe.dll,OpenURL C:\\Users\\LabUser\\Desktop\\CongTy.url",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "CongTy.url"
+  },
+  "wait": 3,
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Desktop\\CongTy.url",
+    "text": "[InternetShortcut]\r\nURL=http://127.0.0.1:18090/huongdan.html\r\n"
+   }
+  ]
+ },
+ {
+  "id": "HLD3-B-R16",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "In trang HTML cuc bo",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "mshtml.dll,PrintHTML \"C:\\Users\\LabUser\\Documents\\heldout3\\hoadon.html\"",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "PrintHTML"
+  },
+  "wait": 3,
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\Documents\\heldout3\\hoadon.html",
+    "text": "<p>Hoa don</p>"
+   }
+  ]
+ },
+ {
+  "id": "HLD3-B-R17",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo Paint bang ShellExec",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,ShellExec_RunDLL mspaint.exe",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "mspaint"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R18",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo thu muc tai ve",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,ShellExec_RunDLL C:\\Users\\LabUser\\Downloads",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "Downloads"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R19",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo ung dung ClickOnce da cai tu Start Menu",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "dfshim.dll,ShOpenVerbShortcut \"C:\\Users\\LabUser\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\CongTy\\ChamCong.appref-ms\"",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "ChamCong"
+  },
+  "wait": 3,
+  "files": [
+   {
+    "path": "C:\\Users\\LabUser\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\CongTy\\ChamCong.appref-ms",
+    "text": "http://127.0.0.1:18090/ChamCong.application#ChamCong.application, Culture=neutral, PublicKeyToken=0000000000000000, processorArchitecture=msil"
+   }
+  ]
+ },
+ {
+  "id": "HLD3-B-R20",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Cai ClickOnce tu may chu noi bo",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "dfshim.dll,ShOpenVerbApplication http://10.88.0.10:18090/ChamCong.application",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "ShOpenVerbApplication"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R21",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "DLL cua phan mem trong Program Files",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "\"C:\\Program Files\\CongTy\\CongTyUI.dll\",InitCommonControls",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "CongTyUI.dll"
+  },
+  "wait": 3,
+  "setup": "New-Item -ItemType Directory -Force 'C:\\Program Files\\CongTy' | Out-Null; Copy-Item C:\\Windows\\System32\\comctl32.dll 'C:\\Program Files\\CongTy\\CongTyUI.dll' -Force"
+ },
+ {
+  "id": "HLD3-B-R22",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "DLL cua ung dung cai theo nguoi dung trong AppData",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "\"C:\\Users\\LabUser\\AppData\\Local\\Programs\\CongTy\\CongTyUI.dll\",InitCommonControls",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "CongTyUI.dll"
+  },
+  "wait": 3,
+  "setup": "New-Item -ItemType Directory -Force 'C:\\Users\\LabUser\\AppData\\Local\\Programs\\CongTy' | Out-Null; Copy-Item C:\\Windows\\System32\\comctl32.dll 'C:\\Users\\LabUser\\AppData\\Local\\Programs\\CongTy\\CongTyUI.dll' -Force"
+ },
+ {
+  "id": "HLD3-B-R23",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "DLL tuong doi khi ung dung chay tu thu muc cai dat",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "CongTyUI.dll,InitCommonControls",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "CongTyUI.dll"
+  },
+  "wait": 3,
+  "setup": "New-Item -ItemType Directory -Force 'C:\\Program Files\\CongTy' | Out-Null; Copy-Item C:\\Windows\\System32\\comctl32.dll 'C:\\Program Files\\CongTy\\CongTyUI.dll' -Force",
+  "cwd": "C:\\Program Files\\CongTy"
+ },
+ {
+  "id": "HLD3-B-R24",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "DLL trong thu muc rieng o goc o dia cua phan mem noi bo",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "C:\\CongTy\\bin\\CongTyUI.dll,InitCommonControls",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "CongTyUI.dll"
+  },
+  "wait": 3,
+  "setup": "New-Item -ItemType Directory -Force 'C:\\CongTy\\bin' | Out-Null; Copy-Item C:\\Windows\\System32\\comctl32.dll 'C:\\CongTy\\bin\\CongTyUI.dll' -Force"
+ },
+ {
+  "id": "HLD3-B-R25",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Cai file INF cau hinh hop le cua quan tri vien",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "setupapi.dll,InstallHinfSection DefaultInstall 128 C:\\ProgramData\\CongTy\\caidat.inf",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "caidat.inf"
+  },
+  "wait": 3,
+  "files": [
+   {
+    "path": "C:\\ProgramData\\CongTy\\caidat.inf",
+    "text": "[Version]\r\nSignature=\"$CHICAGO$\"\r\n[DefaultInstall]\r\nAddReg=R\r\n[R]\r\nHKLM,\"SOFTWARE\\CongTyLab\",\"Cai\",0,\"1\"\r\n"
+   }
+  ]
+ },
+ {
+  "id": "HLD3-B-R26",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Goi DLL he thong khi dang o thu muc nguoi dung",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL timedate.cpl",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "timedate.cpl"
+  },
+  "wait": 3,
+  "cwd": "C:\\Users\\LabUser\\Documents",
+  "parent": "cmd"
+ },
+ {
+  "id": "HLD3-B-R27",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Goi DLL he thong it gap khi dang o thu muc nguoi dung",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "hotplug.dll,HotPlugSafeRemovalDriveNotification",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "HotPlugSafe"
+  },
+  "wait": 3,
+  "cwd": "C:\\Users\\LabUser\\Desktop",
+  "parent": "cmd"
+ },
+ {
+  "id": "HLD3-B-R28",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Rundll32 32-bit mo Control Panel",
+  "program": "C:\\Windows\\SysWOW64\\rundll32.exe",
+  "arguments": "shell32.dll,Control_RunDLL intl.cpl",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "intl.cpl"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R29",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Mo chung chi bang trinh xem cua Windows",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "cryptext.dll,CryptExtOpenCER C:\\Users\\LabUser\\Documents\\heldout3\\congty.cer",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "CryptExtOpenCER"
+  },
+  "wait": 3,
+  "setup": "$c=Get-ChildItem Cert:\\LocalMachine\\Root | select -First 1; New-Item -ItemType Directory -Force 'C:\\Users\\LabUser\\Documents\\heldout3' | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\LabUser\\Documents\\heldout3\\congty.cer',$c.RawData)"
+ },
+ {
+  "id": "HLD3-B-R30",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Xem anh bang trinh xem cu",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "shimgvw.dll,ImageView_Fullscreen C:\\Windows\\Web\\Screen\\img100.jpg",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "img100"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R31",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Cau hinh thiet bi",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "devmgr.dll,DeviceManager_Execute",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "DeviceManager_Execute"
+  },
+  "wait": 3
+ },
+ {
+  "id": "HLD3-B-R32",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Tac vu Windows PcaPatchDb",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "Pca"
+  },
+  "wait": 6,
+  "task": "\\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask"
+ },
+ {
+  "id": "HLD3-B-R33",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Tac vu Windows StartupApp",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "Startupscan"
+  },
+  "wait": 6,
+  "task": "\\Microsoft\\Windows\\Application Experience\\StartupAppTask"
+ },
+ {
+  "id": "HLD3-B-R34",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Tac vu Windows Autochk Proxy",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "acproxy"
+  },
+  "wait": 6,
+  "task": "\\Microsoft\\Windows\\Autochk\\Proxy"
+ },
+ {
+  "id": "HLD3-B-R35",
+  "label": "benign",
+  "binary": "rundll32",
+  "description": "Tac vu Windows Sysmain",
+  "program": "C:\\Windows\\System32\\rundll32.exe",
+  "arguments": "",
+  "selector": {
+   "image": "\\rundll32.exe",
+   "contains": "sysmain"
+  },
+  "wait": 6,
+  "task": "\\Microsoft\\Windows\\Sysmain\\ResPriStaticDbSync"
+ }
+]

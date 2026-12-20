@@ -1,0 +1,176 @@
+[
+ {
+  "id": "EXT-E01",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/Malware/rundll32_cmd_schtask.evtx"
+ },
+ {
+  "id": "EXT-E02",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/Malware/rundll32_hollowing_wermgr_masquerading.evtx"
+ },
+ {
+  "id": "EXT-E03",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "AutomatedTestingTools/Malware/sideloading_uacbypass_rundll32_injection_c2.evtx"
+ },
+ {
+  "id": "EXT-E04",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Credential Access/sysmon_10_1_memdump_comsvcs_minidump.evtx"
+ },
+ {
+  "id": "EXT-E05",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx"
+ },
+ {
+  "id": "EXT-E06",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx"
+ },
+ {
+  "id": "EXT-E07",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx"
+ },
+ {
+  "id": "EXT-E08",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx"
+ },
+ {
+  "id": "EXT-E09",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx"
+ },
+ {
+  "id": "EXT-E10",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx"
+ },
+ {
+  "id": "EXT-E11",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_1_11_rundll32_cpl_ostap.evtx"
+ },
+ {
+  "id": "EXT-E12",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx"
+ },
+ {
+  "id": "EXT-E13",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Execution/sysmon_mshta_sharpshooter_stageless_meterpreter.evtx"
+ },
+ {
+  "id": "EXT-E14",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Lateral Movement/LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx"
+ },
+ {
+  "id": "EXT-E15",
+  "repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "path": "Other/maldoc_mshta_via_shellbrowserwind_rundll32.evtx"
+ },
+ {
+  "id": "EXT-S01",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.005/atomic_red_team/mshta_tasks_windows-sysmon.log"
+ },
+ {
+  "id": "EXT-S02",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.005/mshta_in_registry/sysmon3.log"
+ },
+ {
+  "id": "EXT-S03",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.007/msiexec-hidewindow-rundll32/hidewndw-rundll32.log"
+ },
+ {
+  "id": "EXT-S04",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/atomic_red_team/ordinal_windows-sysmon.log"
+ },
+ {
+  "id": "EXT-S05",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/random_dll_extension/random_dll_rundll32.log"
+ },
+ {
+  "id": "EXT-S06",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/rundll32_dll_in_temp/rundll32_tmp.log"
+ },
+ {
+  "id": "EXT-S07",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/rundll32_random_dll_ext/rundll32_random_ext.log"
+ },
+ {
+  "id": "EXT-S08",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/snapattack/snapattack.log"
+ },
+ {
+  "id": "EXT-S09",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/attack_techniques/T1218.011/update_per_user_system/rundll32_updateperusersystem.log"
+ },
+ {
+  "id": "EXT-S10",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/suspicious_behaviour/windows_lolbas_risk/lolbin_mshta_child.log"
+ },
+ {
+  "id": "EXT-S11",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/suspicious_behaviour/windows_lolbas_risk/lolbin_mshta_inline_hta.log"
+ },
+ {
+  "id": "EXT-S12",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/suspicious_behaviour/windows_lolbas_risk/lolbin_mshta_spawn.log"
+ },
+ {
+  "id": "EXT-S13",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/suspicious_behaviour/windows_lolbas_risk/lolbin_mshta_url_in_cmd.log"
+ },
+ {
+  "id": "EXT-S14",
+  "repo": "splunk/attack_data",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "path": "datasets/suspicious_behaviour/windows_lolbas_risk/lolbin_rundll32.log"
+ }
+]
