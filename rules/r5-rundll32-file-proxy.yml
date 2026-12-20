@@ -33,7 +33,20 @@ detection:
     - .cmd
     - .scr
     - .ps1
-  condition: selection
+  selection_shortcut:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: file
+    features.rundll_handler_target_extension: .url
+    features.rundll_handler_target_in_drop_zone: true
+  selection_remote_content:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: remote_content
+    features.rundll_handler_target_path_class:
+    - url
+    - unc
+  condition: selection or selection_shortcut or selection_remote_content
 falsepositives:
 - Authorized installation or administration using the same API and target pattern.
 - Path and extension classification is a command-line heuristic; review file identity and native execution separately.

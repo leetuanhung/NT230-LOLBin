@@ -51,3 +51,14 @@ external/
 guideline.md
 project_task.md
 dry_run_plan.md
+
+# Video có tên máy, tài khoản; slide xuất ra và hình dựng lại được
+visualize/*.pptx
+visualize/*.pdf
+visualize/pptx/assets/
+
+# Log và kết quả từng ca của các bộ thu thêm: chứa tên máy, tài khoản, SID
+raw/heldout*/
+raw/benign-expansion-*/
+coverage/otrf-events/
+reports/**/*-results*.jsonl

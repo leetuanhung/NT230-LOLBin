@@ -57,7 +57,7 @@ class Rundll32HandlersTest(unittest.TestCase):
                 ids, _ = rules(command)
                 self.assertNotIn('R4', ids)
 
-    def test_authorized_inf_and_screensaver_calls_can_alert(self):
+    def test_authorized_inf_and_screensaver_calls_are_recorded(self):
         commands = (
             (r'rundll32.exe setupapi.dll,InstallHinfSection DefaultInstall 128 C:\Windows\INF\approved.inf', 'R4'),
             (r'rundll32.exe desk.cpl,InstallScreenSaver C:\Windows\System32\approved.scr', 'R7'),
@@ -66,7 +66,7 @@ class Rundll32HandlersTest(unittest.TestCase):
             results = []
             for label in ('benign', 'simulated_abuse'):
                 row = detect([dict(event(command), label=label, run_id=label)])[0]
-                self.assertIn(expected, {a['rule_id'] for a in row['alerts']})
+                self.assertIn(expected, {a['rule_id'] for a in row['alerts'] + row.get('low_signals', [])})
                 results.append(row)
             self.assertEqual(results[0], results[1])
 
@@ -78,10 +78,10 @@ class Rundll32HandlersTest(unittest.TestCase):
                     self.assertIn('R5', ids)
                     self.assertEqual(row['features']['rundll_handler_target'], 'C:\\Lab Files\\' + target)
 
-    def test_file_urls_documents_and_later_argument_do_not_trigger_r5(self):
+    def test_web_links_documents_and_later_argument_do_not_trigger_r5(self):
         targets = (
-            'https://example.invalid/tool.exe', 'https://example.invalid/page.hta',
-            'mailto:person@example.invalid', 'file:///C:/Lab/example.vbs',
+            'https://example.invalid/tool.exe', 'https://example.com', 'https://example.invalid/a.html?x=b.hta',
+            'mailto:person@example.invalid', 'file:///C:/Lab/readme.txt',
             'report.txt', 'report.pdf', 'report.docx', 'image.png', 'example.vbs.txt',
             'readme.txt --script example.vbs', '""', '"   "', '"unclosed.vbs',
             '"example.vbs"suffix', '',

@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "FN": 0,
+    "FP": 1,
+    "TN": 5,
+    "TP": 4
+  },
+  "eligible_runs": 10,
+  "excluded_runs": 2,
+  "metrics": {
+    "f1": 0.8888888888888888,
+    "fpr": 0.16666666666666666,
+    "precision": 0.8,
+    "recall": 1.0
+  },
+  "runs": [
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M2"
+      ],
+      "run_id": "HLD2-20261210-A1"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD2-20261210-A2"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD2-20261210-A3"
+    },
+    {
+      "label": "simulated_abuse",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "HLD2-20261210-A4"
+    },
+    {
+      "label": "simulated_abuse",
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "run_id": "HLD2-20261210-A5"
+    },
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "R1"
+      ],
+      "run_id": "HLD2-20261210-A6"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD2-20261210-B1"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD2-20261210-B2"
+    },
+    {
+      "alerted": true,
+      "label": "benign",
+      "outcome": "FP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD2-20261210-B3"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD2-20261210-B4"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD2-20261210-B5"
+    },
+    {
+      "alerted": false,
+      "label": "benign",
+      "outcome": "TN",
+      "rule_ids": [],
+      "run_id": "HLD2-20261210-B6"
+    }
+  ]
+}

@@ -1,0 +1,1134 @@
+{
+  "detector_sha256": {
+    "__init__.py": "b9fe053cbd37cc28766d80efda8d4a5020c38309f6d9687e1f3135b2c15f4c5a",
+    "detect.py": "bb11eb6ed1f6620fe65564fad9b6836db737d2ee1029a30e4c71874c04a633f7",
+    "evaluate.py": "ad2cb5cb432bf6d142a7a8ef3483965a7edb08a3e03551803425cff6a1ce88f7",
+    "live.py": "13dcaf4a3f1862b4d97714ea5c3569d6cf4130818211e1727b1d0a8b3f4b3bfe",
+    "mshta_rules.py": "474f0ccf2e010f28e7e3367edf43832044bc8879e0c7ef1a9961ea30d80e2646",
+    "stream.py": "c280f2fd30b28f2fcf7e94b833954aa85b238d5fab3afe0550524521018fdf57"
+  },
+  "sets": {
+    "heldout-v1": {
+      "counts": {
+        "TP": 4,
+        "FP": 0,
+        "TN": 7,
+        "FN": 0
+      },
+      "eligible_runs": 11,
+      "excluded_runs": 0,
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "runs": [
+        {
+          "run_id": "HLD-20261210-B01",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-B02",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-B03",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-B04",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-B05",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-B06",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-B07",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD-20261210-V02",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "run_id": "HLD-20261210-P01",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "run_id": "HLD-20261210-P02",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "run_id": "HLD-20261210R-P03",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        }
+      ],
+      "wilson_95": {
+        "recall": [
+          0.5101,
+          1
+        ],
+        "fpr": [
+          0.0,
+          0.3543
+        ]
+      }
+    },
+    "heldout-v2": {
+      "counts": {
+        "TP": 4,
+        "FP": 1,
+        "TN": 5,
+        "FN": 0
+      },
+      "eligible_runs": 10,
+      "excluded_runs": 2,
+      "metrics": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "fpr": 0.16666666666666666
+      },
+      "runs": [
+        {
+          "run_id": "HLD2-20261210-A1",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "M2"
+          ]
+        },
+        {
+          "run_id": "HLD2-20261210-A2",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "HLD2-20261210-A3",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "HLD2-20261210-A4",
+          "label": "simulated_abuse",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "HLD2-20261210-A5",
+          "label": "simulated_abuse",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "HLD2-20261210-A6",
+          "label": "simulated_abuse",
+          "outcome": "TP",
+          "alerted": true,
+          "rule_ids": [
+            "R1"
+          ]
+        },
+        {
+          "run_id": "HLD2-20261210-B1",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD2-20261210-B2",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD2-20261210-B3",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "HLD2-20261210-B4",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD2-20261210-B5",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "HLD2-20261210-B6",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        }
+      ],
+      "wilson_95": {
+        "recall": [
+          0.5101,
+          1
+        ],
+        "fpr": [
+          0.0301,
+          0.5635
+        ]
+      }
+    },
+    "benign-expansion": {
+      "counts": {
+        "TP": 0,
+        "FP": 8,
+        "TN": 102,
+        "FN": 0
+      },
+      "eligible_runs": 110,
+      "excluded_runs": 13,
+      "metrics": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fpr": 0.07272727272727272
+      },
+      "runs": [
+        {
+          "run_id": "BEN-20261210-M01",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M02",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M03",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M04",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M05",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M06",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M07",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M08",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M09",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M10",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M11",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M12",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M13",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M14",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M15",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M16",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M17",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M18",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M19",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M20",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M21",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M22",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M23",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M24",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M25",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-M26",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M27",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M28",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M29",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M30",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R01",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R02",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R03",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R04",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R05",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R06",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R07",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R08",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R09",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R10",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R11",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R12",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R13",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R14",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R15",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R16",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R17",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R18",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R19",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R20",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R21",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R22",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R23",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R24",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R25",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R26",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R27",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R28",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-R29",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R30",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R31",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R32",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R33",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R34",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R35",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R36",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-R37",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "R5"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-R38",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R39",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R40",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R41",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R42",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R43",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R44",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-R45",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "R7"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-N01",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N02",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N03",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N04",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N05",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N06",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N07",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N08",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N09",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N10",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N11",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N12",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N13",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N14",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-N15",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-N16",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-N17",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N18",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N19",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N20",
+          "label": "benign",
+          "outcome": "FP",
+          "alerted": true,
+          "rule_ids": [
+            "M1"
+          ]
+        },
+        {
+          "run_id": "BEN-20261210-N21",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N22",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N23",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-N24",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-N25",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G01",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G02",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G03",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G05",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G04",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G06",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-G07",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-G08",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G09",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G10",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-G11",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-G12",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G13",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G14",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G15",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G16",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G17",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-G18",
+          "label": "benign",
+          "outcome": "excluded",
+          "reason": "run_not_successful"
+        },
+        {
+          "run_id": "BEN-20261210-M31",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M32",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M33",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M34",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        },
+        {
+          "run_id": "BEN-20261210-M35",
+          "label": "benign",
+          "outcome": "TN",
+          "alerted": false,
+          "rule_ids": []
+        }
+      ],
+      "wilson_95": {
+        "recall": null,
+        "fpr": [
+          0.0373,
+          0.137
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+import { tag, panel, term, B, F, P, bad, ok } from '../kit.js';
+
+const cast = (o = {}) => ({
+  who: F(0, -1, 'alice', 'Alice', 'user', o.who),
+  ru: B(0, 10, 'rundll32', 'puzzle', 'violet', o.ru),
+  dll: P('brick', 0, 22, 'DLL của Windows', 'puzzle', { text: 'shell32', tone: 'blue', ...o.dll }),
+  det: P('gate', 13, 6, 'Detector', 'filter', { sign: 'RULES', ...o.det }),
+  ...o.extra,
+});
+const L = (extra = {}, o = {}) => ({ a: { from: 'who', to: 'ru', ...o.a }, b: { from: 'ru', to: 'dll', ...o.b }, w: { from: 'ru', to: 'det', style: 'dashed', tone: 'blue' }, ...extra });
+const hit = (rule) => ({ state: 'alert', tags: [tag(rule, 'red', 'bell')] });
+const seen = (...n) => n.map((x) => ({ route: ['w'], kind: 'event', glyph: String(x), every: 2.4 }));
+const mal = { who: 'mallory', label: 'Kẻ tấn công', icon: 'skull' };
+const inf = { a: { style: 'infected' }, b: { style: 'infected' } };
+
+export default {
+  id: 'rundll32', title: 'rundll32.exe từng bước',
+  summary: 'Người gọi hộ mọi DLL: vì sao dòng lệnh ngắn ngủi lại khó đọc đến vậy.',
+  minutes: 12, level: 'intermediate',
+  metrics: ['rule', 'level', 'needs'],
+  legend: [['msg', 'lời gọi hàm'], ['attack', 'hành vi lạm dụng'], ['event', 'bản ghi Sysmon'], ['file', 'file được tạo']],
+  goals: [
+    { text: 'Đọc một dòng lệnh rundll32', step: 1 },
+    { text: 'R1 và R12: DLL nằm ở đâu', step: 2 },
+    { text: 'R3–R9: hàm hợp lệ bị dùng sai', step: 4 },
+    { text: 'Vì sao phải chuẩn hóa trước khi so khớp', step: 6 },
+    { text: 'R8, R13: ghi bộ nhớ tiến trình', step: 7 },
+  ],
+  steps: [
+    { short: 'Người gọi hộ', chapter: 'setup', title: 'Alice mở cài đặt chuột',
+      body: ['DLL là hộp chứa nhiều hàm nhưng không tự chạy được. <b>rundll32.exe</b> là người gọi hộ: mở DLL, gọi một hàm bên trong.', 'Windows dùng cách này để mở nhiều mục trong Control Panel. Hoàn toàn bình thường.'],
+      metrics: { rule: 'không', level: '—', needs: '1' },
+      scene: { entities: cast({ det: { state: 'ok' } }), links: L(), flows: [{ route: ['a', 'b'], kind: 'msg', caption: 'mở cài đặt' }, ...seen(1)] } },
+    { short: 'Đọc dòng lệnh', chapter: 'technique', title: 'Ba phần của một lời gọi',
+      body: [`Dòng lệnh gồm <b>DLL</b>, rồi tên hàm gọi là ${term('export')}, rồi dữ liệu truyền cho hàm.`, 'Detector tách ba phần này trước, sau đó mới xét từng phần. So cả chuỗi với một mẫu cố định thì rất dễ bị né.'],
+      changes: ['+ dòng lệnh tách thành ba phần'],
+      scene: { entities: cast({ extra: { p: panel('Tách dòng lệnh', 'terminal', [], { w: 360, dock: 'br', chart: { type: 'tokens', tokens: [{ t: 'rundll32.exe', tone: 'violet', note: 'người gọi hộ' }, { t: 'shell32.dll', tone: 'blue', note: 'DLL: nằm ở đâu?' }, { t: 'Control_RunDLL', tone: 'amber', note: 'export: hàm nào?' }, { t: 'main.cpl', tone: 'green', note: 'dữ liệu: có khớp với hàm không?' }] } }) } }), links: L(), flows: [{ route: ['a', 'b'], kind: 'msg' }] } },
+    { short: 'DLL lạ', chapter: 'problem', title: 'DLL nằm ở chỗ không nên có',
+      body: ['Kẻ tấn công đặt DLL của mình trong thư mục người dùng, rồi nhờ rundll32 gọi. Chương trình chạy vẫn là file của Microsoft.', `${term('R1')} xét vị trí của DLL: thư mục người dùng, đường dẫn mạng, gốc ổ đĩa hay thư mục lạ đều bị gắn cờ.`],
+      metrics: { rule: 'R1', level: 'medium' }, changes: ['~ DLL nằm trong Temp'],
+      scene: { entities: cast({ who: mal, ru: { halo: 'red' }, dll: { label: 'Temp\\x.dll', text: 'x.dll', tone: 'red', badge: bad }, det: hit('R1 · vị trí lạ') }), links: L({}, inf), flows: [{ route: ['a', 'b'], kind: 'attack' }, ...seen(1)] } },
+    { short: 'Nạp thật', chapter: 'solution', title: 'Hỏi Windows: đã nạp DLL nào?',
+      body: ['Đường dẫn trong lệnh có thể viết tương đối hoặc thiếu đuôi. <b>Event 7</b> cho biết file nào thực sự được nạp.', 'R12 cảnh báo khi DLL đến từ vị trí lạ, và nâng lên <b>high</b> nếu chữ ký không hợp lệ.'],
+      metrics: { rule: 'R1, R12', level: 'high', needs: '1, 7' }, changes: ['+ bằng chứng nạp DLL từ Event 7'],
+      scene: { entities: cast({ who: mal, ru: { halo: 'red' }, dll: { label: 'Temp\\x.dll', text: 'x.dll', tone: 'red', badge: bad }, det: hit('R12 · không chữ ký'), extra: { p: panel('Event ID 7 · nạp DLL', 'puzzle', ['Image: rundll32.exe', '! ImageLoaded: …\\Temp\\x.dll', '! Signed: false', '# lệnh viết kiểu gì cũng vậy'], { w: 290, dock: 'br' }) } }), links: L({}, inf), flows: [{ route: ['a', 'b'], kind: 'attack' }, ...seen(1, 7)] } },
+    { short: 'Hàm hợp lệ', chapter: 'problem', title: 'DLL thật, hàm thật, việc xấu',
+      body: ['Cách khó hơn: gọi một hàm có sẵn của Windows vốn để mở chương trình, mở URL hay cài đặt. DLL hoàn toàn hợp lệ, nằm trong System32.', 'Chỉ còn phần dữ liệu để phân biệt: hàm được nhờ mở <b>cái gì</b>, nằm <b>ở đâu</b>?'],
+      metrics: { rule: 'R3–R9', level: 'medium', needs: '1' }, changes: ['~ DLL trở lại System32', '+ mục tiêu lạ'],
+      scene: { entities: cast({ who: mal, ru: { halo: 'red' }, dll: { text: 'url', badge: ok }, det: hit('R5 · mở script'), extra: { t: P('doc', -10, 24, 'script trong Public', 'fileCode', { ext: '.hta', tone: 'red', badge: bad }) } }), links: L({ t: { from: 'dll', to: 't', style: 'infected' } }, { a: { style: 'infected' } }), flows: [{ route: ['a', 'b', 't'], kind: 'attack' }, ...seen(1)] } },
+    { short: 'Bảng API', chapter: 'solution', title: 'Một bảng nói hàm nào làm gì',
+      body: ['Detector có một bảng ghi hàm nào thuộc loại nào, và dữ liệu nằm ở vị trí nào trong lệnh.', 'Mỗi loại có điều kiện riêng. Ví dụ Control Panel phải nhận file .cpl; nhận thứ khác là R6.'],
+      changes: ['+ bảng API'],
+      scene: { entities: cast({ det: { state: 'ok' }, extra: { p: panel('Loại hàm và rule', 'list', [], { w: 330, dock: 'br', chart: { type: 'compare', head: ['Rule', 'Loại hàm', 'Xét gì'], rows: [['R3', 'mở chương trình', 'mục tiêu'], ['R4', 'cài file INF', 'đuôi .inf'], ['R5', 'mở file, URL', 'script, vị trí'], ['R6', 'Control Panel', 'có phải .cpl'], ['R7', 'screensaver', 'đuôi .scr'], ['R9', 'ClickOnce', 'nguồn từ mạng']] } }) } }), links: L(), flows: [{ route: ['a', 'b'], kind: 'msg' }, ...seen(1)] } },
+    { short: 'Trò ngụy trang', chapter: 'problem', title: 'Một lời gọi, nhiều cách viết',
+      body: ['Hàm có thể gọi bằng số thứ tự thay cho tên. Đường dẫn có thể đi vòng qua <b>..</b>, hoặc tên hàm thêm đuôi A hay W.', `Detector ${term('chuẩn hóa')} tất cả về một dạng rồi mới so với bảng. Số thứ tự lấy từ DLL thật của Windows 11 build 26100, nên có thể sai ở bản khác.`],
+      metrics: { rule: 'cùng một rule' },
+      callout: { kind: 'tip', text: 'Trên 22 cách viết tự tạo, bản cũ bắt 4, bản mới bắt 19. Đây là tập dùng để sửa, không phải Recall.' },
+      scene: { entities: { v1: B(-8, 0, 'đi vòng ..', 'branch', 'amber'), v2: B(0, 0, 'số thứ tự', 'tag', 'amber'), v3: B(8, 0, 'đuôi A / W', 'edit', 'amber'), n: B(0, 13, 'chuẩn hóa', 'filter', 'blue'), t: P('cabinet', 0, 25, 'Bảng API', 'database', { drawers: [{ label: 'R3–R5', tone: 'violet', open: true }, { label: 'R6–R9', tone: 'violet' }] }) },
+        links: { a: { from: 'v1', to: 'n' }, b: { from: 'v2', to: 'n' }, c: { from: 'v3', to: 'n' }, d: { from: 'n', to: 't', label: 'một dạng' } },
+        flows: [{ route: ['a', 'd'], kind: 'attack', every: 3 }, { route: ['b', 'd'], kind: 'attack', every: 3 }, { route: ['c', 'd'], kind: 'attack', every: 3 }] } },
+    { short: 'Ghi bộ nhớ', chapter: 'problem', title: 'Chụp lại bộ nhớ tiến trình',
+      body: ['Thư viện <b>comsvcs.dll</b> có hàm ghi bộ nhớ của một tiến trình ra file. Kẻ tấn công dùng nó để tìm mật khẩu còn nằm trong bộ nhớ.', 'R8 bắt lời gọi, R13 bắt file <b>.dmp</b> được ghi ra. Cả hai đều ở mức <b>high</b>.'],
+      metrics: { rule: 'R8, R13', level: 'high', needs: '1, 11' }, changes: ['+ tiến trình bị chụp', '+ file .dmp'],
+      scene: { entities: cast({ who: mal, ru: { halo: 'red', badge: bad }, dll: { text: 'comsvcs', label: 'comsvcs.dll' }, det: hit('R8 + R13 · high'), extra: { m: P('rack', -10, 7, 'bộ nhớ tiến trình', 'memory', { n: 1 }), f: P('doc', -10, 22, 'bản chụp bộ nhớ', 'memory', { ext: '.dmp', tone: 'red' }) } }), links: L({ m: { from: 'm', to: 'ru', tone: 'red' }, f: { from: 'dll', to: 'f', style: 'infected' } }, { a: { style: 'infected' } }), flows: [{ route: ['m', 'b', 'f'], kind: 'file' }, ...seen(1, 11)] } },
+    { short: 'Quanh lời gọi', chapter: 'solution', title: 'Xét cả trước và sau',
+      body: ['Các rule còn lại nhìn xung quanh. R10: rundll32 bị đổi tên. R11: rundll32 sinh ra cmd hay PowerShell. R15: rundll32 được gọi từ xa qua WMI hay dịch vụ. R16: lời gọi DLL thiếu tên hàm.', 'R14: rundll32 chạy <b>không có tham số</b>, cách Cobalt Strike hay dùng. Nếu nó còn gọi ra IP công cộng thì R2 nâng lên mức <b>high</b>.'],
+      metrics: { rule: 'R2, R10, R11, R14–R16', level: 'high, medium', needs: '1, 3' }, changes: ['+ tiến trình con', '+ kết nối ra ngoài'],
+      scene: { entities: cast({ who: mal, ru: { halo: 'red' }, dll: { dim: true }, det: hit('R2 / R10 / R11'), extra: { c: B(-9, 4, 'cmd.exe', 'terminal', 'red'), net: B(-9, 18, 'IP\ncông cộng', 'globe', 'red') } }), links: L({ c: { from: 'ru', to: 'c', style: 'infected' }, n: { from: 'ru', to: 'net', style: 'infected' } }, { b: { style: 'off' } }), flows: [{ route: ['c'], kind: 'attack' }, { route: ['n'], kind: 'attack', back: true }, ...seen(1, 3)] } },
+    { short: 'Giới hạn', chapter: 'tradeoff', title: 'Rule mà nhóm cố ý không viết',
+      body: ['Vì sao không báo động mọi rundll32 có tham số gọi ra Internet? Vì dữ liệu lành tính có <b>23 kết nối</b> như thế, và các mẫu đã xem đều là tác vụ PcaSvc của Windows.', 'Detector cũng chưa bắt được shortcut .url ở thư mục thường và lời gọi qua davclnt.dll.'],
+      metrics: { rule: 'không', level: '—' },
+      scene: { entities: cast({ who: { who: 'neutral', label: 'tác vụ Windows', icon: 'windows', tone: 'slate' }, dll: { text: 'PcaSvc', label: 'PcaSvc.dll' }, det: { state: 'idle', tags: [tag('để yên, có chủ đích', 'amber', 'scale')] }, extra: { net: B(-9, 18, 'IP\ncông cộng', 'globe', 'blue') } }), links: L({ n: { from: 'ru', to: 'net' } }), flows: [{ route: ['a', 'b'], kind: 'msg' }, { route: ['n'], kind: 'msg', back: true }, ...seen(1, 3)] } },
+    { short: 'Tóm tắt', chapter: 'recap', title: 'Tóm tắt',
+      body: ['Với rundll32, câu hỏi luôn là: DLL nằm ở đâu, hàm nào được gọi, hàm được nhờ làm gì, và sau đó chuyện gì xảy ra.', 'Mười sáu rule trả lời bốn câu đó. Chuẩn hóa dòng lệnh và Event 7 giúp chúng khó bị né hơn.'],
+      scene: { entities: cast({ det: { state: 'ok' }, extra: { p: panel('Mười sáu rule rundll32', 'list', [], { w: 330, dock: 'br', chart: { type: 'compare', head: ['Câu hỏi', 'Rule', 'Event'], rows: [['DLL ở đâu?', 'R1, R12, R16', '1, 7'], ['Hàm làm gì?', 'R3–R9', '1'], ['Ai chạy, ai gọi?', 'R10, R15', '1'], ['Rồi sao nữa?', 'R2, R11, R13, R14', '1, 3, 11']] } }) } }), links: L(), flows: [{ route: ['a', 'b'], kind: 'msg' }, ...seen(1, 3, 7, 11)] } },
+  ],
+};

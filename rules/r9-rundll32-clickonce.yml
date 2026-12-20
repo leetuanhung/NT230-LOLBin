@@ -1,0 +1,30 @@
+title: Lab Rundll32 ClickOnce From Remote Or Drop Location
+id: c3b6d1c4-2f0e-4a0b-8f5e-0e9a4c7d51b3
+status: experimental
+description: Dfshim ShOpenVerb call with a URL, UNC, temporary or Public target. Requires the project parser; not a raw Sysmon rule.
+references:
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.011
+- attack.t1127.002
+logsource:
+  product: windows
+  category: process_creation
+  definition: Requires JSON process records emitted by detector.detect, including nested features fields.
+detection:
+  selection_url:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: clickonce
+    features.rundll_handler_target_path_class: url
+  selection_drop:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: clickonce
+    features.rundll_handler_target_in_drop_zone: true
+  condition: selection_url or selection_drop
+falsepositives:
+- Legitimate ClickOnce applications installed or launched from a web server or file share.
+level: medium

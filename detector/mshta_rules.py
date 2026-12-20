@@ -19,9 +19,24 @@ DRIVE_RE = re.compile(r"(?i)^[a-z]:[\\/]")
 ABOUT_RUNDLL_RE = re.compile(
     r'(?is)^about:"\\\.\.\\mshtml(?:\.dll)?\s*,\s*RunHTMLApplication\s+"(?P<html>.*)$'
 )
+# Opened straight from a browser or mail client without being saved first.
+BROWSER_CACHE_RE = re.compile(
+    r"(?i)\\(?:inetcache|temporary internet files|content\.(?:ie5|outlook|word|mso))\\")
 SCRIPT_TAG_RE = re.compile(r"(?i)<script(?:\s|>)")
 HTML_COMMENT_RE = re.compile(r"(?s)<!--.*?(?:-->|$)")
 DOUBLED_PERCENT_TOKEN_RE = re.compile(r"(?<!%)%%([0-9a-fA-F]{2})")
+
+
+def file_uri_path(value: str) -> str:
+    """Turn a file: URI into the Windows path it names; leave other text alone."""
+    match = re.match(r"(?i)^file:(/*)(.*)$", value)
+    if not match:
+        return value
+    slashes, rest = match.groups()
+    rest = unquote(rest).replace("/", "\\")
+    if re.match(r"(?i)^[a-z][:|]", rest):
+        return rest[0] + ":" + rest[2:]
+    return "\\\\" + rest if len(slashes) != 1 else "\\" + rest
 
 
 def _about_host(kind: str | None, arguments: str) -> tuple[str, str] | None:
@@ -54,7 +69,8 @@ def _about_host(kind: str | None, arguments: str) -> tuple[str, str] | None:
 
 
 def supplementary_features(
-    kind: str | None, arguments: str, classify_path: Callable[[str], str]
+    kind: str | None, arguments: str, classify_path: Callable[[str], str],
+    locate: Callable[[str], str | None] = lambda path: None,
 ) -> dict[str, Any]:
     about_match = _about_host(kind, arguments)
     host = about_match[0] if about_match else None
@@ -90,6 +106,7 @@ def supplementary_features(
     if target.casefold() in {"-embedding", "/embedding"}:
         result["mshta_com_activation"] = True
         return result
+    target = file_uri_path(target)
     if target.startswith(("-", "/")) or (
         URI_RE.match(target) and not DRIVE_RE.match(target)
     ):
@@ -101,6 +118,12 @@ def supplementary_features(
     # Relative HTA inputs lack CWD resolution in the old parser. Keep their
     # uncertainty explicit instead of assigning a fictitious user-writable ACL.
     relative = not ntpath.isabs(target) and not ntpath.splitdrive(target)[0] and not target.startswith("%")
+    location = locate(target)
+    if location in {"unusual", "alternate_stream"}:
+        result["mshta_source_location"] = location
+    cached = BROWSER_CACHE_RE.search(target) is not None
+    if cached:
+        result["mshta_source_browser_cache"] = True
     result.update({
         "mshta_source_target": target,
         "mshta_source_path_class": "relative" if relative else path_class,
@@ -109,6 +132,8 @@ def supplementary_features(
         "mshta_source_requires_review": (
             (path_class in {"user_writable", "unc"} and extension != ".hta")
             or (relative and extension == ".hta")
+            or location in {"unusual", "alternate_stream"}
+            or cached
         ),
     })
     return result
@@ -123,7 +148,10 @@ def supplementary_alerts(kind: str | None, features: dict[str, Any]) -> list[tup
             "normalization": features.get("html_normalization", "single_percent_decode_html_markers"),
         }))
     if kind == "mshta" and features.get("mshta_source_requires_review"):
-        alerts.append(("M4", "mshta nhận file khác HTA ở user/UNC hoặc HTA có đường dẫn tương đối", {
+        location = features.get("mshta_source_location")
+        alerts.append(("M4", "mshta mở file ở vị trí bất thường hoặc NTFS stream" if location
+                       else "mshta mở file từ cache trình duyệt hoặc thư"
+                       if features.get("mshta_source_browser_cache") else "mshta nhận file khác HTA ở user/UNC hoặc HTA có đường dẫn tương đối", {
             "source_target": features["mshta_source_target"],
             "source_path_class": features["mshta_source_path_class"],
             "source_extension": features["mshta_source_extension"],

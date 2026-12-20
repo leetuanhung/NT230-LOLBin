@@ -15,7 +15,7 @@ from test_detector import network, process
 class StreamTest(unittest.TestCase):
     def setUp(self):
         self.engine = StreamDetector()
-        self.parent = process("A", "mshta.exe", r"mshta.exe C:\Windows\local.hta")
+        self.parent = process("A", "mshta.exe", r"mshta.exe C:\Windows\System32\local.hta")
         self.child = process("C", "cmd.exe", "cmd.exe", parent="mshta.exe", parent_guid="A",
                              time="2026-11-05 08:00:02")
 
@@ -39,16 +39,16 @@ class StreamTest(unittest.TestCase):
         connection = network("B", "8.8.8.8")
         for first, second in [(root, connection), (connection, root)]:
             engine = StreamDetector()
-            self.assertEqual(engine.ingest([first]), [])
-            change, = engine.ingest([second])
-            self.assertEqual(change["rule_id"], "R2")
+            changes = [engine.ingest([first]), engine.ingest([second])]
+            self.assertNotIn("R2", [c["rule_id"] for c in changes[0]])
+            self.assertEqual(sorted(c["rule_id"] for batch in changes for c in batch), ["R14", "R2"])
 
     def test_r2_boundaries_and_expired_context(self):
         root = process("B", "rundll32.exe", "rundll32.exe")
         for timestamp, expected in [("08:01:00", 1), ("08:01:01", 0)]:
             engine = StreamDetector()
-            self.assertEqual(len(engine.ingest([root, network("B", "8.8.8.8",
-                                                              time=f"2026-11-05 {timestamp}")])), expected)
+            changes = engine.ingest([root, network("B", "8.8.8.8", time=f"2026-11-05 {timestamp}")])
+            self.assertEqual(sum(c["rule_id"] == "R2" for c in changes), expected)
         engine = StreamDetector(parent_seconds=60, max_records=2)
         engine.ingest([self.parent, network("X", "127.0.0.1"), network("Y", "127.0.0.1")])
         self.assertEqual(len(engine.records), 2)
@@ -56,6 +56,20 @@ class StreamTest(unittest.TestCase):
         engine.ingest([dict(self.child, UtcTime="2026-11-05 08:02:00")])
         self.assertEqual(engine.ingest([self.parent]), [])
         self.assertEqual(engine.stats["too_late"], 1)
+
+    def test_local_url_m1_appears_when_child_or_external_network_arrives(self):
+        parent = process("LOCALURL", "mshta.exe", "mshta.exe http://127.0.0.1:8765/app.hta")
+        child = process("CHILD", "cmd.exe", "cmd.exe /c calc.exe", parent="mshta.exe",
+                        parent_guid="LOCALURL", time="2026-11-05 08:00:02")
+        engine = StreamDetector()
+        self.assertEqual(engine.ingest([parent]), [])
+        changes = engine.ingest([child])
+        self.assertTrue(any(change["rule_id"] == "M1" for change in changes))
+
+        engine = StreamDetector()
+        self.assertEqual(engine.ingest([parent]), [])
+        changes = engine.ingest([network("LOCALURL", "8.8.8.8")])
+        self.assertTrue(any(change["rule_id"] == "M1" for change in changes))
 
     def test_durable_resume_preserves_parent_and_deduplicates(self):
         with TemporaryDirectory() as directory:

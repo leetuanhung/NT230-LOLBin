@@ -1,0 +1,26 @@
+title: Lab Renamed Or Relocated Mshta Or Rundll32
+id: 0c5b7f8e-3f0a-4c1d-8a52-2f6f0a1f7b10
+status: experimental
+description: M6 and R10. Renamed copy, or the real name outside Windows system folders.
+references:
+- https://attack.mitre.org/techniques/T1218/005/
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.005
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_original:
+    OriginalFileName:
+    - MSHTA.EXE
+    - RUNDLL32.EXE
+  filter_system:
+    Image|re: '(?i)^[a-z]:\\windows\\(system32|syswow64|sysnative|winsxs\\[^\\]+)\\(mshta|rundll32)\.exe$'
+  condition: selection_original and not filter_system
+falsepositives:
+- Application virtualization or recovery images that carry their own copy.
+level: high

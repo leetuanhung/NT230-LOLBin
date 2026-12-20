@@ -1,0 +1,365 @@
+{
+  "aggregate": {
+    "counts": {
+      "FN": 0,
+      "FP": 1,
+      "TN": 5,
+      "TP": 4
+    },
+    "eligible_runs": 10,
+    "excluded_runs": 2,
+    "metrics": {
+      "f1": 0.8888888888888888,
+      "fpr": 0.16666666666666666,
+      "precision": 0.8,
+      "recall": 1.0
+    },
+    "runs": [
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "M2"
+        ],
+        "run_id": "HLD2-20261210-A1"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD2-20261210-A2"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD2-20261210-A3"
+      },
+      {
+        "label": "simulated_abuse",
+        "outcome": "excluded",
+        "reason": "run_not_successful",
+        "run_id": "HLD2-20261210-A4"
+      },
+      {
+        "label": "simulated_abuse",
+        "outcome": "excluded",
+        "reason": "run_not_successful",
+        "run_id": "HLD2-20261210-A5"
+      },
+      {
+        "alerted": true,
+        "label": "simulated_abuse",
+        "outcome": "TP",
+        "rule_ids": [
+          "R1"
+        ],
+        "run_id": "HLD2-20261210-A6"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD2-20261210-B1"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD2-20261210-B2"
+      },
+      {
+        "alerted": true,
+        "label": "benign",
+        "outcome": "FP",
+        "rule_ids": [
+          "M1"
+        ],
+        "run_id": "HLD2-20261210-B3"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD2-20261210-B4"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD2-20261210-B5"
+      },
+      {
+        "alerted": false,
+        "label": "benign",
+        "outcome": "TN",
+        "rule_ids": [],
+        "run_id": "HLD2-20261210-B6"
+      }
+    ]
+  },
+  "blocked": [
+    "HLD2-20261210-A4",
+    "HLD2-20261210-A5"
+  ],
+  "cases": [
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-A1",
+      "label": "simulated_abuse",
+      "markers": [
+        "a1-ok.txt",
+        "a1-child.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "TP",
+      "reason": null,
+      "rule_ids": [
+        "M2"
+      ],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "mshta absolute local HTA plus cmd child",
+      "selector": {
+        "contains": "A1-CHILD",
+        "image": "cmd.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-A2",
+      "label": "simulated_abuse",
+      "markers": [
+        "a2-ok.txt",
+        "a2-child.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "TP",
+      "reason": null,
+      "rule_ids": [
+        "M1"
+      ],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "mshta loopback HTTP HTA plus cmd child",
+      "selector": {
+        "contains": "poc2.hta",
+        "image": "mshta.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-A3",
+      "label": "simulated_abuse",
+      "markers": [
+        "a3-ok.txt",
+        "a3-child.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "TP",
+      "reason": null,
+      "rule_ids": [
+        "M1"
+      ],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "mshta private-IP HTTP HTA plus cmd child",
+      "selector": {
+        "contains": "poc3.hta",
+        "image": "mshta.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-A4",
+      "label": "simulated_abuse",
+      "markers": [
+        "a4-ok.txt"
+      ],
+      "markers_ok": false,
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "rule_ids": [],
+      "run_error": "This command cannot be run due to the error: Access is denied.",
+      "run_status": "blocked",
+      "scenario": "rundll32 javascript RunHTMLApplication marker",
+      "selector": {
+        "contains": "RunHTMLApplication",
+        "image": "rundll32.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-A5",
+      "label": "simulated_abuse",
+      "markers": [
+        "a5-ok.txt",
+        "a5-child.txt"
+      ],
+      "markers_ok": false,
+      "outcome": "excluded",
+      "reason": "run_not_successful",
+      "rule_ids": [],
+      "run_error": "",
+      "run_status": "blocked",
+      "scenario": "rundll32 FileProtocolHandler loopback HTA plus cmd child",
+      "selector": {
+        "contains": "payload.hta",
+        "image": "rundll32.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-A6",
+      "label": "simulated_abuse",
+      "markers": [
+        "a6-copy.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "TP",
+      "reason": null,
+      "rule_ids": [
+        "R1"
+      ],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "rundll32 ordinal #61 on user-path shell32 copy",
+      "selector": {
+        "contains": "a6-shell32.dll",
+        "image": "rundll32.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-B1",
+      "label": "benign",
+      "markers": [
+        "clock-ok.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "TN",
+      "reason": null,
+      "rule_ids": [],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "mshta loopback clock HTA without child",
+      "selector": {
+        "contains": "127.0.0.1:18081/clock.hta",
+        "image": "mshta.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-B2",
+      "label": "benign",
+      "markers": [
+        "clock-ok.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "TN",
+      "reason": null,
+      "rule_ids": [],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "mshta localhost clock HTA without child",
+      "selector": {
+        "contains": "localhost:18081/clock.hta",
+        "image": "mshta.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-B3",
+      "label": "benign",
+      "markers": [
+        "clock-ok.txt"
+      ],
+      "markers_ok": true,
+      "outcome": "FP",
+      "reason": null,
+      "rule_ids": [
+        "M1"
+      ],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "mshta private-IP clock HTA without child (documented trade-off)",
+      "selector": {
+        "contains": "10.88.0.10:18081/clock.hta",
+        "image": "mshta.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-B4",
+      "label": "benign",
+      "markers": [],
+      "markers_ok": true,
+      "outcome": "TN",
+      "reason": null,
+      "rule_ids": [],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "rundll32 shell32 Control_RunDLL timedate.cpl",
+      "selector": {
+        "contains": "timedate.cpl",
+        "image": "rundll32.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-B5",
+      "label": "benign",
+      "markers": [],
+      "markers_ok": true,
+      "outcome": "TN",
+      "reason": null,
+      "rule_ids": [],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "rundll32 shell32 ordinal #61",
+      "selector": {
+        "contains": "shell32.dll,#61",
+        "image": "rundll32.exe"
+      }
+    },
+    {
+      "guest_error": "",
+      "id": "HLD2-20261210-B6",
+      "label": "benign",
+      "markers": [],
+      "markers_ok": true,
+      "outcome": "TN",
+      "reason": null,
+      "rule_ids": [],
+      "run_error": "",
+      "run_status": "success",
+      "scenario": "rundll32 FileProtocolHandler benign readme.txt",
+      "selector": {
+        "contains": "readme.txt",
+        "image": "rundll32.exe"
+      }
+    }
+  ],
+  "evaluation_kind": "heldout_v2_independent",
+  "freeze_sha256": {
+    "detect.py": "048498498830bb0947e6bb500383d428f11756f174c1e1e58c68197bd275a0b8",
+    "evaluate.py": "ad2cb5cb432bf6d142a7a8ef3483965a7edb08a3e03551803425cff6a1ce88f7",
+    "export-sysmon.ps1": "053b851b66984412fbd0d56570de8d2d5b164f089cb8407a2cf8d8600fe71ca9",
+    "mshta_rules.py": "e3e45aaa64fb153c4daf6df2c08a172193ba91e1d5eace4db7218110d2027fd4",
+    "stream.py": "1191d7daba54cf60c87c04f0894d02cae1a3200680a10a21773a8c81bad44bc7"
+  },
+  "generated_utc": "2026-12-10T13:50:33.054395+00:00",
+  "note": "12 new v2 runs on snapshot 07, detector frozen before collection; not used to tune.",
+  "snapshot": "07-heldout2-baseline-20261210"
+}

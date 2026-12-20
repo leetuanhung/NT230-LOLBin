@@ -1,0 +1,92 @@
+{
+  "events": 132,
+  "arrivals": 140,
+  "offline": {
+    "TP": 5,
+    "FP": 0,
+    "TN": 120,
+    "FN": 0
+  },
+  "stream": {
+    "TP": 5,
+    "FP": 0,
+    "TN": 120,
+    "FN": 0
+  },
+  "missing_rule_matches": 0,
+  "extra_rule_matches": 0,
+  "level_mismatches": 0,
+  "identical_alert_repeats": 0,
+  "updates": 0,
+  "retractions": 0,
+  "p95_alert_batch_processing_ms": 3.432,
+  "peak_retained_records_at_batch_end": 127,
+  "stream_peak_python_bytes": 78580,
+  "stream_stats": {
+    "accepted": 132,
+    "out_of_order": 11,
+    "duplicate_records": 8,
+    "expired_records": 5
+  },
+  "matched_rule_counts": {
+    "M1": 1,
+    "M3": 1,
+    "M4": 1,
+    "M2": 1,
+    "R1": 1,
+    "R2": 1
+  },
+  "chains": [
+    {
+      "case": "mshta-url-and-child",
+      "matched_rules": [
+        "M1",
+        "M2"
+      ],
+      "expected_rules": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "case": "rundll32-network",
+      "matched_rules": [
+        "R2"
+      ],
+      "expected_rules": [
+        "R2"
+      ]
+    },
+    {
+      "case": "rundll32-user-path",
+      "matched_rules": [
+        "R1"
+      ],
+      "expected_rules": [
+        "R1"
+      ]
+    },
+    {
+      "case": "mshta-inline-html",
+      "matched_rules": [
+        "M3"
+      ],
+      "expected_rules": [
+        "M3"
+      ]
+    },
+    {
+      "case": "mshta-relative-hta",
+      "matched_rules": [
+        "M4"
+      ],
+      "expected_rules": [
+        "M4"
+      ]
+    }
+  ],
+  "benign_alerts": [],
+  "benign_processes": 120,
+  "benign_processes_during_chains": 31,
+  "passed": true
+}

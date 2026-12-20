@@ -1,5 +1,7 @@
 # Rule definitions
 
+Bổ sung 19/12/2026: R8–R16, M6–M10, nhánh `.url` và nội dung từ xa của R5, hai child mới của M2. Tám file `r10-m6`, `r11`, `r12-m7`, `r13-m8`, `r14`, `r15-m9`, `r16-m10` (gồm cả R15), `r17-r16` đọc raw Sysmon và là bản gần đúng của Python. Sigma không có mức `low` của bản Python, nên sẽ báo nhầm nhiều hơn với HTA nội bộ và phần mềm có chữ ký. Sigma M1 đã loại URL loopback nhưng không có ngữ cảnh đi kèm. Sigma R1, R3, R5, R6 chưa có chuẩn hóa đường dẫn, vị trí bất thường, `RegisterOCX` và `ShellExec_RunDLL`. Chưa file nào được chạy trên backend SIEM. [Chi tiết và giới hạn](../detector/README.md#bổ-sung-theo-attck--19122026)
+
 ## Bổ sung Mshta 10 test — 16/11/2026
 
 Runtime thêm M3/About HTML script, M4/alternate file source và M5/COM Embedding trong `detector/mshta_rules.py`. M1/M2 và R1–R7 giữ nguyên; M3 nhận riêng Mshta #7 dùng Rundll32/About/MSHTML, không đổi các nhánh rule Rundll32 cũ.
@@ -44,6 +46,8 @@ Hiện đã có R4–R7 cho các nhóm còn lại; Python khớp cả 17 fixture
 | r5-rundll32-file-proxy.yml | Parsed URL handler + local script/executable target |
 | r6-rundll32-control-panel.yml | Parsed Control Panel target khác CPL hoặc CPL user/UNC |
 | r7-rundll32-screensaver.yml | Parsed screen saver handler + .scr target |
+| r8-rundll32-comsvcs-minidump.yml | Parsed comsvcs MiniDump theo tên hoặc ordinal 24 |
+| r9-rundll32-clickonce.yml | Parsed dfshim ShOpenVerb* + URL, UNC, Temp hoặc Public |
 
 Harness kiểm tra 1.313 ca selector R4–R7, gồm source fixtures, controls và public process records; cùng parsed features nên không độc lập kiểm chứng parser. Mốc này chỉ kiểm tra selector. Kết quả theo kịch bản được báo riêng cho detector Python. [Audit selector](../reports/audits/rundll32-rule-set-2026-11-14/selector-validation.json)
 

@@ -1,0 +1,48 @@
+title: Lab Mshta Or Rundll32 Writes Executable Script Or Dump
+id: d94f6e35-1a2b-4c8d-b0e6-7f3a2c5d6e13
+status: experimental
+description: M8 and R13. Python also limits this to 60 seconds after process start.
+references:
+- https://attack.mitre.org/techniques/T1218/005/
+- https://attack.mitre.org/techniques/T1218/011/
+author: LOLBin Detection student lab
+date: '2026-12-19'
+tags:
+- attack.t1218.005
+- attack.t1218.011
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection_image:
+    Image|endswith:
+    - '\mshta.exe'
+    - '\rundll32.exe'
+  selection_file:
+    TargetFilename|endswith:
+    - '.exe'
+    - '.dll'
+    - '.scr'
+    - '.cpl'
+    - '.ocx'
+    - '.hta'
+    - '.vbs'
+    - '.js'
+    - '.wsf'
+    - '.sct'
+    - '.ps1'
+    - '.bat'
+    - '.cmd'
+  selection_dump:
+    Image|endswith: '\rundll32.exe'
+    TargetFilename|endswith: '.dmp'
+  filter_cache:
+    TargetFilename|contains: '\INetCache\'
+    TargetFilename|endswith:
+    - '.hta'
+    - '.js'
+    - '.vbs'
+  condition: (selection_image and selection_file and not filter_cache) or selection_dump
+falsepositives:
+- HTA installers and administrative tools that unpack files.
+level: medium
