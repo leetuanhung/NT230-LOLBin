@@ -323,7 +323,7 @@ class ThirdRoundRuleTests(unittest.TestCase):
 
     def test_remote_management_parent(self):
         for binary, rule, tail in (("mshta.exe", "M10", r"C:\Windows\System32\a.hta"),
-                                   ("rundll32.exe", "R15", r"C:\Program Files\Vendor\x.dll,Run")):
+                                   ("rundll32.exe", "R15", r"C:\Windows\System32\vendor\x.dll,Run")):
             for parent in ("WmiPrvSE.exe", "services.exe", "wsmprovhost.exe", "mmc.exe", "spoolsv.exe"):
                 record = {**lolbin(binary, tail), "ParentImage": SYSTEM_DIR + parent}
                 self.assertEqual(findings(record), ({rule: "medium"}, set()))
@@ -339,10 +339,45 @@ class ThirdRoundRuleTests(unittest.TestCase):
         bare = {**lolbin("rundll32.exe"), "ParentImage": SYSTEM_DIR + "services.exe"}
         self.assertEqual(findings(bare), ({"R14": "medium", "R15": "medium"}, set()))
 
+    def test_remote_parent_is_low_for_installed_software(self):
+        for binary, rule, tail, parent, low in (
+                ("mshta.exe", "M10", r'"C:\Program Files\Vendor\notice.hta"', "WmiPrvSE.exe", True),
+                ("rundll32.exe", "R15", r"C:\Program Files (x86)\Vendor\x.dll,Run", "services.exe", True),
+                ("rundll32.exe", "R15", r"C:\Program Files\Vendor\x.dll,Run", "spoolsv.exe", False),
+                ("mshta.exe", "M10", r'"C:\Program Files\Vendor\notice.hta"', "spoolsv.exe", False),
+                ("mshta.exe", "M10", r'"C:\Windows\System32\a.hta" "C:\Program Files\Vendor\b.hta"', "WmiPrvSE.exe", False)):
+            with self.subTest(tail=tail, parent=parent):
+                record = {**lolbin(binary, tail), "ParentImage": SYSTEM_DIR + parent}
+                self.assertEqual(findings(record), ({}, {rule}) if low else ({rule: "medium"}, set()))
+        # Leaving Program Files through ".." is not installed software.
+        escaped = {**lolbin("rundll32.exe", r"C:\Program Files\..\Users\Public\x.dll,Run"), "ParentImage": SYSTEM_DIR + "WmiPrvSE.exe"}
+        self.assertEqual(findings(escaped)[0], {"R1": "medium", "R15": "medium"})
+
+    def test_mshta_started_by_a_program_in_a_drop_zone(self):
+        note = r'"C:\Users\lab\Desktop\note.hta"'
+        for parent, match in ((r"C:\Temp\locker.exe", True), (r"C:\Users\Public\a.exe", True), (r"\\host\share\a.exe", True),
+                              (r"C:\Users\lab\AppData\Local\Temp\is-1.tmp\a.exe", True), (r"C:\Windows\explorer.exe", False),
+                              (r"C:\Program Files\Vendor\a.exe", False), (r"C:\Users\lab\AppData\Local\Vendor\a.exe", False)):
+            with self.subTest(parent=parent):
+                self.assertEqual(findings({**lolbin("mshta.exe", note), "ParentImage": parent}), ({"M10": "medium"} if match else {}, set()))
+        installed = {**lolbin("mshta.exe", r'"C:\Program Files\Vendor\a.hta"'), "ParentImage": r"C:\Temp\a.exe"}
+        self.assertEqual(findings(installed), ({"M10": "medium"}, set()))
+        # Installers commonly run rundll32 from Temp, so the parent folder says nothing there.
+        self.assertEqual(findings({**lolbin("rundll32.exe", "printui.dll,PrintUIEntry /im"), "ParentImage": r"C:\Temp\setup.exe"}), ({}, set()))
+
+    def test_launcher_script_written_by_mshta_is_low(self):
+        hta = lolbin("mshta.exe", r"C:\Users\lab\x.hta")
+        for names, low in (((r"C:\Users\lab\run.bat",), True), ((r"C:\Users\lab\run.cmd", r"C:\Users\lab\b.bat"), True),
+                           ((r"C:\Users\lab\run.vbs",), False), ((r"C:\Users\lab\run.bat", r"C:\Users\lab\x.exe"), False)):
+            with self.subTest(names=names):
+                self.assertEqual(findings(hta, *map(file_create, names)), ({}, {"M8"}) if low else ({"M8": "medium"}, set()))
+        self.assertEqual(levels(lolbin("rundll32.exe", "f.dll,Run"), file_create(r"C:\Users\lab\run.bat")), {"R13": "medium"})
+
     def test_relative_module_without_export_or_library_extension(self):
-        for tail in ("evil.dll", '"evil.dll"', r"..\evil.dll", "evil.dll,", "evil.dat,Run", "x.tmp Start"):
+        for tail, low in (("evil.dll", True), ('"evil.dll"', True), (r"..\evil.dll", True), ("evil.dll,", True),
+                          ("evil.dat,Run", False), ("x.tmp Start", False)):
             with self.subTest(match=tail):
-                self.assertEqual(findings(lolbin("rundll32.exe", tail)), ({"R16": "medium"}, set()))
+                self.assertEqual(findings(lolbin("rundll32.exe", tail)), ({}, {"R16"}) if low else ({"R16": "medium"}, set()))
         for tail in ("evil.dll,Run", "evil,Run", "shell32.dll", r"C:\Windows\System32\x.dll", "printui.dll,PrintUIEntry /im",
                      r"shell32.dll,OpenAs_RunDLL C:\a.xyz", "user32.dll LockWorkStation", "-sta {GUID}", "/?",
                      "PhotoViewer.dll, ImageView_Fullscreen x", r"\Windows\System32\x.tmp,Run"):
@@ -407,6 +442,183 @@ class ThirdRoundRuleTests(unittest.TestCase):
                 ("mshta.exe", r"C:\Users\lab\Documents\help.txt", "M4", False)):
             with self.subTest(tail=tail):
                 self.assertEqual(findings(lolbin(binary, tail)), ({}, {rule}) if low else ({rule: "medium"}, set()))
+
+
+class FourthRoundRuleTests(unittest.TestCase):
+    """R13 on .NET MSI packages and R5 on WebDAV cookies."""
+
+    def test_r13_ignores_only_the_unpack_folder_of_the_running_msi_package(self):
+        package = r"C:\Windows\Installer\MSI5FB0.tmp"
+        action = f'"{package}",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5793062 250 Setup!Setup.Run'
+        root = {**lolbin("rundll32.exe", action), "ParentImage": r"C:\Windows\SysWOW64\msiexec.exe"}
+        unpacked = file_create(package + "-\\Setup.dll")
+        self.assertEqual(findings(root, unpacked, file_create(package + "-\\CustomAction.config")), ({}, set()))
+        for path in (r"C:\Windows\Installer\MSI1111.tmp-\Setup.dll", package + "-\\Setup.exe", package + "-\\Setup.dmp",
+                     package + "-\\sub\\Setup.dll", package + r"-\..\x.dll", r"C:\Lab\Setup.dll"):
+            with self.subTest(path=path):
+                alerts = findings(root, unpacked, file_create(path))[0]
+                self.assertEqual(alerts, {"R13": "high" if path.endswith(".dmp") else "medium"})
+        # The evidence names the other file only.
+        (alert,) = detect([root, unpacked, file_create(r"C:\Lab\Setup.dll")])[0]["alerts"]
+        self.assertEqual([i["TargetFilename"] for i in alert["evidence"]["files_created"]], [r"C:\Lab\Setup.dll"])
+        self.assertIn("R13", findings({**root, "ParentImage": SYSTEM_DIR + "cmd.exe"}, unpacked)[0])
+        self.assertIn("R13", findings({**root, "CommandLine": r"rundll32.exe C:\Lab\MSI5FB0.tmp,Run"},
+                                      file_create(r"C:\Lab\MSI5FB0.tmp-\Setup.dll"))[0])
+        hta = {**lolbin("mshta.exe", f'"{package}"'), "ParentImage": r"C:\Windows\SysWOW64\msiexec.exe"}
+        self.assertEqual(findings(hta, file_create(r"C:\Windows\Installer\MSI1111.tmp-\Setup.dll"))[0].get("M8"), "medium")
+
+    def test_r5_webdav_cookie_outside_the_webclient_service(self):
+        call = "davclnt.dll,DavSetCookie 10.0.1.14 http://10.0.1.14/foo"
+        for tail, parent, match in (
+                (call, SYSTEM_DIR + "cmd.exe", True), (call, r"C:\Users\Public\svchost.exe", True),
+                (SYSTEM_DIR + call, r"C:\Program Files\Microsoft Office\OUTLOOK.EXE", True),
+                (call.replace("davclnt.dll", "davclnt"), SYSTEM_DIR + "cmd.exe", True),
+                (call, SYSTEM_DIR + "svchost.exe", False), (call, "", False), (call, "-", False),
+                ("davclnt.dll,DavSetCookie", SYSTEM_DIR + "cmd.exe", False),
+                ("davclnt.dll,Other 10.0.1.14", SYSTEM_DIR + "cmd.exe", False)):
+            with self.subTest(tail=tail, parent=parent):
+                self.assertEqual(findings({**lolbin("rundll32.exe", tail), "ParentImage": parent}),
+                                 ({"R5": "medium"} if match else {}, set()))
+
+
+
+class FifthRoundRuleTests(unittest.TestCase):
+    """R6 on the 32-bit relaunch, R1 on short Program Files names, R15 on two Windows tasks."""
+
+    def test_r6_reads_the_32_bit_relaunch_of_a_control_panel_file(self):
+        for module in (r'"C:\Windows\SysWOW64\shell32.dll"', "shell32.dll", "shell32"):
+            for target, match in ((r"C:\Users\lab\x.cpl,", True), (r".\UUIz.s7", True), (r"\\host\share\x.cpl", True),
+                                  (r"C:\Windows\System32\main.cpl", False), (r'"C:\Program Files\Vendor\panel.cpl"', False),
+                                  ("timedate.cpl,,0", False), ("", False)):
+                with self.subTest(module=module, target=target):
+                    self.assertEqual(findings(lolbin("rundll32.exe", f"{module},#44 {target}")), ({"R6": "medium"} if match else {}, set()))
+        # Every DLL numbers its functions on its own.
+        self.assertEqual(findings(lolbin("rundll32.exe", r"user32.dll,#44 C:\Users\lab\x.cpl")), ({}, set()))
+
+    def test_r1_short_program_files_name_is_low_only_for_a_caller_in_that_folder(self):
+        x86, x64, temp = r"C:\Program Files (x86)\V\a.exe", r"C:\Program Files\V\a.exe", r"C:\Users\lab\AppData\Local\Temp\a.exe"
+        for call, parent, low in (
+                (r'"C:\PROGRA~2\V\x.dll",Run 01', x86, True), (r"c:\progra~1\V\x.dll,Run", x64, True),
+                (r"C:\PROGRA~2\V\x.dll,Update", temp, False), (r"C:\PROGRA~2\V\x.dll,Update", "a.exe", False),
+                (r"C:\PROGRA~2\V\x.dll,Update", "", False), (r"C:\PROGRA~2\V\x.dll,Run", x64, False),
+                (r"C:\PROGRA~1\V\x.dll,Run", x86, False), (r"C:\PROGRA~3\x.dll,Run", x86, False),
+                (r"D:\PROGRA~2\V\x.dll,Run", x86, False), (r"C:\PROGRA~2\..\Users\Public\x.dll,Run", x86, False),
+                (r"C:\PROGRA~2\V\a.txt:x.dll,Run", x86, False), (r'C:\PROGRA~2\V\mshtml.dll,RunHTMLApplication "x"', x86, False)):
+            with self.subTest(call=call, parent=parent):
+                self.assertEqual(findings({**lolbin("rundll32.exe", call), "ParentImage": parent}),
+                                 ({}, {"R1"}) if low else ({"R1": "medium"}, set()))
+
+    def test_r15_windows_tasks_started_by_the_service_manager_are_low(self):
+        aepdu, srrstr = "aepdu.dll,AePduRunUpdate", "/d srrstr.dll,ExecuteScheduledSPPCreation"
+        for call, parent, folder, low in (
+                (aepdu, "services.exe", SYSTEM_DIR, True), (srrstr, "services.exe", SYSTEM_DIR, True),
+                (srrstr.removeprefix("/d "), "services.exe", SYSTEM_DIR, True),
+                (aepdu, "WmiPrvSE.exe", SYSTEM_DIR, False), (srrstr, "wsmprovhost.exe", SYSTEM_DIR, False),
+                ("srrstr.dll,xyz", "services.exe", SYSTEM_DIR, False), ("other.dll,AePduRunUpdate", "services.exe", SYSTEM_DIR, False),
+                (aepdu, "services.exe", "C:\\PerfLogs\\", False), (aepdu, "services.exe", "", False)):
+            with self.subTest(call=call, parent=parent, folder=folder):
+                record = {**lolbin("rundll32.exe", call), "ParentImage": SYSTEM_DIR + parent, "CurrentDirectory": folder}
+                self.assertEqual(findings(record), ({}, {"R15"}) if low else ({"R15": "medium"}, set()))
+        # A planted copy is still found through the current directory or its own path.
+        planted = {**lolbin("rundll32.exe", srrstr), "ParentImage": SYSTEM_DIR + "services.exe", "CurrentDirectory": USER_DIR}
+        self.assertEqual(findings(planted), ({"R1": "medium", "R15": "medium"}, set()))
+        moved = {**planted, "CommandLine": rf"rundll32.exe {USER_DIR}aepdu.dll,AePduRunUpdate", "CurrentDirectory": SYSTEM_DIR}
+        self.assertEqual(findings(moved), ({"R1": "medium", "R15": "medium"}, set()))
+        # Event 7 still exposes a copy that Windows found somewhere else, for example through PATH.
+        task = {**planted, "CurrentDirectory": SYSTEM_DIR}
+        self.assertEqual(findings(task, image_load(USER_DIR + "srrstr.dll", signed=False)), ({"R12": "high"}, {"R15"}))
+
+
+
+class LeadingSwitchTests(unittest.TestCase):
+    """Windows also writes "rundll32.exe /d module,export": the switch must not hide a call or change its level."""
+
+    def test_switch_never_changes_the_result(self):
+        for call, expected in (
+                (r"C:\Users\Public\a.dll,Start", {"R1"}), (r'"C:\Users\Public\a.dll",Start', {"R1"}), (r"C:\Users\Public\a.dll Start", {"R1"}),
+                (r"C:\Users\Public\a.dll", {"R1"}), (r"\\host\share\a.dll,#1", {"R1"}), ('mshtml.dll,RunHTMLApplication "x"', {"R1"}),
+                (r'javascript:"\..\mshtml,RunHTMLApplication ";x', {"R1"}), (r'about:"\..\mshtml,RunHTMLApplication "<script>x</script>', {"M3"}),
+                ("zipfldr.dll,RouteTheCall calc.exe", {"R3"}), (r"advpack.dll,LaunchINFSectionW C:\Lab\x.inf,Install,1,", {"R4"}),
+                (r"url.dll,FileProtocolHandler C:\Lab\x.hta", {"R5"}), (r"shell32.dll,Control_RunDLL C:\Users\Public\a.cpl", {"R6"}),
+                (r"shell32.dll,#44 C:\Users\Public\a.cpl", {"R6"}), (r"desk.cpl,InstallScreenSaver C:\Lab\x.scr", {"R7"}),
+                (r"comsvcs.dll,MiniDump 612 C:\Lab\l.dmp full", {"R8"}), ("dfshim.dll,ShOpenVerbApplication https://example.invalid/x.application", {"R9"}),
+                ("a.dat,Start", {"R16"}), ("", {"R14"}),
+                # Ordinary calls stay quiet.
+                ("acproxy.dll,PerformAutochkOperations", set()), ("shell32.dll,Control_RunDLL timedate.cpl", set()), (r"C:\Program Files\V\x.dll,Run", set())):
+            plain = findings(lolbin("rundll32.exe", call))
+            self.assertEqual(set(plain[0]), expected)
+            for switch in ("/d ", "/D  ", "/d\t", "/d /d "):
+                with self.subTest(call=call, switch=switch):
+                    self.assertEqual(findings(lolbin("rundll32.exe", switch + call)), plain)
+
+    def test_module_is_read_after_the_switch(self):
+        parsed = detect([lolbin("rundll32.exe", r'/d "C:\Users\lab\my dir\a.dll",Start one /d two')])[0]["features"]
+        self.assertEqual([parsed[k] for k in ("target_path", "rundll_module_name", "rundll_export_name", "rundll_export_arguments")],
+                         [r"C:\Users\lab\my dir\a.dll", "a.dll", "Start", "one /d two"])
+        relative = {**lolbin("rundll32.exe", "/d a.dll,Start"), "CurrentDirectory": USER_DIR}
+        self.assertEqual(findings(relative), ({"R1": "medium"}, set()))
+
+    def test_known_windows_module_after_the_switch_is_low_from_a_remote_parent(self):
+        for tail in ("acproxy.dll,PerformAutochkOperations", r"C:\Program Files\V\x.dll,Run"):
+            record = {**lolbin("rundll32.exe", "/d " + tail), "ParentImage": SYSTEM_DIR + "services.exe"}
+            self.assertEqual(findings(record), ({}, {"R15"}))
+
+    def test_only_a_slash_and_one_letter_is_a_switch(self):
+        for call, target in (("//host/share/a.dll,#1", "//host/share/a.dll"), ("/d/x.dll,Run", "/d/x.dll"),
+                             ("-localserver 22d8c27b", None), ("-sta {22d8c27b-47a1-48d1-ad08-7da7abd79617}", None)):
+            with self.subTest(call=call):
+                parsed = detect([lolbin("rundll32.exe", call)])[0]["features"]
+                self.assertEqual((parsed["target_path"], parsed["no_arguments"]), (target, False))
+
+
+
+class ComServerTests(unittest.TestCase):
+    """R17: rundll32 loads a registered COM server that is named by CLSID or ProgID."""
+
+    def test_sta_switch_with_a_clsid_or_progid(self):
+        clsid = "{B5F8350B-0548-48B1-A6EE-88BD00B4A5E7}"  # Atomic Red Team T1546.015, test 1
+        for call, server in (
+                (f"-sta {clsid}", clsid), (f'-sta "{clsid}"', clsid), (f"/sta {clsid}", clsid), (f"-STA  {clsid}", clsid),
+                (f"-stagggg {clsid}", clsid), (f"/d -sta {clsid}", clsid),
+                ('-sta "AtomicTest"', "AtomicTest"), ("-sta scripting.dictionary", "scripting.dictionary")):
+            with self.subTest(call=call):
+                record = lolbin("rundll32.exe", call)
+                self.assertEqual(findings(record), ({"R17": "medium"}, set()))
+                (alert,) = detect([record])[0]["alerts"]
+                self.assertEqual(alert["evidence"]["com_server"], server)
+
+    def test_localserver_switch_with_any_other_server(self):
+        clsid = "{B5F8350B-0548-48B1-A6EE-88BD00B4A5E7}"  # Atomic Red Team T1546.015, test 3
+        for call, server in (
+                (f"-localserver {clsid}", clsid), (f'-localserver "{clsid}"', clsid), (f"/LocalServer  {clsid}", clsid),
+                (f"/d -localserver {clsid}", clsid),
+                # Without braces: the call in the Hexacorn post, then two that only resemble the CLSID of Windows.
+                ("-localserver 01234567-0123-0123-0123-0123456789ab", "01234567-0123-0123-0123-0123456789ab"),
+                ("-localserver 22d8c27b-47a1-48d1-ad08-7da7abd79618", "22d8c27b-47a1-48d1-ad08-7da7abd79618"),
+                ("-localserver 22d8c27b", "22d8c27b"), ("-localserver AtomicTest", "AtomicTest")):
+            with self.subTest(call=call):
+                record = lolbin("rundll32.exe", call)
+                self.assertEqual(findings(record), ({"R17": "medium"}, set()))
+                (alert,) = detect([record])[0]["alerts"]
+                self.assertEqual(alert["evidence"]["com_server"], server)
+
+    def test_the_server_windows_starts_itself_is_recorded_without_an_alert(self):
+        clsid = "22d8c27b-47a1-48d1-ad08-7da7abd79617"
+        for call in (f"-localserver {clsid}", f'-localserver "{clsid}"', f"-localserver {{{clsid.upper()}}}", f"/d -LocalServer {clsid} 1 2"):
+            with self.subTest(call=call):
+                record = lolbin("rundll32.exe", call)
+                self.assertEqual(findings(record), ({}, {"R17"}))
+                self.assertEqual(findings(record, image_load(SYSTEM_DIR + "x.dll")), ({}, {"R17"}))
+                # Someone can point this CLSID at their own DLL; R12 still sees that DLL load.
+                self.assertEqual(findings(record, image_load(USER_DIR + "x.dll", signed=False)), ({"R12": "high"}, {"R17"}))
+        self.assertEqual(findings(lolbin("rundll32.exe", f"-sta {clsid}")), ({"R17": "medium"}, set()))  # never seen from Windows
+
+    def test_other_calls_are_not_read_as_com_loading(self):
+        for call in ("-sta", "-localserver", "shell32.dll,Control_RunDLL timedate.cpl -sta x",
+                     "shell32.dll,SHCreateLocalServerRunDll {9aa46009-3ce0-458a-a354-715610a075e6} -Embedding"):
+            with self.subTest(call=call):
+                self.assertEqual(findings(lolbin("rundll32.exe", call)), ({}, set()))
+        self.assertNotIn("R17", findings(lolbin("mshta.exe", "-sta {B5F8350B-0548-48B1-A6EE-88BD00B4A5E7}"))[0])
 
 
 if __name__ == "__main__":

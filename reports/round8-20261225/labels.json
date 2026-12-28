@@ -1,0 +1,99 @@
+{
+ "patterns": {
+  "R8-CERBERUS": {
+   "rundll32 shell32.dll,control_rundll <guid>.clsid": {
+    "label": "benign",
+    "reason": "System Restore rstrui.exe gọi shell32.dll,Control_RunDLL"
+   },
+   "rundll32 <users>\\<f>.<ext>,<name> <args>": {
+    "label": "abuse",
+    "reason": "VirusShare_8ab6166526048c935765ecdc714febdd.exe gọi rundll32.exe nạp AppData\\Roaming\\nx00615.ttf, export DisPlay 64"
+   },
+   "mshta <users>\\<f>.hta": {
+    "label": "abuse",
+    "reason": "VirusShare_eb5d62f37c2a7cdd355b483d06ff7278.exe gọi mshta.exe chạy AppData\\Local\\Temp\\readme.hta"
+   }
+  },
+  "R8-PROVCON": {
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "dịch vụ AppXSvc của Windows do svchost.exe gọi; 0 đề cập trong 6 annotation-attack.csv"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi; 0 đề cập trong 6 annotation-attack.csv"
+   }
+  },
+  "R8-DECEPTIONPRO": {
+   "rundll32 user32.dll updateperusersystemparameters , 0 , true": {
+    "label": "unclear",
+    "reason": "tổ tiên srvmtr.exe -> powershell (wallpaper.ps1) -> psexec/PSEXESVC.exe -> wallpaper.exe -> cmd.exe, không có nhãn metadata; PID 2208 có 3 kết nối TCP/443 ra ngoài (34.36.14.59, 151.101.195.19)"
+   },
+   "rundll32 <windows>\\<f>.tmp,<name> <args>": {
+    "label": "benign",
+    "reason": "msiexec.exe /V -> MsiExec.exe -Embedding gọi WiX/SfxCA managed custom action của ScreenConnect (2) và WixSharp (4)"
+   },
+   "rundll32 <users>\\<f>.tmp,<name> <args>": {
+    "label": "benign",
+    "reason": "msiexec.exe /V -> MsiExec.exe -Embedding gọi WiX/SfxCA managed custom action của ScreenConnect giải nén vào user Temp"
+   },
+   "rundll32 sysmain.dll,pfsvwsswapassessmenttask": {
+    "label": "benign",
+    "reason": "tác vụ Windows do svchost.exe (Schedule) gọi, tạo tiến trình con winsat.exe disk -wsswap"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart": {
+    "label": "benign",
+    "reason": "tác vụ Disk Diagnostic của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi"
+   }
+  },
+  "R8-THCRULL-MAL": {
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ nền StartupAppTask của Windows do svchost.exe (Schedule) gọi, không thuộc cây tiến trình mã độc"
+   },
+   "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks": {
+    "label": "benign",
+    "reason": "tác vụ nền StateRepository của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32": {
+    "label": "abuse",
+    "reason": "mẫu mã độc cace58e8cbbc1ea316d5.exe trong AppData\\Local\\Temp trực tiếp tạo 3 tiến trình rundll32.exe không tham số"
+   },
+   "rundll32 <users>\\<f>.dll,<name>": {
+    "label": "abuse",
+    "reason": "mẫu mã độc 1f9791bf4cafab66fa14.exe gọi rundll32 nạp AppData\\Roaming\\hcloud\\bin\\hcloud.dll,DllRegisterServer, tiến trình này tiếp tục gọi rundll32 nạp AppData\\Local\\Temp\\/edition_968.59956.4308/plugin.dll,DllRegisterServer"
+   },
+   "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart": {
+    "label": "benign",
+    "reason": "tác vụ nền Disk Diagnostic của Windows do svchost.exe (Schedule) gọi"
+   }
+  },
+  "R8-THCRULL-BEN": {
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM Windows trong báo cáo AIMPPortable"
+   },
+   "rundll32 url.dll,fileprotocolhandler <url>": {
+    "label": "benign",
+    "reason": "microsip.exe của MicroSIPPortable mở URL kiểm tra phiên bản https://www.microsip.org/check-version?ver=3.22.7"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi trong báo cáo OperaPortable"
+   }
+  }
+ },
+ "processes": {}
+}

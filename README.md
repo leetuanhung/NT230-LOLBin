@@ -1,79 +1,98 @@
-# LOLBin Abuse Detection
+# Phát hiện lạm dụng LOLBins (`mshta.exe` & `rundll32.exe`)
 
-Đồ án phát hiện hành vi lạm dụng `mshta.exe` (T1218.005) và `rundll32.exe` (T1218.011) từ Sysmon Event ID 1, 3, 7 và 11 trong Windows VM.
+## Đồ án này làm gì?
 
-Repository gồm detector theo rule có thể giải thích, công cụ thu và phân tích log, cùng bộ đánh giá theo kịch bản. Thực nghiệm dùng Windows VM có snapshot để phục hồi và marker vô hại. [Phạm vi an toàn](SAFETY.md)
+Trên Windows có sẵn hai công cụ hợp lệ là **`mshta.exe`** (kỹ thuật `T1218.005`) và **`rundll32.exe`** (kỹ thuật `T1218.011`). Kẻ tấn công thường mượn chính hai công cụ này để chạy mã độc nhằm né bị phát hiện (gọi là **LOLBins** — *Living off the Land Binaries*).
 
-## Trạng thái hiện tại
+Đồ án xây dựng một **bộ phát hiện bằng Python gồm 27 rule có thể giải thích** (phiên bản hiện tại: **`r8`**), đọc nhật ký **Sysmon** (các sự kiện tạo tiến trình, kết nối mạng, nạp DLL, tạo file và truy vấn DNS) để phát hiện hành vi lạm dụng và chỉ ra bằng chứng cụ thể cho từng cảnh báo. Dấu hiệu yếu đứng một mình chỉ ghi ở mức `low` (không báo động) để giảm báo nhầm.
 
-- Detector Python có chế độ offline và theo luồng cho Sysmon Event ID 1 (tạo tiến trình), 3 (kết nối mạng), 7 (nạp DLL) và 11 (tạo file). Cả hai dùng chung **26 rule** gồm M1–M10 và R1–R16, với bằng chứng đi kèm cảnh báo. Dấu hiệu yếu đứng một mình chỉ được ghi ở mức `low`, không báo động. [Chi tiết detector](detector/README.md)
-- Tập phát triển gồm **26 PoC gốc, 8 biến thể và 42 capture benign**. Dữ liệu chấm riêng gồm log tấn công do bên thứ ba thu và các bộ benign thu sau khi khóa detector.
-- Phiên bản nộp dùng detector theo rule. Phần Logistic Regression được giữ trong tài liệu nghiên cứu.
+Thực nghiệm chỉ dùng Windows VM có snapshot và marker vô hại. Xem [phạm vi an toàn](SAFETY.md).
 
-### Kết quả trên dữ liệu mới
+---
 
-Detector, danh sách dữ liệu và nhãn được khóa trước khi chấm; mỗi bộ chỉ chấm một lần.
+## Bắt đầu từ đâu?
 
-| Bản 26 rule, vòng 3 | Kết quả | Khoảng tin cậy 95% | Mục tiêu |
-|---|---:|---|---|
-| Log tấn công công khai được phát hiện | **9/10 (90%)** | 59,6–98,2% | ≥ 85%, mẫu còn nhỏ nên chưa khẳng định |
-| Ca lành tính bị báo nhầm | **8/50 (16%)** | 8,3–28,5% | ≤ 10%, **chưa đạt** |
+| Bạn muốn… | Hãy mở |
+|---|---|
+| **Đọc khóa luận PDF hoàn chỉnh (dễ hiểu, không cần mở code)** | [thesis/khoa-luan-lolbin-r8.pdf](thesis/khoa-luan-lolbin-r8.pdf) *(mã LaTeX ở [thesis/](thesis/))* |
+| **Hiểu đồ án bằng hình ảnh (không cần biết code)** | Bấm đúp [visualize/lolbin-visualize.html](visualize/lolbin-visualize.html) — không cần mạng hay server |
+| **Xem kết quả tổng hợp mới nhất (`r8`)** | [reports/consolidated-r8-20261225/README.md](reports/consolidated-r8-20261225/README.md) |
+| **Đọc báo cáo đồ án & lịch sử cải tiến** | [docs/15-bao-cao-do-an.md](docs/15-bao-cao-do-an.md) · [docs/16-cap-nhat-va-ket-qua-danh-gia.md](docs/16-cap-nhat-va-ket-qua-danh-gia.md) |
+| **Xem danh sách 27 rule dễ hiểu** | [docs/17-danh-sach-27-rule.md](docs/17-danh-sach-27-rule.md) · [detector/README.md](detector/README.md) |
+| **Duyệt báo cáo theo từng vòng đánh giá** | [reports/README.md](reports/README.md) |
 
-Cả 25 ca lành tính thường ngày không bị báo nhầm; 8 ca nhầm thuộc nhóm sát ranh giới của rule và quản trị từ xa.
+---
 
-**[Những gì đã cập nhật và toàn bộ kết quả đánh giá](docs/16-cap-nhat-va-ket-qua-danh-gia.md)** · [Báo cáo đồ án](docs/15-bao-cao-do-an.md) · [Bản giải thích bằng hình](visualize/README.md)
+## Kết quả hiện tại của bản `r8` (27 rule)
 
-### Kết quả trên tập phát triển
+Để đánh giá trung thực, dữ liệu được tách rõ thành **dữ liệu mới độc lập** (chưa từng xem khi sửa rule `r8`) và **dữ liệu đã dùng khi viết/sửa rule** (dùng để kiểm tra hồi quy).
 
-Bảng dưới là kết quả của bản 12 rule khi công bố tháng 11. Bản 26 rule vẫn phát hiện 26/26 PoC và 8/8 biến thể, và không còn báo nhầm trên 42 capture benign. Đây là dữ liệu đã dùng để chỉnh rule nên không đo khả năng tổng quát.
+| Nhóm dữ liệu | Vai trò | Bắt được (`abuse`) | Báo nhầm (`benign`) | Báo cáo |
+|---|---|---:|---:|---|
+| **Vòng 7** — SL300 (220 máy Windows) | **Mới độc lập** | Chưa đo được *(0 mẫu)* | **0/8** mẫu *(0/357 tiến trình ngày thường)* | [Vòng 7](reports/round7-20261224/README.md) |
+| **Vòng 8** — Gói 8B: Sysmon/EDR | **Mới độc lập** | **2/2** mẫu *(2/2 tiến trình)* | **2/9** mẫu *(4/26 tiến trình)* | [Vòng 8](reports/round8-20261225/README.md) |
+| **Vòng 8** — Gói 8B: CAPEv2 *(cận dưới)* | **Mới độc lập** | **2/2** mẫu *(5/5 tiến trình)* | **0/5** mẫu *(0/86 tiến trình)* | [Vòng 8](reports/round8-20261225/README.md) |
+| **Vòng 5–6** — Mẫu lệnh công khai | Đã dùng sửa rule | **16/22** mẫu *(433/460 tiến trình)* | **2/23** mẫu *(45/475 tiến trình)* | [Tổng hợp `r8`](reports/consolidated-r8-20261225/README.md) |
+| **VM + Vòng 1–4** — Ca/file | Đã dùng sửa rule | **107/111** ca *(96,4%)* | **19/314** ca VM *(6,1%)*; **1/94** Nextron | [Tổng hợp `r8`](reports/consolidated-r8-20261225/README.md) |
 
-| Binary | PoC phát hiện sau sửa | Biến thể phát hiện sau sửa | Lượt benign bị báo nhầm trước → sau sửa |
-|---|---:|---:|---:|
-| Rundll32 | 16/16 | 4/4 | 15/27 → **0/27** |
-| Mshta | 10/10 | 4/4 | 15/15 → **3/15** |
+**Giới hạn hiện tại cần lưu ý:**
+- So với bản khóa `26-rules` v1 trên `2.445` dòng kết quả: `0` ca tấn công mất, `0` báo nhầm mới, `0` lệch giữa chế độ luồng và ngoại tuyến.
+- Trên dữ liệu mới độc lập (Vòng 7–8), cỡ mẫu `abuse` còn nhỏ (`4/4`, Wilson 95%: `51,0–100%`) nên chưa đủ điều kiện thống kê để ghi "đạt" ngưỡng ≥ 85%.
+- Vòng 8 làm lộ **2 ca báo nhầm mới**: `R6` với `rstrui.exe` (System Restore của Windows) và `R1` với bộ cài MSI ScreenConnect giải nén ra `AppData\Local\Temp\MSI*.tmp`.
+- Chưa có dữ liệu `mshta` lành tính công khai (`0` tiến trình trong các vòng 4–8). Hai rule `M8` và `R9` chưa có ca tấn công thật nào trên toàn corpus.
 
-Mỗi kịch bản mô phỏng được tính là phát hiện nếu có cảnh báo liên quan trên tiến trình mục tiêu hoặc trong chuỗi hậu duệ đã ghép bằng GUID. Các số liệu đến từ replay trên tập log phát triển. Xem bảng TP, FP, FN, TN, Precision, Recall, F1 và FPR trong [báo cáo đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md). [Kết quả pilot](reports/pilot-evaluation.json) được giữ làm mốc lịch sử của pipeline.
+*(Không tính Precision/F1 vì mẫu tấn công và mẫu lành lấy từ các nguồn khác nhau.)*
 
-[Kết quả từng PoC](docs/12-ket-qua-danh-gia-rule.md#kết-quả-từng-poc) · [Bảng 8 biến thể](docs/12-ket-qua-danh-gia-rule.md#biến-thể-đã-đánh-giá)
+---
 
-## Cấu trúc
+## Cấu trúc thư mục
 
+Repository được chia thành 4 nhóm để dễ tìm:
+
+### 1. Sản phẩm chính
 | Thư mục | Nội dung |
 |---|---|
-| `detector/` | Detector offline, detector theo luồng, bộ đọc Sysmon và evaluator theo `run_id` |
-| `rules/` | Sigma tham khảo M1–M10, R1, R3–R16 và đặc tả tương quan R2 |
-| `tools/` | Xuất Sysmon, review run và tự động hóa VM/Atomic |
-| `tests/` | Unit tests cho detector/evaluator |
-| `samples/` | Telemetry giả lập an toàn để kiểm thử |
-| `docs/` | Phương pháp, kiến trúc, threat model và báo cáo đánh giá |
-| `dataset_benign_rundll32/` | 27 capture đối chứng từ Nextron và SOCBED |
-| `dataset_benign_mshta/` | 15 capture HTA lành tính thu trong VM |
-| `reports/` | Kết quả, quy trình chấm và hash của từng vòng đánh giá |
-| `visualize/` | Trang web và slide isometric giải thích đồ án |
-| `evaluation/baseline-76-v1/` | Danh mục capture và phiên bản detector để tái lập bảng trước/sau |
+| [`detector/`](detector/README.md) | Mã Python của bộ phát hiện offline và theo luồng (27 rule `M1–M10`, `R1–R17`) |
+| [`rules/`](rules/README.md) | Bản đặc tả Sigma tham khảo của các rule và đặc tả tương quan `R2` |
+| [`visualize/`](visualize/README.md) | Web tương tác (`lolbin-visualize.html`) và slide PowerPoint minh họa đồ án |
+
+### 2. Tài liệu & Báo cáo
+| Thư mục | Nội dung |
+|---|---|
+| [`docs/`](docs/README.md) | Báo cáo đồ án, danh sách 27 rule, lịch sử đánh giá và tài liệu nền |
+| [`reports/`](reports/README.md) | Kết quả từng vòng đánh giá (Vòng 1–8), bảng tổng hợp `r8` và các mã băm khóa |
+
+### 3. Dữ liệu mẫu & Kiểm thử
+| Thư mục | Nội dung |
+|---|---|
+| [`samples/`](samples/README.md) | Log Sysmon giả lập an toàn để chạy thử ngay sau khi clone |
+| [`dataset_benign_mshta/`](dataset_benign_mshta/DATASET.md) | 15 lượt HTA lành tính nhóm tự thu trong Windows VM |
+| [`dataset_benign_rundll32/`](dataset_benign_rundll32/README.md) | 27 log đối chứng lành tính từ Nextron và SOCBED |
+| `tests/` | 158 unit test tự động kiểm tra detector, evaluator và công cụ các vòng |
+
+### 4. Công cụ & Kho lưu trữ kỹ thuật
+| Thư mục | Nội dung |
+|---|---|
+| [`tools/`](tools/README.md) | Script chấm điểm (`scoreboard.py`), thu log VM, và công cụ cố định của Vòng 5–8 |
+| [`evaluation/`](evaluation/README.md) | Các bản chụp detector đã khóa qua từng phiên bản (`21` → `27 rule r8`) |
+| [`baseline-sigma/`](baseline-sigma/README.md) | Bộ rule Sigma công khai dùng để so sánh nền |
+| [`coverage/`](coverage/README.md) | Ma trận đối chiếu độ phủ kỹ thuật với các bộ rule công khai |
+| [`raw/`](raw/README.md) | Log thô tải về *(chỉ giữ cục bộ, không đưa lên Git)* |
+
+---
 
 ## Chạy nhanh trên máy phân tích
 
-Yêu cầu Python 3.10 trở lên; detector chỉ dùng Python standard library.
+Yêu cầu Python 3.10 trở lên; detector chỉ dùng Python standard library:
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -q
 python3 -m detector.detect --input samples/sysmon-synthetic.jsonl
-```
-
-Kiểm tra detector trên một file benign đã chia sẻ từ gốc repo:
-
-```bash
 python3 -m detector.detect --input dataset_benign_mshta/logs/BEN-M01-01-sysmon.jsonl
+python3 -I tools/scoreboard.py
 ```
 
-Chạy lại phép đánh giá trước và sau trên đủ 76 capture từ bản clone Git có lịch sử đầy đủ:
-
-```bash
-python3 tools/replay_rule_baseline.py
-```
-
-Xem [hướng dẫn tái lập](docs/12-ket-qua-danh-gia-rule.md#tái-lập-bảng-kết-quả-từ-repo).
+---
 
 ## Hai thí nghiệm trình diễn trong Windows VM
 
@@ -92,9 +111,9 @@ https://github.com/user-attachments/assets/079f94ba-3132-475f-9eec-3cb5d26007e5
 
 https://github.com/user-attachments/assets/85eaf890-957b-4617-9809-e24356c7cc52
 
-## Thu telemetry trong Windows VM
+---
 
-Trong VM, Sysmon phải đang chạy và PowerShell được mở với quyền phù hợp:
+## Thu telemetry trong Windows VM
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File .\tools\export-sysmon.ps1 `
@@ -102,35 +121,19 @@ powershell.exe -ExecutionPolicy Bypass -File .\tools\export-sysmon.ps1 `
   -StartTime (Get-Date).AddMinutes(-10)
 ```
 
-Với host Linux/QEMU, đặt tên VM nếu khác mặc định rồi chạy một scenario đã định nghĩa:
+Trên host Linux/QEMU:
 
 ```bash
 export LOLBIN_VM='Win11-Malware'
 python3 tools/vm_lab.py R01-01
-```
-
-Chạy đúng một Atomic test local-only trong allowlist:
-
-```bash
 python3 tools/atomic_vm_lab.py ART-R02 T1218.011-2
 ```
 
-Mỗi `run_id` chỉ được dùng một lần. Công cụ tự chạy test, thu cửa sổ Sysmon riêng, cleanup, kéo artifact và đánh giá detector. Định nghĩa Atomic Red Team không bị sửa.
+---
 
-## Dữ liệu và quyền riêng tư
+## Dữ liệu, quyền riêng tư và ghi công
 
-Repo chia sẻ log giả lập, hai tập benign JSONL và các artifact lab được chọn. Giữ log mới, ảnh VM và tài liệu bên thứ ba cục bộ cho đến khi rà soát dữ liệu nhận dạng và quyền phân phối. [Hướng dẫn cộng tác](CONTRIBUTING.md) · [Giới hạn tái lập](docs/12-ket-qua-danh-gia-rule.md#phạm-vi-kiểm-chứng-và-tiến-độ)
+Repo chia sẻ log giả lập, hai tập benign JSONL đã ẩn danh và tài liệu tổng hợp. Log thô, ảnh VM và dữ liệu bên thứ ba (đặc biệt `raw/datasets/`) được giữ cục bộ để tránh lộ thông tin máy/tài khoản hoặc vi phạm giấy phép phân phối. Xem [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Nguồn benign Rundll32 là NextronSystems/evtx-baseline (Apache-2.0) và fkie-cad/socbed-eval-acsac-2021 (MIT). Benign Mshta là các lượt nhóm tự thu trong VM, gồm 12 HTA mở cục bộ và 3 lượt qua HTTP loopback. [Nguồn và ghi công Rundll32](dataset_benign_rundll32/README.md) · [Danh mục và log benign Mshta](dataset_benign_mshta/DATASET.md)
-
-## Đọc tiếp
-
-- [Cập nhật và kết quả đánh giá mới nhất](docs/16-cap-nhat-va-ket-qua-danh-gia.md)
-- [Kết quả đánh giá theo kịch bản](docs/12-ket-qua-danh-gia-rule.md)
-- [Phương pháp và kiến trúc](docs/02-phuong-phap-va-kien-truc.md)
-- [Threat model](docs/06-threat-model.md)
-- [Detector README](detector/README.md)
-- [Quy trình thu log và đánh giá](docs/11-quy-trinh-thu-log-detect-evaluate.md)
-- [Hướng dẫn cộng tác](CONTRIBUTING.md)
-- [Ghi chú tổng quan đồ án](docs/10-ghi-chu-tong-quan-do-an.md)
-
+- Nguồn benign `rundll32`: NextronSystems/evtx-baseline (Apache-2.0) và fkie-cad/socbed-eval-acsac-2021 (MIT).
+- Nguồn benign `mshta`: 15 lượt nhóm tự thu trong VM (12 HTA cục bộ, 3 qua HTTP loopback).

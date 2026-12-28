@@ -85,7 +85,7 @@ Ba nguyên tắc chi phối toàn bộ quy trình. Một là **nhãn độc lậ
 
 ### 3.2. Telemetry đầu vào
 
-Nguồn chính là Sysmon. Event ID 1 (process creation) cung cấp `UtcTime`, `Computer`, `ProcessGuid`, `Image`, `OriginalFileName`, `CommandLine`, `IntegrityLevel`, `ParentProcessGuid`, `ParentImage`, `ParentCommandLine`. Event ID 3 (network connection) cung cấp `UtcTime`, `Computer`, `ProcessGuid`, `Image`, `Initiated`, `Protocol`, `SourceIp/Port`, `DestinationIp/Port`, `DestinationHostname`. `ProcessGuid` ổn định hơn PID nên được dùng làm khóa nối sự kiện cha–con và sự kiện mạng. Event ID 7 (image load) cung cấp `ImageLoaded`, `Signed` và `SignatureStatus`; Event ID 11 (file create) cung cấp `TargetFilename`. Event ID 3 mặc định tắt trong nhiều cấu hình Sysmon; vì thế không thấy EID 3 không đồng nghĩa không có kết nối, và detector ghi rõ trường thiếu thay vì suy diễn (xem [docs/10-ghi-chu-tong-quan-do-an.md](10-ghi-chu-tong-quan-do-an.md) mục 5).
+Nguồn chính là Sysmon. Event ID 1 (process creation) cung cấp `UtcTime`, `Computer`, `ProcessGuid`, `Image`, `OriginalFileName`, `CommandLine`, `IntegrityLevel`, `ParentProcessGuid`, `ParentImage`, `ParentCommandLine`. Event ID 3 (network connection) cung cấp `UtcTime`, `Computer`, `ProcessGuid`, `Image`, `Initiated`, `Protocol`, `SourceIp/Port`, `DestinationIp/Port`, `DestinationHostname`. `ProcessGuid` ổn định hơn PID nên được dùng làm khóa nối sự kiện cha–con và sự kiện mạng. Event ID 7 (image load) cung cấp `ImageLoaded`, `Signed` và `SignatureStatus`; Event ID 11 (file create) cung cấp `TargetFilename`. Event ID 22 (DNS query) cung cấp `QueryName`, chỉ dùng làm bằng chứng kèm theo. Event ID 3 mặc định tắt trong nhiều cấu hình Sysmon; vì thế không thấy EID 3 không đồng nghĩa không có kết nối, và detector ghi rõ trường thiếu thay vì suy diễn (xem [docs/10-ghi-chu-tong-quan-do-an.md](10-ghi-chu-tong-quan-do-an.md) mục 5).
 
 ### 3.3. Pipeline và sơ đồ kiến trúc
 
@@ -94,7 +94,7 @@ Pipeline chuẩn gồm: scenario có nhãn → chạy trong VM → Sysmon ghi EI
 ```mermaid
 flowchart LR
     A["Scenario có nhãn<br/>benign hoặc simulated_abuse"] --> B["Windows VM<br/>snapshot và rollback"]
-    B --> C["Sysmon<br/>Event ID 1, 3, 7, 11"]
+    B --> C["Sysmon<br/>Event ID 1, 3, 7, 11, 22"]
     C --> D["Xuất JSONL<br/>RUN_ID-sysmon.jsonl"]
     D --> E["Detector<br/>offline, stream hoặc live"]
     E --> F["Kết quả<br/>features, alerts, status"]
@@ -352,6 +352,8 @@ Vòng thứ tư (19/12/2026) mở rộng độ phủ sau khi đối chiếu MITR
 Vòng thứ năm (19/12/2026) thêm R14 và M9 sau khi xem chín ca bỏ sót trên log tấn công công khai. Nhóm không vá cả chín ca. `rundll32` không tham số được chọn vì không xuất hiện trong khoảng 1.400 tiến trình benign đã có và không phụ thuộc tên hàm. Điều kiện "mọi HTA trong Temp" bị loại vì khớp hai ca benign. Các hàm đơn lẻ như `LockWorkStation` không được thêm, vì có thể được gọi hợp lệ. Sau vòng này, hai đợt log công khai và benign v3 trở thành dữ liệu phát triển.
 
 Vòng thứ sáu (19/12/2026) xuất phát từ việc xem lại 9 ca bị lọt và 30 ca báo nhầm trên toàn bộ dữ liệu đã có. Về độ phủ, nhóm nhìn vào **cách tiến trình được khởi chạy** thay vì thêm tên hàm: tiến trình cha là kênh quản trị (M10, R15), lời gọi DLL thiếu thông tin (R16) và HTA mở từ cache trình duyệt (M4). Về báo nhầm, phần lớn đến từ một dấu hiệu yếu đứng một mình, nên các dấu hiệu đó chuyển sang mức `low`. Ba hướng bị loại: học danh sách cặp DLL và hàm quen thuộc (106/110 ca benign bị coi là lạ), bỏ R4 (mất 4 PoC) và thêm từng hàm còn lọt (người dùng và Windows vẫn gọi hợp lệ). Cái giá đã biết là ca P03 của held-out v1, một HTA từ IP private không kèm hành vi nào khác, chỉ còn ở mức `low`. Sau vòng này, dữ liệu vòng 2 cũng trở thành dữ liệu phát triển.
+
+**Bổ sung ngày 22/12/2026: Event ID 22 làm bằng chứng.** MITRE gợi ý nguồn log này cho cả hai kỹ thuật ([DET0506](https://attack.mitre.org/detectionstrategies/DET0506), [DET0475](https://attack.mitre.org/detectionstrategies/DET0475)). Khi một rule đã khớp, detector ghi thêm tên miền mà tiến trình đã truy vấn. Event này không tạo cảnh báo và không đổi mức độ, nên số rule vẫn là 26 và các kết quả ở chương 6 giữ nguyên. Kiểm tra hồi quy trên 1.372 file log đã có cho thấy cảnh báo giống hệt bản đã khóa ([kết quả](../reports/dns-evidence-20261222/README.md)).
 
 ### 5.6. Sigma
 
@@ -669,10 +671,10 @@ Những trường hợp **chưa phát hiện** gồm: HTA cục bộ ở thư m�
 Toàn bộ test chạy bằng pytest trên Python 3.14.4 (repo yêu cầu Python 3.10 trở lên), pytest 9.0.2:
 
 ```text
-100 passed, 377 subtests passed
+108 passed, 377 subtests passed
 ```
 
-Không có test fail. Bản tải từ GitHub báo 95 đạt và 5 bỏ qua, vì bốn test cần file PPTX và một test cần log OTRF, các file này chỉ giữ cục bộ. Mười file test bao phủ detector offline, evaluator, các nhánh rule Mshta, Rundll32 handler, executable proxy, chế độ stream và các nhánh bổ sung theo MITRE: `tests/test_detector.py`, `tests/test_evaluate.py`, `tests/test_stream.py`, `tests/test_mshta_rules.py`, `tests/test_rundll32_handlers.py`, `tests/test_executable_proxy.py`, `tests/test_mitre_gap_rules.py`, `tests/test_score_external_attacks.py`, `tests/test_slide_numbers.py`, cùng fixtures trong `tests/fixtures/`. Lệnh chạy:
+Không có test fail. Bản tải từ GitHub dự kiến báo 103 đạt và 5 bỏ qua, vì bốn test cần file PPTX và một test cần log OTRF, các file này chỉ giữ cục bộ. Mười file test bao phủ detector offline, evaluator, bằng chứng DNS, các nhánh rule Mshta, Rundll32 handler, executable proxy, chế độ stream và các nhánh bổ sung theo MITRE: `tests/test_detector.py`, `tests/test_evaluate.py`, `tests/test_stream.py`, `tests/test_mshta_rules.py`, `tests/test_rundll32_handlers.py`, `tests/test_executable_proxy.py`, `tests/test_mitre_gap_rules.py`, `tests/test_score_external_attacks.py`, `tests/test_dns_evidence.py`, `tests/test_slide_numbers.py`, cùng fixtures trong `tests/fixtures/`. Lệnh chạy:
 
 ```bash
 python3 -m pytest -q
@@ -748,6 +750,8 @@ Trong 76 capture phát triển, R2, M4, M6, R8, R9, R10 không khớp ca nào. T
 ### 8.6. Giới hạn dữ liệu và nhãn
 
 Bộ benign nhỏ và ít ngữ cảnh so với môi trường doanh nghiệp; 20 capture SOCBED không có nhãn benign xác nhận cho từng tiến trình, chỉ dựa trên nhật ký thí nghiệm và ngữ cảnh. Marker vô hại chỉ mô phỏng một phần hành vi, nên kết quả không chứng minh phát hiện mọi mã độc dùng LOLBin. Ngoài ra, một số run chỉ có `results.jsonl` và `review.json` mà không có evaluation JSON (16/39 thư mục run), nên việc tổng hợp theo run cần dùng bảng replay tập trung thay vì cộng thủ công.
+
+**Event ID 22 chưa có dữ liệu lành tính.** Các bộ log lành tính dùng để đánh giá không có bản ghi DNS, và phần lớn ca dùng IP hoặc `localhost`. Vì vậy nhóm chỉ dùng tên miền làm bằng chứng, chưa đặt rule cảnh báo riêng. Cấu hình Sysmon và script thu đã ghi được Event ID 22 trong VM với năm ca thử vô hại, nhưng số ca này chỉ đủ kiểm tra chức năng. Với `rundll32`, truy vấn DNS có thể do tiến trình khác thực hiện, ví dụ `spoolsv.exe`, nên không nối được qua `ProcessGuid`. Hướng phát triển: thu thêm ca lành tính có truy vấn tên miền cho mỗi binary, rồi đo báo nhầm trước khi thêm rule.
 
 ### 8.7. Hình ảnh và tài liệu
 
@@ -865,7 +869,7 @@ Dựa trên [SAFETY.md](../SAFETY.md) và docs/11 mục 13:
 | Demo (phiên bản A) | 120 benign: 9 cảnh báo; 117 benign: 6 cảnh báo | docs/14 |
 | Live VM | Bookmark 20034→20067→20077→20275; accepted 115→312 | docs/13 mục "Kiểm chứng trong VM D05" |
 | Detector ON OFF | Checkpoint 22903; M2 high, verified_guid | docs/14 mục 2 |
-| Unit test | 100 passed, 377 subtests, 0 fail | lần chạy `python3 -m pytest -q` ngày 20/12/2026 |
+| Unit test | 108 passed, 377 subtests, 0 fail | lần chạy `python3 -m pytest -q` ngày 22/12/2026 |
 | Phiên bản detector so sánh | `05773b1` và `b201880` | manifest; docs/12 |
 | Mốc công khai trước bản cập nhật | `ea1824f` | Git |
 

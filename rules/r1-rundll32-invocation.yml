@@ -7,7 +7,7 @@ references:
   - https://github.com/SigmaHQ/sigma/blob/master/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_by_ordinal.yml
 author: LOLBin Detection student lab
 date: 2026-11-05
-modified: 2026-11-22
+modified: 2026-12-24
 tags:
   - attack.t1218.011
 logsource:
@@ -28,7 +28,7 @@ detection:
       - '\Windows\Temp\'
       - '%TEMP%'
   selection_module:
-    CommandLine|re: '(?i)^\s*(?:"[^"\r\n]+"|[^\s"]+)\s+(?:"[^"\r\n]+"|[^,"\r\n]+?)\s*,\s*(?:#[0-9]+|[A-Za-z_][\w@?]*)(?:\s|$)'
+    CommandLine|re: '(?i)^\s*(?:"[^"\r\n]+"|[^\s"]+)\s+(?:/[a-z]\s+)*(?:"[^"\r\n]+"|[^,"\r\n]+?)\s*,\s*(?:#[0-9]+|[A-Za-z_][\w@?]*)(?:\s|$)'
   condition: selection_image and (selection_inline or (selection_user_path and selection_module))
 falsepositives:
   - Control Panel actions, software installers, and legitimate administrative tools.

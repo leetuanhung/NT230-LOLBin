@@ -4,7 +4,7 @@
 **Snapshot:** `08-benign-baseline-20261210` (con của `07-heldout2-baseline-20261210`; không đụng 01–07)  
 **Detector:** bản đóng băng `/tmp/benign-frozen`; không sửa rule/detector sau khi đóng băng  
 **Kiểm tra đóng băng:** SHA-256 khớp; git diff khớp  
-**Kết quả máy đọc:** [`evaluation.json`](evaluation.json), `all-results.jsonl` (chỉ giữ cục bộ), `all-journal.jsonl` (chỉ giữ cục bộ)
+**Kết quả máy đọc:** [`evaluation.json`](evaluation.json), [`all-results.jsonl`](all-results.jsonl), [`all-journal.jsonl`](all-journal.jsonl)
 
 > Đây là phép đo FPR trên các kịch bản benign có kiểm soát, không phải tuning. Ca chạy không đạt được ghi `excluded`, không tính là TN. Không có alert nào được dùng làm nhãn.
 
@@ -203,7 +203,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:47:23.291",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\rundll32.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" url.dll,FileProtocolHandler C:\\Windows\\System32\\notepad.exe",
   "ProcessGuid": "{2cf1f759-d4bb-6b1b-7a00-000000001400}",
@@ -239,7 +239,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:48:33.546",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\rundll32.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" url.dll,FileProtocolHandler C:\\Users\\Public\\benign-expansion\\files\\benign.hta",
   "ProcessGuid": "{2cf1f759-d501-6b1b-7a00-000000001400}",
@@ -275,7 +275,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:58:14.988",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\rundll32.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\rundll32.exe\" desk.cpl,InstallScreenSaver C:\\Windows\\System32\\scrnsave.scr",
   "ProcessGuid": "{2cf1f759-d746-6b1b-7a00-000000001400}",
@@ -311,7 +311,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:22:11.913",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\mshta.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n14.hta\"",
   "ProcessGuid": "{2cf1f759-ced3-6b1b-7a00-000000001400}",
@@ -342,7 +342,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:23:52.664",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\mshta.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n15.hta\"",
   "ProcessGuid": "{2cf1f759-cf38-6b1b-7a00-000000001400}",
@@ -373,7 +373,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:24:58.432",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\mshta.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://10.88.0.10:18083/ben-20261210-n16.hta\"",
   "ProcessGuid": "{2cf1f759-cf7a-6b1b-7a00-000000001400}",
@@ -404,7 +404,7 @@ Tổng **7 FP**: network=4, rundll32=3.
 {
   "EventID": 1,
   "UtcTime": "2026-12-11 10:29:48.832",
-  "Computer": "LAB-VM",
+  "Computer": "DESKTOP-BA846HL",
   "Image": "C:\\Windows\\System32\\mshta.exe",
   "CommandLine": "\"C:\\WINDOWS\\System32\\mshta.exe\" \"http://127.0.0.1:18083/ben-20261210-n20.hta\"",
   "ProcessGuid": "{2cf1f759-d09c-6b1b-7c00-000000001400}",

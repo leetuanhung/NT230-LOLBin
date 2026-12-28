@@ -1,5 +1,5 @@
 Benign expansion freeze — 2026-12-10
-Repo: <repo>
+Repo: /home/tuanhung/Documents/NT230-LOLBin
 HEAD: ea1824fec57c38b87a6cbea6001baec32a5c64c7
 Frozen tree: /tmp/benign-frozen
 git diff sha256: a2886cc837399cb83bc4c4f7c2ea2c913b019ac24640a975d726541fc3c50575

@@ -1,0 +1,331 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% --- Ngôn ngữ & Font Times chuẩn bài báo khoa học (pdfLaTeX + T5 tiếng Việt) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{tgtermes}   % Times serif chuẩn IEEE / USENIX hỗ trợ đầy đủ T5
+\usepackage{tgheros}    % Sans phụ cho nhãn hình vẽ
+\usepackage{tgcursor}   % Monospace gọn cho mã và log
+\DeclareUnicodeCharacter{2014}{\textemdash}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+
+% --- Căn lề & Cột chuẩn hội nghị bảo mật quốc tế (A4, 2 cột) ---
+\usepackage[
+  a4paper,
+  left=1.65cm,
+  right=1.65cm,
+  top=1.95cm,
+  bottom=2.1cm,
+  columnsep=0.62cm,
+  headheight=19pt,
+  headsep=9pt
+]{geometry}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt plus 1pt minus 0.5pt}
+\raggedbottom
+\sloppy
+\emergencystretch=1.8em
+\usepackage{microtype}
+
+% --- Toán học, bảng biểu, float 2 cột, danh sách ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{dblfloatfix}
+\usepackage{enumitem}
+\setlist{leftmargin=*, itemsep=1.5pt, topsep=3pt, parsep=0pt}
+\usepackage{caption}
+\captionsetup{
+  font=footnotesize,
+  labelfont=bf,
+  labelsep=period,
+  skip=4pt
+}
+\captionsetup[table]{position=top, justification=centering}
+\captionsetup[figure]{position=bottom}
+
+% --- Bảng màu học thuật tiết chế (sắc nét cả trên màn hình lẫn in trắng đen) ---
+\usepackage[table]{xcolor}
+\definecolor{Ink}{HTML}{111827}
+\definecolor{Navy}{HTML}{1D3557}      % Xanh mực trầm (liên kết, cột chính biểu đồ)
+\definecolor{Teal}{HTML}{2A5C6B}      % Xanh thép trầm (cột phụ, nhánh phụ sơ đồ)
+\definecolor{Slate}{HTML}{374151}     % Xám than (nhãn phụ, đường viền)
+\definecolor{Amber}{HTML}{8A5A2B}     % Nâu hổ phách trầm (nhấn cảnh báo/Sigma)
+\definecolor{Brick}{HTML}{8C2D2D}     % Đỏ gạch trầm (tấn công/báo động)
+\definecolor{SoftBlue}{HTML}{F3F5F8}  % Nền rất nhạt cho khối sơ đồ
+\definecolor{SoftTeal}{HTML}{F3F6F7}
+\definecolor{SoftGray}{HTML}{F6F7F8}
+\definecolor{SoftWarm}{HTML}{F9F7F4}
+\definecolor{SoftRed}{HTML}{FAF4F4}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{CodeBg}{HTML}{F8F9FA}
+
+\usepackage[most]{tcolorbox}
+\usepackage{fvextra}
+
+% Hộp "Tóm lược mục": chữ đứng bình thường, không nền màu, đường kẻ trái mảnh
+\newtcolorbox{quickbox}[1][Tóm lược mục]{
+  enhanced,
+  breakable,
+  colback=white,
+  frame hidden,
+  borderline west={1.2pt}{0pt}{Slate!75},
+  left=7pt, right=2pt, top=2pt, bottom=2pt,
+  before skip=3pt, after skip=6pt,
+  fontupper=\footnotesize\color{Slate},
+  before upper={\textbf{\color{Ink}#1.\ }\ignorespaces}
+}
+
+% Hộp thuật ngữ & lưu ý: khung trắng viền đen mảnh 0.45pt, không nền màu
+\newtcolorbox{termbox}[1][Ghi chú thuật ngữ]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=Slate!85,
+  boxrule=0.5pt,
+  arc=0pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  before skip=5pt, after skip=6pt,
+  fonttitle=\footnotesize\bfseries\color{Ink},
+  colbacktitle=white,
+  attach title to upper={\par\vspace{2pt}},
+  fontupper=\footnotesize,
+  title={#1:}
+}
+
+\newtcolorbox{warnbox}[1][Lưu ý phương pháp]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=Ink,
+  boxrule=0.55pt,
+  arc=0pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  before skip=5pt, after skip=6pt,
+  fonttitle=\footnotesize\bfseries\color{Brick},
+  colbacktitle=white,
+  attach title to upper={\par\vspace{2pt}},
+  fontupper=\footnotesize,
+  title={#1:}
+}
+
+% Listing chuẩn bài báo (trải 2 cột trong figure* hoặc 1 cột trong Phụ lục):
+% hai đường kẻ ngang đậm trên-dưới + đường mảnh ngăn tiêu đề + nền xám cực nhẹ
+\newtcolorbox{listingbox}[1]{
+  enhanced,
+  colback=CodeBg,
+  frame hidden,
+  borderline north={0.85pt}{0pt}{Ink},
+  borderline south={0.85pt}{0pt}{Ink},
+  arc=0pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  before skip=0pt, after skip=0pt,
+  fonttitle=\footnotesize\bfseries\color{Ink},
+  colbacktitle=white,
+  titlerule=0.35pt,
+  titlerule style={Slate!65},
+  toptitle=3pt, bottomtitle=3pt, lefttitle=2pt,
+  title={#1}
+}
+
+\newtcolorbox{codebox}[1]{
+  enhanced,
+  breakable,
+  colback=CodeBg,
+  frame hidden,
+  borderline north={0.85pt}{0pt}{Ink},
+  borderline south={0.85pt}{0pt}{Ink},
+  arc=0pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  before skip=6pt, after skip=6pt,
+  fonttitle=\footnotesize\bfseries\color{Ink},
+  colbacktitle=white,
+  titlerule=0.35pt,
+  titlerule style={Slate!65},
+  toptitle=3pt, bottomtitle=3pt, lefttitle=2pt,
+  title={#1}
+}
+
+\DefineVerbatimEnvironment{LogCode}{Verbatim}{
+  fontsize=\fontsize{7pt}{8.4pt}\selectfont,
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbolleft={},
+  formatcom=\ttfamily
+}
+
+\DefineVerbatimEnvironment{PlainCode}{Verbatim}{
+  fontsize=\fontsize{7pt}{8.4pt}\selectfont,
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbolleft={},
+  formatcom=\ttfamily
+}
+
+% --- Sơ đồ TikZ & Biểu đồ pgfplots ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+% --- Đánh số chuẩn IEEE: Mục I, II...; mục con A, B...; Bảng I, II...; Hình 1, 2... ---
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection.}
+\renewcommand{\p@subsubsection}{\thesection.\thesubsection.}
+\makeatother
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\usepackage{titlesec}
+\titleformat{\section}[block]
+  {\normalfont\normalsize\bfseries\centering}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\itshape}
+  {\thesubsection.}{0.45em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\titleformat{\subsubsection}[block]
+  {\normalfont\small\itshape}
+  {\thesubsubsection)}{0.45em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt plus 1pt minus 1pt}{2pt}
+
+% --- Running Header & Footer tinh tế chuẩn bài báo ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Slate}Phát hiện lạm dụng LOLBins (\texttt{mshta.exe}, \texttt{rundll32.exe}) bằng hệ thống luật \texttt{r8}}
+\fancyhead[R]{\footnotesize\color{Slate}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\color{Slate}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Tài liệu tham khảo & Siêu liên kết ---
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{2pt plus 0.5pt}
+\usepackage{xurl}
+\usepackage[
+  unicode=true,
+  colorlinks=true,
+  linkcolor=Navy,
+  citecolor=Navy,
+  urlcolor=Teal,
+  bookmarksnumbered=true
+]{hyperref}
+
+\input{metadata.tex}
+
+% Nhãn tiếng Việt
+\addto\captionsvietnamese{%
+  \renewcommand{\refname}{Tài liệu tham khảo}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\appendixname}{Phụ lục}%
+}
+
+\begin{document}
+
+% ============================================================================
+% ĐẦU TRANG 1: TIÊU ĐỀ, TÁC GIẢ, TÓM TẮT & ABSTRACT (TRẢI NGANG 2 CỘT)
+% ============================================================================
+\twocolumn[{%
+  \begin{@twocolumnfalse}
+    \thispagestyle{firstpage}
+    \vspace*{-0.55cm}
+    \noindent{\scriptsize\color{Slate}\PaperVenueHeader \hfill \PaperDate}\par\vspace{-4pt}
+    \noindent{\color{Slate!60}\rule{\textwidth}{0.45pt}}\par
+    \vspace{0.32cm}
+
+    \begin{center}
+      {\fontsize{16pt}{19.5pt}\selectfont\bfseries\color{Ink} \PaperTitleVI \par}
+      \vspace{0.20cm}
+      {\normalsize\itshape\color{Slate} \PaperTitleEN \par}
+      \vspace{0.35cm}
+      {\normalsize\bfseries \PaperAuthorName}\par\vspace{2pt}
+      {\small \PaperAdvisorName}\par\vspace{2pt}
+      {\small\itshape \PaperAffiliation}\par\vspace{1pt}
+      {\footnotesize\texttt{\PaperEmail}}
+    \end{center}
+
+    \vspace{0.28cm}
+    {\color{Ink}\rule{\textwidth}{0.75pt}}
+    \vspace{0.18cm}
+
+    {\small\setstretch{1.07}
+      \noindent\textbf{Tóm tắt---}Trong các cuộc tấn công hiện đại, kẻ xâm nhập ngày càng ưu tiên sử dụng các công cụ hợp pháp có sẵn trên hệ điều hành Windows để né phần mềm diệt virus truyền thống. Chiến thuật này gọi là Living off the Land, và các chương trình bị mượn dùng gọi là LOLBins (Living off the Land Binaries). Bài báo này giải quyết bài toán phát hiện hành vi lạm dụng hai LOLBin phổ biến là \texttt{mshta.exe} (kỹ thuật MITRE ATT\&CK \texttt{T1218.005}) và \texttt{rundll32.exe} (\texttt{T1218.011}) dựa trên telemetry (dữ liệu nhật ký hành vi) từ Sysmon. Thay vì chặn theo tên tệp hoặc dựa vào một mô hình hộp đen khó giải thích, hệ thống xây dựng 27 rule có thể giải thích (phiên bản \texttt{r8}: \texttt{M1--M10} cho \texttt{mshta.exe}, \texttt{R1--R17} cho \texttt{rundll32.exe}) đọc năm loại sự kiện Sysmon (tạo tiến trình, kết nối mạng, nạp DLL, tạo tệp và truy vấn DNS làm bằng chứng bổ trợ), vận hành ở ba chế độ (offline, stream giữ ngữ cảnh theo \texttt{ProcessGuid}, và live đọc trực tiếp kênh Windows với điểm lưu SQLite), kèm tầng \texttt{low} (chỉ ghi chú, không báo động) nhằm giảm báo nhầm. Thực nghiệm gồm hai giai đoạn: (1) xây dựng 26 PoC với marker vô hại trong VM cô lập, 8 biến thể có kiểm soát và 42 lượt lành tính (tập phát triển 76 capture), đối chứng nền với 11 rule SigmaHQ trên 97 ca; (2) thực hiện 8 vòng đánh giá công khai theo kỷ luật chốt trước (pre-registration, khóa SHA-256 trước khi chấm một lần). Trên tập hồi quy đã dùng sửa rule, \texttt{r8} phát hiện 107/111 ca/tệp (96,4\%) với 19/314 ca lành tính VM (6,1\%), 0/371 tiến trình lành trong log tấn công và 1/94 tiến trình Nextron; trên Vòng 5--6 đạt 16/22 mẫu lệnh (433/460 tiến trình) và báo nhầm 2/23 mẫu lệnh (45/475 tiến trình). Trên dữ liệu mới độc lập của riêng \texttt{r8} (Vòng 7 SL300 và Vòng 8 năm nguồn công khai mới), detector bắt 4/4 mẫu lệnh abuse (7/7 tiến trình; trong đó có mẫu Cerberus mà nhánh \texttt{M10} bắt được còn \texttt{26-rules} v1 bỏ sót, ngang bản \texttt{r3}) và báo nhầm 2/16 mẫu lệnh benign (4/613 tiến trình, 0,7\%). Bài báo phân tích thẳng hai ca báo nhầm mới ở Vòng 8 (\texttt{R6} với \texttt{rstrui.exe} và \texttt{R1} với bộ cài ScreenConnect MSI), năm giới hạn bản chất của phương pháp rule-based, và cung cấp bản đồ artifact kiểm chứng 1--1 cùng 158 unit test đạt.
+
+      \vspace{0.2cm}
+      \noindent\textbf{Abstract---}Modern adversaries frequently abuse legitimate, Microsoft-signed Windows utilities to execute payloads while evading signature-based antivirus tools---Living off the Land Binaries (LOLBins). We design and evaluate an explainable 27-rule detector (\texttt{r8}: \texttt{M1--M10} for \texttt{mshta.exe}, MITRE ATT\&CK \texttt{T1218.005}; \texttt{R1--R17} for \texttt{rundll32.exe}, \texttt{T1218.011}) over Sysmon Event IDs 1, 3, 7, and 11, with Event ID 22 (DNS) attached strictly as corroborating evidence. The engine runs in offline, stateful streaming keyed by \texttt{(Computer, ProcessGuid)} with \texttt{upsert}/\texttt{retract} semantics, and SQLite-backed live Windows ingestion, downgrading weak standalone signals to a non-alerting \texttt{low} tier. Separating rule development (26 harmless-marker PoCs, 8 controlled variants, 42 benign captures, and 97-case SigmaHQ benchmarking) from eight pre-registered public rounds, \texttt{r8} achieves 107/111 (96.4\%) attack detection and 19/314 (6.1\%) VM benign false positives (0/371 in attack logs; 1/94 Nextron) plus 16/22 abuse and 2/23 benign patterns on Rounds 5--6 regression. On strictly unseen data for \texttt{r8} (Round 7 SL300 and Round 8 Package 8B), \texttt{r8} catches 4/4 abuse patterns (7/7 processes, catching a Cerberus sample via \texttt{M10} missed by \texttt{26-rules} v1, matching \texttt{r3}) while triggering 2/16 benign patterns (4/613 processes, 0.7\%). We analyze both new false positives (\texttt{R6} on \texttt{rstrui.exe} and \texttt{R1} on a ScreenConnect MSI temporary DLL), Wilson 95\% sample-size bounds, missing Event ID 7/11 visibility, and the absence of public benign \texttt{mshta.exe} traces, mapped directly to verifiable artifacts and 158 unit tests.
+
+      \vspace{0.18cm}
+      \noindent\textbf{Từ khóa / Index Terms---}LOLBins, \texttt{mshta.exe}, \texttt{rundll32.exe}, MITRE ATT\&CK T1218, Sysmon telemetry, rule-based detection, pre-registration, false positive analysis.
+    }
+
+    \vspace{0.18cm}
+    {\color{Ink}\rule{\textwidth}{0.75pt}}
+    \vspace{0.42cm}
+  \end{@twocolumnfalse}%
+}]
+
+% ============================================================================
+% NỘI DUNG CHÍNH (8 MỤC, BỐ CỤC 2 CỘT CHUẨN BÀI BÁO)
+% ============================================================================
+\input{sections/sec01-mo-dau.tex}
+\input{sections/sec02-co-so-ly-thuyet.tex}
+\input{sections/sec03-ban-chat-du-lieu.tex}
+\input{sections/sec04-poc-va-bien-the.tex}
+\input{sections/sec05-phuong-phap-va-giai-phap.tex}
+\input{sections/sec06-thuc-nghiem-va-chung-minh.tex}
+\input{sections/sec07-gioi-han-va-thao-luan.tex}
+\input{sections/sec08-ket-luan-va-artifact.tex}
+
+% ============================================================================
+% TÀI LIỆU THAM KHẢO (2 CỘT, CỠ CHỮ NHỎ CHUẨN IEEE)
+% ============================================================================
+\begingroup
+\footnotesize
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+
+% ============================================================================
+% PHỤ LỤC A–D (CHUYỂN SANG 1 CỘT ĐỂ BẢNG TRA CỨU DÀI RỘNG VÀ THOÁNG)
+% ============================================================================
+\clearpage
+\onecolumn
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\counterwithin{table}{section}
+\renewcommand{\thetable}{\Alph{section}.\arabic{table}}
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}
+  {\MakeUppercase{\appendixname} \thesection.}{0.55em}{}
+  [\vspace{2pt}{\color{Slate!70}\titlerule[0.45pt]}]
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\input{sections/appendix.tex}
+
+\end{document}

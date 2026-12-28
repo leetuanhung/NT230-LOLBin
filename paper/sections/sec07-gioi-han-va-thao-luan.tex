@@ -1,0 +1,68 @@
+\section{GIỚI HẠN BẢN CHẤT CỦA PHƯƠNG PHÁP VÀ HƯỚNG PHÁT TRIỂN}
+\label{ch:gioi-han}
+
+\begin{quickbox}
+Một nghiên cứu nghiêm túc không cố ``giấu'' lỗi hay phóng đại độ chính xác. Mục này mổ xẻ năm giới hạn bản chất của phương pháp rule-based kết hợp telemetry Sysmon, minh họa trực tiếp bằng chính các ca báo nhầm và bỏ sót thật đã gặp trong Vòng 5, Vòng 8 và Held-out v1.
+\end{quickbox}
+
+\subsection{Năm giới hạn bản chất không thể bỏ qua}
+
+\begin{enumerate}
+  \item Vùng chồng lấn giữa phần mềm hợp lệ và mã độc (Benign--Malicious Overlap):
+    Nhiều phần mềm hợp pháp sử dụng chính xác cơ chế giống mã độc. Hai ca báo nhầm mới lộ ra ở Vòng 8 là minh chứng sống động nhất (Hình~\ref{fig:log71}):
+    \begin{itemize}
+      \item \texttt{rstrui.exe} (System Restore) gọi \texttt{shell32.dll,}\allowbreak\texttt{Control\_RunDLL} với đuôi \texttt{.clsid} thay vì \texttt{.cpl} $\rightarrow$ dính \texttt{R6}.
+      \item Bộ cài MSI của ScreenConnect giải nén DLL tạm vào thư mục \texttt{Temp} của người dùng (\texttt{MSI*.tmp}) rồi nhờ \texttt{rundll32} chạy tác vụ cài đặt (custom action) $\rightarrow$ dính \texttt{R1} (trong khi 6 lần cài tương tự nằm ở \texttt{C:\textbackslash Windows\textbackslash Installer\textbackslash} không bị báo).
+    \end{itemize}
+    Tương tự ở Vòng 4, bộ cài Avira MSI giải nén 66 DLL qua \texttt{rundll32} làm \texttt{R13} báo nhầm hàng loạt trước khi bổ sung ngoại lệ. Ý nghĩa: không tồn tại một bộ rule tĩnh duy nhất đạt 0\% báo nhầm cho mọi tổ chức nếu thiếu allowlist theo bối cảnh từng doanh nghiệp (phần mềm được duyệt, chữ ký nội bộ, tài khoản quản trị).
+
+  \item Chỉ nhìn ``vỏ hành vi'', mù ``ruột nội dung'' của tệp:
+    Bộ luật đọc câu lệnh, đường dẫn, cha--con và mạng --- không mở và phân tích mã bên trong tệp \texttt{.hta} hay DLL. Ở Vòng 5 (MELD), có 23/94 tiến trình HTA cục bộ bị sót (gồm nhiều thư đòi tiền chuộc của mã độc tống tiền ransomware) vì chúng chỉ mở cửa sổ hiển thị thông báo mà không đẻ tiến trình con hay nối mạng ra ngoài. Nhìn từ bề mặt Sysmon, hành vi này giống hệt một người dùng mở ứng dụng HTA bình thường.
+
+  \item Khoảng trống quan sát của nhật ký (Visibility Gap):
+    Hiệu quả phát hiện phụ thuộc hoàn toàn vào cấu hình ghi log của máy đích. Trong thực tế, SL300 dùng cấu hình Sysmon phổ biến của SwiftOnSecurity nên có 0 sự kiện EID 7; toàn bộ báo cáo CAPEv2 (MELD, Thcrull) chỉ tái tạo được EID 1; DeceptionPro không có \texttt{OriginalFileName} hay chữ ký DLL. Khi thiếu EID 3/7/11, các rule \texttt{M7, M8, R2, R12, R13} mất nguồn dữ liệu để hoạt động. Đồng thời, với \texttt{R17}, nếu kẻ tấn công chiếm quyền đổi hướng đúng CLSID của Windows (\texttt{22d8c27b-...}) trong Registry, dòng lệnh vẫn chỉ ở mức \texttt{low} nếu thiếu kiểm tra chữ ký DLL ở EID 7.
+
+  \item Đánh đổi cố hữu giữa bỏ sót (FN) và báo nhầm (FP):
+    Mỗi khi nới lỏng một điều kiện để giảm báo nhầm, luôn có rủi ro bỏ sót một biến thể tấn công sát ranh giới. Minh chứng trực tiếp là ca \texttt{HLD-20261210R-P03} (Held-out v1): khi hạ HTA mở từ IP nội bộ không kèm tiến trình con xuống mức \texttt{low} để tránh báo nhầm ứng dụng web nội bộ, ca \texttt{P03} lập tức không còn phát cảnh báo báo động.
+
+  \item Giới hạn của thiết kế phép đo và tài nguyên:
+    \begin{itemize}
+      \item \textit{Một người gán nhãn:} người viết rule cũng là người gán nhãn, có nguy cơ thiên lệch chủ quan dù đã khóa nhãn trước khi chấm.
+      \item \textit{Cỡ mẫu độc lập mới còn nhỏ:} tổng Vòng 7--8 mới có 4 mẫu lệnh \texttt{abuse} (khoảng Wilson 95\%: 51,0--100\%) và 16 mẫu lệnh \texttt{benign} (3,5--36,0\%), chưa đạt ngưỡng cỡ mẫu tối thiểu (22 và 35) để khẳng định ``đạt''.
+      \item \textit{Thiếu \texttt{mshta} lành tính công khai:} suốt Vòng 4--8 có 0 tiến trình \texttt{mshta} lành tính.
+      \item \textit{Chưa kiểm chứng SIEM thật và nhánh ML:} các tệp YAML trong \texttt{rules/} là bản tham khảo, chưa biên dịch và đo FP trên Splunk/Elastic/Sentinel thật; nhánh học máy Logistic Regression (\texttt{F01--F15}) mới dừng ở tài liệu thiết kế, chưa được huấn luyện.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure*}[t]
+\begin{listingbox}{Log 7.1 --- Trích đoạn log thật minh họa 2 ca báo nhầm mới (Vòng 8) và 1 ca bỏ sót (Vòng 5)}
+\begin{LogCode}
+// [FP #1 — R8-CERBERUS] System Restore hợp lệ bị R6 báo nhầm (không dùng đuôi .cpl)
+Parent : C:\Program Files (x86)\Microsoft\Windows\System Restore\rstrui.exe
+Cmd    : rundll32.exe C:\Windows\syswow64\shell32.dll,Control_RunDLL {9FBAA883-...}.clsid
+Rule   : R6 (medium)  <-- Vùng chồng lấn: phần mềm Windows cũng truyền tham số khác .cpl
+
+// [FP #2 — R8-DECEPTIONPRO] Bộ cài ScreenConnect MSI giải nén vào Temp bị R1 báo nhầm
+Parent : C:\Windows\syswow64\MsiExec.exe -Embedding CC31AC4047C1C244576ABACFCD199670 C
+Cmd    : rundll32.exe "C:\Users\LabUser\AppData\Local\Temp\MSIED27.tmp",
+         zzzzInvokeManagedCustomActionOutOfProc ... ScreenConnect.ClientInstallerActions...
+Rule   : R1 (medium)  <-- Trông giống mã độc gọi DLL tạm trong AppData\Local\Temp
+
+// [FN — R5-MELD] Thư đòi tiền chuộc mở HTA cục bộ, không đẻ tiến trình con hay nối mạng
+Cmd    : mshta.exe "C:\Users\LabUser\Desktop\README_DECRYPT.hta"
+Result : [] (bỏ sót — M2 cần tiến trình con, detector không đọc nội dung tệp .hta)
+\end{LogCode}
+\end{listingbox}
+\caption{Minh họa thực tế cho vùng chồng lấn phần mềm hợp lệ (FP Vòng 8) và giới hạn mù nội dung tệp (FN Vòng 5).}
+\label{fig:log71}
+\end{figure*}
+
+\subsection{Hướng phát triển thực tế}
+
+\begin{enumerate}
+  \item Phiên bản \texttt{r9} và cấu hình allowlist theo tổ chức: Bổ sung kiểm chứng trên tập phát triển và vòng chấm mới cho hai trường hợp Vòng 8 (\texttt{rstrui.exe} ở \texttt{R6} và \texttt{MsiExec.exe -Embedding} gọi custom action chuẩn ở \texttt{R1}, cần cẩn trọng tránh để kẻ tấn công giả tên \texttt{msiexec}).
+  \item Mở rộng nguồn dữ liệu lành tính có \texttt{mshta} và EID 7/11: Tìm thêm bộ log doanh nghiệp thật bật đầy đủ EID 7/11 để kiểm nghiệm \texttt{M7, M8, R9, R12, R13} và đo thực tế báo nhầm của \texttt{mshta}.
+  \item \textbf{Kiểm chứng trên SIEM thật:} Chuyển đổi các rule Sigma trong \texttt{rules/} sang Elastic KQL hoặc Splunk SPL và so sánh đầu ra cảnh báo với bộ Python.
+  \item Kết hợp tầng học máy nhẹ (Hybrid Rule + ML): Trích 15 đặc trưng tường minh từ chính bộ phân tích hiện tại để thử nghiệm Logistic Regression hoặc Isolation Forest theo đúng hướng các công trình quốc tế \cite{nisslmueller2022lolbin,ongun2021lolal} --- lưu ý bắt buộc chia tập huấn luyện/kiểm thử theo kịch bản (scenario), không chia ngẫu nhiên theo dòng sự kiện.
+  \item \textbf{Đánh giá đa người gán nhãn:} Có thêm một người gán nhãn độc lập không biết điều kiện rule và đo hệ số đồng thuận để loại bỏ thiên lệch single-annotator.
+\end{enumerate}

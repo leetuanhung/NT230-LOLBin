@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "FN": 0,
+    "FP": 0,
+    "TN": 0,
+    "TP": 1
+  },
+  "eligible_runs": 1,
+  "excluded_runs": 0,
+  "metrics": {
+    "f1": 1.0,
+    "fpr": null,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "runs": [
+    {
+      "alerted": true,
+      "label": "simulated_abuse",
+      "outcome": "TP",
+      "rule_ids": [
+        "M1"
+      ],
+      "run_id": "HLD2-20261210-A2"
+    }
+  ]
+}

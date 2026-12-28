@@ -1,0 +1,95 @@
+{
+ "patterns": {
+  "R6-FAYAD": {
+   "rundll32 -sta atomictest": {
+    "label": "abuse",
+    "reason": "bài thử Atomic Red Team T1546.015: PowerShell tạo ProgID AtomicTest trong HKCU rồi gọi rundll32"
+   },
+   "rundll32 -localserver <guid>": {
+    "label": "abuse",
+    "reason": "bài thử Atomic Red Team T1546.015: PowerShell đổi hướng CLSID trong HKCU rồi gọi rundll32"
+   },
+   "rundll32 -sta <guid>": {
+    "label": "abuse",
+    "reason": "bài thử Atomic Red Team T1546.015: PowerShell đổi hướng CLSID trong HKCU rồi gọi rundll32"
+   }
+  },
+  "R6-ECHOLAKE": {
+   "rundll32 -localserver <guid>": {
+    "label": "abuse",
+    "reason": "bài thử Atomic Red Team T1546.015: PowerShell đổi hướng CLSID trong HKCU rồi gọi rundll32"
+   }
+  },
+  "R6-EVTX3": {
+   "rundll32 -localserver <guid>": {
+    "label": "abuse",
+    "reason": "bài thử Atomic Red Team T1546.015: PowerShell đổi hướng CLSID trong HKCU rồi gọi rundll32"
+   }
+  },
+  "R6-EVTX4": {
+   "rundll32 -sta atomictest": {
+    "label": "abuse",
+    "reason": "bài thử Atomic Red Team T1546.015: PowerShell tạo ProgID AtomicTest trong HKCU rồi gọi rundll32"
+   }
+  },
+  "R6-NORMAL": {
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 pcasvc.dll,pcapatchsdbtask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 pcasvc.dll,pcawallpaperappdetect": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 sysmain.dll,pfsvwsswapassessmenttask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows, mở winsat.exe để đo ổ đĩa"
+   },
+   "rundll32 <windows>\\<f>.dll,<name> <args>": {
+    "label": "benign",
+    "reason": "ie4uinit.exe và CompatTelRunner.exe của Windows gọi DLL trong thư mục con của System32"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "Windows mở máy chủ COM của chính nó"
+   },
+   "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 edgehtml.dll,#0 <package>": {
+    "label": "benign",
+    "reason": "Windows gọi edgehtml.dll cho một gói ứng dụng của Microsoft"
+   },
+   "rundll32 -localserver <guid>": {
+    "label": "benign",
+    "reason": "DllHost.exe của Windows mở máy chủ COM 22d8c27b-…; SigmaHQ và Elastic cũng loại trừ CLSID này"
+   },
+   "rundll32 generaltel.dll,runinusercxt <token> <guid> <guid> isadmin wamaccountcount": {
+    "label": "benign",
+    "reason": "CompatTelRunner gọi thành phần đo từ xa của Windows"
+   }
+  }
+ },
+ "processes": {}
+}

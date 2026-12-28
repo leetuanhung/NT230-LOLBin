@@ -21,7 +21,7 @@
 | Ca | Run ID | Kết quả | Bằng chứng |
 |---|---|---|---|
 | P03 | `HLD-20261210R-P03` | **TP**, `M1` | marker `True`; guest `10.88.0.10` nhận HTTP `200`; mshta EventID 1 |
-| V01 | `HLD-20261210R-V01` | **blocked/excluded** | mshta EventID 1 đúng `LabUser`, session 1, CWD đúng; marker `False` |
+| V01 | `HLD-20261210R-V01` | **blocked/excluded** | mshta EventID 1 đúng `TuHu`, session 1, CWD đúng; marker `False` |
 
 ### P03 — thay thế `HLD-20261210-P03`
 
@@ -35,9 +35,9 @@ HTTP access log có 3 dòng `200`, trong đó hai request từ `10.88.0.10` (ki�
 
 ### V01 — không thay thế ca cũ
 
-- Scheduled task `InteractiveToken` cho `LabUser` chạy thật: `LAST_RESULT=0`, `LAST_RUN=2026-12-10 20:00:50`.
+- Scheduled task `InteractiveToken` cho `TuHu` chạy thật: `LAST_RESULT=0`, `LAST_RUN=2026-12-10 20:00:50`.
 - Sysmon EventID 1:
-  - user `LAB-VM\LabUser`
+  - user `DESKTOP-BA846HL\TuHu`
   - `TerminalSessionId=1`
   - command line `"C:\WINDOWS\System32\mshta.exe" ".\payload_rel.hta"`
   - `CurrentDirectory=C:\Users\Public\lolbin-heldout\`

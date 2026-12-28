@@ -1,4 +1,4 @@
-"""Explainable rules for mshta.exe and rundll32.exe Sysmon events (IDs 1, 3, 7 and 11).
+"""Explainable rules for mshta.exe and rundll32.exe Sysmon events (IDs 1, 3, 7, 11 and 22).
 
 Input: one flat Sysmon event object per JSONL line. This module never executes
 anything named in a command line and never uses experiment labels as features.
@@ -39,6 +39,14 @@ LOCAL_HOST_SUFFIXES = (".localhost", ".local", ".localdomain", ".lan", ".interna
 URL_RE = re.compile(r"(?i)\b(?:https?|ftp)://[^\s\"']+")
 HTTP_URL_RE = re.compile(r"(?i)\bhttps?://[^\s\"']+")
 HTA_RE = re.compile(r'(?i)"([^"\r\n]+\.hta)"|([^\s"\r\n]+\.hta)')
+# A switch may stand before the module: Windows starts some of its own tasks as "rundll32.exe /d module,export".
+# It is not part of the module name, so it is removed before the call is read. Only /d was seen in public logs.
+RUNDLL_SWITCH_RE = re.compile(r"^(?:/[a-zA-Z](?:\s+|$))+")
+# rundll32 also loads a registered COM server, named by CLSID or ProgID, with no DLL in the command. Any word that
+# starts with "sta" works as the switch; for -localserver, public sources show only the plain word.
+RUNDLL_COM_RE = re.compile(r'(?i)^[-/](?P<switch>sta[^\s"]*|localserver)\s+"?(?P<server>[^\s"]+)')
+# The one server that Windows has been seen to start itself with -localserver. SigmaHQ and Elastic exclude it too.
+WINDOWS_COM_SERVER = "22d8c27b-47a1-48d1-ad08-7da7abd79617"
 RUNDLL_CALL_RE = re.compile(
     r'(?i)^(?:"(?P<quoted>[^"\r\n]+)"|(?P<plain>[^,"\r\n]+?))'
     r'[ \t]*,[ \t]*(?P<export>#\+?[0-9]+|[A-Za-z_][\w@?]*)(?=[ \t]|$)'
@@ -76,7 +84,8 @@ RUNDLL_APIS: dict[str, dict[str, tuple[str, frozenset[int]]]] = {
     "ieframe.dll": {"openurl": ("file", frozenset({175}))},
     "shdocvw.dll": {"openurl": ("file", frozenset({154}))},
     "shell32.dll": {
-        "control_rundll": ("control_panel", frozenset({274, 275, 277})),
+        # 44 comes from public logs instead: Control_RunDLL uses it to reopen the same file in the 32-bit rundll32.
+        "control_rundll": ("control_panel", frozenset({44, 274, 275, 277})),
         "control_rundllasuser": ("control_panel", frozenset({276})),
         "shellexec_rundll": ("shell_execute", frozenset({571, 572, 573})),
     },
@@ -97,6 +106,7 @@ RUNDLL_APIS: dict[str, dict[str, tuple[str, frozenset[int]]]] = {
         "printhtml": ("remote_content", frozenset({133})),
         "runhtmlapplication": ("html_application", frozenset({135})),
     },
+    "davclnt.dll": {"davsetcookie": ("webdav", frozenset())},  # ordinal not checked
 }
 RUNDLL_APIS["ieadvpack.dll"] = RUNDLL_APIS["advpack.dll"]
 COMMA_TARGET_KINDS = {"inf", "control_panel"}
@@ -111,6 +121,7 @@ SYSTEM_IMAGE_DIRECTORY_RE = re.compile(
 DEFENDER_DIRECTORY_RE = re.compile(
     r"^[a-z]:\\programdata\\microsoft\\windows defender\\(?:platform|definition updates)\\"
 )
+MSI_PACKAGE_RE = re.compile(r"^[a-z]:\\windows\\installer\\msi[0-9a-f]+\.tmp$")
 ACTIVE_FILE_EXTENSIONS = {".hta", ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh",
                           ".exe", ".com", ".bat", ".cmd", ".scr", ".ps1"}
 SCRIPT_EXTENSIONS = ACTIVE_FILE_EXTENSIONS - {".exe", ".com", ".scr"}
@@ -122,6 +133,8 @@ OFFICE_NAMES = {"winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe", "onen
 # Remote management and service hosts: users do not start HTAs or DLLs through these.
 REMOTE_PARENT_NAMES = {"wmiprvse.exe", "services.exe", "wsmprovhost.exe", "winrshost.exe",
                        "mmc.exe", "spoolsv.exe"}
+# Installers and in-house HTAs often write a small launcher, so these alone are weak evidence.
+LAUNCHER_EXTENSIONS = {".bat", ".cmd"}
 LIBRARY_EXTENSIONS = {".dll", ".cpl", ".ocx", ".drv"}
 ADMIN_SHARE_RE = re.compile(r"^\\\\[^\\]+\\[^\\]+\$(?:\\|$)")
 # Read-only status commands without a second command; output redirection is allowed.
@@ -129,6 +142,9 @@ DIAGNOSTIC_ARGUMENTS_RE = re.compile(
     r'(?i)^/c\s+"?(?:ipconfig|ping|hostname|ver)(?:\.exe)?(?=[\s">]|$)[^&|]*$')
 SIDE_EVENT_IDS = {7, 11}  # image load, file create
 SIDE_EVENT_SECONDS = 60
+DNS_EVENT_ID = 22  # evidence only: a query never creates an alert or changes its level
+DNS_NAME_LIMIT = 20
+PARENT_ACTOR_RULES = {"M2", "R11"}  # raised on the child, so the LOLBin is the parent
 # A browser normally downloads these from http(s) links, so the URL alone is weak evidence.
 REMOTE_IGNORED_EXTENSIONS = {".exe", ".com"}
 # Bare names that Windows resolves from System32 before the current directory.
@@ -146,6 +162,12 @@ SYSTEM_MODULES = {
     "sysmain.dll", "themecpl.dll", "timedate.cpl", "tcpmonui.dll", "url.dll", "user32.dll",
     "van.dll", "wininet.dll", "windows.storage.applicationdata.dll", "zipfldr.dll",
 }
+# Two calls that Windows makes by itself under services.exe in public logs. srrstr is the System Restore task.
+# Kept out of SYSTEM_MODULES: R1 must still resolve a planted copy against the current directory.
+WINDOWS_TASK_CALLS = {("aepdu.dll", "aepdurunupdate"), ("srrstr.dll", "executescheduledsppcreation")}
+# Usual 8.3 names of Program Files and Program Files (x86). The name alone proves nothing: Windows assigns
+# the number, and known malware runs from PROGRA~2 and PROGRA~3.
+SHORT_PROGRAM_FILES_RE = re.compile(r"(?i)^([a-z]:)\\progra~([12])\\")
 COMMA_ARGUMENT_RE = re.compile(
     r'^(?:"(?P<quoted>[^"\r\n]+)"|(?P<plain>[^\s,"\r\n]+))(?=[\s,]|$)'
 )
@@ -253,7 +275,7 @@ def _resolve_module(module: str, current_directory: str) -> str | None:
     A bare system name is left unresolved because System32 is searched first.
     Any other bare name may still exist in System32, so this is a review signal.
     """
-    name = re.sub(r"^/[a-zA-Z]\s+", "", module.strip()).replace("/", "\\")
+    name = module.strip().replace("/", "\\")
     if (not name or not current_directory or name.startswith("%")
             or ntpath.splitdrive(name)[0] or URL_RE.match(module)):
         return None
@@ -481,8 +503,20 @@ def side_event_finding(event: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def _msi_unpack_folder(f: dict[str, Any]) -> str | None:
+    """Folder where a .NET MSI custom action unpacks its own DLLs: the package path plus "-"."""
+    package = _plain_path(f["target_path"] or "").casefold()
+    return package + "-" if f["parent_name"] == "msiexec.exe" and MSI_PACKAGE_RE.match(package) else None
+
+
+def _started_by_webclient(event: dict[str, Any]) -> bool:
+    """The WebClient service (svchost) runs DavSetCookie itself; an unknown parent may be that service."""
+    folder, name = ntpath.split(_plain_path(_value(event, "ParentImage")).casefold())
+    return name in {"", "-"} or (name == "svchost.exe" and SYSTEM_IMAGE_DIRECTORY_RE.match(folder) is not None)
+
+
 def _side_event_alerts(
-    event: dict[str, Any], kind: str, side_events: Iterable[dict[str, Any]],
+    event: dict[str, Any], kind: str, side_events: Iterable[dict[str, Any]], unpack_folder: str | None,
 ) -> Iterable[dict[str, Any]]:
     start = _utc(_value(event, "UtcTime"))
     images, files = [], []
@@ -492,6 +526,9 @@ def _side_event_alerts(
                 images.append(item)
             continue
         when = _utc(item["UtcTime"])
+        if (unpack_folder and item["extension"] == ".dll"
+                and ntpath.dirname(_plain_path(item["TargetFilename"]).casefold()) == unpack_folder):
+            continue
         if (start and when and 0 <= (when - start).total_seconds() <= SIDE_EVENT_SECONDS
                 and (item["extension"] != ".dmp" or kind == "rundll32")):
             files.append(item)
@@ -507,9 +544,11 @@ def _side_event_alerts(
                      level="high" if unsigned else "low" if trusted else "medium")
     if files:
         dump = any(i["extension"] == ".dmp" for i in files)
+        launcher_only = kind == "mshta" and all(i["extension"] in LAUNCHER_EXTENSIONS for i in files)
         yield _alert("M8" if kind == "mshta" else "R13",
                      f"{kind} ghi file thực thi, script hoặc memory dump",
-                     {**context, "files_created": files}, level="high" if dump else "medium")
+                     {**context, "files_created": files},
+                     level="high" if dump else "low" if launcher_only else "medium")
 
 
 def _is_diagnostic_command(event: dict[str, Any]) -> bool:
@@ -535,7 +574,7 @@ def _trusted_module(event: dict[str, Any], module: str | None,
 
 def _incomplete_relative_module(arguments: str) -> str | None:
     """Name why a bare module call is malformed: no export, or not a library name."""
-    match = re.match(r'^(?:/[a-zA-Z]\s+)?"?(?P<name>[^\s",:%]+)"?(?P<rest>.*)$', arguments, re.DOTALL)
+    match = re.match(r'^"?(?P<name>[^\s",:%]+)"?(?P<rest>.*)$', arguments, re.DOTALL)
     if not match or re.match(r"^[\\/]", match["name"]):
         return None
     name = _basename(match["name"])
@@ -551,6 +590,8 @@ def features(event: dict[str, Any]) -> dict[str, Any]:
     """Return transparent features based only on the event's telemetry fields."""
     kind = _binary_kind(event)
     args = _arguments(_value(event, "CommandLine"))
+    if kind == "rundll32":
+        args = RUNDLL_SWITCH_RE.sub("", args)
     hta = HTA_RE.search(args) if kind == "mshta" else None
     inline_script = bool(re.search(r"(?i)\b(?:javascript|vbscript):", args))
     # A module's filename extension does not establish its format. Parse the
@@ -619,6 +660,10 @@ def features(event: dict[str, Any]) -> dict[str, Any]:
         result["rundll_resolved_module_path_class"] = _path_class(resolved_module)
     if unparsed_module:
         result["rundll_unparsed_module_path"] = unparsed_module
+    com_call = RUNDLL_COM_RE.match(args) if kind == "rundll32" else None
+    if com_call:
+        result["rundll_com_server"] = com_call.group("server")
+        result["rundll_com_switch"] = com_call.group("switch").casefold()
     location = _suspicious_location(target if module_call else unparsed_module)
     if kind == "rundll32" and location in {"unusual", "alternate_stream"}:
         result["rundll_module_location"] = location
@@ -645,6 +690,22 @@ def _is_system_module(f: dict[str, Any]) -> bool:
     if "\\" not in target:
         return (name if ntpath.splitext(name)[1] else name + ".dll") in SYSTEM_MODULES
     return SYSTEM_IMAGE_DIRECTORY_RE.match(ntpath.dirname(target)) is not None
+
+
+def _is_windows_task(event: dict[str, Any], f: dict[str, Any]) -> bool:
+    """The exact call of a known Windows task, made by the service manager in the system folder."""
+    folder = _plain_path(_value(event, "CurrentDirectory")).casefold().rstrip("\\")
+    return (f["parent_name"] == "services.exe" and SYSTEM_IMAGE_DIRECTORY_RE.match(folder) is not None
+            and ((f["target_path"] or "").casefold(), (f["rundll_export_name"] or "").casefold()) in WINDOWS_TASK_CALLS)
+
+
+def _in_own_program_files(event: dict[str, Any], module: str | None) -> bool:
+    """A module under a short Program Files name, called by a program in the folder that name usually stands for."""
+    short = SHORT_PROGRAM_FILES_RE.match(_plain_path(module or ""))
+    if not short:
+        return False
+    folder = f"{short[1]}\\program files{' (x86)' if short[2] == '2' else ''}\\"
+    return _plain_path(_value(event, "ParentImage")).casefold().startswith(folder.casefold())
 
 
 def _is_document_page(f: dict[str, Any]) -> bool:
@@ -723,6 +784,15 @@ def _mshta_corroboration(
     }
 
 
+def dns_name(event: dict[str, Any]) -> str:
+    name = _value(event, "QueryName").rstrip(".").casefold()
+    return "" if name == "-" else name
+
+
+def dns_names(queries: Iterable[dict[str, Any]]) -> list[str]:
+    """Distinct names in a stable order, bounded so DNS tunnelling cannot flood an alert."""
+    return sorted({dns_name(q) for q in queries} - {""})[:DNS_NAME_LIMIT]
+
 
 def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     """Evaluate process rules and correlate network events by host + GUID."""
@@ -731,6 +801,7 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     networks: dict[tuple[str, str], list[dict[str, Any]]] = {}
     children: dict[tuple[str, str], list[dict[str, Any]]] = {}
     side_events: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    dns: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for event in records:
         key = _key(event)
         if key and _event_id(event) == 1:
@@ -742,10 +813,13 @@ def detect(events: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
             networks.setdefault(key, []).append(event)
         elif key and _event_id(event) in SIDE_EVENT_IDS:
             side_events.setdefault(key, []).append(event)
+        elif key and _event_id(event) == DNS_EVENT_ID:
+            dns.setdefault(key, []).append(event)
 
     return [
         evaluate_process(event, processes.get(_key(event, "ParentProcessGuid")),
-                         networks.get(_key(event), ()), children.get(_key(event), ()), side_events.get(_key(event), ()))
+                         networks.get(_key(event), ()), children.get(_key(event), ()), side_events.get(_key(event), ()),
+                         dns.get(_key(event), ()), dns.get(_key(event, "ParentProcessGuid"), ()))
         for event in records if _event_id(event) == 1
     ]
 
@@ -756,6 +830,8 @@ def evaluate_process(
     connections: Iterable[dict[str, Any]],
     children: Iterable[dict[str, Any]] = (),
     side_events: Iterable[dict[str, Any]] = (),
+    dns_queries: Iterable[dict[str, Any]] = (),
+    parent_dns_queries: Iterable[dict[str, Any]] = (),
 ) -> dict[str, Any]:
     """Apply the same rules to a process and its available context."""
     connection_list = [c for c in connections if _same_process(event, c)]
@@ -859,7 +935,7 @@ def evaluate_process(
              "CommandLine": command, "ParentImage": _value(event, "ParentImage")},
             level="high" if relocation == "renamed" else "medium"))
     if kind:
-        alerts.extend(_side_event_alerts(event, kind, side_event_list))
+        alerts.extend(_side_event_alerts(event, kind, side_event_list, _msi_unpack_folder(f)))
 
     if kind == "mshta" and f["parent_name"] in OFFICE_NAMES:
         alerts.append(_alert("M9", "mshta được mở từ ứng dụng Office hoặc OneNote", {
@@ -868,16 +944,23 @@ def evaluate_process(
             "parent_CommandLine": _value(event, "ParentCommandLine"),
         }))
 
-    if kind and f["parent_name"] in REMOTE_PARENT_NAMES:
+    remote_parent = f["parent_name"] in REMOTE_PARENT_NAMES
+    dropped_parent = kind == "mshta" and _is_drop_zone(_plain_path(_value(event, "ParentImage")))
+    if kind and (remote_parent or dropped_parent):
+        source = f["target_path"] if kind == "rundll32" else f.get("mshta_source_target")
         alerts.append(_alert(
             "M10" if kind == "mshta" else "R15",
-            f"{kind} được tạo từ WMI, dịch vụ, WinRM, MMC hoặc spooler", {
+            f"{kind} được tạo từ WMI, dịch vụ, WinRM, MMC hoặc spooler" if remote_parent
+            else "mshta được tạo từ chương trình trong Temp, Public hoặc UNC", {
                 "Image": _value(event, "Image"), "CommandLine": command,
                 "ParentImage": _value(event, "ParentImage"),
                 "parent_CommandLine": _value(event, "ParentCommandLine"),
             },
-            # Printer and driver setup is deployed this way; other rules still check the call.
-            level="low" if f["parent_name"] != "spoolsv.exe" and _is_system_module(f) else "medium"))
+            # Printer, driver and software setup is deployed this way; other rules still check the call.
+            level="low" if (not dropped_parent and f["parent_name"] != "spoolsv.exe"
+                            and (_is_system_module(f) or _is_windows_task(event, f)
+                                 or _path_class(source or "") == "program_files"))
+            else "medium"))
 
     if f.get("rundll_relative_module_issue"):
         alerts.append(_alert("R16", {
@@ -887,7 +970,7 @@ def evaluate_process(
             "Image": _value(event, "Image"), "CommandLine": command,
             "CurrentDirectory": _value(event, "CurrentDirectory"),
             "ParentImage": _value(event, "ParentImage"),
-        }))
+        }, level="low" if f["rundll_relative_module_issue"] == "no_export" else "medium"))
 
     for rule_id, reason, evidence in supplementary_alerts(kind, f):
         alerts.append(_alert(rule_id, reason, {
@@ -916,10 +999,14 @@ def evaluate_process(
         if reasons:
             if f["rundll_export_style"] == "ordinal":
                 reasons.append("gọi export bằng ordinal")
+            plain_call = not f["inline_script"] and f["rundll_handler_kind"] != "html_application"
             trusted_module = (
-                not f["inline_script"] and f["rundll_handler_kind"] != "html_application"
-                and f.get("rundll_module_location") != "alternate_stream"
+                plain_call and f.get("rundll_module_location") != "alternate_stream"
                 and _trusted_module(event, f["target_path"], side_event_list)
+            )
+            installed_module = (
+                plain_call and f.get("rundll_module_location") == "unusual"
+                and _in_own_program_files(event, f["target_path"])
             )
             alerts.append(_alert("R1", "; ".join(reasons), {
                 "Image": _value(event, "Image"), "CommandLine": command,
@@ -930,7 +1017,8 @@ def evaluate_process(
                 **({"unparsed_module_path": f["rundll_unparsed_module_path"]}
                    if f.get("rundll_unparsed_module_path") else {}),
                 **({"module_signed_under_own_name": True} if trusted_module else {}),
-            }, level="low" if trusted_module else "medium"))
+                **({"module_in_own_program_files": True} if installed_module else {}),
+            }, level="low" if trusted_module or installed_module else "medium"))
 
     if kind == "rundll32" and f["no_arguments"]:
         alerts.append(_alert("R14", "rundll32 chạy không có arguments", {
@@ -951,6 +1039,16 @@ def evaluate_process(
                     "network_UtcTime": _value(connection, "UtcTime"),
                 }, level="high"))
                 break
+
+    if f.get("rundll_com_server"):
+        by_windows = (f["rundll_com_switch"] == "localserver"
+                      and f["rundll_com_server"].strip("{}").casefold() == WINDOWS_COM_SERVER)
+        alerts.append(_alert("R17", "rundll32 nạp đối tượng COM theo CLSID hoặc ProgID", {
+            "Image": _value(event, "Image"), "CommandLine": command,
+            "com_server": f["rundll_com_server"],
+            "ParentImage": _value(event, "ParentImage"),
+            "parent_CommandLine": _value(event, "ParentCommandLine"),
+        }, level="low" if by_windows else "medium"))
 
     if (kind == "rundll32"
             and f["rundll_proxy_target_parse_status"] == "parsed"):
@@ -983,6 +1081,8 @@ def evaluate_process(
             rule = ("R5", "rundll32 ShellExec_RunDLL mở script, trình thông dịch hoặc file ở vị trí đáng ngờ")
         elif handler == "remote_content" and target_class in {"url", "unc"}:
             rule = ("R5", "rundll32 dùng API của Windows mở nội dung từ URL hoặc UNC")
+        elif handler == "webdav" and not _started_by_webclient(event):
+            rule = ("R5", "rundll32 gọi DavSetCookie để kết nối WebDAV, không phải do dịch vụ WebClient")
         elif handler == "register" and (
                 extension not in {".ocx", ".dll"} or _suspicious_location(f["rundll_handler_target"])):
             rule = ("R3", "rundll32 RegisterOCX nhận target không phải OCX/DLL hoặc ở vị trí đáng ngờ")
@@ -1013,6 +1113,13 @@ def evaluate_process(
                 "target_parse_status": f["rundll_handler_target_parse_status"],
                 "ParentImage": _value(event, "ParentImage"),
             }, level=level))
+
+    # Added after every rule has decided, so DNS cannot influence the outcome.
+    own_names, parent_names = dns_names(dns_queries), dns_names(parent_dns_queries)
+    for alert in alerts:
+        names = parent_names if alert["rule_id"] in PARENT_ACTOR_RULES else own_names
+        if names:
+            alert["evidence"]["dns_queries"] = names
 
     # Low findings are kept for an analyst but do not count as an alert.
     item["alerts"] = [a for a in alerts if a["level"] != "low"]

@@ -1,0 +1,223 @@
+% ============================================================================
+% TRANG BÌA CHÍNH (để trống thông tin cá nhân qua metadata.tex)
+% ============================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[Navy, line width=2pt]
+      ([xshift=2.2cm,yshift=-1.8cm]current page.north west)
+      rectangle
+      ([xshift=-1.5cm,yshift=1.8cm]current page.south east);
+    \draw[Teal, line width=0.8pt]
+      ([xshift=2.38cm,yshift=-1.98cm]current page.north west)
+      rectangle
+      ([xshift=-1.68cm,yshift=1.98cm]current page.south east);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{0.8cm}
+  {\sffamily\large\bfseries \ThesisSchool}\\[6pt]
+  {\sffamily\normalsize\bfseries \ThesisFaculty}\\[4pt]
+  {\sffamily\small \ThesisDepartment}\\[1.6cm]
+
+  \rule{5cm}{0.8pt}\\[0.5cm]
+  {\sffamily\large\bfseries\color{Navy} \ThesisType}\\[1.2cm]
+
+  {\sffamily\LARGE\bfseries\color{Navy}\setstretch{1.25} \ThesisTitleVI \par}
+  \vspace{0.6cm}
+  {\sffamily\normalsize\itshape\color{Slate} \ThesisTitleEN \par}
+  \vspace{1.2cm}
+  \rule{5cm}{0.8pt}\\[1.8cm]
+
+  \begin{tabular}{@{}p{5.0cm}p{8.5cm}@{}}
+    \sffamily\bfseries Giảng viên hướng dẫn: & \ThesisAdvisor \\[10pt]
+    \sffamily\bfseries Sinh viên thực hiện:  & \ThesisStudent \\[10pt]
+    \sffamily\bfseries Mã số sinh viên:      & \ThesisStudentID \\[10pt]
+    \sffamily\bfseries Lớp / Khóa:           & \ThesisClass \\[10pt]
+  \end{tabular}
+
+  \vfill
+  {\sffamily\normalsize \ThesisLocation, năm \ThesisYear}
+  \vspace*{0.8cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% ============================================================================
+% TRANG BÌA PHỤ
+% ============================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{1.2cm}
+  {\sffamily\large\bfseries \ThesisSchool}\\
+  {\sffamily\normalsize \ThesisFaculty}\\[1.8cm]
+  {\sffamily\large\bfseries\color{Navy} \ThesisType}\\[1cm]
+  {\sffamily\LARGE\bfseries\color{Navy}\setstretch{1.25} \ThesisTitleVI \par}
+  \vspace{0.5cm}
+  {\sffamily\normalsize\itshape\color{Slate} \ThesisTitleEN \par}
+  \vfill
+  \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+    \sffamily\bfseries Phiên bản detector tài liệu mô tả: & \texttt{detector-27-rules-r8} (24/12/2026) \\
+    \sffamily\bfseries Mốc số liệu tổng hợp mới nhất:     & 25/12/2026 (Vòng 1--8) \\
+    \sffamily\bfseries Năm thực hiện:                     & \ThesisYear \\
+  \end{tabular}
+  \vspace*{1.2cm}
+\end{center}
+\clearpage
+
+% ============================================================================
+% LỜI CAM ĐOAN
+% ============================================================================
+\chapter*{Lời cam đoan}
+\addcontentsline{toc}{chapter}{Lời cam đoan}
+
+Tôi xin cam đoan toàn bộ nội dung, thiết kế thí nghiệm, bộ dữ liệu thu thập trong máy ảo (Virtual Machine -- VM) và các số liệu đánh giá trình bày trong tài liệu này được thực hiện trung thực, dựa trực tiếp trên mã nguồn và tệp kết quả lưu trong kho lưu trữ đồ án. Các kết quả không đạt mục tiêu, các ca báo nhầm mới lộ ra ở vòng đánh giá độc lập, các rule chưa có ca tấn công thực tế và các giới hạn về cỡ mẫu đều được công bố nguyên trạng, không chỉnh sửa nhãn hoặc luật sau khi đã khóa quy trình chấm.
+
+Mọi nguồn tài liệu tham khảo, bộ rule công khai và tập dữ liệu bên thứ ba đều được ghi rõ xuất xứ, giấy phép và phiên bản. Các tên tài khoản và tên máy thực trong log minh họa đã được ẩn danh thành \texttt{LabUser} và \texttt{LAB-VM} để bảo vệ thông tin riêng tư.
+
+\vspace{1.2cm}
+\begin{flushright}
+  \ThesisLocation, ngày \dots\dots{} tháng \dots\dots{} năm \ThesisYear\\[6pt]
+  \textbf{Sinh viên thực hiện}\\[2.0cm]
+  \ThesisStudent
+\end{flushright}
+\clearpage
+
+% ============================================================================
+% TÓM TẮT (TIẾNG VIỆT)
+% ============================================================================
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Trong các cuộc tấn công hiện đại, kẻ xâm nhập ngày càng ưu tiên sử dụng các công cụ hợp pháp có sẵn trên hệ điều hành Windows để né phần mềm diệt virus truyền thống. Chiến thuật này gọi là \textit{Living off the Land}, và các chương trình bị mượn dùng gọi là \textbf{LOLBins} (\textit{Living off the Land Binaries}). Khóa luận này giải quyết bài toán phát hiện hành vi lạm dụng hai LOLBin phổ biến là \texttt{mshta.exe} (kỹ thuật MITRE ATT\&CK \texttt{T1218.005}) và \texttt{rundll32.exe} (\texttt{T1218.011}) dựa trên \textit{telemetry} (dữ liệu nhật ký hành vi) từ \textbf{Sysmon}.
+
+Thay vì chặn theo tên tệp hoặc dựa vào một mô hình hộp đen khó giải thích, đồ án xây dựng một \textbf{hệ thống phát hiện gồm 27 rule có thể giải thích} (phiên bản \texttt{r8}: \texttt{M1--M10} cho \texttt{mshta.exe}, \texttt{R1--R17} cho \texttt{rundll32.exe}). Hệ thống đọc năm loại sự kiện Sysmon (tạo tiến trình, kết nối mạng, nạp DLL, tạo tệp và truy vấn DNS làm bằng chứng bổ trợ), vận hành ở ba chế độ (\textit{offline}, \textit{stream} giữ ngữ cảnh theo \texttt{ProcessGuid}, và \textit{live} đọc trực tiếp kênh Windows với điểm lưu SQLite). Cơ chế phân tầng mức \texttt{low} (chỉ ghi chú, không báo động) được áp dụng cho các dấu hiệu yếu đứng một mình nhằm giảm báo nhầm.
+
+Khóa luận thực nghiệm theo hai giai đoạn rõ ràng. Giai đoạn đầu xây dựng \textbf{26 PoC} (\textit{Proof of Concept} với \textit{marker} vô hại trong VM cô lập) và \textbf{8 biến thể có kiểm soát}, ghép với 42 lượt lành tính thành tập phát triển 76 \textit{capture}, đồng thời đối chứng nền với 11 rule chuẩn của SigmaHQ trên 97 ca. Giai đoạn sau thực hiện \textbf{8 vòng đánh giá} trên dữ liệu công khai theo quy trình chốt trước (\textit{pre-registration}): khóa mã băm SHA-256 của detector, quy trình, danh sách tệp và nhãn trước khi chấm một lần duy nhất.
+
+Trên tập đã dùng để sửa rule (\textbf{kiểm tra hồi quy}), bản \texttt{r8} phát hiện \textbf{107/111 ca/tệp} (96,4\%) với \textbf{19/314 ca lành tính VM} bị báo nhầm (6,1\%), \textbf{0/371} tiến trình lành trong log tấn công và \textbf{1/94} tiến trình Nextron; trên Vòng 5--6 đạt \textbf{16/22 mẫu lệnh} (433/460 tiến trình) và báo nhầm \textbf{2/23 mẫu lệnh} (45/475 tiến trình).
+
+Trên \textbf{dữ liệu mới độc lập của riêng bản \texttt{r8}} (Vòng 7 trên bộ SL300 và Vòng 8 trên 5 nguồn công khai mới), detector bắt được \textbf{4/4 mẫu lệnh \textit{abuse}} (7/7 tiến trình; trong đó có một mẫu mã độc Cerberus mà nhánh \texttt{M10} bắt được còn bản \texttt{26-rules} v1 bỏ sót, ngang bằng bản \texttt{r3}) và báo nhầm \textbf{2/16 mẫu lệnh \textit{benign}} (4/613 tiến trình, tức 0,7\% theo tiến trình). Khóa luận chỉ rõ hai ca báo nhầm mới lộ ra ở Vòng 8 (\texttt{R6} với \texttt{rstrui.exe} và \texttt{R1} với bộ cài ScreenConnect MSI), cùng năm giới hạn bản chất của phương pháp \textit{rule-based}. Toàn bộ mã nguồn, 158 kiểm thử đơn vị (\textit{unit test}), mã băm khóa và kết quả đều có thể kiểm chứng qua bản đồ \textit{artifact}.
+\clearpage
+
+% ============================================================================
+% ABSTRACT (ENGLISH)
+% ============================================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Modern adversaries frequently abuse legitimate, Microsoft-signed utilities built into Windows to execute malicious payloads while evading signature-based antivirus tools---a tactic known as \textit{Living off the Land}, targeting \textit{Living off the Land Binaries} (\textbf{LOLBins}). This thesis addresses the detection of abused \texttt{mshta.exe} (MITRE ATT\&CK \texttt{T1218.005}) and \texttt{rundll32.exe} (\texttt{T1218.011}) using fine-grained host \textit{telemetry} collected via Windows Sysmon.
+
+We design and evaluate an \textbf{explainable 27-rule detector} (\texttt{r8}: \texttt{M1--M10} for \texttt{mshta.exe} and \texttt{R1--R17} for \texttt{rundll32.exe}) operating over Sysmon Event IDs 1, 3, 7, and 11, with Event ID 22 (DNS) attached strictly as corroborating evidence. The engine supports three execution modes---offline JSONL replay, stateful streaming keyed by \texttt{(Computer, ProcessGuid)} with \texttt{upsert}/\texttt{retract} semantics, and live Windows Event Log ingestion backed by SQLite checkpoints. Weak standalone indicators are downgraded to a non-alerting \texttt{low} tier to curb alert fatigue.
+
+Our methodology separates rule development from independent evaluation. First, 26 harmless-marker \textit{Proof of Concept} (PoC) scenarios and 8 single-variable controlled variants were executed in isolated Windows virtual machines alongside 42 benign captures (76 development captures) and benchmarked against 11 canonical SigmaHQ rules (97 cases). Second, eight public evaluation rounds followed a \textit{pre-registration} discipline: SHA-256 hashes of the detector, protocol, file selection, and labels were locked before single-shot scoring.
+
+On regression data previously seen during tuning, \texttt{r8} detects \textbf{107/111 cases/files} (96.4\%) with \textbf{19/314 VM benign} false positives (6.1\%), \textbf{0/371} benign processes inside attack logs, and \textbf{1/94} Nextron processes; on Rounds 5--6 it matches \textbf{16/22 command patterns} (433/460 processes) with \textbf{2/23 benign patterns} alerted (45/475 processes). On strictly unseen evaluation sets for \texttt{r8} (Round 7 SL300 and Round 8 Package 8B), \texttt{r8} catches \textbf{4/4 abuse patterns} (7/7 processes, including a Cerberus sample caught by \texttt{M10} that the earlier \texttt{26-rules} v1 baseline missed, matching \texttt{r3}) while raising \textbf{2/16 benign pattern false positives} (4/613 processes, 0.7\%). We openly analyze these two new false positives (\texttt{R6} on \texttt{rstrui.exe} and \texttt{R1} on a ScreenConnect MSI temporary DLL), sample-size limits under Wilson 95\% confidence intervals, missing Event ID 7/11 visibility in real-world datasets, and the absence of benign public \texttt{mshta.exe} traces. All claims map directly to verifiable repository artifacts and 158 passing unit tests.
+\clearpage
+
+% ============================================================================
+% MỤC LỤC & DANH MỤC
+% ============================================================================
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% ============================================================================
+% DANH MỤC THUẬT NGỮ & TỪ VIẾT TẮT (GLOSSARY)
+% ============================================================================
+\chapter*{Danh mục thuật ngữ và từ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục thuật ngữ và từ viết tắt}
+
+Để tránh làm sai lệch nghĩa kỹ thuật khi dịch máy móc, khóa luận giữ nguyên các thuật ngữ tiếng Anh chuyên ngành quan trọng và giải thích rõ bằng tiếng Việt ngay lần đầu xuất hiện trong bài. Bảng dưới đây tổng hợp các thuật ngữ xuyên suốt để người đọc tiện tra cứu.
+
+{\small
+\begin{longtable}{@{}p{4.2cm}p{10.6cm}@{}}
+\toprule
+\textbf{Thuật ngữ / Viết tắt} & \textbf{Giải thích dễ hiểu bằng tiếng Việt} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Active learning} & Học chủ động: kỹ thuật học máy ưu tiên hỏi chuyên gia gán nhãn những mẫu khó nhất để giảm công gán nhãn. \\
+\textbf{Allowlist} & Danh sách cho phép (liệt kê các ứng dụng, máy chủ hoặc tài khoản hợp lệ đã biết để không báo nhầm). \\
+\textbf{Alert fatigue} & Sự quá tải cảnh báo: tình trạng đội trực an ninh nhận quá nhiều cảnh báo giả dẫn đến bỏ sót tấn công thật. \\
+\textbf{Artifact} & Bằng chứng/sản phẩm có thể kiểm tra lại của đồ án (mã nguồn, tệp log mẫu, báo cáo, mã băm SHA-256, kiểm thử). \\
+\textbf{APT} & \textit{Advanced Persistent Threat} --- nhóm tấn công có chủ đích, bài bản, tồn tại lâu dài trong hệ thống. \\
+\textbf{Atomic test} & Một phép thử đơn lẻ, nhỏ gọn và lặp lại được trong bộ Atomic Red Team để mô phỏng đúng một kỹ thuật tấn công. \\
+\textbf{Benign} & Lành tính --- hoạt động bình thường của Windows, phần mềm hợp lệ hoặc quản trị viên. \\
+\textbf{C2} & \textit{Command and Control} --- máy chủ điều khiển từ xa mà mã độc kết nối về để nhận lệnh. \\
+\textbf{CAPEv2} & Một hệ thống \textit{sandbox} mã nguồn mở dùng để chạy thử tệp nghi ngờ trong môi trường cô lập và ghi lại báo cáo hành vi. \\
+\textbf{Capture} & Một tệp log thu được từ một lượt chạy thí nghiệm (gồm các sự kiện Sysmon trong khoảng thời gian đó). \\
+\textbf{ClickOnce} & Công nghệ cài đặt/mở ứng dụng Windows trực tiếp từ đường dẫn web hoặc mạng nội bộ (dùng \texttt{dfshim.dll}). \\
+\textbf{CLSID / ProgID} & Mã định danh duy nhất (dạng GUID trong ngoặc nhọn) hoặc tên ngắn gọn dùng để Windows tìm và mở một đối tượng COM. \\
+\textbf{COM / COM hijacking} & \textit{Component Object Model} --- cơ chế của Windows cho phép các chương trình gọi lại thành phần của nhau. \textit{COM hijacking} là chiêu đổi đường dẫn trong Registry để Windows vô tình chạy mã của kẻ tấn công. \\
+\textbf{Corpus} & Toàn bộ kho dữ liệu tổng hợp được dùng để kiểm thử và đối chiếu trong đồ án. \\
+\textbf{CRC-32} & Mã kiểm tra lỗi đơn giản dùng để xác nhận tệp tải về từ kho nén không bị hỏng hay thiếu byte. \\
+\textbf{Data leakage} & Rò rỉ dữ liệu đánh giá: việc vô tình để luật hoặc mô hình "nhìn thấy trước" đề thi khiến điểm số đẹp giả tạo. \\
+\textbf{Detector} & Bộ phát hiện --- chương trình đọc dữ liệu log và quyết định phát cảnh báo hay không. \\
+\textbf{DLL} & \textit{Dynamic-Link Library} --- thư viện mã nguồn biên dịch sẵn để các chương trình Windows dùng chung (không tự chạy một mình). \\
+\textbf{EDR} & \textit{Endpoint Detection and Response} --- giải pháp giám sát, phát hiện và phản ứng mối đe dọa cài trên máy trạm/máy chủ. \\
+\textbf{Evasion} & Kỹ thuật né tránh phát hiện (đổi tên tệp, đổi đuôi tệp, chèn công tắc \texttt{/d}, làm rối câu lệnh...). \\
+\textbf{Event ID (EID)} & Mã số phân loại loại sự kiện do Sysmon ghi lại (EID 1 = tạo tiến trình, 3 = mạng, 7 = nạp DLL, 11 = tạo tệp, 22 = DNS). \\
+\textbf{EVTX} & Định dạng tệp nhật ký sự kiện gốc của Windows Event Log. \\
+\textbf{Export / Ordinal} & Tên hàm (\textit{export}) mà một tệp DLL cung cấp ra ngoài; \textit{ordinal} là số thứ tự nội bộ (như \texttt{\#44}, \texttt{\#135}) có thể dùng thay tên hàm. \\
+\textbf{F1} & Trung bình điều hòa giữa Precision và Recall ($2\text{TP}/(2\text{TP}+\text{FP}+\text{FN})$), chỉ tham khảo khi cùng nguồn dữ liệu. \\
+\textbf{False Negative (FN)} & Bỏ sót: có tấn công thật nhưng bộ phát hiện im lặng. \\
+\textbf{False Positive (FP)} & Báo nhầm: hoạt động bình thường nhưng bộ phát hiện lại hét báo động. \\
+\textbf{Fileless} & Tấn công "không tệp": chạy mã trực tiếp trên bộ nhớ hoặc dòng lệnh mà không ghi tệp mã độc lên ổ đĩa. \\
+\textbf{FPR} & \textit{False Positive Rate} --- tỷ lệ báo nhầm: số ca lành bị báo nhầm chia tổng số ca lành. \\
+\textbf{Ground truth} & Nhãn sự thật gốc (độc lập với detector), xác định xem một hành động thực sự là tấn công hay bình thường. \\
+\textbf{GUID / ProcessGuid} & Mã định danh duy nhất toàn cục do Sysmon gán cho mỗi lượt tiến trình chạy, giúp không bị nhầm khi Windows tái sử dụng số \texttt{PID}. \\
+\textbf{Held-out} & Tập kiểm thử giữ riêng: dữ liệu được khóa và cất riêng khi thiết kế rule, chỉ mở ra chấm sau khi hoàn tất. \\
+\textbf{HTA} & \textit{HTML Application} --- tệp giao diện web chạy cục bộ trên Windows qua \texttt{mshta.exe}, có thể chứa mã JavaScript/VBScript điều khiển máy tính. \\
+\textbf{HTTP Range} & Tính năng cho phép tải riêng một phần nhỏ bên trong tệp nén lớn trên mạng mà không cần tải toàn bộ tệp. \\
+\textbf{Inline script} & Đoạn mã script viết trực tiếp ngay trên dòng lệnh (không cần lưu thành tệp trên ổ đĩa). \\
+\textbf{Isolation Forest} & Thuật toán học máy không giám sát chuyên tìm điểm dữ liệu bất thường dựa trên độ cô lập. \\
+\textbf{JSONL} & Định dạng văn bản lưu mỗi sự kiện log là một đối tượng JSON nằm trên đúng một dòng riêng biệt. \\
+\textbf{Live / Offline / Stream} & Ba chế độ chạy detector: \textit{offline} (đọc tệp log có sẵn), \textit{stream} (đọc từng dòng dữ liệu đến theo thời gian), \textit{live} (đọc trực tiếp từ Sysmon trên Windows). \\
+\textbf{Logistic Regression} & Hồi quy logistic --- mô hình học máy có giám sát cơ bản dùng để phân loại hai lớp (lành / độc). \\
+\textbf{LOLBins / LotL} & \textit{Living off the Land (Binaries)} --- chiến thuật lợi dụng các công cụ hợp pháp có sẵn của hệ điều hành để tấn công nhằm khó bị nhận diện. \\
+\textbf{Loopback} & Địa chỉ mạng trỏ về chính máy hiện tại (như \texttt{127.0.0.1} hoặc \texttt{localhost}), không đi ra Internet. \\
+\textbf{Low signal} & Tín hiệu mức thấp: dấu hiệu yếu được ghi chú lại để theo dõi thêm nhưng \textbf{không} tính là cảnh báo báo động. \\
+\textbf{Marker} & Dấu hiệu vô hại dùng trong thí nghiệm (ví dụ mở \texttt{calc.exe} hoặc in một chuỗi mã phiên) để chứng minh kỹ thuật chạy được mà không gây hại. \\
+\textbf{MITRE ATT\&CK} & Khung tri thức chuẩn quốc tế hệ thống hóa các chiến thuật và kỹ thuật của kẻ tấn công mạng. \\
+\textbf{MSI} & Định dạng gói cài đặt chuẩn của Windows (chạy qua \texttt{msiexec.exe}). \\
+\textbf{NTFS stream} & Luồng dữ liệu ẩn (\textit{Alternate Data Stream}) gắn kèm sau một tệp bình thường trên hệ thống tệp NTFS. \\
+\textbf{Obfuscation} & Làm rối (chèn ký tự lạ, mã hóa phần trăm \texttt{\%\%20}, nối chuỗi...) để đánh lừa bộ lọc văn bản. \\
+\textbf{Overfitting} & Học vẹt: tinh chỉnh luật quá sát vào tập mẫu nhỏ đã biết khiến sang dữ liệu mới dễ sót hoặc báo nhầm. \\
+\textbf{p95} & Phân vị thứ 95 (\textit{95th percentile}): 95\% số lô đo được xử lý nhanh hơn hoặc bằng ngưỡng thời gian này. \\
+\textbf{Parent--Child} & Quan hệ cha--con giữa tiến trình gọi (\textit{parent}) và tiến trình được mở ra (\textit{child}). \\
+\textbf{Pattern (mẫu lệnh)} & Khung cấu trúc dòng lệnh đã thay tên tệp, URL và số ngẫu nhiên bằng ký hiệu chung (như \texttt{<users>}, \texttt{<url>}) để tránh đếm lặp một họ mã độc. \\
+\textbf{PoC} & \textit{Proof of Concept} --- kịch bản minh họa an toàn chứng minh một kỹ thuật tấn công có thể hoạt động trong thực tế. \\
+\textbf{Precision} & Độ chính xác của cảnh báo: trong các ca bị báo động, bao nhiêu \% thực sự là tấn công ($\text{TP}/(\text{TP}+\text{FP})$). \\
+\textbf{Pre-registration} & Quy trình chốt trước: khóa mã băm của detector, quy tắc chấm và danh sách dữ liệu trước khi tải hoặc chấm điểm. \\
+\textbf{Process hollowing} & Kỹ thuật tạo một tiến trình hợp lệ rỗng (thường không tham số) rồi bơm mã độc vào vùng nhớ của nó. \\
+\textbf{Proxy execution} & Thực thi ủy quyền: mượn một chương trình tin cậy (như \texttt{rundll32.exe}) để chạy gián tiếp mã của kẻ tấn công. \\
+\textbf{Recall (TPR)} & Độ nhạy / tỷ lệ phát hiện: phần trăm số ca tấn công mà detector bắt được. \\
+\textbf{Registry} & Cơ sở dữ liệu cấu hình trung tâm của hệ điều hành Windows (nơi lưu thông tin đối tượng COM, phần mềm...). \\
+\textbf{Regression testing} & Kiểm tra hồi quy: chạy lại toàn bộ dữ liệu cũ sau khi sửa luật để chắc chắn không làm mất khả năng bắt ca cũ. \\
+\textbf{Rule-based} & Phương pháp phát hiện dựa trên tập luật điều kiện tường minh do con người thiết kế, dễ đọc và giải thích. \\
+\textbf{Sandbox} & Môi trường máy ảo cách ly dùng để chạy thử phần mềm hoặc mã độc và thu lại hành vi an toàn. \\
+\textbf{Scriptlet} & Tệp kịch bản XML (thường đuôi \texttt{.sct}) chứa mã JavaScript/VBScript có thể nạp từ xa qua \texttt{mshta} hoặc \texttt{rundll32}. \\
+\textbf{SHA-256} & Hàm băm mật mã tạo "dấu vân tay" duy nhất cho tệp; chỉ cần đổi 1 ký tự trong tệp là mã băm đổi hoàn toàn. \\
+\textbf{SIEM} & \textit{Security Information and Event Management} --- hệ thống thu gom, tương quan log và quản lý cảnh báo tập trung trong doanh nghiệp. \\
+\textbf{Sigma} & Định dạng YAML trung lập giúp viết luật phát hiện bảo mật một lần và chuyển đổi sang nhiều hệ thống SIEM khác nhau. \\
+\textbf{Single-annotator} & Thiết kế chỉ có một người tự gán nhãn (có nguy cơ thiên lệch chủ quan nếu người đó biết trước luật). \\
+\textbf{SOC} & \textit{Security Operations Center} --- trung tâm điều hành giám sát và ứng cứu an ninh mạng. \\
+\textbf{SQLite} & Cơ sở dữ liệu tệp nhỏ gọn dùng lưu vị trí đọc log và trạng thái cảnh báo ở chế độ \textit{live}. \\
+\textbf{Sysmon} & \textit{System Monitor} --- công cụ miễn phí của Microsoft ghi lại chi tiết các sự kiện hoạt động trên Windows. \\
+\textbf{Telemetry} & Dữ liệu đo đạc/nhật ký hành vi được thu thập tự động từ máy tính (tiến trình, mạng, tệp, thư viện, DNS). \\
+\textbf{True Positive (TP)} & Phát hiện đúng: có hành vi tấn công/lạm dụng và detector báo động chính xác. \\
+\textbf{True Negative (TN)} & Bỏ qua đúng: hoạt động lành tính và detector giữ im lặng chính xác. \\
+\textbf{UNC path} & Đường dẫn truy cập tệp qua mạng nội bộ Windows (ví dụ \texttt{\textbackslash\textbackslash server\textbackslash share\textbackslash file.hta}). \\
+\textbf{Unit test} & Kiểm thử đơn vị: các đoạn kiểm tra tự động nhỏ để bảo đảm từng hàm logic của detector chạy đúng. \\
+\textbf{Upsert / Retract} & Cơ chế ở chế độ luồng: cập nhật nâng mức cảnh báo (\textit{upsert}) khi có thêm bằng chứng, hoặc thu hồi (\textit{retract}) nếu ngữ cảnh mới chứng minh vô hại. \\
+\textbf{Visibility gap} & Khoảng trống quan sát: phần hành vi xảy ra nhưng log không ghi lại được (ví dụ tắt Event ID 7 nên không thấy nạp DLL). \\
+\textbf{WebDAV} & Giao thức mở rộng của HTTP cho phép Windows mở/lưu tệp trên máy chủ từ xa như ổ đĩa mạng. \\
+\textbf{Wilson 95\% CI} & Khoảng tin cậy thống kê Wilson 95\%, giúp đánh giá độ chắc chắn của tỷ lệ \% khi cỡ mẫu còn nhỏ. \\
+\textbf{WMI} & \textit{Windows Management Instrumentation} --- công cụ quản trị Windows từ xa (thường xuất hiện qua tiến trình \texttt{WmiPrvSE.exe}). \\
+\end{longtable}
+}
+\clearpage

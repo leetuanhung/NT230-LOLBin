@@ -1,0 +1,11 @@
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9a53-6b1a-8000-000000001400}"], "run_id": "HLD-20261210-B01", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9a8b-6b1a-7d00-000000001400}"], "run_id": "HLD-20261210-B02", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9ac3-6b1a-8100-000000001400}"], "run_id": "HLD-20261210-B03", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9af7-6b1a-7600-000000001400}"], "run_id": "HLD-20261210-B04", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9b3e-6b1a-6e00-000000001400}"], "run_id": "HLD-20261210-B05", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9b6a-6b1a-6e00-000000001400}"], "run_id": "HLD-20261210-B06", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "benign", "process_guids": ["{2cf1f759-9b97-6b1a-6e00-000000001400}"], "run_id": "HLD-20261210-B07", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-9c0d-6b1a-6c00-000000001400}"], "run_id": "HLD-20261210-V02", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-9c38-6b1a-6d00-000000001400}"], "run_id": "HLD-20261210-P01", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-9c91-6b1a-7100-000000001400}"], "run_id": "HLD-20261210-P02", "run_status": "success", "telemetry_status": "complete"}
+{"Computer": "DESKTOP-BA846HL", "label": "simulated_abuse", "process_guids": ["{2cf1f759-a34d-6b1a-7d00-000000001400}"], "run_id": "HLD-20261210R-P03", "run_status": "success", "telemetry_status": "complete"}

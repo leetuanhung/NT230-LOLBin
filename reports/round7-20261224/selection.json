@@ -1,0 +1,1785 @@
+{
+ "source": "The AInception Dataset, storyline SL300",
+ "doi": "10.5281/zenodo.17659656",
+ "record_revision": 4,
+ "licence": "CC BY 4.0",
+ "url": "https://zenodo.org/api/records/17659656/files/{archive}/content",
+ "archives": {
+  "SL300_variant_2.zip": {
+   "size": 21125100869,
+   "md5": "5e3f48ea5082ce050ea2b6fd45c250b6"
+  },
+  "SL300_variant_4.zip": {
+   "size": 12704655124,
+   "md5": "6c1b8ae1fc7397ef0546eeb36f840835"
+  },
+  "SL300_variant_5.zip": {
+   "size": 13668391537,
+   "md5": "4930200a752c0a06e064325e6b7aca3a"
+  },
+  "SL300_variant_6.zip": {
+   "size": 11286683051,
+   "md5": "83a52d0eb98049c4f411159d92894bd3"
+  },
+  "SL300_variant_7.zip": {
+   "size": 9735245693,
+   "md5": "13a2fcba6a4690ca514278ce6ad2d4cf"
+  },
+  "SL300_variant_8.zip": {
+   "size": 13527550594,
+   "md5": "482204971906b47e6b96449a8616f36a"
+  },
+  "SL300_variant_9.zip": {
+   "size": 14164042838,
+   "md5": "8b7a7eea81ff55db146c3a25ee5efe9c"
+  },
+  "SL300_variant_10.zip": {
+   "size": 15149275063,
+   "md5": "f786920d5d0f25b87ec874f52c5a9f09"
+  }
+ },
+ "items": [
+  {
+   "id": "R7-V2-NORMAL",
+   "phase": "normal",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_2.zip",
+   "members": [
+    {
+     "path": "variant2/logs/benign_days/hq01.ecslogs",
+     "offset": 12530693488,
+     "compressed": 19456636,
+     "size": 253056159,
+     "crc32": 3476852567
+    },
+    {
+     "path": "variant2/logs/benign_days/hq02.ecslogs",
+     "offset": 20834252485,
+     "compressed": 17761310,
+     "size": 231078411,
+     "crc32": 1081612274
+    },
+    {
+     "path": "variant2/logs/benign_days/hq03.ecslogs",
+     "offset": 12942156363,
+     "compressed": 16082000,
+     "size": 209477806,
+     "crc32": 4002658592
+    },
+    {
+     "path": "variant2/logs/benign_days/hq04.ecslogs",
+     "offset": 12499831796,
+     "compressed": 14755162,
+     "size": 188167462,
+     "crc32": 2975537145
+    },
+    {
+     "path": "variant2/logs/benign_days/hq05.ecslogs",
+     "offset": 12550150220,
+     "compressed": 17070120,
+     "size": 220876338,
+     "crc32": 2010354430
+    },
+    {
+     "path": "variant2/logs/benign_days/hq06.ecslogs",
+     "offset": 12487506190,
+     "compressed": 12325510,
+     "size": 167356796,
+     "crc32": 777758356
+    },
+    {
+     "path": "variant2/logs/benign_days/hq07.ecslogs",
+     "offset": 20961071681,
+     "compressed": 16509907,
+     "size": 215517503,
+     "crc32": 708182214
+    },
+    {
+     "path": "variant2/logs/benign_days/hq08.ecslogs",
+     "offset": 12970085973,
+     "compressed": 11812920,
+     "size": 161319554,
+     "crc32": 4079869439
+    },
+    {
+     "path": "variant2/logs/benign_days/hq09.ecslogs",
+     "offset": 20885669098,
+     "compressed": 16556420,
+     "size": 216039513,
+     "crc32": 1768695894
+    },
+    {
+     "path": "variant2/logs/benign_days/hq10.ecslogs",
+     "offset": 20914822699,
+     "compressed": 12311119,
+     "size": 167308564,
+     "crc32": 2198180085
+    },
+    {
+     "path": "variant2/logs/benign_days/hq11.ecslogs",
+     "offset": 12981898989,
+     "compressed": 12125037,
+     "size": 164771889,
+     "crc32": 3256126498
+    },
+    {
+     "path": "variant2/logs/benign_days/hq12.ecslogs",
+     "offset": 12958238459,
+     "compressed": 11847418,
+     "size": 160526355,
+     "crc32": 86777834
+    },
+    {
+     "path": "variant2/logs/benign_days/hq13.ecslogs",
+     "offset": 12514587054,
+     "compressed": 16106338,
+     "size": 209782611,
+     "crc32": 1844865369
+    },
+    {
+     "path": "variant2/logs/benign_days/hq14.ecslogs",
+     "offset": 12921708816,
+     "compressed": 15921159,
+     "size": 207946079,
+     "crc32": 1449478274
+    },
+    {
+     "path": "variant2/logs/benign_days/hq15.ecslogs",
+     "offset": 12458404856,
+     "compressed": 17323971,
+     "size": 226925854,
+     "crc32": 1204593215
+    },
+    {
+     "path": "variant2/logs/benign_days/hq16.ecslogs",
+     "offset": 20977581684,
+     "compressed": 16318869,
+     "size": 212499340,
+     "crc32": 3123936215
+    },
+    {
+     "path": "variant2/logs/benign_days/hq17.ecslogs",
+     "offset": 20868698065,
+     "compressed": 16970937,
+     "size": 223800780,
+     "crc32": 15196640
+    },
+    {
+     "path": "variant2/logs/benign_days/hq18.ecslogs",
+     "offset": 20852013891,
+     "compressed": 16684078,
+     "size": 216127188,
+     "crc32": 1192784712
+    },
+    {
+     "path": "variant2/logs/benign_days/hq19.ecslogs",
+     "offset": 12442549211,
+     "compressed": 15855549,
+     "size": 204749029,
+     "crc32": 666547789
+    },
+    {
+     "path": "variant2/logs/benign_days/hq20.ecslogs",
+     "offset": 20927133914,
+     "compressed": 21793404,
+     "size": 281495548,
+     "crc32": 3971253570
+    },
+    {
+     "path": "variant2/logs/benign_days/dc.ecslogs",
+     "offset": 20805612159,
+     "compressed": 28640232,
+     "size": 642966354,
+     "crc32": 2374024376
+    },
+    {
+     "path": "variant2/logs/benign_days/media.ecslogs",
+     "offset": 12937630071,
+     "compressed": 4526195,
+     "size": 76915845,
+     "crc32": 3954641487
+    },
+    {
+     "path": "variant2/logs/benign_days/apps.ecslogs",
+     "offset": 20948969434,
+     "compressed": 12102151,
+     "size": 274021484,
+     "crc32": 2793086608
+    },
+    {
+     "path": "variant2/logs/benign_days/mailrelay.ecslogs",
+     "offset": 12475728923,
+     "compressed": 11777166,
+     "size": 171433884,
+     "crc32": 4275283550
+    },
+    {
+     "path": "variant2/logs/benign_days/ca.ecslogs",
+     "offset": 12567220436,
+     "compressed": 3576849,
+     "size": 65192612,
+     "crc32": 2745067244
+    },
+    {
+     "path": "variant2/logs/benign_days/rootca.ecslogs",
+     "offset": 12918186266,
+     "compressed": 3522452,
+     "size": 65979428,
+     "crc32": 3640527161
+    }
+   ]
+  },
+  {
+   "id": "R7-V5-NORMAL",
+   "phase": "normal",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_5.zip",
+   "members": [
+    {
+     "path": "variant5/logs/benign_days/hq01.ecslogs",
+     "offset": 8017298579,
+     "compressed": 8923357,
+     "size": 129203563,
+     "crc32": 4035249347
+    },
+    {
+     "path": "variant5/logs/benign_days/hq02.ecslogs",
+     "offset": 13542976912,
+     "compressed": 8871087,
+     "size": 127179168,
+     "crc32": 203387353
+    },
+    {
+     "path": "variant5/logs/benign_days/hq03.ecslogs",
+     "offset": 8308069906,
+     "compressed": 9505905,
+     "size": 135273417,
+     "crc32": 1959499054
+    },
+    {
+     "path": "variant5/logs/benign_days/hq04.ecslogs",
+     "offset": 7994770843,
+     "compressed": 9375588,
+     "size": 131959791,
+     "crc32": 4279020063
+    },
+    {
+     "path": "variant5/logs/benign_days/hq05.ecslogs",
+     "offset": 8026222032,
+     "compressed": 13795798,
+     "size": 183087914,
+     "crc32": 2129782525
+    },
+    {
+     "path": "variant5/logs/benign_days/hq06.ecslogs",
+     "offset": 7982597377,
+     "compressed": 12173370,
+     "size": 162533066,
+     "crc32": 1056580741
+    },
+    {
+     "path": "variant5/logs/benign_days/hq07.ecslogs",
+     "offset": 13633745964,
+     "compressed": 9002405,
+     "size": 130703060,
+     "crc32": 2772392557
+    },
+    {
+     "path": "variant5/logs/benign_days/hq08.ecslogs",
+     "offset": 8329369257,
+     "compressed": 13108235,
+     "size": 174271308,
+     "crc32": 441413065
+    },
+    {
+     "path": "variant5/logs/benign_days/hq09.ecslogs",
+     "offset": 13570713652,
+     "compressed": 11555137,
+     "size": 159718723,
+     "crc32": 1264017777
+    },
+    {
+     "path": "variant5/logs/benign_days/hq10.ecslogs",
+     "offset": 13594371632,
+     "compressed": 12298735,
+     "size": 168668411,
+     "crc32": 518105824
+    },
+    {
+     "path": "variant5/logs/benign_days/hq11.ecslogs",
+     "offset": 8342477588,
+     "compressed": 10485895,
+     "size": 154702600,
+     "crc32": 3442457836
+    },
+    {
+     "path": "variant5/logs/benign_days/hq12.ecslogs",
+     "offset": 8317575907,
+     "compressed": 11793254,
+     "size": 164227499,
+     "crc32": 1491404042
+    },
+    {
+     "path": "variant5/logs/benign_days/hq13.ecslogs",
+     "offset": 8004146527,
+     "compressed": 13151956,
+     "size": 175125663,
+     "crc32": 1443300199
+    },
+    {
+     "path": "variant5/logs/benign_days/hq14.ecslogs",
+     "offset": 8286266591,
+     "compressed": 12966241,
+     "size": 173372727,
+     "crc32": 211924951
+    },
+    {
+     "path": "variant5/logs/benign_days/hq15.ecslogs",
+     "offset": 7961904817,
+     "compressed": 9532381,
+     "size": 136101697,
+     "crc32": 3403553912
+    },
+    {
+     "path": "variant5/logs/benign_days/hq16.ecslogs",
+     "offset": 13642748465,
+     "compressed": 13044880,
+     "size": 172941603,
+     "crc32": 3847737886
+    },
+    {
+     "path": "variant5/logs/benign_days/hq17.ecslogs",
+     "offset": 13561459339,
+     "compressed": 9254217,
+     "size": 132479183,
+     "crc32": 2089850604
+    },
+    {
+     "path": "variant5/logs/benign_days/hq18.ecslogs",
+     "offset": 13551848095,
+     "compressed": 9611148,
+     "size": 135292577,
+     "crc32": 3832637409
+    },
+    {
+     "path": "variant5/logs/benign_days/hq19.ecslogs",
+     "offset": 7949462344,
+     "compressed": 12442377,
+     "size": 165346036,
+     "crc32": 2173890038
+    },
+    {
+     "path": "variant5/logs/benign_days/hq20.ecslogs",
+     "offset": 13606670463,
+     "compressed": 12051109,
+     "size": 331703169,
+     "crc32": 4290535845
+    },
+    {
+     "path": "variant5/logs/benign_days/dc.ecslogs",
+     "offset": 13509067499,
+     "compressed": 33909319,
+     "size": 724550199,
+     "crc32": 1761994855
+    },
+    {
+     "path": "variant5/logs/benign_days/media.ecslogs",
+     "offset": 8299232928,
+     "compressed": 8836881,
+     "size": 174472824,
+     "crc32": 3404660900
+    },
+    {
+     "path": "variant5/logs/benign_days/apps.ecslogs",
+     "offset": 13618763446,
+     "compressed": 14982422,
+     "size": 330025058,
+     "crc32": 2269449405
+    },
+    {
+     "path": "variant5/logs/benign_days/mailrelay.ecslogs",
+     "offset": 7971437294,
+     "compressed": 11159982,
+     "size": 164939022,
+     "crc32": 2170467461
+    },
+    {
+     "path": "variant5/logs/benign_days/ca.ecslogs",
+     "offset": 8040017926,
+     "compressed": 3315907,
+     "size": 63667918,
+     "crc32": 3638550374
+    },
+    {
+     "path": "variant5/logs/benign_days/rootca.ecslogs",
+     "offset": 8282988865,
+     "compressed": 3277628,
+     "size": 64508591,
+     "crc32": 443050164
+    }
+   ]
+  },
+  {
+   "id": "R7-V7-NORMAL",
+   "phase": "normal",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_7.zip",
+   "members": [
+    {
+     "path": "variant7/logs/benign_days/hq01.ecslogs",
+     "offset": 5712693081,
+     "compressed": 9939751,
+     "size": 128675867,
+     "crc32": 1869650885
+    },
+    {
+     "path": "variant7/logs/benign_days/hq02.ecslogs",
+     "offset": 9640909533,
+     "compressed": 9582490,
+     "size": 123821623,
+     "crc32": 2450683871
+    },
+    {
+     "path": "variant7/logs/benign_days/hq03.ecslogs",
+     "offset": 5997305504,
+     "compressed": 10038580,
+     "size": 131510092,
+     "crc32": 1987631941
+    },
+    {
+     "path": "variant7/logs/benign_days/hq04.ecslogs",
+     "offset": 5696438775,
+     "compressed": 8536020,
+     "size": 114971958,
+     "crc32": 2604970014
+    },
+    {
+     "path": "variant7/logs/benign_days/hq05.ecslogs",
+     "offset": 5722632928,
+     "compressed": 10008052,
+     "size": 129348840,
+     "crc32": 2447997386
+    },
+    {
+     "path": "variant7/logs/benign_days/hq06.ecslogs",
+     "offset": 5686541424,
+     "compressed": 9897255,
+     "size": 128045375,
+     "crc32": 2239824023
+    },
+    {
+     "path": "variant7/logs/benign_days/hq07.ecslogs",
+     "offset": 9715751457,
+     "compressed": 9924140,
+     "size": 129407454,
+     "crc32": 561013578
+    },
+    {
+     "path": "variant7/logs/benign_days/hq08.ecslogs",
+     "offset": 6017522285,
+     "compressed": 7607024,
+     "size": 103467520,
+     "crc32": 3330857661
+    },
+    {
+     "path": "variant7/logs/benign_days/hq09.ecslogs",
+     "offset": 9667540310,
+     "compressed": 7942278,
+     "size": 106817805,
+     "crc32": 2520810326
+    },
+    {
+     "path": "variant7/logs/benign_days/hq10.ecslogs",
+     "offset": 9684900388,
+     "compressed": 7713857,
+     "size": 104544311,
+     "crc32": 311288668
+    },
+    {
+     "path": "variant7/logs/benign_days/hq11.ecslogs",
+     "offset": 6025129405,
+     "compressed": 10344437,
+     "size": 133310252,
+     "crc32": 3846248873
+    },
+    {
+     "path": "variant7/logs/benign_days/hq12.ecslogs",
+     "offset": 6007344180,
+     "compressed": 10178009,
+     "size": 131080786,
+     "crc32": 2164725466
+    },
+    {
+     "path": "variant7/logs/benign_days/hq13.ecslogs",
+     "offset": 5704974891,
+     "compressed": 7718094,
+     "size": 105116584,
+     "crc32": 2260994284
+    },
+    {
+     "path": "variant7/logs/benign_days/hq14.ecslogs",
+     "offset": 5981821771,
+     "compressed": 9701253,
+     "size": 124467461,
+     "crc32": 2415621487
+    },
+    {
+     "path": "variant7/logs/benign_days/hq15.ecslogs",
+     "offset": 5666791811,
+     "compressed": 7652063,
+     "size": 103727764,
+     "crc32": 64029793
+    },
+    {
+     "path": "variant7/logs/benign_days/hq16.ecslogs",
+     "offset": 9725675693,
+     "compressed": 9545525,
+     "size": 123730613,
+     "crc32": 1130894570
+    },
+    {
+     "path": "variant7/logs/benign_days/hq17.ecslogs",
+     "offset": 9657980649,
+     "compressed": 9559565,
+     "size": 124023930,
+     "crc32": 1345499287
+    },
+    {
+     "path": "variant7/logs/benign_days/hq18.ecslogs",
+     "offset": 9650492119,
+     "compressed": 7488434,
+     "size": 101931025,
+     "crc32": 116220997
+    },
+    {
+     "path": "variant7/logs/benign_days/hq19.ecslogs",
+     "offset": 5656662569,
+     "compressed": 10129146,
+     "size": 131165631,
+     "crc32": 1372782246
+    },
+    {
+     "path": "variant7/logs/benign_days/hq20.ecslogs",
+     "offset": 9692614341,
+     "compressed": 6740901,
+     "size": 137102916,
+     "crc32": 3835474474
+    },
+    {
+     "path": "variant7/logs/benign_days/dc.ecslogs",
+     "offset": 9611711986,
+     "compressed": 29197453,
+     "size": 630007243,
+     "crc32": 276289876
+    },
+    {
+     "path": "variant7/logs/benign_days/media.ecslogs",
+     "offset": 5991523120,
+     "compressed": 5782287,
+     "size": 89488792,
+     "crc32": 2201505174
+    },
+    {
+     "path": "variant7/logs/benign_days/apps.ecslogs",
+     "offset": 9699397050,
+     "compressed": 16354311,
+     "size": 367253858,
+     "crc32": 2088629303
+    },
+    {
+     "path": "variant7/logs/benign_days/mailrelay.ecslogs",
+     "offset": 5674443970,
+     "compressed": 12097353,
+     "size": 170814084,
+     "crc32": 2120767500
+    },
+    {
+     "path": "variant7/logs/benign_days/ca.ecslogs",
+     "offset": 5732641076,
+     "compressed": 3566000,
+     "size": 64344819,
+     "crc32": 3047541770
+    },
+    {
+     "path": "variant7/logs/benign_days/rootca.ecslogs",
+     "offset": 5978269499,
+     "compressed": 3552174,
+     "size": 65280798,
+     "crc32": 2633381958
+    }
+   ]
+  },
+  {
+   "id": "R7-V10-NORMAL",
+   "phase": "normal",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_10.zip",
+   "members": [
+    {
+     "path": "variant10/logs/benign_days/hq01.ecslogs",
+     "offset": 9022639695,
+     "compressed": 15909233,
+     "size": 203392117,
+     "crc32": 4039059910
+    },
+    {
+     "path": "variant10/logs/benign_days/hq02.ecslogs",
+     "offset": 9492061370,
+     "compressed": 16140306,
+     "size": 206812436,
+     "crc32": 1081754426
+    },
+    {
+     "path": "variant10/logs/benign_days/hq03.ecslogs",
+     "offset": 9398854406,
+     "compressed": 16028072,
+     "size": 205399043,
+     "crc32": 3005354820
+    },
+    {
+     "path": "variant10/logs/benign_days/hq04.ecslogs",
+     "offset": 8990499994,
+     "compressed": 16209316,
+     "size": 208243260,
+     "crc32": 1906173638
+    },
+    {
+     "path": "variant10/logs/benign_days/hq05.ecslogs",
+     "offset": 9038549025,
+     "compressed": 15532586,
+     "size": 199591143,
+     "crc32": 1574064051
+    },
+    {
+     "path": "variant10/logs/benign_days/hq06.ecslogs",
+     "offset": 8975399554,
+     "compressed": 15100343,
+     "size": 194358721,
+     "crc32": 2097230709
+    },
+    {
+     "path": "variant10/logs/benign_days/hq07.ecslogs",
+     "offset": 15122264635,
+     "compressed": 16066399,
+     "size": 204877010,
+     "crc32": 1400291166
+    },
+    {
+     "path": "variant10/logs/benign_days/hq08.ecslogs",
+     "offset": 9429264715,
+     "compressed": 15589038,
+     "size": 201193078,
+     "crc32": 2911973504
+    },
+    {
+     "path": "variant10/logs/benign_days/hq09.ecslogs",
+     "offset": 9540742069,
+     "compressed": 15703753,
+     "size": 199912103,
+     "crc32": 3786575797
+    },
+    {
+     "path": "variant10/logs/benign_days/hq10.ecslogs",
+     "offset": 9568057775,
+     "compressed": 16985839,
+     "size": 218338427,
+     "crc32": 2258127073
+    },
+    {
+     "path": "variant10/logs/benign_days/hq11.ecslogs",
+     "offset": 9444853850,
+     "compressed": 16668363,
+     "size": 214172729,
+     "crc32": 3585149911
+    },
+    {
+     "path": "variant10/logs/benign_days/hq12.ecslogs",
+     "offset": 9414882575,
+     "compressed": 14382043,
+     "size": 185525657,
+     "crc32": 165381969
+    },
+    {
+     "path": "variant10/logs/benign_days/hq13.ecslogs",
+     "offset": 9006709407,
+     "compressed": 15930191,
+     "size": 203245327,
+     "crc32": 4005229033
+    },
+    {
+     "path": "variant10/logs/benign_days/hq14.ecslogs",
+     "offset": 9374557778,
+     "compressed": 16185707,
+     "size": 206796037,
+     "crc32": 1940882680
+    },
+    {
+     "path": "variant10/logs/benign_days/hq15.ecslogs",
+     "offset": 8947318296,
+     "compressed": 16114959,
+     "size": 207671411,
+     "crc32": 432048594
+    },
+    {
+     "path": "variant10/logs/benign_days/hq16.ecslogs",
+     "offset": 15138331131,
+     "compressed": 10918443,
+     "size": 150550629,
+     "crc32": 4261211146
+    },
+    {
+     "path": "variant10/logs/benign_days/hq17.ecslogs",
+     "offset": 9524923784,
+     "compressed": 15818188,
+     "size": 201879297,
+     "crc32": 3403110164
+    },
+    {
+     "path": "variant10/logs/benign_days/hq18.ecslogs",
+     "offset": 9508201773,
+     "compressed": 16721914,
+     "size": 213163807,
+     "crc32": 122934629
+    },
+    {
+     "path": "variant10/logs/benign_days/hq19.ecslogs",
+     "offset": 8936875528,
+     "compressed": 10442671,
+     "size": 144870467,
+     "crc32": 519366614
+    },
+    {
+     "path": "variant10/logs/benign_days/hq20.ecslogs",
+     "offset": 9585043711,
+     "compressed": 7015681,
+     "size": 147083143,
+     "crc32": 4234004645
+    },
+    {
+     "path": "variant10/logs/benign_days/dc.ecslogs",
+     "offset": 9461522310,
+     "compressed": 30538965,
+     "size": 653979074,
+     "crc32": 2865364722
+    },
+    {
+     "path": "variant10/logs/benign_days/media.ecslogs",
+     "offset": 9390743582,
+     "compressed": 8110726,
+     "size": 147123991,
+     "crc32": 147875411
+    },
+    {
+     "path": "variant10/logs/benign_days/apps.ecslogs",
+     "offset": 9592102579,
+     "compressed": 16600808,
+     "size": 343656936,
+     "crc32": 1016737972
+    },
+    {
+     "path": "variant10/logs/benign_days/mailrelay.ecslogs",
+     "offset": 8963433352,
+     "compressed": 11966100,
+     "size": 171081811,
+     "crc32": 3850866552
+    },
+    {
+     "path": "variant10/logs/benign_days/ca.ecslogs",
+     "offset": 9054081708,
+     "compressed": 3475042,
+     "size": 64110240,
+     "crc32": 1637631275
+    },
+    {
+     "path": "variant10/logs/benign_days/rootca.ecslogs",
+     "offset": 9371086832,
+     "compressed": 3470847,
+     "size": 64752115,
+     "crc32": 3198924362
+    }
+   ]
+  },
+  {
+   "id": "R7-V2-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_2.zip",
+   "members": [
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq01.ecslogs",
+     "offset": 8981166163,
+     "compressed": 2894539,
+     "size": 40436564,
+     "crc32": 906932333
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq02.ecslogs",
+     "offset": 10686540341,
+     "compressed": 2327654,
+     "size": 32971717,
+     "crc32": 1416923877
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq03.ecslogs",
+     "offset": 9051064631,
+     "compressed": 3530770,
+     "size": 46573583,
+     "crc32": 4000422701
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq04.ecslogs",
+     "offset": 8974933591,
+     "compressed": 3029088,
+     "size": 40755350,
+     "crc32": 4243990241
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq05.ecslogs",
+     "offset": 8984060808,
+     "compressed": 3393389,
+     "size": 51642437,
+     "crc32": 4122658791
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq06.ecslogs",
+     "offset": 8972515788,
+     "compressed": 2417697,
+     "size": 34388454,
+     "crc32": 1367548271
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq07.ecslogs",
+     "offset": 10707911220,
+     "compressed": 3493584,
+     "size": 46436996,
+     "crc32": 3345207411
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq08.ecslogs",
+     "offset": 9056633028,
+     "compressed": 2217589,
+     "size": 30702658,
+     "crc32": 1871743384
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq09.ecslogs",
+     "offset": 10695251637,
+     "compressed": 3375059,
+     "size": 49961390,
+     "crc32": 1077930611
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq10.ecslogs",
+     "offset": 10701183658,
+     "compressed": 2544697,
+     "size": 36731156,
+     "crc32": 3481802573
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq11.ecslogs",
+     "offset": 9058850723,
+     "compressed": 2244887,
+     "size": 38366621,
+     "crc32": 295209394
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq12.ecslogs",
+     "offset": 9054595507,
+     "compressed": 2037415,
+     "size": 33619187,
+     "crc32": 883326870
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq13.ecslogs",
+     "offset": 8977962785,
+     "compressed": 3203272,
+     "size": 50378884,
+     "crc32": 3305254934
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq14.ecslogs",
+     "offset": 9046348514,
+     "compressed": 3635747,
+     "size": 48706706,
+     "crc32": 1992513723
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq15.ecslogs",
+     "offset": 8966271865,
+     "compressed": 4052057,
+     "size": 54088761,
+     "crc32": 2394508353
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq16.ecslogs",
+     "offset": 10711404910,
+     "compressed": 3345506,
+     "size": 44241683,
+     "crc32": 291447897
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq17.ecslogs",
+     "offset": 10691888831,
+     "compressed": 3362700,
+     "size": 43917051,
+     "crc32": 3142160468
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq18.ecslogs",
+     "offset": 10688868101,
+     "compressed": 3020624,
+     "size": 41759796,
+     "crc32": 26457232
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq19.ecslogs",
+     "offset": 8963685228,
+     "compressed": 2586531,
+     "size": 35294444,
+     "crc32": 164987232
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/hq20.ecslogs",
+     "offset": 10703728461,
+     "compressed": 1412309,
+     "size": 34311436,
+     "crc32": 4161481437
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/dc.ecslogs",
+     "offset": 10681304702,
+     "compressed": 5235535,
+     "size": 126244828,
+     "crc32": 292058511
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/media.ecslogs",
+     "offset": 9049984367,
+     "compressed": 1080157,
+     "size": 20468823,
+     "crc32": 2419921723
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/apps.ecslogs",
+     "offset": 10705154740,
+     "compressed": 2756374,
+     "size": 70718391,
+     "crc32": 4276573954
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/mailrelay.ecslogs",
+     "offset": 8970324028,
+     "compressed": 2191649,
+     "size": 34139320,
+     "crc32": 3434748256
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/ca.ecslogs",
+     "offset": 8987454303,
+     "compressed": 635148,
+     "size": 12687466,
+     "crc32": 1451417432
+    },
+    {
+     "path": "variant2/labelled_logs/bnhq2/attack/rootca.ecslogs",
+     "offset": 9045725017,
+     "compressed": 623389,
+     "size": 12605713,
+     "crc32": 2345937685
+    }
+   ]
+  },
+  {
+   "id": "R7-V4-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_4.zip",
+   "members": [
+    {
+     "path": "variant4/labelled_logs/bnhq4/attack/dc.ecslogs",
+     "offset": 6315159909,
+     "compressed": 6736051,
+     "size": 144418680,
+     "crc32": 138095922
+    },
+    {
+     "path": "variant4/labelled_logs/bnhq4/attack/media.ecslogs",
+     "offset": 5399745666,
+     "compressed": 2649724,
+     "size": 31405207,
+     "crc32": 1527141699
+    },
+    {
+     "path": "variant4/labelled_logs/bnhq4/attack/apps.ecslogs",
+     "offset": 6338760447,
+     "compressed": 3203332,
+     "size": 66928473,
+     "crc32": 2134224802
+    }
+   ]
+  },
+  {
+   "id": "R7-V5-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_5.zip",
+   "members": [
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq01.ecslogs",
+     "offset": 5871766658,
+     "compressed": 1664649,
+     "size": 23605671,
+     "crc32": 222396210
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq02.ecslogs",
+     "offset": 6879292480,
+     "compressed": 1929403,
+     "size": 27036876,
+     "crc32": 3585546511
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq03.ecslogs",
+     "offset": 5923147076,
+     "compressed": 1869439,
+     "size": 26197919,
+     "crc32": 2768061994
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq04.ecslogs",
+     "offset": 5866647660,
+     "compressed": 2309834,
+     "size": 31038805,
+     "crc32": 4231603235
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq05.ecslogs",
+     "offset": 5873431413,
+     "compressed": 1892456,
+     "size": 25657751,
+     "crc32": 360628451
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq06.ecslogs",
+     "offset": 5863737911,
+     "compressed": 2909643,
+     "size": 37266927,
+     "crc32": 3477631727
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq07.ecslogs",
+     "offset": 6899236282,
+     "compressed": 1650578,
+     "size": 23461105,
+     "crc32": 2421250878
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq08.ecslogs",
+     "offset": 5927955541,
+     "compressed": 2478419,
+     "size": 32924811,
+     "crc32": 1326182213
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq09.ecslogs",
+     "offset": 6885344146,
+     "compressed": 2856271,
+     "size": 37303635,
+     "crc32": 3033278625
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq10.ecslogs",
+     "offset": 6890344462,
+     "compressed": 2907771,
+     "size": 37292835,
+     "crc32": 332245908
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq11.ecslogs",
+     "offset": 5930434066,
+     "compressed": 2129405,
+     "size": 29910683,
+     "crc32": 3103194357
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq12.ecslogs",
+     "offset": 5925016621,
+     "compressed": 2938814,
+     "size": 38202627,
+     "crc32": 2312421087
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq13.ecslogs",
+     "offset": 5868957600,
+     "compressed": 2808952,
+     "size": 41540724,
+     "crc32": 2401702309
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq14.ecslogs",
+     "offset": 5919240675,
+     "compressed": 2167111,
+     "size": 28634610,
+     "crc32": 3102188551
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq15.ecslogs",
+     "offset": 5859843511,
+     "compressed": 1689390,
+     "size": 23739360,
+     "crc32": 213071644
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq16.ecslogs",
+     "offset": 6900886966,
+     "compressed": 2184657,
+     "size": 28728182,
+     "crc32": 3829314519
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq17.ecslogs",
+     "offset": 6883770573,
+     "compressed": 1573467,
+     "size": 22332745,
+     "crc32": 1239159528
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq18.ecslogs",
+     "offset": 6881221989,
+     "compressed": 2548478,
+     "size": 34179048,
+     "crc32": 2768488136
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq19.ecslogs",
+     "offset": 5857745276,
+     "compressed": 2098129,
+     "size": 27490503,
+     "crc32": 429981302
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/hq20.ecslogs",
+     "offset": 6893252339,
+     "compressed": 2493514,
+     "size": 72563147,
+     "crc32": 3792773093
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/dc.ecslogs",
+     "offset": 6872619911,
+     "compressed": 6672465,
+     "size": 140475037,
+     "crc32": 4183391188
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/media.ecslogs",
+     "offset": 5921407892,
+     "compressed": 1739077,
+     "size": 35357074,
+     "crc32": 3776359123
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/apps.ecslogs",
+     "offset": 6895757660,
+     "compressed": 3478516,
+     "size": 74753544,
+     "crc32": 3830872952
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/mailrelay.ecslogs",
+     "offset": 5861533007,
+     "compressed": 2204793,
+     "size": 32700591,
+     "crc32": 2749252439
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/ca.ecslogs",
+     "offset": 5875323975,
+     "compressed": 637499,
+     "size": 12213171,
+     "crc32": 2132290373
+    },
+    {
+     "path": "variant5/labelled_logs/bnhq5/attack/rootca.ecslogs",
+     "offset": 5918620408,
+     "compressed": 620159,
+     "size": 12118415,
+     "crc32": 4273450458
+    }
+   ]
+  },
+  {
+   "id": "R7-V6-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_6.zip",
+   "members": [
+    {
+     "path": "variant6/labelled_logs/bnhq6/attack/dc.ecslogs",
+     "offset": 5622355572,
+     "compressed": 6292598,
+     "size": 142471714,
+     "crc32": 2113122619
+    },
+    {
+     "path": "variant6/labelled_logs/bnhq6/attack/media.ecslogs",
+     "offset": 4840302396,
+     "compressed": 1892097,
+     "size": 43051234,
+     "crc32": 121078671
+    },
+    {
+     "path": "variant6/labelled_logs/bnhq6/attack/apps.ecslogs",
+     "offset": 5641771718,
+     "compressed": 3315444,
+     "size": 77772956,
+     "crc32": 724059898
+    }
+   ]
+  },
+  {
+   "id": "R7-V7-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_7.zip",
+   "members": [
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq01.ecslogs",
+     "offset": 4195597318,
+     "compressed": 1525249,
+     "size": 21585333,
+     "crc32": 3972609736
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq02.ecslogs",
+     "offset": 4905835139,
+     "compressed": 1847409,
+     "size": 25118982,
+     "crc32": 3503271809
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq03.ecslogs",
+     "offset": 4245399263,
+     "compressed": 1895984,
+     "size": 26056484,
+     "crc32": 1455736630
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq04.ecslogs",
+     "offset": 4192450925,
+     "compressed": 1604067,
+     "size": 23378285,
+     "crc32": 658827944
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq05.ecslogs",
+     "offset": 4197122673,
+     "compressed": 1536937,
+     "size": 21768590,
+     "crc32": 3491677870
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq06.ecslogs",
+     "offset": 4190560463,
+     "compressed": 1890356,
+     "size": 26181042,
+     "crc32": 1132286346
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq07.ecslogs",
+     "offset": 4919797376,
+     "compressed": 1966090,
+     "size": 27418174,
+     "crc32": 4032401131
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq08.ecslogs",
+     "offset": 4249224456,
+     "compressed": 1533917,
+     "size": 22015081,
+     "crc32": 3084421853
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq09.ecslogs",
+     "offset": 4911132704,
+     "compressed": 1265889,
+     "size": 18597332,
+     "crc32": 2151034152
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq10.ecslogs",
+     "offset": 4914206475,
+     "compressed": 1228302,
+     "size": 17998185,
+     "crc32": 3811913764
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq11.ecslogs",
+     "offset": 4250758479,
+     "compressed": 1831674,
+     "size": 25042734,
+     "crc32": 949378428
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq12.ecslogs",
+     "offset": 4247295353,
+     "compressed": 1928997,
+     "size": 26562660,
+     "crc32": 1215173167
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq13.ecslogs",
+     "offset": 4194055098,
+     "compressed": 1542114,
+     "size": 21889558,
+     "crc32": 4202270874
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq14.ecslogs",
+     "offset": 4241089510,
+     "compressed": 1826974,
+     "size": 25017898,
+     "crc32": 667524922
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq15.ecslogs",
+     "offset": 4187021370,
+     "compressed": 1453618,
+     "size": 20695298,
+     "crc32": 106025372
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq16.ecslogs",
+     "offset": 4921763572,
+     "compressed": 2248503,
+     "size": 30843986,
+     "crc32": 831477470
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq17.ecslogs",
+     "offset": 4909369400,
+     "compressed": 1763198,
+     "size": 24716687,
+     "crc32": 1477268940
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq18.ecslogs",
+     "offset": 4907682654,
+     "compressed": 1686640,
+     "size": 23899122,
+     "crc32": 967308882
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq19.ecslogs",
+     "offset": 4185561724,
+     "compressed": 1459540,
+     "size": 20791266,
+     "crc32": 2522354831
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/hq20.ecslogs",
+     "offset": 4915434883,
+     "compressed": 1506946,
+     "size": 41699125,
+     "crc32": 1469068187
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/dc.ecslogs",
+     "offset": 4900179418,
+     "compressed": 5655617,
+     "size": 126343833,
+     "crc32": 2028908007
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/media.ecslogs",
+     "offset": 4242916590,
+     "compressed": 2482566,
+     "size": 28154965,
+     "crc32": 3722479188
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/apps.ecslogs",
+     "offset": 4916955207,
+     "compressed": 2842063,
+     "size": 72277545,
+     "crc32": 3488925662
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/mailrelay.ecslogs",
+     "offset": 4188475094,
+     "compressed": 2085258,
+     "size": 33292158,
+     "crc32": 453596721
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/ca.ecslogs",
+     "offset": 4198659716,
+     "compressed": 614743,
+     "size": 12381527,
+     "crc32": 611739396
+    },
+    {
+     "path": "variant7/labelled_logs/bnhq7/attack/rootca.ecslogs",
+     "offset": 4240478647,
+     "compressed": 610755,
+     "size": 12514476,
+     "crc32": 4285179543
+    }
+   ]
+  },
+  {
+   "id": "R7-V8-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_8.zip",
+   "members": [
+    {
+     "path": "variant8/labelled_logs/bnhq8/attack/dc.ecslogs",
+     "offset": 6832810116,
+     "compressed": 6522909,
+     "size": 142210321,
+     "crc32": 1942296228
+    },
+    {
+     "path": "variant8/labelled_logs/bnhq8/attack/media.ecslogs",
+     "offset": 5945560428,
+     "compressed": 3123425,
+     "size": 45965094,
+     "crc32": 2232861947
+    },
+    {
+     "path": "variant8/labelled_logs/bnhq8/attack/apps.ecslogs",
+     "offset": 6857845988,
+     "compressed": 3334849,
+     "size": 77985079,
+     "crc32": 2768501955
+    }
+   ]
+  },
+  {
+   "id": "R7-V9-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_9.zip",
+   "members": [
+    {
+     "path": "variant9/labelled_logs/bnhq9/attack/dc.ecslogs",
+     "offset": 7198709185,
+     "compressed": 5953226,
+     "size": 138270365,
+     "crc32": 2692178065
+    },
+    {
+     "path": "variant9/labelled_logs/bnhq9/attack/media.ecslogs",
+     "offset": 6109476714,
+     "compressed": 2035761,
+     "size": 48639934,
+     "crc32": 1600027208
+    },
+    {
+     "path": "variant9/labelled_logs/bnhq9/attack/apps.ecslogs",
+     "offset": 7222376416,
+     "compressed": 2953693,
+     "size": 75288539,
+     "crc32": 1154610421
+    }
+   ]
+  },
+  {
+   "id": "R7-V10-ATTACK",
+   "phase": "attack",
+   "kind": "winlogbeat",
+   "archive": "SL300_variant_10.zip",
+   "members": [
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq01.ecslogs",
+     "offset": 6561457294,
+     "compressed": 3377606,
+     "size": 45534582,
+     "crc32": 2292640213
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq02.ecslogs",
+     "offset": 7715438785,
+     "compressed": 2047634,
+     "size": 28733059,
+     "crc32": 1083422739
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq03.ecslogs",
+     "offset": 6628178115,
+     "compressed": 3063283,
+     "size": 41461454,
+     "crc32": 558604049
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq04.ecslogs",
+     "offset": 6555461007,
+     "compressed": 3634653,
+     "size": 48505179,
+     "crc32": 319646981
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq05.ecslogs",
+     "offset": 6564835008,
+     "compressed": 2584931,
+     "size": 35910424,
+     "crc32": 4108431344
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq06.ecslogs",
+     "offset": 6551874761,
+     "compressed": 3586138,
+     "size": 47450105,
+     "crc32": 1561852130
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq07.ecslogs",
+     "offset": 7738429259,
+     "compressed": 2297424,
+     "size": 31511514,
+     "crc32": 3658753175
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq08.ecslogs",
+     "offset": 6634535906,
+     "compressed": 3549544,
+     "size": 47982893,
+     "crc32": 377914192
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq09.ecslogs",
+     "offset": 7724689519,
+     "compressed": 2175959,
+     "size": 30652588,
+     "crc32": 3296685684
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq10.ecslogs",
+     "offset": 7729550952,
+     "compressed": 4070412,
+     "size": 53732991,
+     "crc32": 2442467849
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq11.ecslogs",
+     "offset": 6638085558,
+     "compressed": 2761617,
+     "size": 37193162,
+     "crc32": 4262320647
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq12.ecslogs",
+     "offset": 6631241506,
+     "compressed": 3294292,
+     "size": 42833794,
+     "crc32": 2175146705
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq13.ecslogs",
+     "offset": 6559095768,
+     "compressed": 2361418,
+     "size": 31835375,
+     "crc32": 630034399
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq14.ecslogs",
+     "offset": 6622950224,
+     "compressed": 2963836,
+     "size": 40716229,
+     "crc32": 605362859
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq15.ecslogs",
+     "offset": 6546279294,
+     "compressed": 3405024,
+     "size": 46202211,
+     "crc32": 3577898830
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq16.ecslogs",
+     "offset": 7740726791,
+     "compressed": 1956436,
+     "size": 27964863,
+     "crc32": 2894600993
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq17.ecslogs",
+     "offset": 7720419451,
+     "compressed": 4269960,
+     "size": 60268537,
+     "crc32": 3652444461
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq18.ecslogs",
+     "offset": 7717486527,
+     "compressed": 2932816,
+     "size": 39644015,
+     "crc32": 3285592635
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq19.ecslogs",
+     "offset": 6544298915,
+     "compressed": 1980271,
+     "size": 28742287,
+     "crc32": 2481798643
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/hq20.ecslogs",
+     "offset": 7733621472,
+     "compressed": 1895067,
+     "size": 52535952,
+     "crc32": 2859862560
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/dc.ecslogs",
+     "offset": 7709292372,
+     "compressed": 6146307,
+     "size": 134440543,
+     "crc32": 2951126248
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/media.ecslogs",
+     "offset": 6625914168,
+     "compressed": 2263838,
+     "size": 49881280,
+     "crc32": 1574712799
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/apps.ecslogs",
+     "offset": 7735528677,
+     "compressed": 2900474,
+     "size": 69280972,
+     "crc32": 750288677
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/mailrelay.ecslogs",
+     "offset": 6549684426,
+     "compressed": 2190222,
+     "size": 33695968,
+     "crc32": 1075846132
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/ca.ecslogs",
+     "offset": 6567420047,
+     "compressed": 621380,
+     "size": 12426389,
+     "crc32": 3871109580
+    },
+    {
+     "path": "variant10/labelled_logs/bnhq10/attack/rootca.ecslogs",
+     "offset": 6622333955,
+     "compressed": 616159,
+     "size": 12702242,
+     "crc32": 223263250
+    }
+   ]
+  }
+ ],
+ "attack_logs": [
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_2.zip",
+   "members": [
+    {
+     "path": "variant2/attack_log/sl300_2.json",
+     "offset": 145,
+     "compressed": 11625,
+     "size": 220584,
+     "crc32": 527767326
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_4.zip",
+   "members": [
+    {
+     "path": "variant4/attack_log/sl300_4.json",
+     "offset": 145,
+     "compressed": 7207,
+     "size": 112651,
+     "crc32": 1235315083
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_5.zip",
+   "members": [
+    {
+     "path": "variant5/attack_log/sl300_5.json",
+     "offset": 145,
+     "compressed": 18637,
+     "size": 264956,
+     "crc32": 1039785627
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_6.zip",
+   "members": [
+    {
+     "path": "variant6/attack_log/sl300_6.json",
+     "offset": 145,
+     "compressed": 6637,
+     "size": 78270,
+     "crc32": 2254232173
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_7.zip",
+   "members": [
+    {
+     "path": "variant7/attack_log/sl300_7.json",
+     "offset": 145,
+     "compressed": 9730,
+     "size": 129979,
+     "crc32": 2365868029
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_8.zip",
+   "members": [
+    {
+     "path": "variant8/attack_log/sl300_8.json",
+     "offset": 145,
+     "compressed": 9601,
+     "size": 113405,
+     "crc32": 1182135347
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_9.zip",
+   "members": [
+    {
+     "path": "variant9/attack_log/sl300_9.json",
+     "offset": 145,
+     "compressed": 5772,
+     "size": 60045,
+     "crc32": 1077739378
+    }
+   ]
+  },
+  {
+   "id": "attack_log",
+   "archive": "SL300_variant_10.zip",
+   "members": [
+    {
+     "path": "variant10/attack_log/sl300_10.json",
+     "offset": 147,
+     "compressed": 54606,
+     "size": 1390175,
+     "crc32": 2178392185
+    }
+   ]
+  }
+ ]
+}

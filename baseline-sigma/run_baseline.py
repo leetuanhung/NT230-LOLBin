@@ -26,7 +26,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sigma_port import SigmaRule, load_rule  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path("/home/tuanhung/Documents/NT230-LOLBin")
 SIGMA_COMMIT = "97a340da810a1dc0a0f937caf462c912a9923528"
 SIGMA_COMMIT_DATE = "2026-12-10T14:54:32Z"
 RULE_DIR = ROOT / "baseline-sigma" / "rules"

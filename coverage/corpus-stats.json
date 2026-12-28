@@ -1,0 +1,45 @@
+{
+ "cases_total": 99,
+ "detector_ok": 99,
+ "detail_rows": 1326,
+ "cells_covered_abuse": 19,
+ "cells_benign_only": 7,
+ "empty_defined_cells": [
+  [
+   "mshta",
+   "hta_relative"
+  ],
+  [
+   "mshta",
+   "non_hta_ext_user_path"
+  ],
+  [
+   "mshta",
+   "obf_base64"
+  ],
+  [
+   "mshta",
+   "obf_envvar"
+  ],
+  [
+   "mshta",
+   "obf_string_concat"
+  ],
+  [
+   "mshta",
+   "parent_scheduled_task"
+  ],
+  [
+   "rundll32",
+   "comsvcs_minidump"
+  ],
+  [
+   "rundll32",
+   "module_unc"
+  ],
+  [
+   "rundll32",
+   "obf_envvar"
+  ]
+ ]
+}

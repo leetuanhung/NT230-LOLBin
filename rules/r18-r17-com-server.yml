@@ -1,0 +1,29 @@
+title: Lab Rundll32 Loads A Registered COM Server
+id: c887b032-c5ce-4df1-947b-7c5eb4492cc1
+status: experimental
+description: R17. rundll32 called with the sta or localserver switch and a CLSID or ProgID, which loads a registered COM server without naming a DLL.
+references:
+- https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
+- https://bohops.com/2018/06/28/abusing-com-registry-structure-clsid-localserver32-inprocserver32/
+- https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_rundll32_registered_com_objects.yml
+- https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_rundll32_parent_explorer.yml
+author: LOLBin Detection student lab
+date: '2026-12-24'
+tags:
+- attack.t1218.011
+- attack.t1546.015
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|re: '(?i)rundll32(?:\.exe)?"?\s+(?:/[a-z]\s+)*[-/](?:sta[^\s"]*|localserver)\s+"?[^\s"]'
+  # The one server that Windows has been seen to start itself. Python records it at the low level.
+  filter_windows:
+    CommandLine|re: '(?i)rundll32(?:\.exe)?"?\s+(?:/[a-z]\s+)*[-/]localserver\s+"?\{?22d8c27b-47a1-48d1-ad08-7da7abd79617\}?(?:["\s]|$)'
+  condition: selection and not filter_windows
+falsepositives:
+- Windows 10 registers at least one COM server that starts as "rundll32.exe /sta {CLSID}".
+- Other software may start its own COM server with the localserver switch.
+level: medium

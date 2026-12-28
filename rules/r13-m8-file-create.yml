@@ -1,7 +1,8 @@
 title: Lab Mshta Or Rundll32 Writes Executable Script Or Dump
 id: d94f6e35-1a2b-4c8d-b0e6-7f3a2c5d6e13
 status: experimental
-description: M8 and R13. Python also limits this to 60 seconds after process start.
+description: M8 and R13. Python also limits this to 60 seconds after process start, and accepts the MSI unpack
+  folder only for the package named in the command line with msiexec.exe as parent.
 references:
 - https://attack.mitre.org/techniques/T1218/005/
 - https://attack.mitre.org/techniques/T1218/011/
@@ -42,7 +43,10 @@ detection:
     - '.hta'
     - '.js'
     - '.vbs'
-  condition: (selection_image and selection_file and not filter_cache) or selection_dump
+  filter_msi_unpack:
+    Image|endswith: '\rundll32.exe'
+    TargetFilename|re: '(?i)^[a-z]:\\Windows\\Installer\\MSI[0-9a-f]+\.tmp-\\[^\\]+\.dll$'
+  condition: (selection_image and selection_file and not filter_cache and not filter_msi_unpack) or selection_dump
 falsepositives:
 - HTA installers and administrative tools that unpack files.
 level: medium

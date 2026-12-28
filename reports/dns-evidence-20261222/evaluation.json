@@ -1,0 +1,304 @@
+{
+ "note": "regression on data already seen",
+ "groups": {
+  "development-76": {
+   "files": 76,
+   "dns_records": 0,
+   "alerts": 46,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "benign-expansion-20261210": {
+   "files": 124,
+   "dns_records": 0,
+   "alerts": 7,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "heldout-20261210": {
+   "files": 12,
+   "dns_records": 0,
+   "alerts": 5,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "heldout-20261210-rerun": {
+   "files": 3,
+   "dns_records": 0,
+   "alerts": 1,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "heldout2-20261210": {
+   "files": 12,
+   "dns_records": 0,
+   "alerts": 7,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "heldout3-20261219": {
+   "files": 53,
+   "dns_records": 0,
+   "alerts": 8,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "heldout4-20261219": {
+   "files": 50,
+   "dns_records": 0,
+   "alerts": 10,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "heldout5-20261219": {
+   "files": 50,
+   "dns_records": 0,
+   "alerts": 10,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "external-attacks-20261219": {
+   "files": 29,
+   "dns_records": 0,
+   "alerts": 41,
+   "alerts_with_dns": 0,
+   "files_with_dns_evidence": 0,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "external-attacks2-20261219": {
+   "files": 287,
+   "dns_records": 819,
+   "alerts": 78,
+   "alerts_with_dns": 18,
+   "files_with_dns_evidence": 4,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "round2-20261219": {
+   "files": 489,
+   "dns_records": 8059,
+   "alerts": 65,
+   "alerts_with_dns": 4,
+   "files_with_dns_evidence": 3,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  },
+  "round3-20261219": {
+   "files": 187,
+   "dns_records": 8742,
+   "alerts": 175,
+   "alerts_with_dns": 32,
+   "files_with_dns_evidence": 7,
+   "different_from_frozen": 0,
+   "stream_mismatch": 0
+  }
+ },
+ "total": {
+  "files": 1372,
+  "dns_records": 17620,
+  "alerts": 453,
+  "alerts_with_dns": 54,
+  "files_with_dns_evidence": 14,
+  "different_from_frozen": 0,
+  "stream_mismatch": 0
+ },
+ "differences": [],
+ "stream_mismatches": [],
+ "with_dns_evidence": [
+  {
+   "group": "external-attacks2-20261219",
+   "id": "EX2-S003",
+   "dns_records": 392,
+   "alerts": 11,
+   "with_dns": [
+    "R14",
+    "R2"
+   ],
+   "alerts_with_dns": 9,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "external-attacks2-20261219",
+   "id": "EX2-S009",
+   "dns_records": 6,
+   "alerts": 5,
+   "with_dns": [
+    "R11",
+    "R14",
+    "R2"
+   ],
+   "alerts_with_dns": 4,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "external-attacks2-20261219",
+   "id": "EX2-S014",
+   "dns_records": 237,
+   "alerts": 27,
+   "with_dns": [
+    "R1"
+   ],
+   "alerts_with_dns": 4,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "external-attacks2-20261219",
+   "id": "EX2-S016",
+   "dns_records": 17,
+   "alerts": 1,
+   "with_dns": [
+    "M2"
+   ],
+   "alerts_with_dns": 1,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round2-20261219",
+   "id": "EX3-S074",
+   "dns_records": 38,
+   "alerts": 3,
+   "with_dns": [
+    "M1"
+   ],
+   "alerts_with_dns": 1,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round2-20261219",
+   "id": "EX3-S075",
+   "dns_records": 43,
+   "alerts": 3,
+   "with_dns": [
+    "M1"
+   ],
+   "alerts_with_dns": 1,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round2-20261219",
+   "id": "EX3-S265",
+   "dns_records": 4,
+   "alerts": 2,
+   "with_dns": [
+    "M1",
+    "M9"
+   ],
+   "alerts_with_dns": 2,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S037",
+   "dns_records": 49,
+   "alerts": 3,
+   "with_dns": [
+    "M1"
+   ],
+   "alerts_with_dns": 3,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S038",
+   "dns_records": 111,
+   "alerts": 1,
+   "with_dns": [
+    "M1"
+   ],
+   "alerts_with_dns": 1,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S082",
+   "dns_records": 3,
+   "alerts": 97,
+   "with_dns": [
+    "M1",
+    "M10"
+   ],
+   "alerts_with_dns": 2,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S085",
+   "dns_records": 125,
+   "alerts": 28,
+   "with_dns": [
+    "R1",
+    "R10",
+    "R4"
+   ],
+   "alerts_with_dns": 16,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S136",
+   "dns_records": 21,
+   "alerts": 2,
+   "with_dns": [
+    "M9"
+   ],
+   "alerts_with_dns": 2,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S168",
+   "dns_records": 21,
+   "alerts": 12,
+   "with_dns": [
+    "R1",
+    "R12",
+    "R13",
+    "R14"
+   ],
+   "alerts_with_dns": 6,
+   "same_as_frozen": true,
+   "stream_matches": true
+  },
+  {
+   "group": "round3-20261219",
+   "id": "EX4-S171",
+   "dns_records": 218,
+   "alerts": 11,
+   "with_dns": [
+    "R1"
+   ],
+   "alerts_with_dns": 2,
+   "same_as_frozen": true,
+   "stream_matches": true
+  }
+ ]
+}

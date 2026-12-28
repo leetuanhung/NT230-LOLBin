@@ -1,0 +1,354 @@
+{
+ "patterns": {
+  "R5-MELD": {
+   "rundll32 shell32.dll,control_rundll <users>\\<f>.cpl,": {
+    "label": "abuse",
+    "reason": "mẫu thả file CPL vào thư mục người dùng rồi mở bằng control.exe"
+   },
+   "rundll32 shell32.dll,#44 <users>\\<f>.cpl,": {
+    "label": "abuse",
+    "reason": "lần chạy lại 32-bit của cùng file CPL"
+   },
+   "rundll32 shell32.dll,control_rundll <relative>\\<f>.<ext>": {
+    "label": "abuse",
+    "reason": "mẫu nạp thư viện tên ngẫu nhiên, đuôi lạ, qua control.exe"
+   },
+   "rundll32 shell32.dll,#44 <relative>\\<f>.<ext>": {
+    "label": "abuse",
+    "reason": "lần chạy lại 32-bit của cùng thư viện đuôi lạ"
+   },
+   "rundll32 user32.dll,updateperusersystemparameters": {
+    "label": "unclear",
+    "reason": "script của mẫu gọi hàm làm mới cài đặt màn hình; không thuộc hành vi nào trong tiêu chí abuse"
+   },
+   "rundll32 user32.dll,swapmousebutton": {
+    "label": "unclear",
+    "reason": "script của mẫu đảo nút chuột; không thuộc hành vi nào trong tiêu chí abuse"
+   },
+   "rundll32 apphelp.dll,shimflushcache": {
+    "label": "abuse",
+    "reason": "xóa dấu vết: cùng script còn xóa AppCompatCache, Amcache, RecentApps và TypedPaths"
+   },
+   "rundll32 url.dll,openurl tg://setlanguage?lang=classic-zh-cn": {
+    "label": "abuse",
+    "reason": "dùng hàm của Windows để mở Telegram từ bộ cài giả; ca sát ranh giới, gán theo đúng câu chữ của tiêu chí"
+   },
+   "rundll32 setupapi,installhinfsection defaultinstall 0 <users>\\<f>.inf": {
+    "label": "abuse",
+    "reason": "cài INF do mẫu thả vào thư mục Temp"
+   },
+   "rundll32": {
+    "label": "abuse",
+    "reason": "mẫu mở rundll32 không tham số"
+   },
+   "rundll32 <users>\\<f>.dll,<name>": {
+    "label": "abuse",
+    "reason": "chạy DLL do mẫu thả vào thư mục người dùng"
+   },
+   "rundll32 <users>\\<f>.dll,<name> <args>": {
+    "label": "abuse",
+    "reason": "chạy DLL do mẫu thả vào thư mục người dùng"
+   },
+   "rundll32 <other>\\<f>.dll,<name> <args>": {
+    "label": "abuse",
+    "reason": "chạy DLL do mẫu thả vào thư mục tên ngẫu nhiên ở gốc ổ đĩa"
+   },
+   "rundll32 <other>\\<f>.dll,<name>": {
+    "label": "abuse",
+    "reason": "chạy DLL của phần mềm quảng cáo do mẫu cài"
+   },
+   "rundll32 pinv0.dll , installmydll": {
+    "label": "abuse",
+    "reason": "chạy DLL của mẫu qua hàm cài đặt"
+   },
+   "mshta <users>\\<f>.hta": {
+    "label": "abuse",
+    "reason": "chạy HTA do mẫu thả vào thư mục người dùng"
+   },
+   "mshta <users>\\<f>.hta <guid><guid>": {
+    "label": "abuse",
+    "reason": "chạy HTA do mẫu thả, mở qua liên kết đuôi file"
+   },
+   "mshta <programdata>\\<f>.hta": {
+    "label": "abuse",
+    "reason": "chạy HTA do mẫu thả vào ProgramData"
+   },
+   "mshta <url>.txt": {
+    "label": "abuse",
+    "reason": "chạy nội dung tải từ Internet"
+   },
+   "mshta javascript:<script>": {
+    "label": "abuse",
+    "reason": "chạy script viết ngay trong dòng lệnh"
+   }
+  },
+  "R5-BOTS2": {
+   "rundll32 <programdata>\\<f>.dll,<name> <args>": {
+    "label": "benign",
+    "reason": "Symantec Endpoint Protection chạy DLL quét của chính nó"
+   },
+   "rundll32 aepdu.dll,aepdurunupdate": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 /d srrstr.dll,executescheduledsppcreation": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "Windows mở máy chủ COM của chính nó"
+   }
+  },
+  "R5-BOTS3": {
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "Windows mở máy chủ COM của chính nó"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   }
+  },
+  "R5-PAWS": {
+   "rundll32 pcasvc.dll,pcapatchsdbtask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 capabilityaccessmanager.dll,capabilityaccessmanagerdostoremaintenance": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   }
+  },
+  "R5-CURRENTIS": {
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   }
+  },
+  "R5-LMD": {
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 pcasvc.dll,pcapatchsdbtask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart": {
+    "label": "benign",
+    "reason": "tác vụ của Windows gọi DLL của chính Windows"
+   },
+   "rundll32 sysmain.dll,pfsvwsswapassessmenttask": {
+    "label": "benign",
+    "reason": "tác vụ của Windows, mở winsat.exe để đo ổ đĩa"
+   },
+   "rundll32 edgehtml.dll,#0 <package>": {
+    "label": "benign",
+    "reason": "Windows gọi edgehtml.dll cho một gói ứng dụng của Microsoft"
+   },
+   "rundll32 generaltel.dll,runinusercxt <token> <guid> <guid> isadmin wamaccountcount": {
+    "label": "benign",
+    "reason": "CompatTelRunner gọi thành phần đo từ xa của Windows"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "Windows mở máy chủ COM của chính nó"
+   },
+   "rundll32 shell32.dll,control_rundll powercfg.cpl @0,/editplan:<guid>": {
+    "label": "benign",
+    "reason": "người dùng mở phần cài đặt nguồn điện của Windows"
+   },
+   "rundll32 inetcpl.cpl,clearmytracksbyprocess flags:0 winx:0 winy:0 ieframe:0": {
+    "label": "benign",
+    "reason": "Internet Explorer tự dọn dữ liệu duyệt web"
+   },
+   "rundll32": {
+    "label": "benign",
+    "reason": "bộ cập nhật Microsoft Edge gọi rundll32 không tham số"
+   },
+   "rundll32 <other>\\<f>.dll,<name> <args>": {
+    "label": "benign",
+    "reason": "DLL của Office 2007, được gọi từ WinRAR; sau đó chỉ ghi khóa registry của Office"
+   },
+   "rundll32 davclnt.dll,davsetcookie <host> <url>": {
+    "label": "benign",
+    "reason": "Windows tự nối lại ổ mạng tới Sysinternals Live của Microsoft mỗi lần đăng nhập; tác giả ghi là bình thường"
+   },
+   "rundll32 davclnt.dll,davsetcookie <host> <url>.exe": {
+    "label": "unclear",
+    "reason": "chạy trong vòng 22 giây sau khi gọi PsExec từ ổ WebDAV; thời điểm gợi ý di chuyển ngang nhưng tác giả ghi là bình thường"
+   },
+   "rundll32 <other>\\<f>.dll": {
+    "label": "abuse",
+    "reason": "chạy evil.dll qua MMC, cmd và WinRM; tác giả ghi là tấn công"
+   }
+  }
+ },
+ "processes": {
+  "3efebbf7188507df-1": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "565ba37db962f10e-1": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-1": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-2": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-3": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-4": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-5": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-6": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-7": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-8": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-9": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-10": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-11": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-12": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-13": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-14": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-15": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-16": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-17": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-18": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-19": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-20": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-21": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-22": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "6232ab81f91b3c55-23": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "8ca07bac80251aac-1": {
+   "label": "unclear",
+   "reason": "file tên rundll32.exe ngoài thư mục Windows; báo cáo không cho biết đó là bản sao của Windows hay mã độc mang tên này"
+  },
+  "{a190aab6-c1d5-6390-4d01-000000001e00}": {
+   "label": "unclear",
+   "reason": "PsExec tới máy khác chạy 24 giây trước; tác giả ghi cả hai là bình thường"
+  },
+  "{a190aab6-c137-6390-4a01-000000001e00}": {
+   "label": "unclear",
+   "reason": "chạy 21 đến 30 giây sau lệnh gắn ổ mạng mà tác giả ghi là tấn công, nhưng chính nó được ghi là bình thường"
+  },
+  "{a190aab6-b9c8-6390-1901-000000001e00}": {
+   "label": "unclear",
+   "reason": "chạy 21 đến 30 giây sau lệnh gắn ổ mạng mà tác giả ghi là tấn công, nhưng chính nó được ghi là bình thường"
+  },
+  "{a190aab6-5672-6390-7a07-000000001c00}": {
+   "label": "unclear",
+   "reason": "chạy 21 đến 30 giây sau lệnh gắn ổ mạng mà tác giả ghi là tấn công, nhưng chính nó được ghi là bình thường"
+  },
+  "{a190aab6-5672-6390-7907-000000001c00}": {
+   "label": "unclear",
+   "reason": "chạy 21 đến 30 giây sau lệnh gắn ổ mạng mà tác giả ghi là tấn công, nhưng chính nó được ghi là bình thường"
+  },
+  "{B81B27B7-BB9A-61F9-600D-02000000CE01}": {
+   "label": "unclear",
+   "reason": "lệnh giống các lần bình thường nhưng tác giả ghi là tấn công"
+  }
+ }
+}

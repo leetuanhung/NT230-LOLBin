@@ -1,0 +1,157 @@
+\section{CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN NGHIÊN CỨU}
+\label{ch:ly-thuyet}
+
+\begin{quickbox}
+Trước khi bàn tới luật phát hiện, cần hiểu rõ hai công cụ \texttt{mshta.exe} và \texttt{rundll32.exe} sinh ra để làm gì, kẻ tấn công mượn chúng bằng những mánh khóe nào, và Sysmon nhìn thấy gì khi chúng chạy. Cuối mục đối chiếu các khóa luận và công trình quốc tế tiêu biểu để định vị rõ lựa chọn thiết kế của đồ án.
+\end{quickbox}
+
+\subsection{Kiến thức nền tảng Windows cần biết}
+
+Bạn không cần giỏi lập trình hệ thống để hiểu mục này; chỉ cần nắm năm khái niệm cốt lõi sau:
+
+\begin{itemize}
+  \item \textbf{Tiến trình (Process):} Mỗi khi một chương trình đang chạy (ví dụ trình duyệt hay cửa sổ \texttt{cmd.exe}), Windows tạo ra một tiến trình kèm đường dẫn tệp (\texttt{Image}), câu lệnh khởi chạy (\texttt{CommandLine}) và một mã số tạm thời gọi là \texttt{PID}.
+  \item Quan hệ cha--con (Parent--Child): Một chương trình mở ra chương trình khác tạo thành cây gia phả. Ví dụ: người dùng bấm vào Word (cha), Word tự nhiên mở \texttt{mshta.exe} (con), rồi \texttt{mshta.exe} mở \texttt{powershell.exe} (cháu). Trong nhiều cuộc tấn công, bản thân tên chương trình không lạ, nhưng cặp cha--con mới là dấu hiệu tố giác.
+  \item Thư viện DLL (Dynamic-Link Library): Khác với tệp \texttt{.exe} tự chạy được, tệp \texttt{.dll} là ``hộp dụng cụ'' chứa nhiều hàm (export) dùng chung. Để gọi một hàm bên trong DLL, người ta gọi bằng tên hàm (như \texttt{Control\_RunDLL}) hoặc bằng số thứ tự nội bộ gọi là ordinal (như \texttt{\#44}, \texttt{\#135}).
+  \item Cơ chế COM (Component Object Model): Hệ thống cho phép phần mềm gọi các ``đối tượng'' đã đăng ký trong Registry của Windows bằng mã định danh \texttt{CLSID} (dạng GUID trong ngoặc nhọn, ví dụ \texttt{\{B5F8350B-...\}}) hoặc tên ngắn \texttt{ProgID}. Kẻ tấn công có thể đổi đường dẫn phía sau một \texttt{CLSID} để Windows vô tình chạy mã của chúng (COM hijacking \cite{mitre_t1546_015}).
+  \item \textbf{Tệp HTA (HTML Application):} Giống một trang web có thể chứa HTML, JavaScript hoặc VBScript, nhưng chạy như ứng dụng máy tính Windows nên không bị hàng rào bảo mật của trình duyệt web giới hạn --- script bên trong có thể mở PowerShell, đọc/ghi tệp hay nối mạng trực tiếp.
+\end{itemize}
+
+\subsection{\texttt{mshta.exe} (MITRE ATT\&CK \texttt{T1218.005}) và cách kẻ tấn công lạm dụng}
+\label{sec:mshta}
+
+\textbf{Chức năng hợp lệ:} \texttt{mshta.exe} nằm trong \texttt{C:\textbackslash Windows\textbackslash System32\textbackslash} (bản 64-bit) và \texttt{SysWOW64\textbackslash} (bản 32-bit). Microsoft tạo ra nó để mở các tệp ứng dụng HTML (\texttt{.hta}) nội bộ, chẳng hạn giao diện cài đặt phần mềm hoặc công cụ hỗ trợ quản trị cũ.
+
+Vì sao kẻ tấn công thích \texttt{mshta.exe}? Vì nó là chương trình hợp pháp có chữ ký Microsoft, chạy được cả JavaScript lẫn VBScript với toàn quyền người dùng, và thậm chí chạy được mã mà không cần lưu tệp nào lên ổ đĩa (fileless). Năm cách lạm dụng phổ biến nhất trong tài liệu MITRE \cite{mitre_t1218_005} và LOLBAS \cite{lolbas} gồm:
+
+\begin{enumerate}
+  \item Nhúng script trực tiếp trên dòng lệnh (inline script, fileless): Truyền thẳng \texttt{javascript:...} hoặc \texttt{vbscript:...} sau tên \texttt{mshta.exe}. Không có tệp \texttt{.hta} nào nằm trên đĩa để AV quét.
+  \item Nạp tệp \texttt{.hta} từ xa qua URL hoặc mạng nội bộ (UNC): Gọi \texttt{mshta.exe https://...} hoặc \texttt{mshta.exe \textbackslash\textbackslash may-chu\textbackslash share\textbackslash file.hta}. Mã độc nằm ở máy chủ ngoài hoặc ổ chia sẻ mạng nên dễ thay đổi nội dung bất cứ lúc nào.
+  \item Lạm dụng giao thức \texttt{about:} kèm thẻ \texttt{<hta:application><script>}: Nhét cả một trang HTML mini ngay sau tiền tố \texttt{about:}, đôi khi kèm mã hóa phần trăm (\texttt{\%\%20}, \texttt{\%\%3C}) để đánh lừa bộ lọc văn bản thông thường.
+  \item Mở gián tiếp qua COM (\texttt{-Embedding}): Windows hoặc dịch vụ \texttt{svchost.exe} gọi \texttt{mshta.exe -Embedding}. Dòng lệnh hoàn toàn sạch sẽ, không lộ URL hay tên script.
+  \item Mở tệp \texttt{.hta} cục bộ nhưng đẻ tiến trình con hoặc được gọi từ nguồn lạ: Tệp \texttt{.hta} được tải về \texttt{Temp}/\texttt{AppData}/\texttt{Downloads} rồi chạy qua Word/Excel/OneNote (tài liệu đính kèm độc hại), qua WMI (công cụ quản trị Windows từ xa, tiến trình \texttt{WmiPrvSE.exe}) hoặc tự mở \texttt{cmd.exe}/\texttt{powershell.exe} bên trong. Một biến thể thực tế khác là đổi tên hoặc sao chép \texttt{mshta.exe} sang thư mục khác để né luật chỉ kiểm tra tên tệp.
+\end{enumerate}
+
+\subsection{\texttt{rundll32.exe} (MITRE ATT\&CK \texttt{T1218.011}) và cách kẻ tấn công lạm dụng}
+\label{sec:rundll32}
+
+\textbf{Chức năng hợp lệ:} Theo tài liệu Microsoft \cite{ms_rundll32}, \texttt{rundll32.exe} dùng để nạp một tệp DLL và gọi một hàm cụ thể bên trong DLL đó, theo cú pháp chuẩn:
+\begin{center}
+  {\footnotesize\texttt{rundll32.exe <DLL>,<hàm> [tham\_số]}}
+\end{center}
+Ví dụ, Windows thường xuyên dùng \texttt{rundll32.exe} để mở cửa sổ Control Panel, làm mới giao diện ứng dụng Store (\texttt{AppXDeploymentExtensions.OneCore.dll,}\allowbreak\texttt{ShellRefresh}), hoặc chạy tác vụ quét khởi động định kỳ (\texttt{Startupscan.dll,SusRunTask}).
+
+Bảy cách kẻ tấn công lạm dụng \texttt{rundll32.exe} \cite{mitre_t1218_011,mitre_t1546_015,lolbas}:
+
+\begin{enumerate}
+  \item Nạp DLL từ thư mục ghi được hoặc ngụy trang đuôi tệp: Thay vì để tệp ở \texttt{System32}, mã độc thả thư viện vào \texttt{Users\textbackslash...\textbackslash AppData}, \texttt{Temp} hoặc \texttt{ProgramData}, rồi đổi đuôi thành \texttt{.png}, \texttt{.ttf}, \texttt{.dat} hay \texttt{.init} để đánh lừa người xem. \texttt{rundll32.exe} vẫn nạp bình thường miễn là bên trong đúng định dạng DLL.
+  \item Gọi hàm bằng số thứ tự (ordinal): Viết \texttt{evil.dll,\#2} hoặc \texttt{shell32.dll,\#44} thay vì tên chữ dễ đọc, khiến bộ lọc từ khóa theo tên hàm bị vô hiệu hóa.
+  \item Mượn DLL hệ thống làm ``cầu nối'' (proxy execution): Thay vì tự mang mã độc, kẻ tấn công gọi chính các DLL có chữ ký Microsoft nhưng hỗ trợ chạy lệnh, mở tệp, tải script hoặc cài đặt:
+    \begin{itemize}
+      \item \texttt{mshtml.dll,RunHTMLApplication} (hoặc ordinal \texttt{\#135}): chạy JavaScript/VBScript hoặc giao thức \texttt{about:} ngay bên trong \texttt{rundll32};
+      \item \texttt{advpack.dll}, \texttt{ieadvpack.dll}, \texttt{syssetup.dll}, \texttt{setupapi.dll}: lạm dụng API cài đặt tệp cấu hình \texttt{.inf} để thực thi lệnh;
+      \item \texttt{url.dll}, \texttt{ieframe.dll}, \texttt{shdocvw.dll}: dùng \texttt{FileProtocolHandler} hoặc \texttt{OpenURL} để mở tệp thực thi, script hoặc URL nguy hiểm;
+      \item \texttt{pcwutl.dll,LaunchApplication} và \texttt{zipfldr.dll,RouteTheCall}: trực tiếp khởi chạy một chương trình khác;
+      \item \texttt{shell32.dll,Control\_RunDLL} (hoặc \texttt{\#44}): nạp tệp không phải \texttt{.cpl} hoặc nằm ở vị trí đáng ngờ; \texttt{desk.cpl,InstallScreenSaver}: chạy trình bảo vệ màn hình \texttt{.scr};
+      \item \texttt{davclnt.dll,DavSetCookie}: kết nối tới máy chủ WebDAV; \texttt{dfshim.dll}: mở ứng dụng ClickOnce từ xa.
+    \end{itemize}
+  \item Trích xuất bộ nhớ chứa mật khẩu bằng \texttt{comsvcs.dll}: Gọi hàm \texttt{MiniDump} (theo tên hoặc ordinal) để đổ vùng nhớ của tiến trình hệ thống \texttt{lsass.exe} ra tệp \texttt{.dmp} rồi mang đi giải mã mật khẩu.
+  \item Chạy rỗng không tham số (process hollowing / tiêm mã): Nhiều mã độc gọi \texttt{rundll32.exe} không kèm bất kỳ tham số nào, sau đó tiêm mã độc vào tiến trình rỗng đó rồi kết nối ra ngoài (thường kèm mạng \texttt{Event ID 3}).
+  \item Nạp đối tượng COM qua công tắc \texttt{-sta}, \texttt{/sta}, \texttt{-localserver}: Dòng lệnh không hề chứa tên DLL nào, chỉ chứa một mã \texttt{CLSID} hoặc \texttt{ProgID} (kỹ thuật giao thoa giữa \texttt{T1218.011} và \texttt{T1546.015}).
+  \item Né luật bằng công tắc \texttt{/d} hoặc đổi tên tệp thực thi: Chèn công tắc \texttt{/d} trước tên DLL (ví dụ \texttt{rundll32.exe /d acproxy.dll,...}) làm bộ tách chuỗi đơn giản hiểu nhầm \texttt{/d} là tên thư viện; hoặc đổi tên tệp \texttt{rundll32.exe} thành \texttt{helper.exe} (nhưng trường \texttt{OriginalFileName} trong tiêu đề tệp vẫn ghi \texttt{RUNDLL32.EXE}).
+\end{enumerate}
+
+\subsection{Telemetry Sysmon và cơ chế nối bằng \texttt{ProcessGuid}}
+\label{sec:sysmon}
+
+Sysmon (System Monitor) là công cụ miễn phí chính thức của Microsoft \cite{ms_sysmon}, hoạt động như một dịch vụ nền của Windows để ghi lại các sự kiện chi tiết mà nhật ký bảo mật mặc định thường bỏ qua. Đồ án sử dụng năm loại sự kiện (Event ID -- EID):
+
+\begin{itemize}
+  \item \textbf{EID 1} (Tạo tiến trình --- Process Creation): Nguồn quan trọng nhất, ghi đường dẫn ảnh (\texttt{Image}), tên gốc (\texttt{OriginalFileName}), toàn bộ câu lệnh (\texttt{CommandLine}), thư mục hiện hành (\texttt{CurrentDirectory}), mức quyền (\texttt{IntegrityLevel}), mã \texttt{ProcessGuid} và thông tin đầy đủ của tiến trình cha.
+  \item \textbf{EID 3} (Kết nối mạng --- Network Connection): Ghi địa chỉ/cổng nguồn và đích, giao thức và cờ khởi tạo kết nối (\texttt{Initiated}). Lưu ý: EID 3 mặc định bị tắt trong nhiều cấu hình Sysmon nên ``không thấy EID 3'' không đồng nghĩa ``không nối mạng''.
+  \item \textbf{EID 7} (Nạp thư viện --- Image Load): Ghi rõ tệp DLL nào vừa được nạp vào tiến trình (\texttt{ImageLoaded}), có chữ ký số hợp lệ hay không (\texttt{Signed}, \texttt{SignatureStatus}). Rất hữu ích khi câu lệnh giấu tên DLL, nhưng tạo lượng log rất lớn.
+  \item \textbf{EID 11} (Tạo tệp --- File Create): Ghi tệp nào vừa được tiến trình tạo ra (\texttt{TargetFilename}), ví dụ tạo tệp \texttt{.dmp}, script hoặc tệp thực thi mới.
+  \item \textbf{EID 22} (Truy vấn DNS --- DNS Query): Ghi tên miền (\texttt{QueryName}) mà tiến trình hỏi trước khi kết nối IP. Trong phiên bản detector hiện tại (\texttt{r8}, trình bày ở Mục~\ref{ch:giai-phap}), EID 22 chỉ gắn thêm làm bằng chứng bổ trợ, không tự tạo cảnh báo riêng.
+\end{itemize}
+
+\begin{termbox}[Tại sao dùng \texttt{ProcessGuid} thay vì \texttt{PID}?]
+Số \texttt{PID} trên Windows chỉ là một số nguyên nhỏ và bị tái sử dụng liên tục ngay sau khi một tiến trình cũ kết thúc. Nếu nối sự kiện mạng bằng \texttt{PID}, ta rất dễ ghép nhầm kết nối của chương trình mới vào tiến trình cũ đã tắt. Ngược lại, \texttt{ProcessGuid} là một mã định danh duy nhất được Sysmon sinh riêng cho từng lượt chạy (kết hợp thời điểm khởi tạo và bộ đếm), nên khóa cặp \texttt{(Computer, ProcessGuid)} cho phép ghép chính xác cha--con, mạng, DLL và tệp tạo ra trên cùng một máy.
+\end{termbox}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 1.2cm,
+  proc/.style={draw=Navy, fill=SoftBlue, rounded corners=2pt, minimum height=0.90cm, text width=3.8cm, align=center, font=\scriptsize},
+  ev/.style={draw=Teal, fill=SoftTeal, rounded corners=2pt, minimum height=0.72cm, text width=3.2cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.1mm]}, semithick, Navy},
+  earr/.style={-{Stealth[length=1.9mm]}, dashed, Teal}
+]
+  \node[proc] (p0) {\textbf{Tiến trình cha (EID 1)}\\ \texttt{WmiPrvSE.exe} / \texttt{winword.exe}\\ \texttt{GUID: \{P0\}}};
+  \node[proc, fill=SoftWarm, draw=Amber, right=1.4cm of p0, text width=4.4cm] (p1) {\textbf{LOLBin mục tiêu (EID 1)}\\ \texttt{mshta.exe} / \texttt{rundll32.exe}\\ \texttt{ParentGuid: \{P0\}}\\ \texttt{ProcessGuid: \{G1\}}};
+  \node[proc, fill=SoftRed, draw=Brick, right=1.4cm of p1, text width=3.6cm] (p2) {\textbf{Tiến trình con (EID 1)}\\ \texttt{cmd.exe} / \texttt{powershell.exe}\\ \texttt{ParentGuid: \{G1\}}};
+
+  \draw[arr] (p0) -- node[above, font=\scriptsize] {tạo ra} (p1);
+  \draw[arr] (p1) -- node[above, font=\scriptsize] {tạo ra} (p2);
+
+  \node[ev, below=0.95cm of p1, xshift=-5.55cm] (e3) {\textbf{EID 3 (Mạng)}\\ Nối IP công cộng :443};
+  \node[ev, below=0.95cm of p1, xshift=-1.85cm] (e7) {\textbf{EID 7 (Nạp DLL)}\\ DLL lạ / không ký số};
+  \node[ev, below=0.95cm of p1, xshift=1.85cm] (e11) {\textbf{EID 11 (Tạo tệp)}\\ Ghi \texttt{.exe/.ps1/.dmp}};
+  \node[ev, below=0.95cm of p1, xshift=5.55cm] (e22) {\textbf{EID 22 (DNS)}\\ Bằng chứng tên miền};
+
+  \draw[earr] (e3.north) |- ($(p1.south)+(0,-0.40)$) -| (p1.south);
+  \draw[earr] (e7.north) -- ($(p1.south)+(-0.75,0)$);
+  \draw[earr] (e11.north) -- ($(p1.south)+(0.75,0)$);
+  \draw[earr] (e22.north) |- ($(p1.south)+(0,-0.40)$) -| (p1.south);
+  \node[font=\scriptsize\itshape\color{Teal}, below=0.10cm of p1.south, fill=white, inner sep=1pt] {Cùng \texttt{(Computer, ProcessGuid = \{G1\})}};
+\end{tikzpicture}
+\caption{Cơ chế dùng \texttt{(Computer, ProcessGuid)} để nối cây tiến trình và 5 loại sự kiện Sysmon.}
+\label{fig:sysmon-guid}
+\end{figure*}
+
+Trích đoạn log mẫu an toàn lấy từ tệp \texttt{samples/sysmon-synthetic.jsonl} trong kho lưu trữ được trình bày ở Hình~\ref{fig:log21}, minh họa đúng các trường mà bộ phát hiện đọc.
+
+\begin{figure*}[t]
+\begin{listingbox}{Log 2.1 --- Trích đoạn JSON sự kiện Sysmon (EID 1 và EID 3) từ \texttt{samples/sysmon-synthetic.jsonl}}
+\begin{LogCode}
+// [1] EID 1: rundll32.exe chạy không có tham số (nghi tiêm mã vào tiến trình rỗng)
+{ "EventID": 1, "UtcTime": "2026-11-05 08:04:00.000", "Computer": "LAB-VM",
+  "Image": "C:\\Windows\\System32\\rundll32.exe", "OriginalFileName": "RUNDLL32.EXE",
+  "CommandLine": "rundll32.exe", "ProcessGuid": "{NETWORK-R}",
+  "ParentProcessGuid": "{EXPLORER}", "ParentImage": "C:\\Windows\\explorer.exe" }
+// [2] EID 3: 10 giây sau, CÙNG ProcessGuid "{NETWORK-R}" kết nối ra IP công cộng
+{ "EventID": 3, "UtcTime": "2026-11-05 08:04:10.000", "Computer": "LAB-VM",
+  "Image": "C:\\Windows\\System32\\rundll32.exe", "ProcessGuid": "{NETWORK-R}",
+  "Initiated": "true", "Protocol": "tcp", "DestinationIp": "8.8.8.8", "DestinationPort": "443" }
+// => Detector ghép [1] và [2] trong cửa sổ 60 giây: khớp R14 (chạy rỗng) và R2 (nối mạng).
+\end{LogCode}
+\end{listingbox}
+\caption{Minh họa sự kiện Sysmon EID 1 và EID 3 được nối cùng \texttt{ProcessGuid} để kích hoạt \texttt{R14} và \texttt{R2}.}
+\label{fig:log21}
+\end{figure*}
+
+\subsection{Tổng quan nghiên cứu và định vị bài báo}
+
+Các nghiên cứu và khóa luận quốc tế về phát hiện LOLBins đi theo ba hướng chính: (i) phân tích thực nghiệm quy mô lớn và luật tường minh (rule-based), (ii) học máy không giám sát (unsupervised learning), và (iii) học máy có giám sát / học chủ động (supervised / active learning). Bảng~\ref{tab:related-work} tóm tắt và định vị đồ án so với bốn công trình học thuật tiêu biểu cùng bộ chuẩn công nghiệp.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Đối chiếu bài báo với các công trình và chuẩn công khai cùng chủ đề.}
+\label{tab:related-work}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{3.2cm}p{3.7cm}X@{}}
+\toprule
+\textbf{Công trình} & \textbf{Phương pháp} & \textbf{Dữ liệu chính} & \textbf{Đóng góp / Khoảng trống rút ra} \\
+\midrule
+Barr-Smith et al. (IEEE S\&P 2021) \cite{barrsmith2021survivalism} & Phân tích quy mô lớn & 31,8 triệu mẫu malware Windows & Đo tỷ lệ LotL (9,41\% chung; 26,26\% APT) và chỉ ra khoảng trống phát hiện của 10 AV thương mại. \\
+Ongun et al. (LOLAL, 2021) \cite{ongun2021lolal} & Active learning + \texttt{cmd2vec} & Dòng lệnh doanh nghiệp lớn & Giảm công gán nhãn cho ML, nhưng cần hạ tầng dữ liệu lớn và khó giải thích từng luật riêng. \\
+Nisslmueller (Twente MSc, 2022) \cite{nisslmueller2022lolbin} & Isolation Forest + đặc trưng tường minh & Log process creation & Chứng minh đặc trưng command line và parent--child quan trọng, nhưng bất thường dễ lẫn báo nhầm quản trị. \\
+AbuShqeir (SJSU MSc, 2023) \cite{abushqeir2023lolbin} & Gom mẫu lệnh (common pattern) + tương quan & Tập lệnh LOLBin & Hỗ trợ ý tưởng gom các câu lệnh khác tên tệp/số thành mẫu chung để chống thiên lệch họ mã độc. \\
+SigmaHQ \cite{sigmahq} & Luật YAML một sự kiện & Cộng đồng đóng góp & Phủ kỹ thuật rộng nhưng thiếu ngữ cảnh tương quan sâu nên nhiều báo nhầm (xem Mục~\ref{sec:sigma-baseline}). \\
+\midrule
+\textbf{Nghiên cứu này (\texttt{r8})} & 27 rule giải thích được + tương quan đa EID + tầng \texttt{low} & VM (356 ca) + 8 vòng công khai (log nhiều máy \& sandbox) & Tập trung sâu \texttt{mshta}+\texttt{rundll32}, đối chứng SigmaHQ, đánh giá pre-registration, mổ xẻ giới hạn bản chất. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Vì sao chọn rule-based giải thích được thay vì học máy (ML)? Trong đồ án, nhánh hồi quy logistic (Logistic Regression) đã được khảo sát về mặt thiết kế đặc trưng trong tài liệu nghiên cứu ban đầu nhưng chưa được huấn luyện. Với cỡ dữ liệu có nhãn chất lượng cao còn nhỏ và mục tiêu ưu tiên tính minh bạch trước hội đồng cũng như chuyên viên SOC, cách tiếp cận rule-based có bốn lợi thế rõ rệt: (1) mỗi cảnh báo giải thích được ngay ``khớp vì lý do nào, ở sự kiện nào''; (2) không bị ``học vẹt'' vào tên thư mục hay mã mẫu trong tập nhỏ; (3) dễ đối chiếu trực tiếp với MITRE ATT\&CK và SigmaHQ; và (4) dễ tách bạch vòng lặp sửa lỗi theo từng ca báo nhầm/bỏ sót cụ thể.

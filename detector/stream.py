@@ -10,8 +10,8 @@ import sys
 from time import sleep
 
 from .detect import (
-    SIDE_EVENT_IDS, SIDE_EVENT_SECONDS, _binary_kind, _event_id, _key, _utc, evaluate_process,
-    side_event_finding,
+    DNS_EVENT_ID, PARENT_ACTOR_RULES, SIDE_EVENT_IDS, SIDE_EVENT_SECONDS, _binary_kind, _event_id,
+    _key, _utc, dns_name, dns_names, evaluate_process, side_event_finding,
 )
 
 R2_SECONDS = 60
@@ -35,6 +35,7 @@ class StreamDetector:
         self.children = defaultdict(set)
         self.networks = defaultdict(dict)
         self.side_events = defaultdict(dict)
+        self.dns = defaultdict(dict)
         self.records = {}
         self.expiry = []
         self.serial = 0
@@ -45,7 +46,11 @@ class StreamDetector:
         event_id, key, fingerprint = token
         self.records[token] = (event, timestamp)
         self.serial += 1
-        retention = self.settings["parent_seconds"] if event_id == 1 else CONTEXT_SECONDS
+        # Names of the two binaries must outlive a slow child process. DNS of unknown processes
+        # leaves early, so it cannot crowd out process records.
+        keep = event_id == 1 or (event_id == DNS_EVENT_ID and (
+            key in self.processes or _binary_kind(event)))
+        retention = self.settings["parent_seconds"] if keep else CONTEXT_SECONDS
         heapq.heappush(self.expiry, (timestamp + retention + self.settings["lateness_seconds"], self.serial, token))
         if event_id == 1:
             self.processes[key] = event
@@ -56,6 +61,8 @@ class StreamDetector:
             self._context(event_id)[key][fingerprint] = event
 
     def _context(self, event_id):
+        if event_id == DNS_EVENT_ID:
+            return self.dns
         return self.side_events if event_id in SIDE_EVENT_IDS else self.networks
 
     def _evict(self, token):
@@ -81,7 +88,8 @@ class StreamDetector:
                         if child in self.processes]
         row = evaluate_process(event, self.processes.get(_key(event, "ParentProcessGuid")),
                                self.networks.get(key, {}).values(), child_events,
-                               self.side_events.get(key, {}).values())
+                               self.side_events.get(key, {}).values(), self.dns.get(key, {}).values(),
+                               self.dns.get(_key(event, "ParentProcessGuid"), {}).values())
         findings = row["alerts"] + row.get("low_signals", [])
         if rule in (None, "M2") and not self.processes.get(_key(event, "ParentProcessGuid")):
             if any(alert["rule_id"] == "M2" for alert in findings):
@@ -102,21 +110,37 @@ class StreamDetector:
                 del old[rule_id]
             else:
                 old[rule_id] = current
-            alert_id = sha256(json.dumps([*key, rule_id]).encode()).hexdigest()
-            yield dict(alert_id=alert_id, action="retract" if not current else "note" if current["level"] == "low" else "upsert",
-                       Computer=row["Computer"], ProcessGuid=row["ProcessGuid"], UtcTime=row["UtcTime"],
-                       rule_id=rule_id, alert=current)
+            yield self._change(key, row, rule_id, current)
         if old:
             self.alerts[key] = old
         else:
             self.alerts.pop(key, None)
+
+    @staticmethod
+    def _change(key, event, rule_id, alert):
+        return dict(alert_id=sha256(json.dumps([*key, rule_id]).encode()).hexdigest(),
+                    action="retract" if not alert else "note" if alert["level"] == "low" else "upsert",
+                    Computer=event["Computer"], ProcessGuid=event["ProcessGuid"], UtcTime=event["UtcTime"],
+                    rule_id=rule_id, alert=alert)
+
+    def _attach_dns(self, key):
+        """Add names to alerts that already exist; rules are not evaluated again."""
+        names = dns_names(self.dns[key].values())
+        for owner in [key, *sorted(self.children.get(key, set()) - {key})]:
+            for rule_id, alert in sorted(self.alerts.get(owner, {}).items()):
+                if ((rule_id in PARENT_ACTOR_RULES) != (owner != key)
+                        or alert["evidence"].get("dns_queries") == names):
+                    continue
+                updated = {**alert, "evidence": {**alert["evidence"], "dns_queries": names}}
+                self.alerts[owner][rule_id] = updated
+                yield self._change(owner, self.processes[owner], rule_id, updated)
 
     def ingest(self, events):
         changes = []
         for event in events:
             event_id, key = _event_id(event), _key(event)
             time = _utc(str(event.get("UtcTime") or ""))
-            if event_id not in {1, 3} | SIDE_EVENT_IDS or not key or not time:
+            if event_id not in {1, 3, DNS_EVENT_ID} | SIDE_EVENT_IDS or not key or not time:
                 self.stats["invalid_or_unsupported"] += 1
                 continue
             # Image loads and file writes are high volume; keep only reviewable ones.
@@ -124,6 +148,11 @@ class StreamDetector:
                     not side_event_finding(event)
                     or (key in self.processes and not _binary_kind(self.processes[key]))):
                 self.stats["side_events_ignored"] += 1
+                continue
+            if event_id == DNS_EVENT_ID and (
+                    not dns_name(event)
+                    or (key in self.processes and not _binary_kind(self.processes[key]))):
+                self.stats["dns_events_ignored"] += 1
                 continue
             timestamp = time.timestamp()
             if self.watermark is not None and timestamp < self.watermark - self.settings["lateness_seconds"]:
@@ -133,7 +162,8 @@ class StreamDetector:
                 self.stats["out_of_order"] += 1
             self.watermark = max(self.watermark, timestamp) if self.watermark is not None else timestamp
             self._expire()
-            fingerprint = None if event_id == 1 else sha256(
+            # A repeated query for the same name adds nothing.
+            fingerprint = None if event_id == 1 else dns_name(event) if event_id == DNS_EVENT_ID else sha256(
                 json.dumps(event, sort_keys=True).encode()).hexdigest()
             token = (event_id, key, fingerprint)
             if token in self.records:
@@ -154,6 +184,8 @@ class StreamDetector:
                     if child != key:
                         changes.extend(self._evaluate(child, "M2"))
                         changes.extend(self._evaluate(child, "R11"))
+            elif event_id == DNS_EVENT_ID:
+                changes.extend(self._attach_dns(key))
             elif event_id in SIDE_EVENT_IDS:
                 if key in self.processes:
                     for rule in SIDE_EVENT_RULES[event_id]:

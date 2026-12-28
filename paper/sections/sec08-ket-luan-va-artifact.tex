@@ -1,0 +1,54 @@
+\section{KẾT LUẬN VÀ BẢN ĐỒ ARTIFACT KIỂM CHỨNG}
+\label{ch:ket-luan}
+
+\begin{quickbox}
+Mục cuối trả lời trực tiếp bốn câu hỏi nghiên cứu (RQ1--RQ4) bằng đúng số liệu đã kiểm chứng và cung cấp bản đồ artifact 1--1 để giảng viên hoặc người đọc có thể lần ngược mọi khẳng định trong bài báo về đúng tệp gốc trong kho lưu trữ đồ án.
+\end{quickbox}
+
+\subsection{Trả lời bốn câu hỏi nghiên cứu}
+
+\begin{itemize}
+  \item \textbf{RQ1} (Khả năng phát hiện --- Recall): Trên tập hồi quy VM + Vòng 1--4, bản \texttt{r8} bắt được 107/111 ca/tệp (96,4\%) và 16/22 mẫu lệnh (433/460 tiến trình = 94,1\%) trên Vòng 5--6. Trên dữ liệu mới độc lập của riêng \texttt{r8} (Vòng 7--8), detector bắt 4/4 mẫu lệnh \texttt{abuse} (7/7 tiến trình), gồm một ca mã độc \texttt{R8-CERBERUS} được bắt nhờ nhánh \texttt{M10} mà bản \texttt{26-rules} v1 bỏ sót. Tuy nhiên, vì cỡ mẫu mới còn nhỏ (Wilson 95\%: 51,0--100\%), chưa đủ điều kiện thống kê để khẳng định vượt ngưỡng 85\%.
+  \item \textbf{RQ2} (Kiểm soát báo nhầm --- FPR): So với bộ rule chuẩn SigmaHQ trên 97 ca, đồ án giảm FPR từ 50,9\% (28/55) xuống 1,8\% (1/55). Trên tập hồi quy hiện tại, \texttt{r8} báo nhầm 19/314 ca VM (6,1\%), 0/371 tiến trình lành trong log tấn công và 1/94 tiến trình Nextron (giảm mạnh từ \texttt{66/94} ở \texttt{26-rules} v1). Trên dữ liệu độc lập Vòng 7--8, tỷ lệ báo nhầm theo tiến trình là 4/613 (0,7\%) và theo mẫu lệnh là 2/16 (12,5\%, Wilson 95\%: 3,5--36,0\%) do lộ hai ca FP mới (\texttt{R6} với \texttt{rstrui.exe} và \texttt{R1} với ScreenConnect MSI).
+  \item \textbf{RQ3} (Tính giải thích \& chi phí telemetry): Mọi cảnh báo đều nêu rõ \texttt{rule\_id}, mức độ, lý do khớp và bằng chứng (gồm tên miền DNS từ \texttt{EID 22}). Kết quả chế độ stream khớp offline 100\% trên cả 2.445 dòng kết quả với p95 2,4--4,1 ms và RAM 0,31--4,15 MiB. Trên 67 tệp log tấn công, chỉ \texttt{EID 1} (7,7\% bản ghi) đã bắt 62/67 tệp (31 tệp đa rule); bật đủ \texttt{EID 1, 3, 7, 11} tăng số tệp có $\ge 2$ bằng chứng độc lập lên 37.
+  \item \textbf{RQ4} (Độ phủ \& giới hạn): Bản \texttt{r8} phủ các nhánh chính của \texttt{T1218.005}, \texttt{T1218.011} và \texttt{T1546.015}, nhưng còn 2 rule có 0 ca tấn công thật (\texttt{M8, R9}), 8 rule ít bằng chứng, 0 tiến trình \texttt{mshta} lành tính công khai, và năm giới hạn bản chất đã phân tích thẳng thắn ở Mục~\ref{ch:gioi-han}.
+\end{itemize}
+
+\subsection{Bản đồ Artifact kiểm chứng trong kho lưu trữ}
+
+Bảng~\ref{tab:artifacts} ánh xạ trực tiếp mọi thành phần được trình bày trong bài báo sang đúng đường dẫn trong thư mục gốc \texttt{NT230-LOLBin/}.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Bản đồ artifact kiểm chứng 1--1 trong repository.}
+\label{tab:artifacts}
+\begin{tabularx}{\textwidth}{@{}p{4.1cm}Xp{4.8cm}@{}}
+\toprule
+\textbf{Thành phần / Nội dung} & \textbf{Đường dẫn trong repository} & \textbf{Ghi chú kiểm chứng} \\
+\midrule
+Trang chủ \& hướng dẫn đọc & \texttt{README.md}, \texttt{docs/README.md}, \texttt{reports/README.md} & Điều hướng cho người mới \\
+Web tương tác minh họa & \texttt{visualize/lolbin-visualize.html} & Mở trực tiếp, không cần mạng \\
+Mã nguồn detector (\texttt{r8}) & \texttt{detector/} (\texttt{detect.py}, \texttt{mshta\_rules.py}, \texttt{stream.py}, \texttt{live.py}) & 27 rule; khớp \texttt{r8} freeze \\
+Bản chụp khóa detector & \texttt{evaluation/detector-27-rules-r8/freeze.txt} & 6/6 mã băm SHA-256 \texttt{OK} \\
+Các mốc cũ (\texttt{21..r7}) & \texttt{evaluation/detector-*} & Đối chiếu hồi quy lịch sử \\
+Đặc tả rule Sigma YAML & \texttt{rules/} (\texttt{m1..m10}, \texttt{r1..r18}) & Đánh số tệp nối tiếp (gồm M6--M10); \texttt{r2} là \texttt{.md} \\
+Giải thích 27 rule bằng lời & \texttt{docs/17-danh-sach-27-rule.md} & Có ví dụ chạy thực tế \\
+Demo VM \& stream replay & \texttt{docs/14-hai-ca-kiem-thu-detector.md}, \texttt{reports/stream-replay-2026-11-27.json} & Bằng chứng 2 video VM \& p95 \\
+Danh mục 26 PoC + 8 biến thể & \texttt{evaluation/baseline-76-v1/manifest.json} & Kèm kết quả \texttt{docs/12-...md} \\
+Dữ liệu mẫu & \texttt{samples/}, \texttt{dataset\_benign\_mshta/}, \texttt{dataset\_benign\_rundll32/} & Có thể chạy ngay sau clone \\
+Đối chứng nền SigmaHQ & \texttt{baseline-sigma/}, \texttt{reports/sigma-baseline-20261210/summary.md} & Commit SigmaHQ đã ghim \\
+Ma trận độ phủ ATT\&CK & \texttt{coverage/matrix.md} & Trạng thái từng ô kỹ thuật \\
+Đánh đổi telemetry & \texttt{reports/tradeoff-20261220/README.md} & Bản 26 rule, 67 tệp trước Vòng 4 \\
+Kiểm chứng DNS EID 22 & \texttt{reports/dns-evidence-20261222/README.md} & Xác nhận không đổi cảnh báo \\
+Báo cáo Vòng 1--6 & \texttt{reports/external-attacks*/}, \texttt{reports/round2..6-*/} & Gồm \texttt{protocol, labels, freeze} \\
+Báo cáo Vòng 7 (SL300) & \texttt{reports/round7-20261224/README.md}, \texttt{freeze.txt} & 23/23 SHA-256 \texttt{OK} \\
+Báo cáo Vòng 8 (Gói 8B) & \texttt{reports/round8-20261225/README.md}, \texttt{freeze.txt} & 25/25 SHA-256 \texttt{OK} \\
+Tổng hợp \texttt{r8} toàn corpus & \texttt{reports/consolidated-r8-20261225/README.md}, \texttt{scoreboard.json} & 2.445 dòng kết quả \\
+Công cụ chấm \& thu VM & \texttt{tools/scoreboard.py}, \texttt{tools/vm\_lab.py}, \texttt{tools/round5..8.py} & Kèm \texttt{sysmon-lab-config.xml} \\
+Bộ kiểm thử tự động & \texttt{tests/} & 158 unit test đạt (OK) \\
+Khảo sát nguồn chọn/loại & \texttt{reports/source-search-20261224/}, \texttt{source-search-r17-20261224/} & Ghi lý do loại WinMET, DMBD... \\
+Dữ liệu thô cục bộ & \texttt{raw/} & Không đưa lên Git (quyền riêng tư) \\
+\bottomrule
+\end{tabularx}
+\end{table*}

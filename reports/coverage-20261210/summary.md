@@ -39,11 +39,11 @@ Nguồn pin commit: SigmaHQ `97a340da810a1dc0a0f937caf462c912a9923528`, OTRF `d9
 
 Chi tiết per-event: `static-events.jsonl`; output detector thô: `static-detect/*.jsonl`; tổng hợp: `evaluation-static.json`.
 
-**Bổ sung bằng chứng phủ bằng telemetry thật (không cần VM):** `comsvcs_minidump` và `module_unc` hiện có dữ liệu thật cho thấy rule-gap (4 nguồn miss), `hta_http`/`javascript_inline` được xác nhận thêm trên corpus ngoài (Sigma regression + OTRF). Ô trống không có telemetry công khai phù hợp (relative path, env-var, base64, string-concat mshta, scheduled-task parent) phải đợi PoC VM theo `coverage/poc-plan.md` (chỉ giữ cục bộ).
+**Bổ sung bằng chứng phủ bằng telemetry thật (không cần VM):** `comsvcs_minidump` và `module_unc` hiện có dữ liệu thật cho thấy rule-gap (4 nguồn miss), `hta_http`/`javascript_inline` được xác nhận thêm trên corpus ngoài (Sigma regression + OTRF). Ô trống không có telemetry công khai phù hợp (relative path, env-var, base64, string-concat mshta, scheduled-task parent) phải đợi PoC VM theo [`coverage/poc-plan.md`](../../coverage/poc-plan.md).
 
 ## 3. Danh sách ô trống + recipe
 
-9 recipe benign-marker đầy đủ (command line, parent kỳ vọng, rule kỳ vọng, tham chiếu ART @ `a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6`) trong `coverage/poc-plan.md` (chỉ giữ cục bộ) — **chưa chạy**, chỉ thực thi sau này trong Windows VM có snapshot/rollback:
+9 recipe benign-marker đầy đủ (command line, parent kỳ vọng, rule kỳ vọng, tham chiếu ART @ `a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6`) trong [`coverage/poc-plan.md`](../../coverage/poc-plan.md) — **chưa chạy**, chỉ thực thi sau này trong Windows VM có snapshot/rollback:
 
 1. `mshta/hta_relative` → M4 (nhánh relative)
 2. `mshta/non_hta_ext_user_path` → M4 (user_writable + ext ≠ .hta)

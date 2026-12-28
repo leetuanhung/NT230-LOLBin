@@ -1,0 +1,216 @@
+\chapter[Kết quả thực nghiệm]{Kết quả Thực nghiệm và Chứng minh Hiệu quả}
+\label{ch:thuc-nghiem}
+
+\begin{quickbox}
+Chương này trình bày toàn bộ bằng chứng định lượng theo đúng nguyên tắc minh bạch: \textbf{đối chứng nền SigmaHQ}, \textbf{lịch sử Vòng 1--6} (kể cả kết quả \emph{không đạt} ở Vòng 5), \textbf{đánh giá độc lập của riêng bản \texttt{r8} ở Vòng 7 và Vòng 8}, \textbf{bảng tổng hợp 2.445 dòng kết quả}, đóng góp của từng rule, đánh đổi \textit{telemetry}, độ trễ chế độ \textit{stream} và hai thí nghiệm trình diễn trên VM.
+\end{quickbox}
+
+\section{Đối chứng nền với bộ rule chuẩn SigmaHQ (97 ca)}
+\label{sec:sigma-baseline}
+
+Để trả lời câu hỏi \emph{``Tại sao không dùng luôn rule miễn phí của cộng đồng SigmaHQ?''}, nhóm ghim bộ rule SigmaHQ tại commit \texttt{97a340da810a} (10/12/2026), chọn 11 rule chuẩn tương ứng cho \texttt{mshta} và \texttt{rundll32} (\textit{union}: bất kỳ rule nào bắn đều tính là cảnh báo) rồi chấm trên cùng 97 ca (76 phát triển + 11 \textit{held-out} v1 + 10 \textit{held-out} v2).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=6pt,
+  bar width=16pt,
+  width=12.6cm,
+  height=6.2cm,
+  ymin=0, ymax=122,
+  ylabel={Tỷ lệ (\%)},
+  symbolic x coords={Dev 76, Held-out v1, Held-out v2, Gộp 97 ca},
+  xtick=data,
+  legend style={at={(0.5,1.22)}, anchor=north, legend columns=4, font=\sffamily\scriptsize},
+  nodes near coords,
+  nodes near coords style={font=\sffamily\tiny, rotate=90, anchor=west},
+  enlarge x limits=0.18,
+  grid=major,
+  grid style={dashed, gray!35},
+  tick label style={font=\sffamily\footnotesize}
+]
+  \addplot[fill=Amber!80, draw=Amber] coordinates {(Dev 76,97.1) (Held-out v1,100.0) (Held-out v2,100.0) (Gộp 97 ca,97.6)};
+  \addplot[fill=Navy!85, draw=Navy]   coordinates {(Dev 76,100.0) (Held-out v1,100.0) (Held-out v2,100.0) (Gộp 97 ca,100.0)};
+  \addplot[fill=Brick!75, draw=Brick] coordinates {(Dev 76,38.1) (Held-out v1,85.7) (Held-out v2,100.0) (Gộp 97 ca,50.9)};
+  \addplot[fill=Teal!85, draw=Teal]   coordinates {(Dev 76,0.0) (Held-out v1,0.0) (Held-out v2,16.7) (Gộp 97 ca,1.8)};
+  \legend{Recall Sigma, Recall Đồ án, FPR Sigma, FPR Đồ án}
+\end{axis}
+\end{tikzpicture}
+\caption{Đối chứng tỷ lệ phát hiện (Recall) và báo nhầm (FPR) giữa union 11 rule SigmaHQ và detector đồ án trên 97 ca (lưu ý: Dev 76 và v1 đã được xem khi chỉnh rule đồ án; v2 là held-out).}
+\label{fig:sigma-vs-project}
+\end{figure}
+
+Số liệu chi tiết (từ \texttt{reports/sigma-baseline-20261210/summary.md}): trên gộp 97 ca, Sigma union đạt TP=41, FN=1 (Recall \textbf{97,6\%}) nhưng gây \textbf{FP=28/55 (FPR = 50,9\%)}; trong khi detector đồ án đạt TP=42, FN=0 (Recall \textbf{100\%}) và chỉ \textbf{FP=1/55 (FPR = 1,8\%)}. Nguyên nhân Sigma báo nhầm nhiều nằm ở thiết kế một sự kiện không xét ngữ cảnh:
+\begin{itemize}
+  \item \texttt{rundll32\_by\_ordinal}: 14 ca FP (gọi \texttt{shell32.dll,\#61} hợp lệ của Windows/SOCBED);
+  \item \texttt{mshta\_http}: 9 ca FP (mở URL \textit{loopback} nội bộ);
+  \item \texttt{net\_connection\_win\_rundll32}: 5 ca FP (kết nối mạng hợp lệ ở SOCBED);
+  \item \texttt{rundll32\_susp\_activity}: 4 ca FP (\texttt{Control\_RunDLL timedate.cpl}, \texttt{FileProtocolHandler readme.txt}).
+\end{itemize}
+Ngược lại, ca duy nhất SigmaHQ bỏ sót mà đồ án bắt được là \textbf{\texttt{POC-M09-01}} (\texttt{mshta} mở HTA qua đường dẫn UNC \texttt{\textbackslash\textbackslash LAB-VM\textbackslash C\$\textbackslash...}).
+
+\section{Diễn tiến các vòng đánh giá Vòng 1--6 (trước bản \texttt{r8})}
+
+Mỗi vòng sử dụng phiên bản đã khóa tại thời điểm đó và nguồn dữ liệu khác nhau, nên \textbf{không được gộp tuyến tính thành một đường cong duy nhất}:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Lịch sử chấm điểm từng vòng từ Vòng 1 đến Vòng 6 (tại thời điểm mỗi vòng chưa xem dữ liệu).}
+\label{tab:rounds-1-6}
+\begin{tabular}{@{}p{1.6cm}p{1.7cm}p{2.3cm}p{2.4cm}p{2.4cm}p{3.4cm}@{}}
+\toprule
+\textbf{Vòng} & \textbf{Phiên bản} & \textbf{Đơn vị đo} & \textbf{Bắt được} & \textbf{Báo nhầm} & \textbf{Phát hiện / Lỗi rút ra} \\
+\midrule
+Vòng 1 & 21 rule & File log / ca VM & 30/39 (76,9\%) & 9/49 (benign v3) & Lộ nhu cầu thêm \texttt{M9, R14}. \\
+Vòng 2 & 23 rule & File log / ca VM & 15/18 (83,3\%) & 12/50 (benign v4) & Lộ nhu cầu thêm \texttt{M10, R15, R16}. \\
+Vòng 3 & 26 rule & File log / ca VM & 9/10 (90,0\%) & 8/50 (benign v5) & 0/25 thường ngày báo nhầm. \\
+Vòng 4 & \texttt{r2} (26) & File / tiến trình & 2/2 (Splunk) & 0/31; \textbf{66/94} Nextron & Lộ lỗi \texttt{R13} với Avira MSI $\rightarrow$ sửa ở \texttt{r3}. \\
+Vòng 5 & \texttt{r3} (26) & Mẫu lệnh & \textbf{10/18} MELD (55,6\%); 1/1 LMD & \textbf{5/20} (25,0\%) & \textbf{Không đạt cả 2 mục tiêu}; sửa \texttt{R6 (\#44), R1, R15} ở \texttt{r4}. \\
+Vòng 6 & \texttt{r7} (27) & Lần gọi COM / mẫu & 3/6 lần gọi (50\%) & 0/14 (0/147 tiến trình) & 3 ca \texttt{-localserver} chỉ có \texttt{low} $\rightarrow$ sửa ở \texttt{r8}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Vòng 5 là bước ngoặt quan trọng nhất về mặt trung thực khoa học: kết quả \textbf{10/18 mẫu lệnh MELD (Wilson 95\%: 33,7--75,4\%)} và \textbf{5/20 mẫu lệnh lành tính (11,2--46,9\%)} đều \textbf{chưa đạt} mục tiêu $\ge 85\%$ và $\le 10\%$. Lý do bỏ sót lớn nhất là \texttt{shell32.dll,\#44} (98 tiến trình) và HTA cục bộ không tạo tiến trình con (23 tiến trình); lý do báo nhầm lớn nhất là DLL Symantec trong \texttt{ProgramData} (44 tiến trình, \texttt{R1}) và hai tác vụ nền do \texttt{services.exe} gọi (18 tiến trình, \texttt{R15}). Ba lỗi này đã được vá ở \texttt{r4} (dù bản thân Vòng 5 từ đó trở thành dữ liệu đã biết).
+
+\section{Đánh giá độc lập mới nhất của bản \texttt{r8}: Vòng 7 và Vòng 8}
+
+Bản \texttt{r8} (27 rule) được khóa mã băm trước khi tải dữ liệu cho cả Vòng 7 và Vòng 8, và được so sánh song song với bản \texttt{r3} trên cùng dữ liệu.
+
+\subsection{Vòng 7: AInception SL300 (220 máy Windows)}
+Trích lọc thành công 228/228 tệp (1,60 GB nén qua HTTP Range, \texttt{0} lỗi CRC-32, \texttt{0} dòng hỏng, \texttt{0} trùng lặp) phủ 728 máy-ngày bình thường của 4 biến thể và ngày tấn công của 8 biến thể. Kết quả:
+\begin{itemize}
+  \item \textbf{Ngày bình thường:} \textbf{0/8 mẫu lệnh bị báo nhầm} (Wilson 95\%: \textbf{0,0--32,4\%}), \textbf{0/357 tiến trình} (0,0--1,1\%), tức \textbf{0,0 cảnh báo / máy-ngày}. Có 1 mẫu chưa gặp trước đó (\texttt{AiodLite.dll} của Adobe Reader).
+  \item \textbf{Ngày tấn công:} Toàn bộ 144 tiến trình \texttt{rundll32} đều là tác vụ chuẩn của Windows (\texttt{0/4} mẫu lành bị báo nhầm); không có hành động \texttt{rundll32}/\texttt{mshta} nào trong 2.015 mục \texttt{attack\_log} $\rightarrow$ \textbf{Recall = chưa đo được}.
+  \item \textbf{\texttt{mshta} lành tính:} \textbf{chưa đo được} (0 tiến trình trên cả 220 máy).
+  \item \textbf{So với \texttt{r3}:} Giống hệt nhau (0/501 cảnh báo, 0 tín hiệu \texttt{low}).
+\end{itemize}
+
+\subsection{Vòng 8 (Gói 8B): 5 nguồn công khai mới}
+Quét 1.872 tệp/báo cáo (Cerberus, PROVCON, DeceptionPro, Thcrull-MAL 1.082 và Thcrull-BEN 762 stream trong RAM), giữ sạch \textbf{179 tiến trình mục tiêu} (178 \texttt{rundll32}, 1 \texttt{mshta}; \texttt{damaged=0}, \texttt{empty\_cmd=0}).
+
+\textbf{Công khai 4 lần sửa bộ đọc trước khi gán nhãn:} Bốn bộ dữ liệu mới có định dạng đặc thù nên trước khi gán nhãn, công cụ đọc đã được sửa để đọc đúng dữ liệu gốc: (1) ở DeceptionPro, 6 tệp lịch sử tiến trình đặt danh sách tiến trình ngay ở cấp cao nhất thay vì bọc trong mục \texttt{process\_list}; (2) ở Cerberus, 3 tệp \texttt{.evtx} làm thư viện đọc mặc định gặp lỗi nên chuyển sang trình đọc dự phòng \texttt{pyevtx-rs}; (3) ở Thcrull (CAPEv2), câu lệnh khởi chạy nằm bên trong mục biến môi trường (\texttt{environ.CommandLine}) và thời gian dùng dấu phẩy cho phần mili-giây; (4) ở DeceptionPro, thông tin kết nối mạng lưu địa chỉ IP/cổng dưới dạng cặp khóa--giá trị, cờ chiều kết nối ghi bằng số \texttt{1/0}, và thời gian kết nối là bộ đếm nội bộ nên lùi về thời gian UTC của tiến trình cha. Mọi sửa đổi hoàn tất \textbf{trước khi tạo \texttt{labels.json} và trước khi chạy detector}; tệp \texttt{freeze-before-download.txt} được giữ nguyên.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Kết quả đánh giá độc lập bản \texttt{r8} trên Vòng 8 (tách riêng Sysmon/EDR và CAPEv2).}
+\label{tab:round8}
+\begin{tabular}{@{}p{2.5cm}lrrrrp{2.6cm}@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Nhãn} & \textbf{Mẫu lệnh} & \textbf{Wilson 95\%} & \textbf{Tiến trình} & \textbf{\texttt{r3}} & \textbf{Nhận định} \\
+\midrule
+Sysmon/EDR & \texttt{abuse} & \textbf{2/2} & 34,2--100,0\% & 2/2 & 2/2 & Chưa đủ dữ liệu \\
+Sysmon/EDR & \texttt{benign} & \textbf{2/9} (22,2\%) & 6,3--54,7\% & 4/26 & 2/9 & Chưa đạt / chưa đủ \\
+Sysmon/EDR & \texttt{unclear} & 0/1 & 0,0--79,4\% & 0/60 & 0/1 & Không tính mẫu số \\
+CAPEv2 (cận dưới) & \texttt{abuse} & \textbf{2/2} & 34,2--100,0\% & 5/5 & 2/2 & Chưa đủ dữ liệu \\
+CAPEv2 & \texttt{benign} & \textbf{0/5} & 0,0--43,5\% & 0/86 & 0/5 & Chưa đủ dữ liệu \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{4/4 mẫu lệnh \texttt{abuse} đều được bắt} (chỉ bởi 1 rule duy nhất mỗi tiến trình): Cerberus \texttt{M10} (1), Cerberus \texttt{R1} (1, \textit{mẫu chưa gặp trước đó}), Thcrull-MAL \texttt{R14} (3) và Thcrull-MAL \texttt{R1} (2).
+  \item \textbf{Lộ 2 ca báo nhầm mới thật ở Sysmon/EDR:} \texttt{R6} trên \texttt{rstrui.exe} (System Restore) ở Cerberus (2/2 tiến trình) và \texttt{R1} trên MSI ScreenConnect giải nén vào thư mục \texttt{Temp} người dùng (\texttt{MSI*.tmp}) ở DeceptionPro (2/2 tiến trình). Phân tích chi tiết ở Chương~\ref{ch:gioi-han}.
+  \item \textbf{11/12 rule ít bằng chứng tại thời điểm Vòng 8} (\texttt{M6--M9, R2, R7, R9, R10, R12, R13, R17} --- danh sách được theo dõi riêng trong quy trình Vòng 8) có \textbf{0 lượt khớp}; chỉ \textbf{\texttt{M10}} có thêm 1 ca mới. \texttt{mshta} lành tính vẫn \textbf{chưa đo được}.
+\end{itemize}
+
+\begin{logbox}{Log 6.1 --- Hai điểm sáng đáng ghi nhận trong kết quả Vòng 8}
+\begin{LogCode}
+// [1] Ca mà r8 BẮT ĐƯỢC nhưng bản 26-rules v1 BỎ SÓT (ngang r3; nhờ M10 ở r2)
+Nguồn  : R8-CERBERUS (LAB-VM; đã ẩn danh tên máy/người dùng) | Nhãn: abuse
+Parent : C:\Users\LabUser\AppData\Local\Temp\VirusShare_eb5d62f3...exe
+Cmd    : mshta.exe C:\Users\LabUser\AppData\Local\Temp\readme.hta
+Kết quả: r8 -> CẢNH BÁO [M10]   |   26-rules v1 -> im lặng []
+
+// [2] Ứng dụng thật gọi url.dll,FileProtocolHandler với HTTPS URL — KHÔNG bị báo nhầm
+Nguồn  : R8-THCRULL-BEN (MicroSIPPortable) | Nhãn: benign
+Parent : microsip.exe
+Cmd    : "C:\Windows\System32\rundll32.exe" url.dll,FileProtocolHandler
+         https://www.microsip.org/check-version?ver=3.22.7
+Kết quả: r8 -> im lặng [] (chính xác)
+\end{LogCode}
+\end{logbox}
+
+\section{Bảng tổng hợp \texttt{r8} trên toàn bộ 2.445 dòng kết quả}
+
+Ngày 25/12/2026, công cụ \texttt{tools/scoreboard.py} được mở rộng để chấm lại toàn bộ mẫu cục bộ (VM + Vòng 1--8), đối chiếu \texttt{r8} với \textbf{bản khóa \texttt{26-rules} v1} (\texttt{evaluation/detector-26-rules/detector}). Toàn bộ \textbf{2.445 dòng kết quả} cho: \texttt{sets\_missing: []}, \texttt{attack\_lost: []}, \texttt{false\_positives\_new: []} và \texttt{stream\_mismatches: []}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Tổng hợp kết quả chấm lại bản \texttt{r8} so với \texttt{26-rules} v1 (tách bạch vai trò dữ liệu).}
+\label{tab:consolidated}
+\begin{tabular}{@{}p{3.6cm}p{1.65cm}rrrr@{}}
+\toprule
+\textbf{Nhóm dữ liệu} & \textbf{Vai trò} & \textbf{\texttt{abuse} (\texttt{r8})} & \textbf{\texttt{26-rules} v1} & \textbf{\texttt{benign} (\texttt{r8})} & \textbf{\texttt{26-rules} v1} \\
+\midrule
+VM + Vòng 1--4 (ca/file) & Đã sửa rule & \textbf{107/111} (96,4\%) & 105/111 & \textbf{19/314} (6,1\%) & 24/314 \\
+Nền log tấn công / Nextron & Đã sửa rule & --- & --- & \textbf{0/371}; \textbf{1/94} & 0/371; 66/94 \\
+Vòng 5--6 (mẫu / proc)* & Đã sửa rule & \textbf{16/22} (433/460) & 11/22 (330/460) & \textbf{2/23} (45/475) & 5/23 (64/475) \\
+\midrule
+Vòng 7 SL300 (mẫu / proc) & \textbf{Độc lập \texttt{r8}} & 0/0 & 0/0 & \textbf{0/10} (0/501) & 0/10 (0/501) \\
+Vòng 8 Gói 8B (mẫu / proc) & \textbf{Độc lập \texttt{r8}} & \textbf{4/4} (7/7) & 3/4 (6/7) & \textbf{2/12} (4/112) & 2/12 (4/112) \\
+\textbf{Gộp Vòng 7--8} & \textbf{Độc lập \texttt{r8}} & \textbf{4/4} (7/7) & 3/4 (6/7) & \textbf{2/16} (4/613) & 2/16 (4/613) \\
+\midrule
+\textit{Quy mô V5--V8} & \textit{Tham khảo} & \textit{17/23 (440/467)} & \textit{12/23 (336/467)} & \textit{4/30 (49/1.088)} & \textit{7/30 (68/1.088)} \\
+\bottomrule
+\end{tabular}
+\vspace{3pt}
+\parbox{0.96\textwidth}{\scriptsize *Ghi chú: ở Vòng 5 lúc chấm \texttt{r3} được 10/18 (MELD) + 1/1 (LMD) = 11/19; sau khi sửa \texttt{r4} tăng lên 13/19, cộng thêm 3/3 mẫu ở Vòng 6 (nhờ \texttt{R17} của \texttt{r6--r8}) thành 16/22.}
+\end{table}
+
+\section{Đóng góp của từng rule và đánh đổi lượng \textit{telemetry}}
+
+Phân tích đóng góp cả 27 rule trên toàn bộ corpus (\texttt{reports/consolidated-r8-20261225/scoreboard.json}) chỉ rõ:
+\begin{itemize}
+  \item \textbf{Nhóm chủ lực:} \texttt{R1}, \texttt{M2}, \texttt{M1}, \texttt{R6}, \texttt{R14}, \texttt{R11}, \texttt{R15} là các rule gánh phần lớn phát hiện thực tế. Trên Vòng 7--8 độc lập, chỉ ba rule \textbf{\texttt{M10} (1), \texttt{R1} (3) và \texttt{R14} (3)} phát cảnh báo đúng và đều là bằng chứng duy nhất trên các tiến trình đó.
+  \item \textbf{Hai rule có 0 ca tấn công thật trên toàn corpus:} \textbf{\texttt{M8}} và \textbf{\texttt{R9}} (hiện chỉ có tín hiệu \texttt{low} trên dữ liệu lành tính ở tập Dev và kiểm chứng bằng \textit{unit test}).
+  \item \textbf{Tám rule ít bằng chứng trên toàn bộ corpus} (tiêu chí: chỉ có 1--3 ca ở tập Dev và 0 ca ở Vòng 5--8; khác với danh sách 12 rule theo dõi riêng tại Vòng 8 ở trên): \texttt{M5}, \texttt{M6}, \texttt{M7}, \texttt{M9}, \texttt{R2}, \texttt{R7}, \texttt{R10}, \texttt{R16}.
+\end{itemize}
+
+Trên \textbf{67 tệp log tấn công công khai trước Vòng 4} (chạy trên \textbf{bản 26 rule}, ghi tại \texttt{reports/tradeoff-20261220/README.md}), nhóm đo \textbf{đánh đổi giữa lượng log phải thu thập và độ phát hiện} (Hình~\ref{fig:tradeoff}): chỉ riêng \texttt{Event ID 1} chiếm \textbf{7,7\%} tổng bản ghi nhưng đã bắt được \textbf{62/67 tệp} (31 tệp có $\ge 2$ rule); bật thêm \texttt{EID 3, 7, 11} tăng lượng log lên 100\%, giữ nguyên 62/67 tệp phát hiện nhưng tăng số tệp có \textbf{từ hai bằng chứng độc lập trở lên từ 31 lên 37}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=6pt,
+  bar width=18pt,
+  width=11.6cm,
+  height=5.6cm,
+  ymin=0, ymax=115,
+  ylabel={Giá trị (\% hoặc số tệp)},
+  symbolic x coords={Chỉ EID 1, EID 1 + 3, Đủ EID 1+3+7+11},
+  xtick=data,
+  legend style={at={(0.5,1.16)}, anchor=north, legend columns=3, font=\sffamily\scriptsize},
+  nodes near coords,
+  nodes near coords style={font=\sffamily\scriptsize},
+  enlarge x limits=0.25,
+  grid=major,
+  grid style={dashed, gray!35},
+  tick label style={font=\sffamily\footnotesize}
+]
+  \addplot[fill=Slate!60, draw=Slate] coordinates {(Chỉ EID 1,7.7) (EID 1 + 3,29.8) (Đủ EID 1+3+7+11,100.0)};
+  \addplot[fill=Navy!85, draw=Navy]   coordinates {(Chỉ EID 1,62) (EID 1 + 3,62) (Đủ EID 1+3+7+11,62)};
+  \addplot[fill=Teal!85, draw=Teal]   coordinates {(Chỉ EID 1,31) (EID 1 + 3,32) (Đủ EID 1+3+7+11,37)};
+  \legend{Tỷ lệ bản ghi (\%), Số tệp bắt được (/67), Tệp có $\ge 2$ rule}
+\end{axis}
+\end{tikzpicture}
+\caption{Đánh đổi giữa tỷ lệ lượng log Sysmon và số bằng chứng độc lập trên 67 tệp log tấn công.}
+\label{fig:tradeoff}
+\end{figure}
+
+\section{Hiệu năng \textit{stream}, bằng chứng DNS (\texttt{EID 22}) và hai demo VM}
+
+\begin{itemize}
+  \item \textbf{Hiệu năng chế độ luồng:} Trên các phép đo \textit{replay} (\texttt{reports/rules26-20261219/stream-replay.json} và \texttt{reports/stream-replay-2026-11-27.json}; tối đa 6.657 sự kiện trộn nền lành tính và độ trễ), \textbf{phân vị thứ 95 (p95)} thời gian xử lý lô có cảnh báo đạt \textbf{2,4--2,9 ms} (trong phép đo xen kẽ giữa \texttt{r5} và \texttt{r6} đạt trung vị của p95 là 3,3--4,1 ms); bộ nhớ RAM Python đỉnh từ \textbf{0,31 đến 4,15 MiB}, không có cảnh báo trùng lặp và khớp hoàn toàn kết quả \textit{offline}.
+  \item \textbf{Kiểm chứng \texttt{Event ID 22} (DNS):} Đối chiếu trước/sau thêm EID 22 (\texttt{reports/dns-evidence-20261222/README.md}) xác nhận số lượng cảnh báo, rule và mức cảnh báo không đổi --- EID 22 chỉ gắn tên miền làm bằng chứng bổ trợ.
+  \item \textbf{Hai thí nghiệm trình diễn trong Windows VM} (\texttt{docs/14-hai-ca-kiem-thu-detector.md}):
+    \begin{itemize}
+      \item \textit{Alert Demo:} phát xen kẽ 117 tiến trình lành tính với 5 chuỗi tấn công mô phỏng $\rightarrow$ bắt \textbf{5/5 chuỗi} (6 cảnh báo đúng; nếu giữ thêm 3 ca HTA loopback đã biết thì ghi nhận thêm 3 FP \texttt{M1}).
+      \item \textit{Detector ON OFF:} dừng bộ thu ở checkpoint \texttt{22903}, chạy chuỗi \texttt{mshta.exe → cmd.exe /c calc.exe} lúc ngừng, rồi bật lại cùng tệp SQLite $\rightarrow$ detector đọc bù và phát đúng \textbf{\texttt{M2} mức \texttt{high}} với quan hệ cha--con \texttt{verified\_guid}.
+    \end{itemize}
+\end{itemize}

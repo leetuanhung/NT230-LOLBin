@@ -1,5 +1,5 @@
 <Sysmon schemaversion="4.90">
-  <!-- Lab VM only. Keeps the earlier lab rules and adds Event 3, 7 and 11 coverage
+  <!-- Lab VM only. Keeps the earlier lab rules and adds Event 3, 7, 11 and 22 coverage
        for mshta.exe and rundll32.exe. Not tuned for a production host. -->
   <HashAlgorithms>SHA256</HashAlgorithms>
   <EventFiltering>
@@ -11,6 +11,10 @@
     <!-- An empty exclude list records every connection. -->
     <RuleGroup name="" groupRelation="or">
       <NetworkConnect onmatch="exclude" />
+    </RuleGroup>
+    <!-- Every DNS query, so renamed copies of the two binaries are covered too. -->
+    <RuleGroup name="" groupRelation="or">
+      <DnsQuery onmatch="exclude" />
     </RuleGroup>
     <RuleGroup name="" groupRelation="or">
       <ImageLoad onmatch="include">

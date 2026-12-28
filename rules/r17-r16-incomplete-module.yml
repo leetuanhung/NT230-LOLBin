@@ -6,6 +6,7 @@ references:
 - https://attack.mitre.org/techniques/T1218/011/
 author: LOLBin Detection student lab
 date: '2026-12-19'
+modified: '2026-12-24'
 tags:
 - attack.t1218.011
 logsource:
@@ -14,7 +15,7 @@ logsource:
 detection:
   selection:
     Image|endswith: '\rundll32.exe'
-    CommandLine|re: '(?i)rundll32(?:\.exe)?"?\s+"?[^\s",:%\\/]+\.(?:dll|cpl|ocx)"?\s*$'
+    CommandLine|re: '(?i)rundll32(?:\.exe)?"?\s+(?:/[a-z]\s+)*"?[^\s",:%\\/]+\.(?:dll|cpl|ocx)"?\s*$'
   condition: selection
 falsepositives:
 - Mistyped commands.

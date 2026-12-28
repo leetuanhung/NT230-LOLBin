@@ -1,0 +1,223 @@
+\section{THIẾT KẾ GIẢI PHÁP: HỆ THỐNG 27 RULE (\texttt{r8}) VÀ ĐỘ PHỦ MITRE ATT\&CK}
+\label{ch:giai-phap}
+
+\begin{quickbox}
+Mục này giải thích dựa vào đâu mà viết 27 rule, hệ thống hoạt động ra sao ở 3 chế độ (offline/stream/live), gom 27 rule thành 4 nhóm câu hỏi trực giác của chuyên viên SOC kèm một ví dụ Sigma YAML đối chiếu logic và trích đoạn JSON cảnh báo đầu ra. Cuối mục trình bày bảng kiểm tra độ phủ MITRE ATT\&CK v20.1.
+\end{quickbox}
+
+\subsection{Dựa vào đâu để viết 27 rule?}
+\label{sec:rule-basis}
+
+Hệ thống 27 rule không được viết theo cảm tính, mà dựa trên bốn trụ cột căn cứ có thể truy xuất rõ ràng:
+
+\begin{enumerate}
+  \item Khung MITRE ATT\&CK và danh mục LOLBAS: Hai mô tả kỹ thuật \texttt{T1218.005} \cite{mitre_t1218_005} và \texttt{T1218.011} \cite{mitre_t1218_011}, kỹ thuật giao thoa \texttt{T1546.015} (COM hijacking) \cite{mitre_t1546_015}, hai phân tích hành vi chính thức của MITRE (AN1308 gợi ý theo dõi DLL lạ do \texttt{rundll32} nạp $\rightarrow$ \texttt{R12}; AN1397 gợi ý nối \texttt{mshta} với tệp tạo ra, mạng và tiến trình con $\rightarrow$ \texttt{M8, M1, M2}), cùng danh mục lệnh LOLBAS \cite{lolbas}.
+  \item Chuẩn telemetry, rule công khai và nghiên cứu cộng đồng: Lược đồ trường chính thức của Microsoft Sysmon \cite{ms_sysmon}, 11 rule chuẩn của SigmaHQ \cite{sigmahq}, các quy tắc ngoại lệ công khai của Elastic/Splunk \cite{elastic_protections}, nghiên cứu về công tắc \texttt{-sta}/\texttt{-localserver} của cộng đồng (bohops \cite{bohops2018com}, Hexacorn \cite{hexacorn2020lolbin}), và tài liệu ReactOS (xác nhận số ordinal \texttt{\#44} tương ứng \texttt{Control\_RunDLLNoFallback}) \cite{reactos_ord44}.
+  \item Hành vi hợp lệ của chính Windows: Để không báo nhầm tác vụ nền, detector sử dụng bảng API export tham chiếu trên Windows build \texttt{26100}, nhận diện danh sách tác vụ chuẩn do \texttt{svchost.exe}/\texttt{services.exe} khởi chạy, và ghi nhận \texttt{CLSID 22d8c27b-47a1-48d1-ad08-7da7abd79617} là đối tượng Windows 10/11 tự gọi qua \texttt{-localserver}.
+  \item Vòng lặp cải tiến dựa trên bằng chứng lỗi: Mỗi bản cập nhật từ 12 lên 27 rule (\texttt{r8}) đều xuất phát từ một ca bỏ sót hoặc báo nhầm cụ thể đã đo được ở vòng đánh giá trước đó (tổng hợp tại Hình~\ref{fig:evolution}).
+\end{enumerate}
+
+\subsection{Kiến trúc ba chế độ và cơ chế phân tầng cảnh báo}
+
+Toàn bộ ba chế độ chạy (offline, stream, live) đều dùng chung một lõi đánh giá gồm 27 rule (Hình~\ref{fig:architecture}), chỉ khác cách tiếp nhận sự kiện:
+\begin{itemize}
+  \item \textbf{Chế độ offline:} Đọc trọn tệp log Sysmon dạng JSONL, phù hợp để đánh giá hàng loạt và tái lập thí nghiệm.
+  \item \textbf{Chế độ stream:} Nhận từng sự kiện theo dòng thời gian, giữ bộ nhớ ngữ cảnh theo cặp khóa \texttt{(Computer, ProcessGuid)} trong cửa sổ 60 giây (giữ dữ kiện tiến trình tối đa 1 giờ, chấp nhận sự kiện đến trễ tối đa 10 giây, giới hạn bộ đệm 50.000 bản ghi; mã giả minh họa ở Hình~\ref{fig:code51}). Khi bằng chứng mới đến sau (ví dụ EID 3 mạng hoặc thông tin cha), detector phát lệnh upsert (cập nhật nâng mức cảnh báo) hoặc retract (thu hồi cảnh báo tạm nếu ngữ cảnh chứng minh lành tính).
+  \item \textbf{Chế độ live:} Chạy trực tiếp trên Windows VM, đọc kênh \texttt{Microsoft-Windows-Sysmon/Operational} và lưu vị trí đọc (bookmark), ngữ cảnh cùng cảnh báo vào một giao dịch SQLite để có thể dừng rồi bật lại mà không bỏ sót sự kiện phát sinh lúc ngừng.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=Navy, fill=SoftBlue, rounded corners=2pt, minimum height=0.82cm, text width=3.1cm, align=center, font=\scriptsize},
+  tier/.style={draw, rounded corners=2pt, minimum height=0.84cm, text width=4.1cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.1mm]}, semithick, Slate}
+]
+  % 3 đầu vào
+  \node[box] (in1) {\textbf{Offline}\\ Tệp JSONL có sẵn};
+  \node[box, below=0.32cm of in1] (in2) {\textbf{Stream}\\ Sự kiện đến từng dòng};
+  \node[box, below=0.32cm of in2] (in3) {\textbf{Live (VM)}\\ Kênh Sysmon + SQLite};
+
+  % Lõi tương quan & 27 rule
+  \node[draw=Teal, fill=SoftTeal, rounded corners=2pt, right=1.25cm of in2, minimum height=2.8cm, text width=4.6cm, align=center, font=\scriptsize] (core) {
+    \textbf{Lõi đánh giá chung (\texttt{r8})}\\[4pt]
+    1. Chuẩn hóa đường dẫn, bỏ \texttt{/d}, giải mã \texttt{\%\%HH}\\[3pt]
+    2. Ghép EID 1/3/7/11/22 theo \texttt{(Computer, ProcessGuid)}\\[3pt]
+    3. Áp dụng \textbf{27 rule} (\texttt{M1--M10}, \texttt{R1--R17})
+  };
+
+  % Đầu ra phân tầng
+  \node[tier, fill=SoftRed, draw=Brick, right=1.25cm of core, yshift=0.72cm] (out1) {\texttt{alerts} (\texttt{medium} / \texttt{high})\\ Tính là \textbf{cảnh báo} báo động\\ + \texttt{evidence} + DNS (\texttt{EID 22})};
+  \node[tier, fill=SoftWarm, draw=Amber, right=1.25cm of core, yshift=-0.72cm] (out2) {\texttt{low\_signals} (\texttt{low})\\ Chỉ \textbf{ghi chú} dấu hiệu yếu\\ không tính là cảnh báo};
+
+  \draw[arr] (in1.east) -- ++(0.55,0) |- ($(core.west)+(0,0.85)$);
+  \draw[arr] (in2.east) -- (core.west);
+  \draw[arr] (in3.east) -- ++(0.55,0) |- ($(core.west)+(0,-0.85)$);
+  \draw[arr, Brick] ($(core.east)+(0,0.60)$) -- (out1.west);
+  \draw[arr, Amber] ($(core.east)+(0,-0.60)$) -- (out2.west);
+\end{tikzpicture}
+\caption{Kiến trúc 3 chế độ và cơ chế phân tầng cảnh báo của detector \texttt{r8}.}
+\label{fig:architecture}
+\end{figure*}
+
+\begin{figure*}[t]
+\begin{listingbox}{Code 5.1 --- Logic giữ trạng thái theo \texttt{ProcessGuid} ở chế độ stream (mã giả minh họa)}
+\begin{PlainCode}
+# Khi có một sự kiện Sysmon mới đi vào StreamDetector:
+key = (event["Computer"].lower(), event["ProcessGuid"].lower())
+
+if event["EventID"] == 1:                  # Tạo tiến trình
+    state[key].process = event
+    if event.get("ParentProcessGuid"):     # Ghép thêm vào cây cha -> con
+        state[parent_key].children.append(event)
+elif event["EventID"] in (3, 7, 11, 22):   # Mạng / nạp DLL / tạo tệp / DNS (trong 60s)
+    state[key].related.append(event)
+
+# Chạy lại cùng hàm đánh giá 27 rule trên tiến trình đang xét:
+# - Chưa từng báo & giờ khớp medium/high  -> phát action="upsert" (cảnh báo mới)
+# - Đã báo medium & đủ thêm bằng chứng     -> phát action="upsert" (nâng lên high)
+# - Bằng chứng mới bác bỏ cảnh báo tạm     -> phát action="retract" (thu hồi)
+# - Chỉ khớp dấu hiệu yếu (low)            -> phát action="note" (không báo động)
+\end{PlainCode}
+\end{listingbox}
+\caption{Luồng xử lý có trạng thái theo cặp khóa \texttt{(Computer, ProcessGuid)} trong chế độ stream.}
+\label{fig:code51}
+\end{figure*}
+
+\subsection{Hiểu 27 rule qua 4 câu hỏi trực giác (không cần mở code)}
+
+Thay vì học thuộc 27 mã \texttt{M1--R17}, người đọc có thể nắm trọn toàn bộ bộ luật bằng bốn câu hỏi mà một chuyên viên trực SOC luôn đặt ra:
+
+\begin{enumerate}
+  \item Câu hỏi 1 --- Chương trình đang chạy mã từ nơi lạ hoặc nhúng thẳng script trong câu lệnh? (\texttt{M1, M3, M4, R1, R6, R16})
+    Kiểm tra URL, UNC, script \texttt{javascript:}/\texttt{vbscript:}, giao thức \texttt{about:}, đường dẫn nằm trong thư mục người dùng/ổ lạ/NTFS stream, dùng \texttt{Control\_RunDLL} (hoặc \texttt{\#44}) cho tệp khác \texttt{.cpl}, hay gọi DLL thiếu đường dẫn kèm đuôi lạ.
+  \item Câu hỏi 2 --- Có mượn hàm hoặc công tắc nguy hiểm có sẵn của Windows không? (\texttt{M5, R3, R4, R5, R7, R8, R9, R17})
+    Kiểm tra \texttt{-Embedding} của \texttt{mshta}, API cài \texttt{.inf} (\texttt{advpack}/\texttt{ieadvpack}/\texttt{syssetup}/\texttt{setupapi}), cầu nối mở chương trình/URL (\texttt{pcwutl}, \texttt{zipfldr}, \texttt{url.dll}, \texttt{davclnt DavSetCookie}), cài \texttt{.scr}, \texttt{comsvcs.dll MiniDump} (\texttt{high}), ClickOnce \texttt{dfshim.dll}, và nạp COM qua \texttt{-sta}/\texttt{-localserver}.
+  \item Câu hỏi 3 --- Sau khi khởi chạy, nó có làm hành vi nguy hiểm nào không? (\texttt{M2, M7, M8, R2, R11, R12, R13, R14})
+    Kiểm tra xem nó có sinh tiến trình con đáng ngờ (\texttt{cmd}, \texttt{powershell}, tệp trong \texttt{Users}), chạy rỗng không tham số (\texttt{R14}), chạy rỗng kèm nối mạng IP công cộng trong 60 giây (\texttt{R2}), nạp DLL không ký từ vị trí lạ (\texttt{M7, R12}), hay ghi tệp thực thi/script/\texttt{.dmp} (\texttt{M8, R13} --- có ngoại lệ cho tệp \texttt{.dll} do chính bộ cài MSI giải nén vào thư mục của nó).
+  \item Câu hỏi 4 --- Ngữ cảnh gọi có bất thường hoặc bị đổi tên giả mạo không? (\texttt{M6, M9, M10, R10, R15})
+    Kiểm tra xem \texttt{mshta}/\texttt{rundll32} có bị đổi tên/đổi chỗ ngoài \texttt{System32} (dựa trên \texttt{OriginalFileName}), có do Office/OneNote mở lên (\texttt{M9}), hay do WMI, dịch vụ, WinRM, MMC, \texttt{spoolsv.exe} hoặc tệp trong \texttt{Temp}/\texttt{Public}/UNC gọi ra không (\texttt{M10, R15}).
+\end{enumerate}
+
+Hình~\ref{fig:code52} đối chiếu đặc tả Sigma YAML tham khảo với logic lọc ngữ cảnh trong \texttt{r8}, còn Hình~\ref{fig:log51} minh họa cấu trúc JSON đầu ra tách bạch \texttt{alerts} với \texttt{low\_signals}. Danh sách đầy đủ cả 27 rule và mọi ngoại lệ mức \texttt{low} được trình bày tại Phụ lục~\ref{app:rules}.
+
+\begin{figure*}[t]
+\begin{listingbox}{Code 5.2 --- Đối chiếu rule Sigma YAML (\texttt{rules/r1-rundll32-invocation.yml}) và logic \texttt{r8}}
+\begin{PlainCode}
+# [A] Trích nguyên bản đặc tả Sigma YAML tham khảo của rule R1:
+detection:
+  selection_image:
+    - Image|endswith: '\rundll32.exe'
+    - OriginalFileName: 'RUNDLL32.EXE'
+  selection_inline:
+    CommandLine|contains: ['javascript:', 'vbscript:']
+  selection_user_path:
+    CommandLine|contains: ['\Users\', '\ProgramData\', '\Windows\Temp\', '%TEMP%']
+  condition: selection_image and (selection_inline or (selection_user_path and selection_module))
+
+# [B] Logic tinh chỉnh trong detector r8 (rút gọn dễ đọc):
+args = strip_leading_slash_switch(command_line)      # Bản r5: bỏ công tắc /d trước khi đọc DLL
+if has_inline_script(args):
+    emit("R1", level="medium", reason="inline script")
+elif module_in_suspicious_path(args):
+    if signed_and_matches_original_name(eid7):       # Hạ báo nhầm DLL có chữ ký hợp lệ
+        emit("R1", level="low", note=True)
+    elif is_progra_tilde_matching_parent(args):      # Bản r4: giảm FP Office PROGRA~2
+        emit("R1", level="low", note=True)
+    else:
+        emit("R1", level="medium", reason="module ở vị trí đáng ngờ")
+\end{PlainCode}
+\end{listingbox}
+\caption{Sự khác biệt giữa biểu thức Sigma YAML tham khảo và logic lọc ngữ cảnh, chuẩn hóa công tắc \texttt{/d} trong \texttt{r8}.}
+\label{fig:code52}
+\end{figure*}
+
+\begin{figure*}[t]
+\begin{listingbox}{Log 5.1 --- Minh họa cấu trúc JSON đầu ra của detector (\texttt{alerts} tách riêng \texttt{low\_signals})}
+\begin{LogCode}
+// [1] Cảnh báo thật (status="alert"): luôn giải thích rõ rule, mức và bằng chứng
+{ "ProcessGuid": "{NETWORK-R}", "status": "alert",
+  "alerts": [{ "rule_id": "R2", "level": "high",
+    "match_reason": "rundll32 không có arguments và kết nối IP công cộng trong 60 giây",
+    "evidence": {"destination_ip": "8.8.8.8", "destination_port": "443", "dns_queries": []} }],
+  "low_signals": [] }
+// [2] Dấu hiệu yếu đứng một mình: ghi chú ở low_signals, KHÔNG tính là cảnh báo
+{ "rule_id": "R17", "level": "low",
+  "match_reason": "rundll32 -localserver với CLSID 22d8c27b-47a1-48d1-ad08-7da7abd79617 (Windows)" }
+\end{LogCode}
+\end{listingbox}
+\caption{Đầu ra JSON giải thích được của bộ phát hiện, tách bạch cảnh báo báo động và tín hiệu mức \texttt{low}.}
+\label{fig:log51}
+\end{figure*}
+
+\subsection{Lộ trình tiến hóa từ 12 lên 27 rule (\texttt{r8})}
+
+Hình~\ref{fig:evolution} tóm tắt quá trình cải tiến dựa trên bằng chứng từ thực nghiệm. Mọi thay đổi đều được khóa thành các bản chụp bất biến trong thư mục \texttt{evaluation/}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  ver/.style={draw=Navy, fill=SoftBlue, rounded corners=2pt, minimum height=1.22cm, text width=3.55cm, align=center, font=\scriptsize},
+  cur/.style={draw=Teal, fill=SoftTeal, line width=1pt, rounded corners=2pt, minimum height=1.22cm, text width=3.55cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}, semithick, Slate}
+]
+  \node[ver] (v12) {\textbf{12 rule (11/2026)}\\ M1--M5, R1--R7\\ Sửa FP \texttt{R1/M1} trên 76 capture};
+  \node[ver, right=0.55cm of v12] (v21) {\textbf{21 rule (Vòng 1)}\\ Thêm M6--M8, R8--R13\\ (EID 7, 11, \texttt{comsvcs})};
+  \node[ver, right=0.55cm of v21] (v23) {\textbf{23 rule (Vòng 2)}\\ Thêm M9, R14\\ (Office cha, chạy rỗng)};
+  \node[ver, right=0.55cm of v23] (v26) {\textbf{26 rule (Vòng 3)}\\ Thêm M10, R15, R16\\ + tầng \texttt{low}, EID 22 DNS};
+
+  \node[ver, below=0.60cm of v26] (vr2) {\texttt{r2}--\texttt{r3} (Vòng 4)\\ \texttt{r2}: hạ \texttt{low} M8/R16, cha Temp M10\\ \texttt{r3}: sửa R13 MSI, \texttt{DavSetCookie}};
+  \node[ver, left=0.55cm of vr2] (vr4) {\texttt{r4}--\texttt{r5} (sau V5)\\ \texttt{r4}: sửa R6 (\texttt{\#44}), R1 (\texttt{PROGRA\textasciitilde}), R15\\ \texttt{r5}: bỏ công tắc \texttt{/d}};
+  \node[ver, left=0.55cm of vr4] (vr6) {\texttt{r6}--\texttt{r7} (Vòng 6)\\ \texttt{r6}: thêm \textbf{R17} (\texttt{-sta})\\ \texttt{r7}: ghi \texttt{-localserver} mức \texttt{low}};
+  \node[cur, left=0.55cm of vr6] (vr8) {\texttt{r8} hiện tại (27 rule)\\ \texttt{-localserver} $\rightarrow$ \texttt{medium}\\ trừ CLSID Windows \texttt{22d8c27b-...}\\ \textbf{Chấm ở V7--V8}};
+
+  \draw[arr] (v12) -- (v21);
+  \draw[arr] (v21) -- (v23);
+  \draw[arr] (v23) -- (v26);
+  \draw[arr] (v26) -- (vr2);
+  \draw[arr] (vr2) -- (vr4);
+  \draw[arr] (vr4) -- (vr6);
+  \draw[arr] (vr6) -- (vr8);
+\end{tikzpicture}
+\caption{Lộ trình tiến hóa detector từ 12 rule ban đầu lên 27 rule phiên bản \texttt{r8}.}
+\label{fig:evolution}
+\end{figure*}
+
+\subsection{Kiểm tra độ phủ MITRE ATT\&CK v20.1}
+\label{sec:mitre-coverage}
+
+Bảng~\ref{tab:mitre} đối chiếu bản \texttt{r8} với mô tả hành vi chính thức của MITRE ATT\&CK v20.1 (\texttt{T1218.005}, \texttt{T1218.011} và kỹ thuật giao thoa \texttt{T1546.015}), phân biệt rõ giữa bằng chứng từ capture/log thật với nhánh mới chỉ kiểm bằng unit test.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Đối chiếu độ phủ kỹ thuật MITRE ATT\&CK v20.1 của bản \texttt{r8} (27 rule).}
+\label{tab:mitre}
+\begin{tabularx}{\textwidth}{@{}p{1.9cm}Xp{3.3cm}p{1.9cm}p{3.9cm}@{}}
+\toprule
+\textbf{Kỹ thuật} & \textbf{Hành vi mô tả} & \textbf{Mức phủ} & \textbf{Rule} & \textbf{Bằng chứng hiện có} \\
+\midrule
+\texttt{T1218.005} & HTA từ URL / UNC & Có & M1 & Capture VM \& công khai \\
+\texttt{T1218.005} & Script inline, scriptlet từ xa & Có & M1, M7 & Capture VM \\
+\texttt{T1218.005} & \texttt{about:} kèm HTML/script & Có & M3 & Capture VM \\
+\texttt{T1218.005} & HTA cục bộ & Một phần (cần hành vi kèm theo) & M1, M2, M4, M8 & Capture cho M2; unit test cho M4/M8 \\
+\texttt{T1218.005} & Gọi qua COM (\texttt{-Embedding}) & Có & M5 & Capture VM \\
+\texttt{T1218.005} & Đổi tên / đổi chỗ \texttt{mshta} & Có & M6 & Unit test + 1 ca Dev \\
+\texttt{T1218.005} & Office/OneNote/WMI/Temp gọi \texttt{mshta} & Có & M9, M10 & Capture (gồm \texttt{R8-CERBERUS}) \\
+\texttt{T1218.011} & \texttt{javascript:}/\texttt{vbscript:} với \texttt{mshtml} & Có & R1, M3 & Capture VM \\
+\texttt{T1218.011} & \texttt{Control\_RunDLL}, \texttt{AsUser}, \texttt{\#44} & Có (target khác CPL / vị trí lạ) & R6 & Capture VM \& MELD \\
+\texttt{T1218.011} & DLL hệ thống (\texttt{advpack}, \texttt{url}, \texttt{pcwutl}, \texttt{zipfldr}, \texttt{davclnt}) & Một phần (theo bảng API) & R3, R4, R5 & Capture (nhiều nhánh chính) \\
+\texttt{T1218.011} & ClickOnce (\texttt{dfshim.dll}) & Một phần (URL, UNC, Temp, Public) & R9 & Chỉ unit test (0 ca thật) \\
+\texttt{T1218.011} & Gọi theo ordinal, hậu tố A/W & Có (ở vị trí đáng ngờ) & R1, R3--R9 & Capture cho ordinal \\
+\texttt{T1218.011} & Đổi đuôi / đặt DLL ở vị trí lạ & Có & R1, R12 & Capture (\texttt{.png}, \texttt{.init}, \texttt{.ttf}) \\
+\texttt{T1218.011} & \texttt{comsvcs.dll MiniDump} & Có & R8, R13 & Capture công khai OTRF \\
+\texttt{T1218.011} & Đổi tên / đổi chỗ \texttt{rundll32} & Có & R10 & Unit test + 2 ca Dev \\
+\texttt{T1218.011} & Chạy rỗng (không tham số $\pm$ mạng) & Có & R14, R2 & Capture (V5, V8, OTRF) \\
+\texttt{T1546.015} & Nạp COM qua \texttt{-sta}/\texttt{-localserver} & Có (trừ CLSID Windows) & R17 & Capture Atomic (Vòng 6) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Theo ma trận đối chiếu nội bộ (\texttt{coverage/matrix.md}), trong 17 dòng kỹ thuật của Bảng~\ref{tab:mitre} có 16/17 dòng đã có bằng chứng từ capture/log thật hoặc ca Dev (nhiều nhánh phụ như \texttt{M4}, \texttt{M8} vẫn cần thêm ca tấn công thật), và 1/17 dòng mới chỉ có unit test (\texttt{R9} ClickOnce). Hai rule \texttt{M8} và \texttt{R9} vẫn được giữ vì xuất phát trực tiếp từ mô tả hành vi chính thức của MITRE (\texttt{AN1397} và \texttt{T1218.011}), sẵn sàng phát hiện khi gặp mẫu thực tế.
+
+Các ô trống hoặc chưa có phủ chắc chắn gồm: (i) HTA cục bộ không có hành vi tiếp theo; (ii) biến thể làm rối bằng biến môi trường (\texttt{\%COMSPEC\%}, bộ phân tích chưa tự mở rộng); (iii) \texttt{rundll32} có tham số nhưng nối mạng ra ngoài; (iv) \texttt{davclnt.dll} khi do \texttt{svchost.exe} gọi; và (v) số ordinal thay đổi trên các bản dựng Windows khác build \texttt{26100}.

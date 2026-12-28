@@ -1,0 +1,211 @@
+\section{THIẾT KẾ POC, BIẾN THỂ CÓ KIỂM SOÁT VÀ THỰC NGHIỆM TRÊN WINDOWS VM}
+\label{ch:poc}
+
+\begin{quickbox}
+Trước khi đem bộ phát hiện đi thử thách trên hàng chục gigabyte dữ liệu công khai, nhóm cần một ``phòng thí nghiệm sạch'' để hiểu tận tay cách từng kỹ thuật hoạt động trên Windows. Mục này giải thích thật kỹ PoC là gì, chi tiết 26 kịch bản PoC (\texttt{16 rundll32 + 10 mshta}), 8 biến thể đổi đúng một yếu tố, cách thu đối chứng lành tính thành bộ 76 capture, và giới hạn cố hữu của PoC.
+\end{quickbox}
+
+\subsection{PoC là gì? Tại sao dùng marker vô hại?}
+
+PoC (Proof of Concept --- ``bằng chứng khái niệm'') là một kịch bản chạy thử nhỏ gọn, an toàn nhằm chứng minh rằng một kỹ thuật tấn công mô tả trên giấy (như MITRE ATT\&CK hoặc Atomic Red Team \cite{atomic_red_team}) thực sự chạy được trên Windows và để lại dấu vết gì trong log Sysmon.
+
+Trong đồ án, mỗi PoC đều tuân thủ ba quy tắc an toàn:
+\begin{enumerate}
+  \item \textbf{Dùng marker vô hại:} Thay vì tải mã độc hoặc mã hóa ổ đĩa, đích cuối cùng của PoC chỉ là mở máy tính (\texttt{calc.exe}), mở Notepad (\texttt{notepad.exe}), hoặc chạy PowerShell in ra một dòng văn bản chứa mã đánh dấu phiên (ví dụ \texttt{Write-Host Hello, MSHTA!}). Nhờ vậy ta vẫn thấy trọn vẹn chuỗi tiến trình trong Sysmon mà không gây bất kỳ thiệt hại nào.
+  \item \textbf{Cô lập trong VM có snapshot:} Mỗi lượt chạy có một mã định danh duy nhất (\texttt{run\_id}), thực thi đúng một kỹ thuật trong cửa sổ thời gian riêng, ghi nhật ký thực thi (\texttt{journal}), rồi khôi phục lại trạng thái sạch nếu cần.
+  \item \textbf{Gắn nhãn độc lập với detector:} Nhãn \texttt{simulated\_abuse} (mô phỏng lạm dụng) hay \texttt{benign} (lành tính) đến từ thiết kế kịch bản và bằng chứng marker đã chạy --- tuyệt đối không dựa vào việc detector có báo động hay không.
+\end{enumerate}
+
+\begin{figure*}[t]
+\begin{listingbox}{Code 4.1 --- Ví dụ một tệp \texttt{.hta} marker vô hại và lệnh chạy một Atomic test cục bộ}
+\begin{PlainCode}
+<!-- Ví dụ minh họa cấu trúc một tệp marker.hta vô hại (không chứa mã độc) -->
+<html><head><title>Lab Marker</title></head>
+<script language="VBScript">
+  ' Chỉ mở ứng dụng calc.exe để chứng minh mshta thực thi được script
+  CreateObject("WScript.Shell").Run "calc.exe"
+  window.close()
+</script>
+<body>Marker kiểm thử T1218.005 trong Windows VM cô lập</body></html>
+
+# Lệnh chạy đúng 1 Atomic test cục bộ (local-only allowlist) trong VM từ máy phân tích:
+python3 tools/atomic_vm_lab.py ART-R02 T1218.011-2
+\end{PlainCode}
+\end{listingbox}
+\caption{Cấu trúc tệp \texttt{.hta} chứa marker vô hại và lệnh điều phối Atomic test cục bộ trong Windows VM.}
+\label{fig:code41}
+\end{figure*}
+
+\subsection{Giải thích chi tiết 16 PoC của \texttt{rundll32.exe} (\texttt{POC-R01}--\texttt{POC-R16})}
+
+Mười sáu PoC của \texttt{rundll32.exe} (\texttt{T1218.011}) được lấy từ bộ Atomic Red Team và thực nghiệm trong VM, chia thành sáu cơ chế tấn công khác nhau. Toàn bộ tên tài khoản và máy thật trong lệnh mẫu đã được ẩn danh thành \texttt{LabUser} và \texttt{LAB-VM}. Quy ước tên: mã dạng \texttt{POC-Rxx}/\texttt{POC-Mxx} đánh số theo bộ PoC ban đầu; riêng hai tên lịch sử \texttt{POC-R10-COMMA-01} và \texttt{RUNDLL-BASE-03} là tên lượt chạy gốc được giữ nguyên để đối chiếu với tệp log.
+
+\begin{enumerate}
+  \item Nhóm 1 --- Nhúng script trực tiếp qua \texttt{mshtml,RunHTMLApplication} (\texttt{POC-R01, R02, R03}):
+    Đây là chiêu ``giả vờ gọi DLL'' bằng đường dẫn tương đối \texttt{\textbackslash..\textbackslash mshtml} để mượn nhân trình duyệt thực thi thẳng JavaScript hoặc VBScript mà không cần tệp trên đĩa.
+    \begin{itemize}
+      \item \texttt{POC-R01}: Dùng \texttt{javascript:} gọi \texttt{GetObject("script:https://...}\allowbreak\texttt{/T1218.011.sct")} để nạp scriptlet (tệp kịch bản XML) từ xa. (Bắt bởi \texttt{R1}.)
+      \item \texttt{POC-R02}: Dùng \texttt{vbscript:} nhúng trực tiếp lệnh \texttt{WScript.Shell.Run("calc.exe")}. (Bắt bởi \texttt{R1}.)
+      \item \texttt{POC-R03}: Giống \texttt{POC-R02} nhưng giấu tên hàm \texttt{RunHTMLApplication} bằng số ordinal \texttt{\#135} để né bộ lọc tìm chữ \texttt{RunHTMLApplication}. (Bắt bởi \texttt{R1}.)
+    \end{itemize}
+
+  \item \textbf{Nhóm 2} --- Mượn API cài đặt tệp cấu hình \texttt{.inf} (\texttt{POC-R04, R05, R06, R07}):
+    Kẻ tấn công giấu lệnh chạy chương trình bên trong một tệp \texttt{.inf} (thường dùng để cài driver) rồi gọi bốn DLL cài đặt hợp pháp của Windows: \texttt{advpack.dll} (\texttt{POC-R04}), \texttt{ieadvpack.dll} (\texttt{POC-R05}) cùng dùng \texttt{LaunchINFSection}; \texttt{syssetup.dll} dùng \texttt{SetupInfObjectInstallAction} (\texttt{POC-R06}); và \texttt{setupapi.dll} dùng \texttt{InstallHinfSection} (\texttt{POC-R07}). Cả bốn đều bắt bởi \texttt{R4}.
+
+  \item \textbf{Nhóm 3} --- Mượn \texttt{url.dll} làm cầu nối mở script/chương trình (\texttt{POC-R08, R15}):
+    Thay vì chạy trực tiếp tệp kịch bản, kẻ tấn công nhờ \texttt{url.dll} ``mở hộ'' theo giao thức hệ thống:
+    \begin{itemize}
+      \item \texttt{POC-R08}: Dùng \texttt{URL.dll,FileProtocolHandler} mở \texttt{akteullen.vbs} và \texttt{url.dll,OpenURL} mở \texttt{index.hta}. Riêng nhánh \texttt{index.hta} tạo nên chuỗi liên hoàn \texttt{cmd → rundll32 → mshta → tiến trình con} (minh họa ở Hình~\ref{fig:poc-trees}). (Bắt bởi \texttt{R5} và \texttt{M2}.)
+      \item \texttt{POC-R15}: Dùng \texttt{url.dll,FileProtocolHandler calc.exe} để mở thẳng tệp thực thi. (Bắt bởi \texttt{R5}.)
+    \end{itemize}
+
+  \item \textbf{Nhóm 4} --- Mượn DLL tiện ích Windows chạy ứng dụng (\texttt{POC-R09, R16}):
+    Dùng \texttt{pcwutl.dll,LaunchApplication} mở \texttt{notepad.exe} (\texttt{POC-R09}) và \texttt{zipfldr.dll,RouteTheCall} mở \texttt{calc.exe} (\texttt{POC-R16}). Cả hai lợi dụng hàm tiện ích có sẵn của Windows để gián tiếp chạy chương trình khác. (Bắt bởi \texttt{R3}.)
+
+  \item \textbf{Nhóm 5} --- Lợi dụng Control Panel và Screen Saver (\texttt{POC-R12, R13}):
+    \begin{itemize}
+      \item \texttt{POC-R12}: Gọi \texttt{shell32.dll,Control\_RunDLL} (vốn dùng mở mục Control Panel \texttt{.cpl}) nhưng lại truyền vào một tệp DLL thường (\texttt{calc.dll}). (Bắt bởi \texttt{R6}.)
+      \item \texttt{POC-R13}: Gọi \texttt{desk.cpl,InstallScreenSaver} với tệp \texttt{not\_an\_scr.scr}. (Bắt bởi \texttt{R7}.)
+    \end{itemize}
+
+  \item Nhóm 6 --- Nạp trực tiếp DLL đáng ngờ, giả đuôi tệp và gọi bằng ordinal (\texttt{POC-R10, R11, R14}):
+    \begin{itemize}
+      \item \texttt{POC-R10} (\texttt{POC-R10-COMMA-01}): Tệp nằm trong \texttt{Downloads} và giả đuôi ảnh \texttt{calc.png}, gọi kèm dấu phẩy và khoảng trắng (\texttt{, StartW}) để làm rối cú pháp. (Bắt bởi \texttt{R1}.)
+      \item \texttt{POC-R11}: Gọi \texttt{AllTheThingsx64.dll} bằng số thứ tự \texttt{\#2} từ thư mục người dùng. (Bắt bởi \texttt{R1}.)
+      \item \texttt{POC-R14} (\texttt{RUNDLL-BASE-03}): Gọi tệp DLL 32-bit giả đuôi \texttt{\_WT.init,krnl}. Một hiện tượng thú vị của Windows ghi lại trong log thật là khi bản 64-bit \texttt{System32\textbackslash rundll32.exe} gặp DLL 32-bit, nó tự động sinh thêm tiến trình con \texttt{SysWOW64\textbackslash rundll32.exe} với cùng dòng lệnh! (Bắt bởi \texttt{R1}.)
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Giải thích chi tiết 10 PoC của \texttt{mshta.exe} (\texttt{POC-M01}--\texttt{POC-M10})}
+
+Mười PoC của \texttt{mshta.exe} (\texttt{T1218.005}) chia thành năm cơ chế tấn công:
+
+\begin{enumerate}
+  \item \textbf{Nhóm 1} --- Chạy script không để lại tệp (\texttt{POC-M01, M02}):
+    \texttt{POC-M01} nhúng \texttt{javascript:} tải tệp \texttt{mshta.sct} từ xa; \texttt{POC-M02} nhúng \texttt{vbscript:Execute(...)} mở PowerShell chạy tệp \texttt{powershell.ps1}. Cả hai đều bị \texttt{M1} bắt (vì có inline script).
+
+  \item \textbf{Nhóm 2} --- Mở tệp \texttt{.hta} cục bộ từ thư mục người dùng (\texttt{POC-M03, M05}):
+    \texttt{POC-M03} đặt tệp \texttt{T1218.005.hta} trong thư mục tự khởi động (\texttt{Startup}) rồi mở từ PowerShell; \texttt{POC-M05} mở \texttt{Test.hta} từ \texttt{explorer.exe} kèm cặp GUID. Vì hai tệp này đều tạo tiến trình con đáng ngờ, sau khi điều chỉnh giảm FP cho \texttt{M1}, cả hai được bắt chắc chắn bởi \texttt{M2} (trên tiến trình con).
+
+  \item \textbf{Nhóm 3} --- Kích hoạt gián tiếp qua COM (\texttt{POC-M04}):
+    Hệ thống \texttt{svchost.exe} gọi \texttt{C:\textbackslash Windows\textbackslash System32\textbackslash mshta.exe -Embedding}. Dòng lệnh hoàn toàn không lộ tên tệp hay script, nên cần \texttt{M5} (nhận diện cờ \texttt{-Embedding}) kết hợp \texttt{M2} (khi có tiến trình con).
+
+  \item Nhóm 4 --- Nạp \texttt{.hta} từ xa qua HTTP hoặc mạng nội bộ UNC bằng WMI (\texttt{POC-M06, M09}):
+    Cả hai đều do \texttt{WmiPrvSE.exe} (dịch vụ quản trị WMI) kích hoạt: \texttt{POC-M06} trỏ thẳng tới URL \texttt{https://...T1218.005.hta}; còn \texttt{POC-M09} trỏ tới ổ chia sẻ quản trị \texttt{\textbackslash\textbackslash LAB-VM\textbackslash C\$\textbackslash...\textbackslash Test.hta}. Đáng chú ý, \texttt{POC-M09} là ca đồ án bắt được bằng \texttt{M1} trong khi bộ rule SigmaHQ chuẩn hoàn toàn bỏ sót (Mục~\ref{sec:sigma-baseline}).
+
+  \item \textbf{Nhóm 5} --- Lạm dụng giao thức \texttt{about:} kèm thẻ HTML/script (\texttt{POC-M07, M08, M10}):
+    \texttt{POC-M08} và \texttt{POC-M10} gọi \texttt{mshta.exe} với chuỗi \texttt{about:<hta:application><script>} kèm mã hóa phần trăm \texttt{\%\%20}. Riêng \texttt{POC-M07} là biến thể rất tinh vi: nó không hề gọi \texttt{mshta.exe}, mà mượn \texttt{rundll32.exe} với cú pháp \texttt{about:"\textbackslash..\textbackslash mshtml,}\allowbreak\texttt{RunHTMLApplication"} kèm mã hóa \texttt{\%\%3C} do \texttt{WmiPrvSE.exe} khởi chạy. Bộ phát hiện vẫn bắt được cả ba nhờ \texttt{M3} (đọc hiểu chuỗi \texttt{about:} sau khi giải mã phần trăm).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.85cm,
+  p/.style={draw=Navy, fill=SoftBlue, rounded corners=2pt, minimum height=0.76cm, text width=3.1cm, align=center, font=\scriptsize},
+  bad/.style={draw=Brick, fill=SoftRed, rounded corners=2pt, minimum height=0.76cm, text width=3.1cm, align=center, font=\scriptsize},
+  warn/.style={draw=Amber, fill=SoftWarm, rounded corners=2pt, minimum height=0.76cm, text width=3.3cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}, semithick, Slate}
+]
+  % Chuỗi POC-R08
+  \node[font=\scriptsize\bfseries\color{Ink}] at (5.4,1.02) {(a) Chuỗi liên hoàn của \texttt{POC-R08-01} (\texttt{url.dll} $\rightarrow$ \texttt{mshta} $\rightarrow$ child)};
+  \node[p, text width=2.4cm] (r1) {\texttt{cmd.exe}\\ (tiến trình cha)};
+  \node[warn, right=0.75cm of r1] (r2) {\texttt{rundll32.exe}\\ \texttt{url.dll,OpenURL index.hta}\\ \textbf{Khớp R5}};
+  \node[warn, right=0.75cm of r2] (r3) {\texttt{mshta.exe}\\ mở \texttt{index.hta}};
+  \node[bad, right=0.75cm of r3, text width=2.5cm] (r4) {Tiến trình con\\ \textbf{Khớp M2}};
+  \draw[arr] (r1) -- (r2);
+  \draw[arr] (r2) -- (r3);
+  \draw[arr] (r3) -- (r4);
+
+  % Chuỗi POC-R14
+  \node[p, below=1.55cm of r1, text width=2.4cm] (w1) {\texttt{cmd.exe}\\ (tiến trình cha)};
+  \node[warn, right=0.75cm of w1, text width=4.4cm] (w2) {\texttt{System32\textbackslash rundll32.exe}\\ gọi \texttt{\_WT.init,krnl} (32-bit)\\ \textbf{Khớp R1}};
+  \node[bad, right=0.75cm of w2, text width=4.6cm] (w3) {\texttt{SysWOW64\textbackslash rundll32.exe}\\ Windows tự chuyển sang 32-bit\\ \textbf{Khớp R1}};
+  \node[font=\scriptsize\bfseries\color{Ink}, above=0.14cm of w2.north] {(b) Hiện tượng tự sinh tiến trình con 32-bit ở \texttt{POC-R14} (\texttt{RUNDLL-BASE-03})};
+  \draw[arr] (w1) -- (w2);
+  \draw[arr] (w2) -- (w3);
+
+  % Ghi chú biến thể 1 biến số
+  \node[draw=Teal, fill=SoftTeal, rounded corners=2pt, below=0.58cm of w2, xshift=1.2cm, text width=14.8cm, align=center, font=\scriptsize] (vnote) {\textbf{(c) Thiết kế 8 biến thể có kiểm soát (\texttt{VAR-*}):} giữ nguyên toàn bộ môi trường và \textbf{đổi đúng 1 yếu tố mỗi lần} (tên hàm $\rightarrow$ ordinal \texttt{\#1}; tên tệp; thư mục; tiến trình cha \texttt{cmd} $\leftrightarrow$ \texttt{PowerShell}; API \texttt{Run} $\rightarrow$ \texttt{ShellExecute}).};
+\end{tikzpicture}
+\caption{Cây tiến trình minh họa từ capture thật của \texttt{POC-R08}, \texttt{POC-R14} và thiết kế 8 biến thể.}
+\label{fig:poc-trees}
+\end{figure*}
+
+\begin{figure*}[t]
+\begin{listingbox}{Log 4.1 --- Ba mẩu log Sysmon minh họa PoC và biến thể (đã ẩn danh \texttt{LabUser}/\texttt{LAB-VM})}
+\begin{LogCode}
+// [POC-R03-01] Giấu tên hàm RunHTMLApplication bằng số ordinal #135 (khớp R1)
+Parent : C:\Windows\System32\cmd.exe
+Image  : C:\Windows\System32\rundll32.exe
+Cmd    : rundll32 vbscript:"\..\mshtml,#135 "+String(CreateObject("WScript.Shell").Run("calc.exe"),0)
+
+// [POC-M09-01] Mở HTA qua chia sẻ quản trị UNC bằng WMI (khớp M1; SigmaHQ bỏ sót)
+Parent : C:\Windows\System32\wbem\WmiPrvSE.exe
+Image  : C:\Windows\System32\mshta.exe
+Cmd    : "C:\WINDOWS\system32\mshta.exe" "\\LAB-VM\C$\Users\LabUser\...\POC-M09-01-work\Test.hta"
+
+// [VAR-R7-ORD-01] Biến thể đổi tên hàm "krnl" thành số thứ tự "#1" (vẫn khớp R1)
+Parent : C:\Windows\System32\cmd.exe
+Image  : C:\Windows\SysWOW64\rundll32.exe
+Cmd    : "C:\WINDOWS\SysWOW64\rundll32.exe" "C:\Users\LabUser\...\T1218.011\bin\_WT.init",#1
+\end{LogCode}
+\end{listingbox}
+\caption{Các dòng log Sysmon ẩn danh minh họa kỹ thuật dùng số ordinal, đường dẫn UNC qua WMI và biến thể \texttt{VAR-R7-ORD-01}.}
+\label{fig:log41}
+\end{figure*}
+
+\subsection{Giải thích 8 biến thể có kiểm soát (\texttt{VAR-R*} và \texttt{VAR-M-*})}
+
+Nếu một bộ rule chỉ nhớ đúng chuỗi chữ ``\texttt{krnl}'' hay ``\texttt{T1218.005.hta}'', nó chỉ đang ``học vẹt'' PoC chứ không phát hiện được hành vi. Vì vậy, đồ án thiết kế 8 biến thể, mỗi biến thể chỉ thay đổi đúng một yếu tố so với lượt đối chứng (mã \texttt{VAR-R7}/\texttt{R1}/\texttt{R3}/\texttt{R8} và \texttt{VAR-M-H1..H4A} giữ theo nhãn gốc của danh sách kịch bản VM, chi tiết ở Bảng~\ref{tab:variants}).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Tám biến thể có kiểm soát và lý do detector không bị đánh lừa.}
+\label{tab:variants}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{3.3cm}p{3.8cm}@{}}
+\toprule
+\textbf{Mã biến thể} & \textbf{Thay đổi duy nhất so với lượt gốc} & \textbf{Rule trước $\rightarrow$ sau} & \textbf{Vì sao vẫn bắt?} \\
+\midrule
+\texttt{VAR-R7-ORD-01} & Đổi tên hàm \texttt{krnl} sang ordinal \texttt{\#1} & R1 $\rightarrow$ R1 & Vùng \texttt{user\_writable} \\
+\texttt{VAR-R1-NAME-01} & Đổi tên tệp \texttt{\_WT.init} $\rightarrow$ \texttt{sample.init} & R1 $\rightarrow$ R1 & Không neo tên tệp \\
+\texttt{VAR-R3-PATH-01} & Đổi thư mục sang \texttt{variants\textbackslash r3\textbackslash} & R1 $\rightarrow$ R1 & Vẫn trong \texttt{Users\textbackslash} \\
+\texttt{VAR-R8-PARENT-01} & Đổi cha từ \texttt{cmd.exe} sang \texttt{powershell.exe} & R1 $\rightarrow$ R1 & Không phụ thuộc cha \\
+\texttt{VAR-M-H1-NAME-01} & Đổi tên HTA sang \texttt{sample.hta} & M1+M2 $\rightarrow$ M2 & Nối GUID cha--con \\
+\texttt{VAR-M-H2-PATH-01} & Đổi thư mục sang \texttt{variants\textbackslash h2\textbackslash} & M1+M2 $\rightarrow$ M2 & Nối GUID cha--con \\
+\texttt{VAR-M-H3-PARENT-01} & Đổi cha từ \texttt{powershell} sang \texttt{cmd.exe} & M1+M2 $\rightarrow$ M2 & Nối GUID cha--con \\
+\texttt{VAR-M-H4A-API-01} & Đổi API trong HTA: \texttt{Run} $\rightarrow$ \texttt{ShellExecute} & M1+M2 $\rightarrow$ M2 & Vẫn sinh \texttt{cmd} con \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Cả 8/8 biến thể vẫn được phát hiện đúng. Ở bốn biến thể \texttt{mshta}, rule \texttt{M1} được gỡ trên tệp HTA cục bộ khi nhóm tối ưu giảm báo nhầm, nhưng rule \texttt{M2} vẫn phát hiện chắc chắn nhờ xác minh quan hệ cha--con bằng \texttt{ProcessGuid}.
+
+\subsection{Tập 76 capture phát triển và giới hạn cố hữu của PoC}
+
+Ghép 34 lượt mô phỏng (26 PoC + 8 biến thể) với 42 lượt lành tính (27 \texttt{rundll32} từ Nextron/SOCBED + 15 HTA lành tính tự thu trong VM: 12 cục bộ, 3 qua HTTP loopback --- địa chỉ nội bộ \texttt{127.0.0.1} trỏ về chính máy) tạo nên tập phát triển 76 capture (khóa tại \texttt{evaluation/baseline-76-v1/manifest.json}). Lưu ý mốc thời gian: tại giai đoạn đầu này detector mới có 12 rule ban đầu (\texttt{M1--M5}, \texttt{R1--R7}), trước khi được mở rộng lên 27 rule (\texttt{r8}) ở Mục~\ref{ch:giai-phap} (xem Bảng~\ref{tab:dev76}).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Kết quả giảm báo nhầm trên tập phát triển 76 capture (bản 12 rule trước $\rightarrow$ sau sửa \texttt{R1}, \texttt{M1}).}
+\label{tab:dev76}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Bộ rule (12 rule ban đầu)} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{FPR} \\
+\midrule
+\texttt{rundll32} trước sửa & 20 & 15 & 0 & 12 & 57,14\% & 100\% & 72,73\% & 55,56\% \\
+\texttt{rundll32} sau sửa   & 20 & 0 & 0 & 27 & 100\% & 100\% & 100\% & 0\% \\
+\texttt{mshta} trước sửa    & 14 & 15 & 0 & 0  & 48,28\% & 100\% & 65,12\% & 100\% \\
+\texttt{mshta} sau sửa      & 14 & 3 & 0 & 12 & 82,35\% & 100\% & 90,32\% & 20\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Bài học lớn nhất từ bước này là phát hiện tại sao bản 12 rule ban đầu báo nhầm hàng loạt:
+\begin{itemize}
+  \item Với \texttt{R1}: 15 capture lành tính của SOCBED (53 tiến trình) gọi DLL hợp lệ bằng ordinal (như \texttt{EDGEHTML.dll,\#141} dưới dịch vụ \texttt{wsappx}). Chỉ riêng dấu hiệu ordinal không thể coi là tấn công; sau khi giữ ordinal làm bằng chứng phụ và yêu cầu thêm đường dẫn đáng ngờ hoặc inline script, báo nhầm giảm từ 15 xuống 0.
+  \item Với \texttt{M1}: 12 ứng dụng HTA cục bộ lành tính đều nằm trong thư mục người dùng. Sau khi chỉ báo \texttt{M1} với URL, inline script và đường dẫn UNC, báo nhầm giảm từ 15 xuống 3 (còn lại 3 lượt mở qua HTTP loopback).
+\end{itemize}
+
+\textbf{Giới hạn cố hữu của PoC:} Dù giải thích rất rõ từng kỹ thuật, 26 PoC và 8 biến thể chỉ là mô phỏng vô hại do con người chủ động tạo ra --- chưa có sự làm rối phức tạp, kỹ thuật ẩn mình, hay sự lộn xộn của mã độc thật ngoài đời. Thêm vào đó, số liệu trên tập 76 capture đã được dùng để sửa rule nên chỉ mang giá trị kiểm tra phát triển, không phải thước đo tổng quát. Đó chính là lý do Mục~\ref{ch:thuc-nghiem} phải tiếp tục kiểm thử trên 8 vòng dữ liệu công khai độc lập.

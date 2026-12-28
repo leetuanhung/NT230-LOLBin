@@ -1,0 +1,3583 @@
+{
+ "summary": {
+  "Sysmon_EDR": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "rules": {
+     "R1": 1,
+     "M10": 1
+    },
+    "rules_r3": {
+     "R1": 1,
+     "M10": 1
+    },
+    "only_rule": {
+     "R1": 1,
+     "M10": 1
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 2,
+      "total": 9,
+      "wilson_95": [
+       0.0632,
+       0.5474
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 9,
+      "wilson_95": [
+       0.0632,
+       0.5474
+      ]
+     },
+     "processes": {
+      "alerted": 4,
+      "total": 26,
+      "wilson_95": [
+       0.0615,
+       0.3353
+      ]
+     },
+     "processes_r3": {
+      "alerted": 4,
+      "total": 26,
+      "wilson_95": [
+       0.0615,
+       0.3353
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 7,
+      "wilson_95": [
+       0.0822,
+       0.6411
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 2,
+      "total": 9,
+      "wilson_95": [
+       0.0632,
+       0.5474
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 9,
+      "wilson_95": [
+       0.0632,
+       0.5474
+      ]
+     },
+     "processes": {
+      "alerted": 4,
+      "total": 26,
+      "wilson_95": [
+       0.0615,
+       0.3353
+      ]
+     },
+     "processes_r3": {
+      "alerted": 4,
+      "total": 26,
+      "wilson_95": [
+       0.0615,
+       0.3353
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 7,
+      "wilson_95": [
+       0.0822,
+       0.6411
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 4,
+      "total": 4,
+      "wilson_95": [
+       0.5101,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 4,
+      "total": 4,
+      "wilson_95": [
+       0.5101,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "rules": {
+     "R6": 2,
+     "R1": 2
+    },
+    "rules_r3": {
+     "R6": 2,
+     "R1": 2
+    },
+    "only_rule": {
+     "R6": 2,
+     "R1": 2
+    },
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "CAPE": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {
+     "R14": 3,
+     "R1": 2
+    },
+    "rules_r3": {
+     "R14": 3,
+     "R1": 2
+    },
+    "only_rule": {
+     "R14": 3,
+     "R1": 2
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 5,
+      "wilson_95": [
+       0,
+       0.4345
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 5,
+      "wilson_95": [
+       0,
+       0.4345
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 86,
+      "wilson_95": [
+       0,
+       0.0428
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 86,
+      "wilson_95": [
+       0,
+       0.0428
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 48,
+      "wilson_95": [
+       0.0,
+       0.0741
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 5,
+      "wilson_95": [
+       0,
+       0.4345
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 5,
+      "wilson_95": [
+       0,
+       0.4345
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 86,
+      "wilson_95": [
+       0,
+       0.0428
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 86,
+      "wilson_95": [
+       0,
+       0.0428
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 48,
+      "wilson_95": [
+       0.0,
+       0.0741
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R8-CERBERUS": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "rules": {
+     "R1": 1,
+     "M10": 1
+    },
+    "rules_r3": {
+     "R1": 1,
+     "M10": 1
+    },
+    "only_rule": {
+     "R1": 1,
+     "M10": 1
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "rules": {
+     "R6": 2
+    },
+    "rules_r3": {
+     "R6": 2
+    },
+    "only_rule": {
+     "R6": 2
+    },
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R8-DECEPTIONPRO": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 1,
+      "total": 7,
+      "wilson_95": [
+       0.0257,
+       0.5131
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 7,
+      "wilson_95": [
+       0.0257,
+       0.5131
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 15,
+      "wilson_95": [
+       0.0374,
+       0.3788
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 15,
+      "wilson_95": [
+       0.0374,
+       0.3788
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 4,
+      "wilson_95": [
+       0.0456,
+       0.6994
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 1,
+      "total": 7,
+      "wilson_95": [
+       0.0257,
+       0.5131
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 7,
+      "wilson_95": [
+       0.0257,
+       0.5131
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 15,
+      "wilson_95": [
+       0.0374,
+       0.3788
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 15,
+      "wilson_95": [
+       0.0374,
+       0.3788
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 4,
+      "wilson_95": [
+       0.0456,
+       0.6994
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "rules": {
+     "R1": 2
+    },
+    "rules_r3": {
+     "R1": 2
+    },
+    "only_rule": {
+     "R1": 2
+    },
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 60,
+      "wilson_95": [
+       0,
+       0.0602
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R8-PROVCON": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 9,
+      "wilson_95": [
+       0,
+       0.2991
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 9,
+      "wilson_95": [
+       0,
+       0.2991
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 9,
+      "wilson_95": [
+       0,
+       0.2991
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 9,
+      "wilson_95": [
+       0,
+       0.2991
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R8-THCRULL-BEN": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R8-THCRULL-MAL": {
+   "abuse": {
+    "all": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "ways_r3": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "processes_r3": {
+      "alerted": 5,
+      "total": 5,
+      "wilson_95": [
+       0.5655,
+       1
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 2,
+      "total": 2,
+      "wilson_95": [
+       0.3424,
+       1
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {
+     "R14": 3,
+     "R1": 2
+    },
+    "rules_r3": {
+     "R14": 3,
+     "R1": 2
+    },
+    "only_rule": {
+     "R14": 3,
+     "R1": 2
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 83,
+      "wilson_95": [
+       0.0,
+       0.0442
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 83,
+      "wilson_95": [
+       0.0,
+       0.0442
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 45,
+      "wilson_95": [
+       0,
+       0.0787
+      ]
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 83,
+      "wilson_95": [
+       0.0,
+       0.0442
+      ]
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 83,
+      "wilson_95": [
+       0.0,
+       0.0442
+      ]
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 45,
+      "wilson_95": [
+       0,
+       0.0787
+      ]
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "mshta": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rundll32": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "not_seen_before": {
+     "ways": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "ways_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r3": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "hosts_or_samples": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     }
+    },
+    "rules": {},
+    "rules_r3": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  }
+ },
+ "sources": {
+  "R8-CERBERUS": {
+   "zips": 1,
+   "evtx_members": 3,
+   "records": 81568,
+   "damaged": 0,
+   "duplicates": 0,
+   "machines": 3,
+   "hours_sum": 0,
+   "kept": {
+    "1": 4
+   },
+   "targets": {
+    "rundll32": 3,
+    "mshta": 1
+   },
+   "evtx_details": [
+    {
+     "zip": "NLME EVTX.zip",
+     "member": "NLME-0.evtx",
+     "parser": "pyevtx-rs",
+     "records": 32558,
+     "damaged": 0,
+     "kept": 2
+    },
+    {
+     "zip": "NLME EVTX.zip",
+     "member": "NLME-1.evtx",
+     "parser": "pyevtx-rs",
+     "records": 24619,
+     "damaged": 0,
+     "kept": 0
+    },
+    {
+     "zip": "NLME EVTX.zip",
+     "member": "NLME-2.evtx",
+     "parser": "pyevtx-rs",
+     "records": 24391,
+     "damaged": 0,
+     "kept": 2
+    }
+   ],
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R8-PROVCON": {
+   "zips": 11,
+   "evtx_members": 11,
+   "records": 21219,
+   "damaged": 0,
+   "duplicates": 0,
+   "machines": 2,
+   "hours_sum": 20,
+   "kept": {
+    "1": 9
+   },
+   "targets": {
+    "rundll32": 9
+   },
+   "evtx_details": [
+    {
+     "zip": "APT1/logs/CorporateServer_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 997,
+     "damaged": 0,
+     "kept": 1
+    },
+    {
+     "zip": "APT1/logs/EmployeeWorkstation_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 2617,
+     "damaged": 0,
+     "kept": 4
+    },
+    {
+     "zip": "APT1/logs/FinanceServer_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1066,
+     "damaged": 0,
+     "kept": 1
+    },
+    {
+     "zip": "APT1/logs/HRServer_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1065,
+     "damaged": 0,
+     "kept": 1
+    },
+    {
+     "zip": "APT1/logs/SuperHard_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1972,
+     "damaged": 0,
+     "kept": 1
+    },
+    {
+     "zip": "APT17/logs/target_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1118,
+     "damaged": 0,
+     "kept": 0
+    },
+    {
+     "zip": "APT29/logs/UserWorkstation_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1227,
+     "damaged": 0,
+     "kept": 0
+    },
+    {
+     "zip": "APT32-variant/logs/VictimMachine_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 3640,
+     "damaged": 0,
+     "kept": 1
+    },
+    {
+     "zip": "APT32/logs/VictimMachine_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 4866,
+     "damaged": 0,
+     "kept": 0
+    },
+    {
+     "zip": "APT41/logs/FinanceServer_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1425,
+     "damaged": 0,
+     "kept": 0
+    },
+    {
+     "zip": "APT41/logs/TargetServer_events_logs.zip",
+     "member": "Logs\\Microsoft-Windows-Sysmon_Operational.evtx",
+     "records": 1226,
+     "damaged": 0,
+     "kept": 0
+    }
+   ],
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R8-DECEPTIONPRO": {
+   "files": 16,
+   "hosts": 15,
+   "total_processes": 31083,
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 77,
+    "3": 3
+   },
+   "targets": {
+    "rundll32": 75
+   },
+   "file_details": [
+    {
+     "path": "019c0fd3-0f39-71e7-ade7-289ca5642c34.json",
+     "host": "019c0fd3-0f39-71e7-ade7-289ca5642c34",
+     "processes": 564,
+     "kept": 0
+    },
+    {
+     "path": "019c3387-2280-7270-b4a0-3adf9606a833.json",
+     "host": "019c3387-2280-7270-b4a0-3adf9606a833",
+     "processes": 381,
+     "kept": 0
+    },
+    {
+     "path": "019c5232-0fbb-7a53-9a7d-72a9f7a61f01.json",
+     "host": "019c5232-0fbb-7a53-9a7d-72a9f7a61f01",
+     "processes": 2102,
+     "kept": 2
+    },
+    {
+     "path": "019c6cd2-c1fc-7337-bcd0-09cc1a3192f2.json",
+     "host": "019c6cd2-c1fc-7337-bcd0-09cc1a3192f2",
+     "processes": 872,
+     "kept": 0
+    },
+    {
+     "path": "019c9675-048e-7a69-b10a-5b9cc4c41f28.json",
+     "host": "019c9675-048e-7a69-b10a-5b9cc4c41f28",
+     "processes": 52,
+     "kept": 0
+    },
+    {
+     "path": "019c968f-10e2-718e-bb1a-8a79e7fec1d9.json",
+     "host": "019c968f-10e2-718e-bb1a-8a79e7fec1d9",
+     "processes": 51,
+     "kept": 0
+    },
+    {
+     "path": "019d0087-3d0c-7c06-8bc4-012e8d768c07_timeline.gz",
+     "host": "019d0087-3d0c-7c06-8bc4-012e8d768c07",
+     "processes": 961,
+     "kept": 0
+    },
+    {
+     "path": "019d0087-3d0c-7c06-8bc4-012e8d768c07_timeline.gz.gz",
+     "host": "019d0087-3d0c-7c06-8bc4-012e8d768c07",
+     "processes": 961,
+     "kept": 0
+    },
+    {
+     "path": "019d0209-59a5-72db-a595-d41a8695557a_timeline.gz.gz",
+     "host": "019d0209-59a5-72db-a595-d41a8695557a",
+     "processes": 510,
+     "kept": 2
+    },
+    {
+     "path": "019d064a-933b-7942-a6ad-938eb1de1458_timeline.gz.gz",
+     "host": "019d064a-933b-7942-a6ad-938eb1de1458",
+     "processes": 100,
+     "kept": 0
+    },
+    {
+     "path": "019d0b9c-b5a8-74c5-8dbd-5a676f1e5479_timeline.gz.gz",
+     "host": "019d0b9c-b5a8-74c5-8dbd-5a676f1e5479",
+     "processes": 284,
+     "kept": 0
+    },
+    {
+     "path": "019d1a23-41cd-7d93-b34e-0f61230399e3_timeline.gz.gz",
+     "host": "019d1a23-41cd-7d93-b34e-0f61230399e3",
+     "processes": 2497,
+     "kept": 0
+    },
+    {
+     "path": "0e3acda4-ac8c-46d6-a502-39fda4acdeb4.json",
+     "host": "0e3acda4-ac8c-46d6-a502-39fda4acdeb4",
+     "processes": 6976,
+     "kept": 72
+    },
+    {
+     "path": "36c7d71d-1bfd-4d57-908a-536e6ac7253e.json",
+     "host": "36c7d71d-1bfd-4d57-908a-536e6ac7253e",
+     "processes": 915,
+     "kept": 0
+    },
+    {
+     "path": "b0ef1c80-4a66-4744-b0f7-f8ca6c1a0d9e.json",
+     "host": "b0ef1c80-4a66-4744-b0f7-f8ca6c1a0d9e",
+     "processes": 12108,
+     "kept": 0
+    },
+    {
+     "path": "e3c9d717-f7ce-4925-8d82-440aa5cb9f2b.json",
+     "host": "e3c9d717-f7ce-4925-8d82-440aa5cb9f2b",
+     "processes": 1749,
+     "kept": 4
+    }
+   ],
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R8-THCRULL-MAL": {
+   "reports": 1082,
+   "reports_with_mention": 131,
+   "reports_with_target": 47,
+   "total_processes": 2218,
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 88
+   },
+   "targets": {
+    "rundll32": 88
+   },
+   "started_by_sandbox": 0,
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R8-THCRULL-BEN": {
+   "reports": 762,
+   "reports_with_mention": 27,
+   "reports_with_target": 3,
+   "total_processes": 184,
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 3
+   },
+   "targets": {
+    "rundll32": 3
+   },
+   "started_by_sandbox": 0,
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  }
+ },
+ "patterns": [
+  {
+   "source": "R8-CERBERUS",
+   "label": "abuse",
+   "pattern": "mshta <users>\\<f>.hta",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 1,
+   "alerted_r3": 1,
+   "rules": [
+    "M10"
+   ],
+   "rules_r3": [
+    "M10"
+   ],
+   "low": []
+  },
+  {
+   "source": "R8-CERBERUS",
+   "label": "abuse",
+   "pattern": "rundll32 <users>\\<f>.<ext>,<name> <args>",
+   "seen_before": false,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 1,
+   "alerted_r3": 1,
+   "rules": [
+    "R1"
+   ],
+   "rules_r3": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R8-CERBERUS",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,control_rundll <guid>.clsid",
+   "seen_before": false,
+   "processes": 2,
+   "hosts_or_samples": 1,
+   "alerted": 2,
+   "alerted_r3": 2,
+   "rules": [
+    "R6"
+   ],
+   "rules_r3": [
+    "R6"
+   ],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 <users>\\<f>.tmp,<name> <args>",
+   "seen_before": false,
+   "processes": 2,
+   "hosts_or_samples": 1,
+   "alerted": 2,
+   "alerted_r3": 2,
+   "rules": [
+    "R1"
+   ],
+   "rules_r3": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 <windows>\\<f>.tmp,<name> <args>",
+   "seen_before": true,
+   "processes": 6,
+   "hosts_or_samples": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 2,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 sysmain.dll,pfsvwsswapassessmenttask",
+   "seen_before": true,
+   "processes": 2,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-DECEPTIONPRO",
+   "label": "unclear",
+   "pattern": "rundll32 user32.dll updateperusersystemparameters , 0 , true",
+   "seen_before": false,
+   "processes": 60,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-PROVCON",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 3,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-PROVCON",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 6,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-BEN",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-BEN",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-BEN",
+   "label": "benign",
+   "pattern": "rundll32 url.dll,fileprotocolhandler <url>",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-MAL",
+   "label": "abuse",
+   "pattern": "rundll32",
+   "seen_before": true,
+   "processes": 3,
+   "hosts_or_samples": 1,
+   "alerted": 3,
+   "alerted_r3": 3,
+   "rules": [
+    "R14"
+   ],
+   "rules_r3": [
+    "R14"
+   ],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-MAL",
+   "label": "abuse",
+   "pattern": "rundll32 <users>\\<f>.dll,<name>",
+   "seen_before": true,
+   "processes": 2,
+   "hosts_or_samples": 1,
+   "alerted": 2,
+   "alerted_r3": 2,
+   "rules": [
+    "R1"
+   ],
+   "rules_r3": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-MAL",
+   "label": "benign",
+   "pattern": "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart",
+   "seen_before": true,
+   "processes": 1,
+   "hosts_or_samples": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-MAL",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 45,
+   "hosts_or_samples": 45,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R8-THCRULL-MAL",
+   "label": "benign",
+   "pattern": "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks",
+   "seen_before": true,
+   "processes": 37,
+   "hosts_or_samples": 37,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  }
+ ]
+}

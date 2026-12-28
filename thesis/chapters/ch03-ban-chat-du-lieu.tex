@@ -1,0 +1,163 @@
+\chapter[Dữ liệu và Phương pháp]{Bản chất dữ liệu, Nguồn gốc và Phương pháp đánh giá}
+\label{ch:du-lieu}
+
+\begin{quickbox}
+Một bộ rule giỏi đến đâu cũng vô nghĩa nếu chấm trên dữ liệu bẩn hoặc ``tự thi đề mình đã học thuộc''. Trong quá trình phát triển, đồ án đã thực hiện \textbf{8 vòng đánh giá công khai liên tiếp} (Vòng 1--4 đo theo tệp/tiến trình; Vòng 5--8 đo theo \textit{mẫu lệnh} trên log lớn và báo cáo mã độc thật --- chi tiết từng vòng ở Chương~\ref{ch:thuc-nghiem}). Chương này trả lời ba câu hỏi: (1) \textbf{Trong dữ liệu thực chất có gì bên trong?}, (2) \textbf{Nguồn nào dùng viết rule, nguồn nào chấm độc lập, và nguồn nào bị loại?}, và (3) \textbf{Chấm thế nào để không tự đánh lừa mình?}
+\end{quickbox}
+
+\section{Mổ xẻ bốn ``chất liệu'' dữ liệu thực tế}
+
+Thay vì gộp chung hàng nghìn tệp thành một con số vô hồn, khóa luận tách dữ liệu thành \textbf{bốn loại chất liệu khác hẳn nhau} về nguồn sinh, mức độ nhiễu và lượng sự kiện ghi lại:
+
+\begin{enumerate}
+  \item \textbf{Kịch bản tự thu trong Windows VM (356 ca):} Gồm 42 ca mô phỏng tấn công (26 PoC gốc + 8 biến thể + 8 ca \textit{held-out} v1/v2) và 314 ca lành tính (42 nền phát triển + 13 \textit{held-out} + 110 mở rộng + 49 v3 + 50 v4 + 50 v5). Điểm mạnh là bật đầy đủ Sysmon (\texttt{EID 1, 3, 7, 11, 22}) và biết chắc nhãn từ lúc thiết kế. Riêng các bộ benign v3--v5 được chia thành ba tầng: \emph{thường ngày} (dùng Windows bình thường), \emph{quản trị từ xa} và \emph{sát ranh giới} (cố ý chạy gần điều kiện rule để ép rule lộ lỗi). Điểm yếu là hành vi do nhóm tự dựng, ít nhiễu hơn mạng công ty thật.
+
+  \item \textbf{Log tấn công tái hiện và phần mềm thật công khai (Vòng 1--4, Vòng 6):} Thu từ các kho cộng đồng uy tín (Splunk \texttt{attack\_data}, OTRF, EVTX-ATTACK-SAMPLES, EVTX-to-MITRE-Attack, Nextron, SOCBED và log COM của Vòng 6). Chất liệu này kiểm chứng tốt các kỹ thuật chuẩn (như \texttt{comsvcs.dll} dump bộ nhớ, \texttt{davclnt.dll}, công tắc \texttt{-sta}/\texttt{-localserver}) và hành vi cài đặt thật (ví dụ bộ cài Avira MSI trên máy Nextron gọi \texttt{rundll32} giải nén 66 tệp DLL).
+
+  \item \textbf{Log nhiều máy mô phỏng dài ngày (Vòng 5, Vòng 7, Vòng 8 nhóm Sysmon/EDR):} Bao gồm BOTS v2/v3, PAWS, Currentis, LMD-2023 (Vòng 5), \textbf{SL300 của AInception Dataset} (Vòng 7: 220 máy Windows, 728 máy-ngày bình thường) \cite{ainception2025}, và Cerberus, PROVCON, DeceptionPro (Vòng 8) \cite{cerberus_trace,provcon,deceptionpro}. Khi mở trực tiếp các log này, nhóm rút ra \textbf{bốn sự thật quan trọng về bản chất dữ liệu thật}:
+    \begin{itemize}
+      \item \textbf{Hơn 95\% \texttt{rundll32.exe} ngoài đời là Windows tự chạy:} Hầu hết do \texttt{svchost.exe} gọi các tác vụ nền định kỳ (như \texttt{Startupscan.dll}, \texttt{AppXDeployment}, \texttt{SHCreateLocalServerRunDll}, \texttt{/d acproxy.dll}) hoặc bộ cài hợp lệ (\texttt{MsiExec.exe}).
+      \item \textbf{Gần như không có \texttt{mshta.exe} lành tính ngoài đời:} Suốt từ Vòng 4 đến Vòng 8 (hàng trăm máy Windows) xuất hiện \textbf{0 tiến trình \texttt{mshta.exe} lành tính}.
+      \item \textbf{Nhãn sẵn của tác giả có thể bị sai hoặc thô:} Trong SL300 (Vòng 7), có 18 tiến trình được tác giả gắn cờ \texttt{malicious=1} vì chạy trùng khung giờ tấn công, nhưng thực chất đều là tác vụ định kỳ của \texttt{svchost.exe} (\texttt{Schedule}) không khớp bất kỳ hành động nào trong nhật ký tấn công (\texttt{attack\_log}).
+      \item \textbf{Thiếu \textit{telemetry} ngoài đời rất phổ biến:} SL300 dùng cấu hình Sysmon phổ biến của SwiftOnSecurity nên có \textbf{0 sự kiện EID 7} trên toàn bộ 220 máy; DeceptionPro (định dạng EDR riêng) thiếu \texttt{OriginalFileName}, chữ ký DLL và EID 11 đúng nghĩa; CSV của LMD-2023 (Vòng 5) thậm chí bị lệch cột \texttt{EventID} ở 93 dòng liên quan nên bộ đọc phải suy loại sự kiện từ tên trường thật.
+    \end{itemize}
+
+  \item \textbf{Báo cáo \textit{sandbox} CAPEv2 của mã độc thật và ứng dụng thật (Vòng 5 MELD, Vòng 8 Thcrull):} MELD-DS-448 (25.721 báo cáo mã độc thật đã đọc được) và Thcrull \cite{thcrull_cape} (1.082 báo cáo mã độc MalwareBazaar + 762 báo cáo phần mềm lành tính như PortableApps, Sysinternals, \textbf{stream thẳng trong RAM} để không tải bất kỳ tệp mã độc nào về đĩa). Đây là nguồn cho thấy rõ nhất sự khác biệt giữa lý thuyết và mã độc thật: gọi \texttt{shell32.dll,\#44}, giả đuôi tệp \texttt{.ttf}, chạy \texttt{rundll32} rỗng không tham số, hay mở \texttt{.hta} cục bộ chỉ để hiện thư đòi tiền chuộc. Vì CAPEv2 không có EID 3/7/11/chữ ký số đầy đủ, \textbf{Recall trên nhóm này luôn là cận dưới}.
+\end{enumerate}
+
+\begin{logbox}{Log 3.1 --- So sánh 3 mẩu log thật minh họa bản chất dữ liệu (đã rút gọn trường phụ)}
+\begin{LogCode}
+// (A) Nền lành tính chiếm đa số (>95%) — PROVCON / SL300 / DeceptionPro / Thcrull
+EventID: 1 | Image: C:\Windows\System32\rundll32.exe
+Parent : C:\Windows\System32\svchost.exe -k netsvcs -p -s Schedule
+Cmd    : "C:\Windows\system32\rundll32.exe" Startupscan.dll,SusRunTask
+=> Nhãn: benign (tác vụ StartupAppTask định kỳ của Windows).
+
+// (B) Mã độc thật — R8-CERBERUS (NLME EVTX; tên máy và người dùng đã ẩn danh)
+EventID: 1 | Computer: LAB-VM | Image: C:\Windows\SysWOW64\rundll32.exe
+Parent : C:\Users\LabUser\AppData\Local\Temp\VirusShare_8ab61665...exe
+Cmd    : C:\Windows\system32\\rundll32.exe "C:\Users\LabUser\AppData\Roaming\nx00615.ttf", DisPlay 64
+=> Nhãn: abuse (cha là mẫu VirusShare, nạp DLL giả đuôi .ttf trong AppData).
+
+// (C) "Bẫy nhãn thô" — SL300 Vòng 7 (tác giả gắn malicious=1 theo khung giờ!)
+EventID: 1 | DatasetLabel: "1 | Meterpreter autoroute | T1090"
+Parent : C:\Windows\System32\svchost.exe -k netsvcs -p -s Schedule
+Cmd    : C:\Windows\system32\rundll32.exe Windows.Storage.ApplicationData.dll,CleanupTemporaryState
+=> Nhãn kiểm chứng: benign (không hề khớp hành động nào trong attack_log).
+\end{LogCode}
+\end{logbox}
+
+\section{Truy xuất nguồn gốc và tiêu chí chọn/loại dữ liệu}
+\label{sec:provenance}
+
+Một nguyên tắc khoa học quan trọng là trả lời minh bạch: \textbf{rule được viết từ đâu, và bộ nào được dùng để chấm độc lập?} Bảng~\ref{tab:provenance} phân định rạch ròi vai trò của từng nguồn.
+
+{\small
+\begin{longtable}{@{}p{3.0cm}p{2.3cm}p{2.2cm}p{6.5cm}@{}}
+\caption{Truy xuất nguồn gốc và vai trò của toàn bộ dữ liệu trong đồ án.}
+\label{tab:provenance}\\
+\toprule
+\textbf{Nguồn dữ liệu} & \textbf{Loại log} & \textbf{Vai trò hiện tại} & \textbf{Quy mô / Giấy phép / Ghi chú} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nguồn dữ liệu} & \textbf{Loại log} & \textbf{Vai trò hiện tại} & \textbf{Quy mô / Giấy phép / Ghi chú} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Atomic Red Team \cite{atomic_red_team} + VM nội bộ & Sysmon đủ 5 EID & Viết \& tinh chỉnh rule & 26 PoC + 8 biến thể + 15 benign \texttt{mshta} + các bộ benign v3--v5, held-out v1/v2. \\
+Nextron \cite{nextron_evtx} \& SOCBED \cite{socbed} & Sysmon EVTX & Viết \& tinh chỉnh rule & 27 log benign \texttt{rundll32} (7 Nextron Apache-2.0, 20 SOCBED MIT) + 7 máy Nextron Vòng 4. \\
+Splunk, OTRF, EVTX-ATTACK & Sysmon EVTX & Đã dùng ở Vòng 1--4 & 69 tệp log tấn công (67 tệp trước Vòng 4 + 2 tệp Vòng 4) và 371 tiến trình lành nền. \\
+MELD-DS-448 \cite{meld_ds448} & CAPEv2 (chỉ EID 1) & Đã dùng ở Vòng 5 & 25.721 báo cáo mã độc thật (CC BY-NC-SA 4.0, chỉ giữ cục bộ). \\
+BOTS v2/v3, PAWS, Currentis \cite{bots_echolake}, LMD-2023 \cite{lmd2023} & Sysmon XML/CSV & Đã dùng ở Vòng 5 & BOTS/PAWS/Currentis (CC0), LMD (không ghi giấy phép, chỉ giữ cục bộ). \\
+SalmaFayad, EchoLake ART, atomic-evtx & Sysmon CSV/XML/EVTX & Đã dùng ở Vòng 6 & 4 log Atomic kiểm \texttt{R17} (\texttt{-sta}/\texttt{-localserver}) + 1 log ngày thường (147 \texttt{rundll32}). \\
+\midrule
+\textbf{AInception SL300} \cite{ainception2025} & Winlogbeat Sysmon & \textbf{Độc lập cho \texttt{r8} (V7)} & 228 tệp nén (1,60 GB trích từ 111 GB qua HTTP Range), CC BY 4.0, 220 máy Windows. \\
+\textbf{Cerberus-trace} \cite{cerberus_trace} & Sysmon EVTX & \textbf{Độc lập cho \texttt{r8} (V8)} & 1 zip (3 \texttt{.evtx}, 81.568 bản ghi), Apache-2.0. \\
+\textbf{PROVCON} \cite{provcon} & Sysmon EVTX & \textbf{Độc lập cho \texttt{r8} (V8)} & 11 zip APT + 6 CSV nhãn tham khảo, không ghi giấy phép (chỉ giữ cục bộ). \\
+\textbf{DeceptionPro} \cite{deceptionpro} & EDR JSON/GZ & \textbf{Độc lập cho \texttt{r8} (V8)} & 16 tệp (301,1 MB, 31.083 tiến trình, 15 host), CC BY 4.0. \\
+\textbf{Thcrull CAPEv2} \cite{thcrull_cape} & CAPEv2 JSON (RAM) & \textbf{Độc lập cho \texttt{r8} (V8)} & 1.082 mã độc + 762 lành tính (stream 25,9 GB trong RAM, không tải binary), MIT. \\
+\end{longtable}
+}
+
+\textbf{Chứng minh không ``chọn bộ dễ'' --- các nguồn đã khảo sát nhưng bị loại bỏ:} Trước khi chạy Vòng 5 và Vòng 8, nhóm đã rà soát nhiều bộ dữ liệu nổi tiếng nhưng chủ động loại bỏ vì lý do kỹ thuật khách quan (chi tiết trong \texttt{reports/source-search-20261224/README.md}):
+\begin{itemize}
+  \item \textbf{WinMET:} Công cụ tạo bộ dữ liệu xóa trường dòng lệnh của tiến trình; chỉ còn rải rác trong lời gọi API.
+  \item \textbf{DMBD:} Tên tiến trình bị ẩn danh thành mã số và không có dòng lệnh.
+  \item \textbf{SysRunLab \& SILRAD:} Không công bố log gốc (SILRAD chỉ có 3 tệp CSV đặc trưng \textit{fastText}).
+  \item \textbf{EchoLake ART \& NODLINK:} Dựng từ Atomic Red Team nên trùng với dữ liệu phát triển (\textbf{loại khỏi việc đo Recall độc lập}; riêng \texttt{EchoLake ART T1546.015-3} chỉ được dùng ở Vòng 6 để kiểm chứng kỹ thuật công tắc \texttt{-localserver} của rule \texttt{R17}).
+  \item \textbf{CAM-LDS:} Môi trường Linux, nằm ngoài phạm vi Windows.
+\end{itemize}
+
+\section{Phương pháp đánh giá khoa học: Chốt trước (\textit{Pre-registration})}
+\label{sec:prereg}
+
+Từ Vòng 4 trở đi (và đầy đủ nhất ở Vòng 5--8), đồ án áp dụng kỷ luật \textbf{\textit{pre-registration}}: giống như trong nghiên cứu y khoa, phải công bố cách chấm và khóa mọi công cụ \emph{trước khi nhìn vào kết quả thí nghiệm}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  stepbox/.style={draw=Navy, fill=SoftBlue, rounded corners=4pt, minimum height=1.1cm, text width=2.25cm, align=center, font=\sffamily\scriptsize},
+  lock/.style={draw=Brick, fill=SoftRed, rounded corners=4pt, minimum height=1.1cm, text width=2.25cm, align=center, font=\sffamily\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, Slate}
+]
+  \node[lock] (s1) {\textbf{1. Khóa trước tải}\\ \texttt{freeze-before}\\ \texttt{-download.txt}\\ (SHA-256)};
+  \node[stepbox, right=0.55cm of s1] (s2) {\textbf{2. Tải \& Trích lọc}\\ Kiểm CRC-32/hash; chỉ giữ \texttt{mshta} \& \texttt{rundll32}};
+  \node[stepbox, right=0.55cm of s2] (s3) {\textbf{3. Gom mẫu lệnh}\\ Hàm \texttt{pattern()} gom các lệnh cùng khung};
+  \node[lock, right=0.55cm of s3] (s4) {\textbf{4. Khóa nhãn}\\ \texttt{labels.json} \& \texttt{freeze.txt}\\ \textit{chưa chạy detector}};
+  \node[stepbox, fill=SoftWarm, draw=Amber, right=0.55cm of s4] (s5) {\textbf{5. Chấm 1 lần}\\ Xuất số thật, không sửa rule/nhãn};
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (s5);
+
+  \node[draw=Teal, fill=SoftTeal, rounded corners=4pt, below=0.75cm of s3, text width=12.6cm, align=center, font=\sffamily\scriptsize] (s6) {\textbf{Sau khi chấm xong:} bộ dữ liệu vừa chấm được chuyển sang \textbf{tập hồi quy} (đã biết). Mọi bản sửa rule sau đó phải được chấm trên một \textbf{vòng dữ liệu mới hoàn toàn} nếu muốn công bố là kết quả độc lập.};
+  \draw[arr, dashed, Teal] (s5.south) |- (s6.east);
+\end{tikzpicture}
+\caption{Quy trình đánh giá chốt trước (\textit{pre-registration}) chống rò rỉ dữ liệu (\textit{data leakage}).}
+\label{fig:prereg}
+\end{figure}
+
+Một điểm rất quan trọng ở Vòng 8 là việc sửa bộ đọc định dạng tệp (ví dụ tệp \texttt{EVTX} lỗi template hay JSON CAPEv2 đặt dòng lệnh trong \texttt{environ.CommandLine}): quy trình cho phép sửa bộ đọc \textbf{chỉ khi không đọc được định dạng thật và bắt buộc trước khi gán nhãn / chạy detector}, đồng thời ghi rõ mã băm mới của công cụ đọc trong \texttt{freeze.txt} mà không ghi đè \texttt{freeze-before-download.txt}.
+
+\subsection{Vì sao gom theo ``mẫu lệnh'' (\texttt{pattern()}) thay vì chỉ đếm số dòng?}
+
+Trong Vòng 5 (MELD), có hai kiểu tấn công lặp lại chiếm phần lớn dữ liệu: 74 báo cáo dùng tệp CPL và 70 báo cáo dùng HTA mở PowerShell. Nếu chỉ đếm theo báo cáo, 219/237 báo cáo có cảnh báo (92,4\%) nghe rất cao --- nhưng thực chất bị hai họ mã độc này chi phối! Vì thế, từ Vòng 5 trở đi, đơn vị chính là \textbf{mẫu lệnh}:
+\begin{itemize}
+  \item Một mẫu lệnh \texttt{abuse} chỉ được tính là \textbf{bắt được} khi \textbf{mọi} tiến trình của nó đều có cảnh báo.
+  \item Một mẫu lệnh \texttt{benign} bị tính là \textbf{báo nhầm} ngay khi \textbf{bất kỳ} tiến trình nào của nó có cảnh báo.
+\end{itemize}
+
+\begin{codebox}{Code 3.1 --- Ý tưởng hàm \texttt{pattern()} gom dòng lệnh (rút gọn từ \texttt{tools/round5.py})}
+\begin{PlainCode}
+# 1. Đưa về chữ thường, chuẩn hóa đường dẫn Windows
+# 2. Thay URL (http/https/ftp)          ->  <url>
+# 3. Thay mã GUID ({xxxxxxxx-...})       ->  <guid>
+# 4. Thay đường dẫn thư mục người dùng   ->  <users>\<f>.<ext>
+# 5. Thay tên tệp / số dài ngẫu nhiên    ->  <f> / 0
+
+# Ví dụ đầu vào -> đầu ra:
+#   "rundll32.exe" "C:\Users\LabUser\AppData\Local\Temp\ab12.dll",DllRegisterServer
+#   "rundll32.exe" "C:\Users\LabUser\AppData\Roaming\hcloud\bin\hcloud.dll",DllRegisterServer
+# Cả hai gom thành CÙNG MỘT mẫu lệnh:
+#   rundll32 <users>\<f>.dll,<name>
+\end{PlainCode}
+\end{codebox}
+
+\subsection{Khoảng tin cậy Wilson 95\% và lý do không tính Precision/F1 trên tập ghép}
+\label{sec:wilson}
+
+Giả sử bạn tung đồng xu 4 lần và cả 4 lần đều ngửa ($4/4 = 100\%$). Bạn có dám chắc đồng xu đó luôn ra mặt ngửa không? Chắc chắn là không vì số lần thử quá ít. Trong thống kê, \textbf{khoảng tin cậy Wilson 95\%} \cite{wilson1927probable} cho biết vùng tỷ lệ thực sự đáng tin cậy khi cỡ mẫu $n$ còn nhỏ:
+\[
+  \text{Wilson}_{95\%}(k, n) = \frac{\hat{p} + \frac{z^2}{2n} \pm z\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}, \qquad \hat{p} = \frac{k}{n},\; z = 1{,}96.
+\]
+Với công thức này:
+\begin{itemize}
+  \item Để cận dưới Recall $\ge 85\%$ ngay cả khi bắt sạch $100\%$, cần ít nhất \textbf{22 mẫu lệnh \texttt{abuse}} đều được bắt ($22/22$ cho khoảng $85{,}1\text{--}100\%$).
+  \item Để cận trên FPR $\le 10\%$ ngay cả khi báo nhầm $0\%$, cần ít nhất \textbf{35 mẫu lệnh \texttt{benign}} đều không bị báo ($0/35$ cho khoảng $0\text{--}9{,}9\%$).
+\end{itemize}
+
+\begin{warnbox}[Tại sao đồ án KHÔNG tính Precision hay F1 ở các vòng công khai?]
+Công thức $\text{Precision} = \frac{\text{TP}}{\text{TP}+\text{FP}}$ phụ thuộc trực tiếp vào \textbf{tỷ lệ giữa số ca tấn công và số ca lành tính} trong bộ dữ liệu. Ở các vòng đánh giá công khai, mẫu tấn công lấy từ kho malware/APT còn mẫu lành tính lấy từ máy văn phòng sạch --- tỷ lệ này là nhân tạo do người thiết kế chọn, không đại diện cho một doanh nghiệp thực tế (nơi 99,99\% hoạt động là bình thường). Do đó, báo \textbf{Recall} và \textbf{FPR} tách riêng là đúng phương pháp luận hơn. Riêng ở tập 76 capture phát triển (Chương~\ref{ch:poc}), Precision và F1 chỉ được ghi để tham khảo so sánh trước/sau sửa rule trên cùng bộ dữ liệu cố định.
+\end{warnbox}

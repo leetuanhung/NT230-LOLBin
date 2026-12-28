@@ -145,6 +145,7 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--workers", type=int, default=4, help="Use 1 for logs of several hundred MB")
     args = parser.parse_args()
     for line in (args.report / "freeze.txt").read_text(encoding="utf-8").splitlines():
         digest, _, name = line.partition("  ")
@@ -153,7 +154,7 @@ def main():
     cases = json.loads((args.report / "selection.json").read_text(encoding="utf-8"))
     named = args.report / "labels.json"
     labels = json.loads(named.read_text(encoding="utf-8")) if named.exists() else None
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(score, cases, [args.folder] * len(cases), [labels] * len(cases)))
     report = {"all": summarize(rows),
               "by_binary": {b: summarize([r for r in rows if b in r.get("binaries", [])]) for b in TARGETS.values()},

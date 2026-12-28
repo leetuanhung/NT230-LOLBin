@@ -41,6 +41,7 @@ listener.log
 # Local handoff and editor state
 HANDOFF.md
 .agents/
+.claude/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .DS_Store
@@ -57,8 +58,29 @@ visualize/*.pptx
 visualize/*.pdf
 visualize/pptx/assets/
 
+# LaTeX build artifacts
+thesis/build/
+thesis/*.aux
+thesis/*.bbl
+thesis/*.blg
+thesis/*.fls
+thesis/*.fdb_latexmk
+thesis/*.lof
+thesis/*.lot
+thesis/*.out
+thesis/*.toc
+thesis/*.log
+
 # Log và kết quả từng ca của các bộ thu thêm: chứa tên máy, tài khoản, SID
 raw/heldout*/
 raw/benign-expansion-*/
 coverage/otrf-events/
 reports/**/*-results*.jsonl
+
+paper/build/
+
+# Slide generated previews and intermediate assets
+slides-*/preview/
+slides-*/assets/
+slides-r8/slide.pptx
+

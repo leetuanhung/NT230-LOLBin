@@ -46,7 +46,17 @@ detection:
     features.rundll_handler_target_path_class:
     - url
     - unc
-  condition: selection or selection_shortcut or selection_remote_content
+  selection_webdav:
+    features.binary_kind: rundll32
+    features.rundll_handler_target_parse_status: parsed
+    features.rundll_handler_kind: webdav
+  filter_webdav_service:
+    features.parent_name:
+    - svchost.exe
+    - '-'
+  filter_webdav_unknown_parent:
+    features.parent_name: null
+  condition: selection or selection_shortcut or selection_remote_content or (selection_webdav and not 1 of filter_webdav_*)
 falsepositives:
 - Authorized installation or administration using the same API and target pattern.
 - Path and extension classification is a command-line heuristic; review file identity and native execution separately.

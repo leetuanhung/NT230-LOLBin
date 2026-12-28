@@ -1,0 +1,1289 @@
+{
+ "summary": {
+  "normal_days": {
+   "all": {
+    "ways": {
+     "alerted": 0,
+     "total": 8,
+     "wilson_95": [
+      0,
+      0.3244
+     ]
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 8,
+     "wilson_95": [
+      0,
+      0.3244
+     ]
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 357,
+     "wilson_95": [
+      0,
+      0.0106
+     ]
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 357,
+     "wilson_95": [
+      0,
+      0.0106
+     ]
+    }
+   },
+   "mshta": {
+    "ways": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    }
+   },
+   "rundll32": {
+    "ways": {
+     "alerted": 0,
+     "total": 8,
+     "wilson_95": [
+      0,
+      0.3244
+     ]
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 8,
+     "wilson_95": [
+      0,
+      0.3244
+     ]
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 357,
+     "wilson_95": [
+      0,
+      0.0106
+     ]
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 357,
+     "wilson_95": [
+      0,
+      0.0106
+     ]
+    }
+   },
+   "not_seen_before": {
+    "ways": {
+     "alerted": 0,
+     "total": 1,
+     "wilson_95": [
+      0,
+      0.7935
+     ]
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 1,
+     "wilson_95": [
+      0,
+      0.7935
+     ]
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 8,
+     "wilson_95": [
+      0,
+      0.3244
+     ]
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 8,
+     "wilson_95": [
+      0,
+      0.3244
+     ]
+    }
+   },
+   "machine_days": 728,
+   "alerting_processes_per_machine_day": 0.0,
+   "machines_alerting": 0,
+   "rules": {},
+   "rules_r3": {},
+   "low_only": {}
+  },
+  "attack_days": {
+   "all": {
+    "ways": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    }
+   },
+   "mshta": {
+    "ways": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    }
+   },
+   "rundll32": {
+    "ways": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    }
+   },
+   "not_seen_before": {
+    "ways": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "ways_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    },
+    "processes_r3": {
+     "alerted": 0,
+     "total": 0,
+     "wilson_95": null
+    }
+   },
+   "runs": {
+    "alerted": 0,
+    "total": 0,
+    "wilson_95": null
+   },
+   "rules": {},
+   "low_only": {}
+  },
+  "benign_on_attack_days": {
+   "ways": {
+    "alerted": 0,
+    "total": 4,
+    "wilson_95": [
+     0,
+     0.4899
+    ]
+   },
+   "ways_r3": {
+    "alerted": 0,
+    "total": 4,
+    "wilson_95": [
+     0,
+     0.4899
+    ]
+   },
+   "processes": {
+    "alerted": 0,
+    "total": 144,
+    "wilson_95": [
+     0,
+     0.026
+    ]
+   },
+   "processes_r3": {
+    "alerted": 0,
+    "total": 144,
+    "wilson_95": [
+     0,
+     0.026
+    ]
+   }
+  },
+  "labels": {
+   "R7-V2-NORMAL": {
+    "benign": 69
+   },
+   "R7-V5-NORMAL": {
+    "benign": 102
+   },
+   "R7-V7-NORMAL": {
+    "benign": 61
+   },
+   "R7-V10-NORMAL": {
+    "benign": 125
+   },
+   "R7-V2-ATTACK": {
+    "benign": 22
+   },
+   "R7-V4-ATTACK": {
+    "benign": 6
+   },
+   "R7-V5-ATTACK": {
+    "benign": 32
+   },
+   "R7-V6-ATTACK": {
+    "benign": 6
+   },
+   "R7-V7-ATTACK": {
+    "benign": 30
+   },
+   "R7-V8-ATTACK": {
+    "benign": 8
+   },
+   "R7-V9-ATTACK": {
+    "benign": 9
+   },
+   "R7-V10-ATTACK": {
+    "benign": 31
+   }
+  }
+ },
+ "sources": {
+  "R7-V2-NORMAL": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 182,
+   "event_ids": {
+    "1": 162141,
+    "3": 99620,
+    "5": 2,
+    "11": 7190,
+    "12": 33,
+    "13": 2123,
+    "15": 996,
+    "22": 273603
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 69
+   },
+   "targets": {
+    "rundll32": 69
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V5-NORMAL": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 182,
+   "event_ids": {
+    "1": 127245,
+    "3": 98978,
+    "5": 21,
+    "11": 9387,
+    "12": 513,
+    "13": 3364,
+    "15": 814,
+    "22": 136810
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 102
+   },
+   "targets": {
+    "rundll32": 102
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V7-NORMAL": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 182,
+   "event_ids": {
+    "1": 79789,
+    "3": 99090,
+    "5": 10,
+    "11": 6681,
+    "12": 173,
+    "13": 2034,
+    "15": 457,
+    "22": 72918
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 61
+   },
+   "targets": {
+    "rundll32": 61
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V10-NORMAL": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 182,
+   "event_ids": {
+    "1": 144802,
+    "3": 98897,
+    "5": 17,
+    "8": 9,
+    "11": 7979,
+    "12": 190,
+    "13": 2142,
+    "15": 1092,
+    "22": 168902
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 125
+   },
+   "targets": {
+    "rundll32": 125
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V2-ATTACK": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 52,
+   "event_ids": {
+    "1": 29043,
+    "2": 7,
+    "3": 23116,
+    "5": 1,
+    "6": 7,
+    "8": 8,
+    "11": 17451,
+    "12": 7,
+    "13": 454,
+    "15": 201,
+    "17": 4,
+    "18": 4,
+    "22": 44561
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 22
+   },
+   "targets": {
+    "rundll32": 22
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V4-ATTACK": {
+   "machines": 3,
+   "machines_without_sysmon": 0,
+   "machine_days": 6,
+   "event_ids": {
+    "1": 760,
+    "2": 4,
+    "3": 17956,
+    "5": 2,
+    "6": 6,
+    "8": 4,
+    "11": 373,
+    "12": 25,
+    "13": 333,
+    "17": 4,
+    "18": 4,
+    "22": 88
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 6
+   },
+   "targets": {
+    "rundll32": 6
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V5-ATTACK": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 52,
+   "event_ids": {
+    "1": 22156,
+    "2": 5,
+    "3": 18607,
+    "5": 3,
+    "6": 5,
+    "8": 7,
+    "11": 4756,
+    "12": 15,
+    "13": 385,
+    "15": 155,
+    "22": 28219
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 32
+   },
+   "targets": {
+    "rundll32": 32
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V6-ATTACK": {
+   "machines": 3,
+   "machines_without_sysmon": 0,
+   "machine_days": 6,
+   "event_ids": {
+    "1": 764,
+    "2": 2,
+    "3": 19475,
+    "5": 2,
+    "6": 2,
+    "8": 2,
+    "11": 225,
+    "12": 25,
+    "13": 286,
+    "17": 4,
+    "18": 4,
+    "22": 113
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 6
+   },
+   "targets": {
+    "rundll32": 6
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V7-ATTACK": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 52,
+   "event_ids": {
+    "1": 15343,
+    "2": 2,
+    "3": 18197,
+    "6": 1,
+    "8": 2,
+    "11": 1005,
+    "12": 2,
+    "13": 225,
+    "15": 100,
+    "22": 17996
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 30
+   },
+   "targets": {
+    "rundll32": 30
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V8-ATTACK": {
+   "machines": 3,
+   "machines_without_sysmon": 0,
+   "machine_days": 6,
+   "event_ids": {
+    "1": 1065,
+    "2": 1,
+    "3": 18176,
+    "5": 3,
+    "6": 2,
+    "8": 2,
+    "11": 271,
+    "12": 47,
+    "13": 322,
+    "17": 4,
+    "18": 4,
+    "22": 87
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 8
+   },
+   "targets": {
+    "rundll32": 8
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V9-ATTACK": {
+   "machines": 3,
+   "machines_without_sysmon": 0,
+   "machine_days": 6,
+   "event_ids": {
+    "1": 826,
+    "2": 3,
+    "3": 19422,
+    "5": 3,
+    "6": 4,
+    "8": 2,
+    "11": 286,
+    "12": 47,
+    "13": 301,
+    "22": 102
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 9
+   },
+   "targets": {
+    "rundll32": 9
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R7-V10-ATTACK": {
+   "machines": 26,
+   "machines_without_sysmon": 0,
+   "machine_days": 52,
+   "event_ids": {
+    "1": 27888,
+    "2": 1,
+    "3": 20333,
+    "5": 1,
+    "6": 2,
+    "8": 3,
+    "11": 4803,
+    "12": 43,
+    "13": 316,
+    "15": 195,
+    "17": 4,
+    "18": 4,
+    "22": 40338
+   },
+   "damaged": 0,
+   "duplicates": 0,
+   "kept": {
+    "1": 31
+   },
+   "targets": {
+    "rundll32": 31
+   },
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  }
+ },
+ "patterns": [
+  {
+   "source": "R7-V10-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 9,
+   "machines": 9,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 19,
+   "machines": 19,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 <program files>\\aiodlite.dll,createreaderusersettings",
+   "seen_before": false,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 <windows>\\<f>.dll,<name> <args>",
+   "seen_before": true,
+   "processes": 6,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 30,
+   "machines": 23,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart",
+   "seen_before": true,
+   "processes": 23,
+   "machines": 23,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 iesetup.dll,iehardenadmin",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 iesetup.dll,iehardenuser",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 18,
+   "machines": 18,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V10-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 39,
+   "machines": 23,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 8,
+   "machines": 8,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 10,
+   "machines": 10,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 1,
+   "machines": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 20,
+   "machines": 20,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 15,
+   "machines": 15,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V2-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 34,
+   "machines": 20,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V4-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V4-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 1,
+   "machines": 1,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V4-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 2,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 13,
+   "machines": 13,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 13,
+   "machines": 13,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 4,
+   "machines": 4,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 2,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 <program files>\\aiodlite.dll,createreaderusersettings",
+   "seen_before": false,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 <windows>\\<f>.dll,<name> <args>",
+   "seen_before": true,
+   "processes": 6,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 27,
+   "machines": 23,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 iesetup.dll,iehardenadmin",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 iesetup.dll,iehardenuser",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 17,
+   "machines": 17,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V5-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 43,
+   "machines": 23,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V6-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V6-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 11,
+   "machines": 11,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 16,
+   "machines": 16,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 <program files>\\aiodlite.dll,createreaderusersettings",
+   "seen_before": false,
+   "processes": 2,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 <windows>\\<f>.dll,<name> <args>",
+   "seen_before": true,
+   "processes": 4,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 24,
+   "machines": 22,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 iesetup.dll,iehardenadmin",
+   "seen_before": true,
+   "processes": 2,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 iesetup.dll,iehardenuser",
+   "seen_before": true,
+   "processes": 2,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 16,
+   "machines": 16,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V7-NORMAL",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 11,
+   "machines": 7,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V8-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V8-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 2,
+   "machines": 2,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V8-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V9-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V9-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  },
+  {
+   "source": "R7-V9-ATTACK",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "machines": 3,
+   "alerted": 0,
+   "alerted_r3": 0,
+   "rules": [],
+   "rules_r3": [],
+   "low": []
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "nextron_win10-client": {
+  "records": 749437,
+  "damaged": 0,
+  "active_hours": 2,
+  "first_hour": "2022-02-08 11:00:00+00:00",
+  "last_hour": "2022-02-08 12:00:00+00:00",
+  "kept": {
+   "1": 6,
+   "7": 116
+  },
+  "processes": {
+   "rundll32.exe": 6
+  },
+  "distinct_commands": 3,
+  "alerting_processes": 0,
+  "alerting_processes_frozen": 0,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {},
+  "rules_frozen": {},
+  "low_signals": {},
+  "alerting_commands": [],
+  "stream_matches_offline": true
+ },
+ "nextron_win11-client": {
+  "records": 1725047,
+  "damaged": 0,
+  "active_hours": 5,
+  "first_hour": "2022-03-01 16:00:00+00:00",
+  "last_hour": "2022-03-02 18:00:00+00:00",
+  "kept": {
+   "1": 8,
+   "3": 1,
+   "7": 222,
+   "22": 1
+  },
+  "processes": {
+   "rundll32.exe": 8
+  },
+  "distinct_commands": 5,
+  "alerting_processes": 0,
+  "alerting_processes_frozen": 0,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {},
+  "rules_frozen": {},
+  "low_signals": {},
+  "alerting_commands": [],
+  "stream_matches_offline": true
+ },
+ "nextron_win2022-ad": {
+  "records": 428776,
+  "damaged": 0,
+  "active_hours": 3,
+  "first_hour": "2022-04-07 08:00:00+00:00",
+  "last_hour": "2022-04-07 17:00:00+00:00",
+  "kept": {
+   "1": 4,
+   "7": 104
+  },
+  "processes": {
+   "rundll32.exe": 4
+  },
+  "distinct_commands": 3,
+  "alerting_processes": 0,
+  "alerting_processes_frozen": 0,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {},
+  "rules_frozen": {},
+  "low_signals": {},
+  "alerting_commands": [],
+  "stream_matches_offline": true
+ },
+ "nextron_win11-client-2023": {
+  "records": 1441177,
+  "damaged": 0,
+  "active_hours": 5,
+  "first_hour": "2023-11-05 22:00:00+00:00",
+  "last_hour": "2023-11-06 02:00:00+00:00",
+  "kept": {
+   "1": 68,
+   "7": 4480,
+   "11": 556
+  },
+  "processes": {
+   "rundll32.exe": 68
+  },
+  "distinct_commands": 68,
+  "alerting_processes": 66,
+  "alerting_processes_frozen": 66,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {
+   "R13": 66
+  },
+  "rules_frozen": {
+   "R13": 66
+  },
+  "low_signals": {},
+  "alerting_commands": [
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI1169.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5837531 488 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ServiceHostLogFilesFolderAccess.SetServiceHostLogFileFolderAccess",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI13B7.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5968843 926 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.ConfigureGlobalUninstaller",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI17A3.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5904343 666 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.CertificateInstaller.EnsureRootCertificatesAreInstalled",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI19A8.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5839375 496 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.StorageFilesAccess.SetStorageFilesAccess",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI1F64.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5906390 675 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ServiceRegistration.EnsureServiceIsNotMarkedForDelition",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI26E.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5898921 574 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.RemovedOldServicesList",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI27D1.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5908468 682 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetTrackingId",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI2E2B.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5910109 689 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.InstallFinalization.WriteArpInstallLocation",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI3683.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5977875 936 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ServiceHostLogFilesFolderAccess.SetServiceHostLogFileFolderAccess",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI3793.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5912500 696 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopOldSystray",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI3D41.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5913953 703 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI428A.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5982093 944 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.StorageFilesAccess.SetStorageFilesAccess",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI46A.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8586406 18 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSettingsFile",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI55DC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8607328 92 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Uninstall.CleanupAppDataDirectory",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI5D08.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5989296 953 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.UpdateDesktopShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI5FB0.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5793062 250 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SpotlightMigrationActions.MigrateCustomLoginToken",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI60DA.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8610453 99 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Uninstall.CleanupProgramFilesFolder",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI68E6.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5925156 711 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.HtmlUiCustomActions.FixCssClassContentType",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI69E3.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8612531 106 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Uninstall.CleanupRegistry",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI6D7C.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5795296 257 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.CheckForShortcuts",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI6D9D.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8613390 115 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.DeleteDesktopShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI6E74.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5926546 719 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateOeSettingsConfig",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI70B1.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5992765 963 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.UpdateStartMenuShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI71C5.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8614500 122 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.DeleteStartMenuShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI740.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5965781 913 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ServiceHostBackup.RestoreServiceHostComponent",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI758A.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5928359 726 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.ConfigureOeSettingsConfig",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI78AA.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5798156 273 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSettingsFile",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI78F.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5900218 581 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.RemovedOldSetTrayIconVisibleVariable",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI7B77.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5929906 749 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetGdprConsentDate",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI7BF7.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5798984 280 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetSimpleCacheVersion",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI80B7.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5931234 756 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.DeleteBackedUpOeSettingsConfig",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI8109.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5800281 289 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetSmartCacheVersion",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI84CF.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5932281 763 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ExperimentActions.SetExperiment",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI89B2.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5933531 772 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSettingsAvData",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI8AE1.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5802812 366 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.CertificateInstaller.EnsureRootCertificatesAreInstalled",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI8EEA.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5803843 375 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ServiceRegistration.EnsureServiceIsNotMarkedForDelition",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI8F60.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5934984 779 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSimpleCache",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI9246.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5804687 382 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetTrackingId",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI951E.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5936500 787 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSmartCache",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI9574.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5805515 389 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.InstallFinalization.WriteArpInstallLocation",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSI9D11.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5938468 803 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetCustomKitToken",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIA64A.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5875718 507 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SpotlightMigrationActions.MigrateCustomLoginToken",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIAFB0.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5943265 810 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ServiceHostBackup.BackupServiceHostComponent",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIB001.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5812312 396 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.HtmlUiCustomActions.FixCssClassContentType",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIB37D.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5813203 404 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.ConfigureOeSettingsConfig",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIB3F7.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5878843 514 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.CheckForShortcuts",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIB8FC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5814593 427 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetGdprConsentDate",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIBA2.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8588250 81 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Uninstall.UnregisterDevice",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIBC2A.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5815375 434 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.ExperimentActions.SetExperiment",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIC2D5.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5817140 451 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetCustomKitToken",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIC339.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5948250 818 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSID249.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5821062 464 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.ConfigureGlobalUninstaller",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSID2E.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5901671 588 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.RemovedUnusedSettingsProperties",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSID3D6.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5952546 834 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSettingsFile",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSID55B.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5887406 521 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.BackupOeSettingsConfig",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSID78B.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5822406 474 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.CreateDesktopShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIDC10.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5823562 481 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.CreateStartMenuShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIDEA5.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5889765 537 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateFromMyAviraToLauncher",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIE184.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5956093 885 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.ConfigureGlobalUninstaller",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIEA6D.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5892781 544 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateSettingsFile",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIEEDC.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_8581718 2 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.SystrayCustomActions.StopSystray",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIEF50.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5894015 551 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Migration.MigrateToSingleOEUser",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIF637.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5895796 558 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetSimpleCacheVersion",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIF869.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5961875 899 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.DeleteDesktopShortcut",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIFCDF.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5897484 566 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.Configuration.SetSmartCacheVersion",
+   "R13: rundll32.exe \"C:\\Windows\\Installer\\MSIFD5C.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_5963125 906 Avira.OE.Setup.CustomActions!Avira.OE.Setup.CustomActions.DesktopShortcut.DeleteStartMenuShortcut"
+  ],
+  "stream_matches_offline": true
+ },
+ "nextron_win2022-azure": {
+  "records": 1393959,
+  "damaged": 0,
+  "active_hours": 6,
+  "first_hour": "2022-09-18 09:00:00+00:00",
+  "last_hour": "2022-09-18 14:00:00+00:00",
+  "kept": {
+   "1": 5,
+   "7": 102
+  },
+  "processes": {
+   "rundll32.exe": 5
+  },
+  "distinct_commands": 5,
+  "alerting_processes": 0,
+  "alerting_processes_frozen": 0,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {},
+  "rules_frozen": {},
+  "low_signals": {},
+  "alerting_commands": [],
+  "stream_matches_offline": true
+ },
+ "nextron_win2022-standalone": {
+  "records": 171018,
+  "damaged": 0,
+  "active_hours": 2,
+  "first_hour": "2022-04-04 13:00:00+00:00",
+  "last_hour": "2022-04-04 14:00:00+00:00",
+  "kept": {
+   "1": 2,
+   "7": 42
+  },
+  "processes": {
+   "rundll32.exe": 2
+  },
+  "distinct_commands": 2,
+  "alerting_processes": 0,
+  "alerting_processes_frozen": 0,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {},
+  "rules_frozen": {},
+  "low_signals": {},
+  "alerting_commands": [],
+  "stream_matches_offline": true
+ },
+ "nextron_win7-x86": {
+  "records": 126036,
+  "damaged": 0,
+  "active_hours": 2,
+  "first_hour": "2022-04-04 11:00:00+00:00",
+  "last_hour": "2022-04-04 12:00:00+00:00",
+  "kept": {
+   "1": 1,
+   "7": 107
+  },
+  "processes": {
+   "rundll32.exe": 1
+  },
+  "distinct_commands": 1,
+  "alerting_processes": 0,
+  "alerting_processes_frozen": 0,
+  "alerting_processes_event_1_and_3_only": 0,
+  "rules": {},
+  "rules_frozen": {},
+  "low_signals": {},
+  "alerting_commands": [],
+  "stream_matches_offline": true
+ }
+}

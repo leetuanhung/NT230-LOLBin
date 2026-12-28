@@ -7,6 +7,7 @@
 | `../bao-cao-lolbin.pdf` | Bản tĩnh, không có video |
 | `assets/*.mp4` | Hai video demo, để mở riêng nếu phần mềm trình chiếu không phát được |
 | `build_deck.py` | Nội dung slide. Tên nhóm, giảng viên, ngày nằm ở đầu file |
+| `build_event_map.py` | Dựng riêng `../bang-event-id.pptx`: hai slide bảng hành vi → Event ID → trường → rule |
 | `motion.py` | Sinh hiệu ứng PowerPoint gốc |
 | `scenes.js` | Hình isometric, dùng chung engine với trang web trong `../src` |
 

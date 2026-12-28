@@ -1,5 +1,5 @@
 Held-out freeze — 2026-12-10
-Repo: <repo>
+Repo: /home/tuanhung/Documents/NT230-LOLBin
 HEAD: ea1824fec57c38b87a6cbea6001baec32a5c64c7
 Frozen tree: /tmp/lolbin-frozen-ea1824fe (git archive HEAD)
 Working tree at freeze time: only untracked docs/15-bao-cao-do-an.md (no tracked modifications)

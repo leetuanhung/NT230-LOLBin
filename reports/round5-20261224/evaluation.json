@@ -1,0 +1,2480 @@
+{
+ "summary": {
+  "MELD": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 10,
+      "total": 18,
+      "wilson_95": [
+       0.3372,
+       0.7544
+      ]
+     },
+     "patterns_any": 12,
+     "hosts_or_reports": {
+      "alerted": 219,
+      "total": 237,
+      "wilson_95": [
+       0.8832,
+       0.9514
+      ]
+     },
+     "processes": {
+      "alerted": 326,
+      "total": 451,
+      "wilson_95": [
+       0.6798,
+       0.7621
+      ]
+     },
+     "processes_r2": 326,
+     "patterns_r2": 10
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 2,
+      "total": 5,
+      "wilson_95": [
+       0.1176,
+       0.7693
+      ]
+     },
+     "patterns_any": 4,
+     "hosts_or_reports": {
+      "alerted": 92,
+      "total": 107,
+      "wilson_95": [
+       0.7815,
+       0.9132
+      ]
+     },
+     "processes": {
+      "alerted": 92,
+      "total": 116,
+      "wilson_95": [
+       0.7106,
+       0.8568
+      ]
+     },
+     "processes_r2": 92,
+     "patterns_r2": 2
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 8,
+      "total": 13,
+      "wilson_95": [
+       0.3552,
+       0.8229
+      ]
+     },
+     "patterns_any": 8,
+     "hosts_or_reports": {
+      "alerted": 127,
+      "total": 130,
+      "wilson_95": [
+       0.9343,
+       0.9921
+      ]
+     },
+     "processes": {
+      "alerted": 234,
+      "total": 335,
+      "wilson_95": [
+       0.6473,
+       0.7452
+      ]
+     },
+     "processes_r2": 234,
+     "patterns_r2": 8
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 2,
+      "total": 5,
+      "wilson_95": [
+       0.1176,
+       0.7693
+      ]
+     },
+     "patterns_any": 2,
+     "hosts_or_reports": {
+      "alerted": 25,
+      "total": 27,
+      "wilson_95": [
+       0.7663,
+       0.9794
+      ]
+     },
+     "processes": {
+      "alerted": 50,
+      "total": 76,
+      "wilson_95": [
+       0.546,
+       0.7546
+      ]
+     },
+     "processes_r2": 50,
+     "patterns_r2": 2
+    },
+    "rules": {
+     "R6": 196,
+     "M2": 71,
+     "M1": 21,
+     "R14": 19,
+     "R1": 17,
+     "R11": 7,
+     "R4": 2
+    },
+    "only_rule": {
+     "R6": 196,
+     "M2": 71,
+     "M1": 21,
+     "R14": 18,
+     "R1": 11,
+     "R4": 2
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 1,
+      "total": 3,
+      "wilson_95": [
+       0.0615,
+       0.7923
+      ]
+     },
+     "patterns_any": 1,
+     "hosts_or_reports": {
+      "alerted": 4,
+      "total": 8,
+      "wilson_95": [
+       0.2152,
+       0.7848
+      ]
+     },
+     "processes": {
+      "alerted": 26,
+      "total": 105,
+      "wilson_95": [
+       0.1749,
+       0.3381
+      ]
+     },
+     "processes_r2": 26,
+     "patterns_r2": 1
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 1,
+      "total": 3,
+      "wilson_95": [
+       0.0615,
+       0.7923
+      ]
+     },
+     "patterns_any": 1,
+     "hosts_or_reports": {
+      "alerted": 4,
+      "total": 8,
+      "wilson_95": [
+       0.2152,
+       0.7848
+      ]
+     },
+     "processes": {
+      "alerted": 26,
+      "total": 105,
+      "wilson_95": [
+       0.1749,
+       0.3381
+      ]
+     },
+     "processes_r2": 26,
+     "patterns_r2": 1
+    },
+    "rules": {
+     "R10": 26,
+     "R14": 26
+    },
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "Sysmon": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "patterns_any": 1,
+     "hosts_or_reports": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 3,
+      "total": 3,
+      "wilson_95": [
+       0.4385,
+       1
+      ]
+     },
+     "processes_r2": 3,
+     "patterns_r2": 1
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "patterns_any": 1,
+     "hosts_or_reports": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 3,
+      "total": 3,
+      "wilson_95": [
+       0.4385,
+       1
+      ]
+     },
+     "processes_r2": 3,
+     "patterns_r2": 1
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {
+     "R1": 3,
+     "R15": 2
+    },
+    "only_rule": {
+     "R1": 1
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 5,
+      "total": 20,
+      "wilson_95": [
+       0.1119,
+       0.4687
+      ]
+     },
+     "patterns_any": 5,
+     "hosts_or_reports": {
+      "alerted": 9,
+      "total": 24,
+      "wilson_95": [
+       0.2116,
+       0.5729
+      ]
+     },
+     "processes": {
+      "alerted": 64,
+      "total": 328,
+      "wilson_95": [
+       0.1559,
+       0.2414
+      ]
+     },
+     "processes_r2": 64,
+     "patterns_r2": 5
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 5,
+      "total": 20,
+      "wilson_95": [
+       0.1119,
+       0.4687
+      ]
+     },
+     "patterns_any": 5,
+     "hosts_or_reports": {
+      "alerted": 9,
+      "total": 24,
+      "wilson_95": [
+       0.2116,
+       0.5729
+      ]
+     },
+     "processes": {
+      "alerted": 64,
+      "total": 328,
+      "wilson_95": [
+       0.1559,
+       0.2414
+      ]
+     },
+     "processes_r2": 64,
+     "patterns_r2": 5
+    },
+    "rules": {
+     "R1": 45,
+     "R15": 18,
+     "R14": 1
+    },
+    "only_rule": {
+     "R1": 45,
+     "R15": 18,
+     "R14": 1
+    },
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 8,
+      "wilson_95": [
+       0,
+       0.3244
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 8,
+      "wilson_95": [
+       0,
+       0.3244
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R5-BOTS2": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 3,
+      "total": 4,
+      "wilson_95": [
+       0.3006,
+       0.9544
+      ]
+     },
+     "patterns_any": 3,
+     "hosts_or_reports": {
+      "alerted": 8,
+      "total": 8,
+      "wilson_95": [
+       0.6756,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 62,
+      "total": 63,
+      "wilson_95": [
+       0.9154,
+       0.9972
+      ]
+     },
+     "processes_r2": 62,
+     "patterns_r2": 3
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 3,
+      "total": 4,
+      "wilson_95": [
+       0.3006,
+       0.9544
+      ]
+     },
+     "patterns_any": 3,
+     "hosts_or_reports": {
+      "alerted": 8,
+      "total": 8,
+      "wilson_95": [
+       0.6756,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 62,
+      "total": 63,
+      "wilson_95": [
+       0.9154,
+       0.9972
+      ]
+     },
+     "processes_r2": 62,
+     "patterns_r2": 3
+    },
+    "rules": {
+     "R1": 44,
+     "R15": 18
+    },
+    "only_rule": {
+     "R1": 44,
+     "R15": 18
+    },
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R5-BOTS3": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 5,
+      "wilson_95": [
+       0,
+       0.4345
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 6,
+      "wilson_95": [
+       0.0,
+       0.3903
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 15,
+      "wilson_95": [
+       0,
+       0.2039
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 5,
+      "wilson_95": [
+       0,
+       0.4345
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 6,
+      "wilson_95": [
+       0.0,
+       0.3903
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 15,
+      "wilson_95": [
+       0,
+       0.2039
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R5-CURRENTIS": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 1,
+      "wilson_95": [
+       0,
+       0.7935
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R5-LMD": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "patterns_any": 1,
+     "hosts_or_reports": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 3,
+      "total": 3,
+      "wilson_95": [
+       0.4385,
+       1
+      ]
+     },
+     "processes_r2": 3,
+     "patterns_r2": 1
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "patterns_any": 1,
+     "hosts_or_reports": {
+      "alerted": 1,
+      "total": 1,
+      "wilson_95": [
+       0.2065,
+       1
+      ]
+     },
+     "processes": {
+      "alerted": 3,
+      "total": 3,
+      "wilson_95": [
+       0.4385,
+       1
+      ]
+     },
+     "processes_r2": 3,
+     "patterns_r2": 1
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {
+     "R1": 3,
+     "R15": 2
+    },
+    "only_rule": {
+     "R1": 1
+    },
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 2,
+      "total": 16,
+      "wilson_95": [
+       0.035,
+       0.3602
+      ]
+     },
+     "patterns_any": 2,
+     "hosts_or_reports": {
+      "alerted": 1,
+      "total": 2,
+      "wilson_95": [
+       0.0945,
+       0.9055
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 224,
+      "wilson_95": [
+       0.0025,
+       0.032
+      ]
+     },
+     "processes_r2": 2,
+     "patterns_r2": 2
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 2,
+      "total": 16,
+      "wilson_95": [
+       0.035,
+       0.3602
+      ]
+     },
+     "patterns_any": 2,
+     "hosts_or_reports": {
+      "alerted": 1,
+      "total": 2,
+      "wilson_95": [
+       0.0945,
+       0.9055
+      ]
+     },
+     "processes": {
+      "alerted": 2,
+      "total": 224,
+      "wilson_95": [
+       0.0025,
+       0.032
+      ]
+     },
+     "processes_r2": 2,
+     "patterns_r2": 2
+    },
+    "rules": {
+     "R14": 1,
+     "R1": 1
+    },
+    "only_rule": {
+     "R14": 1,
+     "R1": 1
+    },
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 8,
+      "wilson_95": [
+       0,
+       0.3244
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 3,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 2,
+      "wilson_95": [
+       0,
+       0.6576
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 8,
+      "wilson_95": [
+       0,
+       0.3244
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  },
+  "R5-PAWS": {
+   "abuse": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "not_seen_before": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "benign": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 4,
+      "wilson_95": [
+       0,
+       0.4899
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 7,
+      "wilson_95": [
+       0.0,
+       0.3543
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 25,
+      "wilson_95": [
+       0.0,
+       0.1332
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 4,
+      "wilson_95": [
+       0,
+       0.4899
+      ]
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 7,
+      "wilson_95": [
+       0.0,
+       0.3543
+      ]
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 25,
+      "wilson_95": [
+       0.0,
+       0.1332
+      ]
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   },
+   "unclear": {
+    "all": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "mshta": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rundll32": {
+     "patterns": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "patterns_any": 0,
+     "hosts_or_reports": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes": {
+      "alerted": 0,
+      "total": 0,
+      "wilson_95": null
+     },
+     "processes_r2": 0,
+     "patterns_r2": 0
+    },
+    "rules": {},
+    "only_rule": {},
+    "low_only": {}
+   }
+  }
+ },
+ "sources": {
+  "R5-MELD": {
+   "alerts_without_process_event": {},
+   "stream_matches_offline": null
+  },
+  "R5-BOTS2": {
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R5-BOTS3": {
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R5-PAWS": {
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R5-CURRENTIS": {
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  },
+  "R5-LMD": {
+   "alerts_without_process_event": {},
+   "stream_matches_offline": true
+  }
+ },
+ "patterns": [
+  {
+   "source": "R5-BOTS2",
+   "label": "benign",
+   "pattern": "rundll32 /d srrstr.dll,executescheduledsppcreation",
+   "seen_before": false,
+   "processes": 9,
+   "alerted": 9,
+   "alerted_r2": 9,
+   "rules": [
+    "R15"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS2",
+   "label": "benign",
+   "pattern": "rundll32 <programdata>\\<f>.dll,<name> <args>",
+   "seen_before": false,
+   "processes": 44,
+   "alerted": 44,
+   "alerted_r2": 44,
+   "rules": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS2",
+   "label": "benign",
+   "pattern": "rundll32 aepdu.dll,aepdurunupdate",
+   "seen_before": false,
+   "processes": 9,
+   "alerted": 9,
+   "alerted_r2": 9,
+   "rules": [
+    "R15"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS2",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS3",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 3,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS3",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 3,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS3",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 4,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS3",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 2,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-BOTS3",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 3,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-CURRENTIS",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "abuse",
+   "pattern": "rundll32 <other>\\<f>.dll",
+   "seen_before": true,
+   "processes": 3,
+   "alerted": 3,
+   "alerted_r2": 3,
+   "rules": [
+    "R1",
+    "R15"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 1,
+   "alerted_r2": 1,
+   "rules": [
+    "R14"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 /d acproxy.dll,performautochkoperations",
+   "seen_before": true,
+   "processes": 18,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 <other>\\<f>.dll,<name> <args>",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 1,
+   "alerted_r2": 1,
+   "rules": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh",
+   "seen_before": true,
+   "processes": 45,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 davclnt.dll,davsetcookie <host> <url>",
+   "seen_before": true,
+   "processes": 36,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart",
+   "seen_before": true,
+   "processes": 6,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 edgehtml.dll,#0 <package>",
+   "seen_before": true,
+   "processes": 6,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 generaltel.dll,runinusercxt <token> <guid> <guid> isadmin wamaccountcount",
+   "seen_before": true,
+   "processes": 3,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 inetcpl.cpl,clearmytracksbyprocess flags:0 winx:0 winy:0 ieframe:0",
+   "seen_before": true,
+   "processes": 6,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 pcasvc.dll,pcapatchsdbtask",
+   "seen_before": true,
+   "processes": 42,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,control_rundll powercfg.cpl @0,/editplan:<guid>",
+   "seen_before": false,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 16,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 startupscan.dll,susruntask",
+   "seen_before": true,
+   "processes": 12,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 sysmain.dll,pfsvwsswapassessmenttask",
+   "seen_before": true,
+   "processes": 7,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks",
+   "seen_before": true,
+   "processes": 15,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "benign",
+   "pattern": "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate",
+   "seen_before": true,
+   "processes": 9,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "unclear",
+   "pattern": "rundll32 davclnt.dll,davsetcookie <host> <url>",
+   "seen_before": true,
+   "processes": 5,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "unclear",
+   "pattern": "rundll32 davclnt.dll,davsetcookie <host> <url>.exe",
+   "seen_before": false,
+   "processes": 2,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-LMD",
+   "label": "unclear",
+   "pattern": "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "mshta <programdata>\\<f>.hta",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "mshta <url>.txt",
+   "seen_before": true,
+   "processes": 2,
+   "alerted": 2,
+   "alerted_r2": 2,
+   "rules": [
+    "M1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "mshta <users>\\<f>.hta",
+   "seen_before": true,
+   "processes": 74,
+   "alerted": 70,
+   "alerted_r2": 70,
+   "rules": [
+    "M2"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "mshta <users>\\<f>.hta <guid><guid>",
+   "seen_before": true,
+   "processes": 20,
+   "alerted": 1,
+   "alerted_r2": 1,
+   "rules": [
+    "M2"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "mshta javascript:<script>",
+   "seen_before": true,
+   "processes": 19,
+   "alerted": 19,
+   "alerted_r2": 19,
+   "rules": [
+    "M1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32",
+   "seen_before": true,
+   "processes": 19,
+   "alerted": 19,
+   "alerted_r2": 19,
+   "rules": [
+    "R11",
+    "R14"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 <other>\\<f>.dll,<name>",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 1,
+   "alerted_r2": 1,
+   "rules": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 <other>\\<f>.dll,<name> <args>",
+   "seen_before": true,
+   "processes": 4,
+   "alerted": 4,
+   "alerted_r2": 4,
+   "rules": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 <users>\\<f>.dll,<name>",
+   "seen_before": true,
+   "processes": 11,
+   "alerted": 11,
+   "alerted_r2": 11,
+   "rules": [
+    "R1",
+    "R11"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 <users>\\<f>.dll,<name> <args>",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 1,
+   "alerted_r2": 1,
+   "rules": [
+    "R1"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 apphelp.dll,shimflushcache",
+   "seen_before": true,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 pinv0.dll , installmydll",
+   "seen_before": false,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 setupapi,installhinfsection defaultinstall 0 <users>\\<f>.inf",
+   "seen_before": false,
+   "processes": 2,
+   "alerted": 2,
+   "alerted_r2": 2,
+   "rules": [
+    "R4"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 shell32.dll,#44 <relative>\\<f>.<ext>",
+   "seen_before": false,
+   "processes": 24,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 shell32.dll,#44 <users>\\<f>.cpl,",
+   "seen_before": true,
+   "processes": 74,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 shell32.dll,control_rundll <relative>\\<f>.<ext>",
+   "seen_before": false,
+   "processes": 48,
+   "alerted": 48,
+   "alerted_r2": 48,
+   "rules": [
+    "R6"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 shell32.dll,control_rundll <users>\\<f>.cpl,",
+   "seen_before": true,
+   "processes": 148,
+   "alerted": 148,
+   "alerted_r2": 148,
+   "rules": [
+    "R6"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "abuse",
+   "pattern": "rundll32 url.dll,openurl tg://setlanguage?lang=classic-zh-cn",
+   "seen_before": false,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "unclear",
+   "pattern": "rundll32",
+   "seen_before": true,
+   "processes": 26,
+   "alerted": 26,
+   "alerted_r2": 26,
+   "rules": [
+    "R10",
+    "R14"
+   ],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "unclear",
+   "pattern": "rundll32 user32.dll,swapmousebutton",
+   "seen_before": false,
+   "processes": 1,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-MELD",
+   "label": "unclear",
+   "pattern": "rundll32 user32.dll,updateperusersystemparameters",
+   "seen_before": true,
+   "processes": 78,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-PAWS",
+   "label": "benign",
+   "pattern": "rundll32 capabilityaccessmanager.dll,capabilityaccessmanagerdostoremaintenance",
+   "seen_before": true,
+   "processes": 6,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-PAWS",
+   "label": "benign",
+   "pattern": "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart",
+   "seen_before": true,
+   "processes": 6,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-PAWS",
+   "label": "benign",
+   "pattern": "rundll32 pcasvc.dll,pcapatchsdbtask",
+   "seen_before": true,
+   "processes": 7,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  },
+  {
+   "source": "R5-PAWS",
+   "label": "benign",
+   "pattern": "rundll32 windows.staterepositoryclient.dll,staterepositorydomaintenancetasks",
+   "seen_before": true,
+   "processes": 6,
+   "alerted": 0,
+   "alerted_r2": 0,
+   "rules": [],
+   "low": []
+  }
+ ]
+}

@@ -1,6 +1,20 @@
 # Rule definitions
 
-Bổ sung 19/12/2026: R8–R16, M6–M10, nhánh `.url` và nội dung từ xa của R5, hai child mới của M2. Tám file `r10-m6`, `r11`, `r12-m7`, `r13-m8`, `r14`, `r15-m9`, `r16-m10` (gồm cả R15), `r17-r16` đọc raw Sysmon và là bản gần đúng của Python. Sigma không có mức `low` của bản Python, nên sẽ báo nhầm nhiều hơn với HTA nội bộ và phần mềm có chữ ký. Sigma M1 đã loại URL loopback nhưng không có ngữ cảnh đi kèm. Sigma R1, R3, R5, R6 chưa có chuẩn hóa đường dẫn, vị trí bất thường, `RegisterOCX` và `ShellExec_RunDLL`. Chưa file nào được chạy trên backend SIEM. [Chi tiết và giới hạn](../detector/README.md#bổ-sung-theo-attck--19122026)
+Bản r8 ngày 24/12/2026: `r18-r17-com-server.yml` nhận thêm `rundll32 -localserver`, trừ CLSID mà Windows tự chạy. Biểu thức cho cùng kết quả với Python trên 180 lệnh mẫu và năm log của vòng 6, chưa chạy trên SIEM. Bản Sigma vẫn không nhận `rundll32` đã đổi tên. [Chi tiết](../docs/16-cap-nhat-va-ket-qua-danh-gia.md#bản-r8)
+
+Bản r7 ngày 24/12/2026: không đổi file Sigma nào. Python ghi thêm `rundll32 -localserver` ở mức `low`; các file Sigma ở đây không có mức này nên `r18-r17-com-server.yml` không nhận công tắc đó. [Chi tiết](../docs/16-cap-nhat-va-ket-qua-danh-gia.md#bản-r7)
+
+Bản r6 ngày 24/12/2026: thêm `r18-r17-com-server.yml` cho R17, đọc raw Sysmon. Biểu thức cho cùng kết quả với Python trên 33 lệnh mẫu, chưa chạy trên SIEM. Khác Python ở một điểm: bản Sigma không nhận `rundll32` đã đổi tên. [Chi tiết](../docs/16-cap-nhat-va-ket-qua-danh-gia.md#bản-r6)
+
+Bản r5 ngày 24/12/2026: `r1`, `r3` và `r17-r16` nhận công tắc như `/d` đứng trước tên DLL. `m3` và `r4`–`r9` đọc trường do Python tách sẵn nên tự nhận. Đã thử biểu thức trên lệnh mẫu, chưa chạy trên SIEM. [Chi tiết](../docs/16-cap-nhat-va-ket-qua-danh-gia.md#bản-r5)
+
+Bản r4 ngày 24/12/2026: `r16-m10` bỏ qua hai lệnh Windows tự chạy, `aepdu.dll,AePduRunUpdate` và `srrstr.dll,ExecuteScheduledSPPCreation`; Python vẫn ghi chúng ở mức `low`. `r6` đọc trường do Python tách sẵn nên tự nhận `shell32.dll,#44`. `r1` không đổi, vì bản Sigma vốn không xét tên ngắn như `PROGRA~2`. [Kết quả](../docs/16-cap-nhat-va-ket-qua-danh-gia.md#bản-r4)
+
+Bản r3 ngày 24/12/2026: `r5` thêm `davclnt.dll,DavSetCookie`, `r13-m8` bỏ qua DLL do bộ cài MSI giải nén. Bản Sigma lỏng hơn Python: `r5` không kiểm tra thư mục của `svchost`, `r13-m8` không đối chiếu gói MSI trong dòng lệnh và tiến trình cha. [Kết quả](../docs/16-cap-nhat-va-ket-qua-danh-gia.md#bản-r3)
+
+Bản r2 ngày 24/12/2026: Python hạ M8, M10, R15 và R16 xuống `low` trong một số trường hợp, và M10 nhận thêm tiến trình cha ở Temp, Public hoặc UNC. Các file Sigma không có mức `low` và **chưa có** điều kiện mới của M10. [Điều kiện](../detector/README.md#mức-low-có-ghi-lại-không-báo-động)
+
+Bổ sung 19/12/2026: R8–R16, M6–M10, nhánh `.url` và nội dung từ xa của R5, hai child mới của M2. Tám file `r10-m6`, `r11`, `r12-m7`, `r13-m8`, `r14`, `r15-m9`, `r16-m10` (gồm cả R15), `r17-r16` đọc raw Sysmon và là bản gần đúng của Python. Sigma không có mức `low` của bản Python, nên sẽ báo nhầm nhiều hơn với HTA nội bộ và phần mềm có chữ ký. Sigma M1 đã loại URL loopback nhưng không có ngữ cảnh đi kèm. Sigma R1, R3, R5, R6 chưa có chuẩn hóa đường dẫn, vị trí bất thường, `RegisterOCX` và `ShellExec_RunDLL`. Chưa file nào được chạy trên backend SIEM. [Chi tiết và giới hạn](../detector/README.md#những-gì-cần-biết-về-bản-19122026)
 
 ## Bổ sung Mshta 10 test — 16/11/2026
 

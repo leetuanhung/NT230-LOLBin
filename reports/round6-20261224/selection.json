@@ -1,0 +1,62 @@
+[
+ {
+  "id": "R6-FAYAD",
+  "kind": "csv",
+  "source": "SalmaFayad/Malicious_Behavior_Detection_Using_Audit_Logs",
+  "revision": "c0d6145d48dabe4bdee518512f83df3d9624963f",
+  "path": "Dataset/malicious/T1546.015.csv",
+  "url": "https://raw.githubusercontent.com/SalmaFayad/Malicious_Behavior_Detection_Using_Audit_Logs/c0d6145d48dabe4bdee518512f83df3d9624963f/Dataset/malicious/T1546.015.csv",
+  "size": 232032,
+  "git_blob": "b97902cf997e333e350e789b6c2da73b5aef6fc6",
+  "sha256": null,
+  "licence": "not stated"
+ },
+ {
+  "id": "R6-ECHOLAKE",
+  "kind": "xml_gz",
+  "source": "daveherrald/echolake-datasets",
+  "revision": "2f1ac17aa39b9f86e9ab776fccaafb4bec175994",
+  "path": "datasets/art/T1546.015-3/data/sysmon.xml.gz",
+  "url": "https://raw.githubusercontent.com/daveherrald/echolake-datasets/2f1ac17aa39b9f86e9ab776fccaafb4bec175994/datasets/art/T1546.015-3/data/sysmon.xml.gz",
+  "size": 15173,
+  "git_blob": "31a75530a9b8e50ec8b06d3062a27d29a9fb3763",
+  "sha256": "4c7131a7cb7795425e1d936b2fc552b73e87b814ed7419805788fd707a7f662f",
+  "licence": "CC0-1.0"
+ },
+ {
+  "id": "R6-EVTX3",
+  "kind": "evtx",
+  "source": "arniki/atomic-evtx",
+  "revision": "8de5fa8f158b4d72d1e3c6f07053162c90ee6238",
+  "path": "ttp_evtx/T1546.015-3/T1546.015-3_Microsoft-Windows-Sysmon_Operational.evtx",
+  "url": "https://raw.githubusercontent.com/arniki/atomic-evtx/8de5fa8f158b4d72d1e3c6f07053162c90ee6238/ttp_evtx/T1546.015-3/T1546.015-3_Microsoft-Windows-Sysmon_Operational.evtx",
+  "size": 1118208,
+  "git_blob": "d32ca3952869a7be1df7d70c336f6c4f328ca874",
+  "sha256": null,
+  "licence": "not stated"
+ },
+ {
+  "id": "R6-EVTX4",
+  "kind": "evtx",
+  "source": "arniki/atomic-evtx",
+  "revision": "8de5fa8f158b4d72d1e3c6f07053162c90ee6238",
+  "path": "ttp_evtx/T1546.015-4/T1546.015-4_Microsoft-Windows-Sysmon_Operational.evtx",
+  "url": "https://raw.githubusercontent.com/arniki/atomic-evtx/8de5fa8f158b4d72d1e3c6f07053162c90ee6238/ttp_evtx/T1546.015-4/T1546.015-4_Microsoft-Windows-Sysmon_Operational.evtx",
+  "size": 1118208,
+  "git_blob": "1239a2362e839beb9fea892492afd6b2048cd6a1",
+  "sha256": null,
+  "licence": "not stated"
+ },
+ {
+  "id": "R6-NORMAL",
+  "kind": "evtx",
+  "source": "arniki/atomic-evtx",
+  "revision": "8de5fa8f158b4d72d1e3c6f07053162c90ee6238",
+  "path": "benign_activity_logs/sysmon_48113.evtx",
+  "url": "https://raw.githubusercontent.com/arniki/atomic-evtx/8de5fa8f158b4d72d1e3c6f07053162c90ee6238/benign_activity_logs/sysmon_48113.evtx",
+  "size": 58789888,
+  "git_blob": "80e9bae8c6bb8133509ecb95cdbd5dad80db217d",
+  "sha256": null,
+  "licence": "not stated"
+ }
+]

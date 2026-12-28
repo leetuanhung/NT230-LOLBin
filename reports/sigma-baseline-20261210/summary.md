@@ -1,7 +1,7 @@
 # Baseline SigmaHQ vs detector đồ án — tóm tắt kết quả
 
 **Ngày:** 2026-12-10 · **SigmaHQ pin:** `97a340da810a1dc0a0f937caf462c912a9923528` (2026-12-10) · **Phương pháp:** [method.md](method.md)
-**Dữ liệu chi tiết:** [evaluation.json](evaluation.json) · per-case: [per-case.csv](per-case.csv), per-case.jsonl (chỉ giữ cục bộ) · rule gốc: [rules/](rules/)
+**Dữ liệu chi tiết:** [evaluation.json](evaluation.json) · per-case: [per-case.csv](per-case.csv), [per-case.jsonl](per-case.jsonl) · rule gốc: [rules/](rules/)
 **Corpus chấm:** dev 76 ca (34 abuse/42 benign) · held-out v1: 11 ca hợp lệ · held-out v2: 10 ca hợp lệ — nhãn và ca excluded lấy nguyên tắc của đồ án (V01, A4, A5 không tính TN/FN).
 
 ## 1. Bảng so sánh chính (union 11 rule Sigma — "bất kỳ rule nào bắn = alert")
@@ -71,5 +71,3 @@ python3 baseline-sigma/run_baseline.py    # ghi lại reports/sigma-baseline-202
 ```
 
 Chỉ đọc dữ liệu có sẵn; không sửa detector/rule/corpus; không chạy VM.
-
-Các file trong `rules/` là rule gốc của [SigmaHQ](https://github.com/SigmaHQ/sigma), giữ nguyên tên tác giả, theo Detection Rule License 1.1. Commit nguồn và hash nằm trong [PROVENANCE.json](../../baseline-sigma/PROVENANCE.json).

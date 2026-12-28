@@ -1,0 +1,99 @@
+\section{MỞ ĐẦU VÀ BÀI TOÁN THỰC TẾ}
+\label{ch:mo-dau}
+
+\begin{quickbox}
+Trong an ninh mạng, kẻ tấn công không nhất thiết phải mang theo một tệp virus lạ. Chúng có thể mượn chính công cụ hợp pháp có sẵn của Windows như \texttt{mshta.exe} và \texttt{rundll32.exe} để thực thi mã độc. Mục này giải thích vì sao cách tấn công đó nguy hiểm, bốn pain point (điểm đau thực tế) mà đồ án phải giải, bốn câu hỏi nghiên cứu, mục tiêu định lượng và ranh giới an toàn.
+\end{quickbox}
+
+\subsection{Bối cảnh: ``Kẻ gian mặc đồng phục công ty''}
+
+Hãy hình dung một tòa nhà văn phòng có bảo vệ kiểm tra danh tính ở cổng. Nếu một người lạ không có thẻ nhân viên cố đi vào, bảo vệ chặn lại ngay --- đó là cách phần mềm diệt virus (Antivirus -- AV) truyền thống chặn một tệp mã độc lạ dựa trên dấu vân tay (chữ ký tệp).
+
+Nhưng chuyện gì xảy ra nếu kẻ gian mặc đúng bộ đồng phục nhân viên kỹ thuật của chính công ty, cầm đúng thẻ từ hợp lệ và đi qua cổng? Bảo vệ không thể cấm toàn bộ nhân viên kỹ thuật vào tòa nhà vì như vậy công ty sẽ tê liệt. Cách duy nhất để phát hiện là quan sát hành vi: nhân viên đó vào phòng nào, gọi cho ai, lấy tài liệu gì và có nối đường dây bí mật ra ngoài hay không.
+
+Trong Windows, các ``nhân viên kỹ thuật có thẻ hợp lệ'' chính là những tệp thực thi có sẵn do Microsoft phát triển và ký số. Chiến thuật lạm dụng chúng được cộng đồng bảo mật gọi là Living off the Land (LotL), còn chính các công cụ bị mượn dùng gọi là LOLBins (Living off the Land Binaries) \cite{lolbas,barrsmith2021survivalism}. Theo nghiên cứu quy mô lớn của Barr-Smith và cộng sự trên 31,8 triệu mẫu mã độc (IEEE S\&P 2021) \cite{barrsmith2021survivalism}, có tới 9,41\% tổng số mẫu và 26,26\% mẫu tấn công có chủ đích (APT) sử dụng kỹ thuật LotL, trong khi nhiều sản phẩm AV thương mại bỏ sót vì tệp gốc hoàn toàn hợp pháp.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=0.88cm, text width=4.0cm, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick}
+]
+  % Hàng 1: Malware truyền thống
+  \node[box, fill=SoftRed, draw=Brick] (m1) {\textbf{Tệp mã độc lạ}\\(chưa có chữ ký Microsoft)};
+  \node[box, fill=SoftGray, draw=Slate, right=1.3cm of m1] (m2) {\textbf{AV chữ ký tĩnh}\\So khớp mã băm / mẫu byte};
+  \node[box, fill=SoftTeal, draw=Teal, right=1.3cm of m2] (m3) {\textbf{BỊ CHẶN NGAY}\\Không kịp chạy};
+  \draw[arr, Brick] (m1) -- (m2);
+  \draw[arr, Teal] (m2) -- (m3);
+  \node[font=\scriptsize\bfseries\color{Slate}, above=0.10cm of m2] {Cách 1: Tấn công bằng tệp mã độc truyền thống};
+
+  % Hàng 2: LOLBins
+  \node[box, fill=SoftWarm, draw=Amber, below=1.15cm of m1] (l1) {\textbf{Kẻ tấn công}\\Mượn \texttt{mshta.exe} / \texttt{rundll32.exe}};
+  \node[box, fill=SoftGray, draw=Slate, right=1.3cm of l1] (l2) {\textbf{AV chữ ký tĩnh}\\Thấy tệp Microsoft hợp lệ};
+  \node[box, fill=SoftRed, draw=Brick, right=1.3cm of l2] (l3) {\textbf{ĐI QUA CỔNG}\\Chạy lệnh của kẻ tấn công};
+  \draw[arr, Amber] (l1) -- (l2);
+  \draw[arr, Brick] (l2) -- (l3);
+  \node[font=\scriptsize\bfseries\color{Slate}, above=0.10cm of l2] {Cách 2: Tấn công bằng LOLBins (Living off the Land)};
+
+  % Hàng 3: Giải pháp đồ án
+  \node[box, fill=SoftBlue, draw=Navy, below=0.72cm of l2, text width=9.4cm] (s1) {\textbf{Sysmon + Detector 27 rule (\texttt{r8})}\\Không chặn tên tệp --- soi ai gọi, gọi gì, tham số ra sao, sau đó làm gì};
+  \draw[arr, Navy, dashed] (l3.south) |- (s1.east);
+  \draw[arr, Navy, dashed] (l1.south) |- (s1.west);
+\end{tikzpicture}
+\caption{Sự khác biệt giữa mã độc truyền thống và tấn công LOLBins dưới góc nhìn phát hiện.}
+\label{fig:lolbin-analogy}
+\end{figure*}
+
+Đồ án chọn tập trung sâu vào hai LOLBin rất phổ biến trên Windows:
+\begin{itemize}
+  \item \texttt{mshta.exe} --- thuộc kỹ thuật \texttt{T1218.005} trong khung MITRE ATT\&CK \cite{mitre_t1218_005};
+  \item \texttt{rundll32.exe} --- thuộc kỹ thuật \texttt{T1218.011} trong khung MITRE ATT\&CK \cite{mitre_t1218_011} (có liên quan đến kỹ thuật nạp đối tượng COM \texttt{T1546.015} \cite{mitre_t1546_015}).
+\end{itemize}
+
+\subsection{Bốn ``nỗi đau'' thực tế (Pain Points)}
+
+Khi bắt tay vào phát hiện lạm dụng \texttt{mshta.exe} và \texttt{rundll32.exe}, có bốn vấn đề thực tế khiến một giải pháp đơn giản dễ thất bại:
+
+\begin{enumerate}
+  \item Chặn theo tên tệp hoặc chữ ký số không hiệu quả: Không thể xóa hay chặn \texttt{rundll32.exe} vì chính Windows gọi nó hàng chục lần mỗi ngày để chạy tác vụ nền, Control Panel hay bộ cài phần mềm.
+  \item Luật quá rộng gây ``bão báo nhầm'' (alert fatigue): Nhiều rule cộng đồng viết đơn giản kiểu ``thấy \texttt{mshta} chứa \texttt{http} thì báo'' hoặc ``thấy \texttt{rundll32} gọi theo số ordinal thì báo''. Khi đem chạy thử trên dữ liệu lành tính của đồ án (Mục~\ref{ch:thuc-nghiem}), tập rule chuẩn của cộng đồng SigmaHQ (giới thiệu ở Mục~\ref{ch:ly-thuyet}) đạt độ nhạy cao (97,6\%) nhưng báo nhầm tới 50,9\% số ca bình thường (28/55 ca).
+  \item Dữ liệu nhật ký ngoài đời thực không hoàn hảo: Các bộ log công khai thường tắt bớt loại sự kiện nặng (như sự kiện nạp DLL \texttt{Event ID 7}), thiếu tên tệp gốc, hoặc chứa nhãn thô bị nhiễu (như ở vòng đánh giá công khai thứ 7 --- trình bày ở Mục~\ref{ch:du-lieu} --- có 18 tác vụ nền của Windows bị gắn nhầm nhãn độc hại do chạy trùng giờ tấn công).
+  \item Tự đánh lừa khi đánh giá (data leakage): Nếu vừa nhìn log để sửa rule rồi lại chấm điểm trên chính bộ log đó, điểm số trông rất đẹp (dễ đạt 95--100\%) nhưng không chứng minh được rule có bắt được mã độc mới ngoài thực tế hay không.
+\end{enumerate}
+
+\subsection{Bài toán cần giải, câu hỏi nghiên cứu và mục tiêu}
+
+\textbf{Phát biểu bài toán:} Cho luồng hoặc tệp nhật ký hành vi Sysmon thu từ máy tính Windows, hãy xây dựng một bộ phát hiện (detector) có thể giải thích được lý do cảnh báo để phân biệt hành vi lạm dụng (abuse / simulated\_abuse) với hoạt động bình thường (benign) của \texttt{mshta.exe} và \texttt{rundll32.exe}, đồng thời đo lường trung thực khả năng bắt đúng, tỷ lệ báo nhầm và giới hạn của phương pháp.
+
+Bài báo trả lời bốn câu hỏi nghiên cứu (RQ):
+\begin{itemize}
+  \item \textbf{RQ1} (Khả năng phát hiện --- Recall): Bộ rule \texttt{r8} bắt được bao nhiêu phần trăm các kịch bản mô phỏng trong máy ảo và các mẫu lệnh mã độc thật trên dữ liệu mới chưa dùng để viết rule?
+  \item \textbf{RQ2} (Kiểm soát báo nhầm --- FPR): Bộ rule gây bao nhiêu báo nhầm trên các hoạt động lành tính (thường ngày, quản trị từ xa, sát ranh giới và log nhiều máy ngoài thực tế), và giảm được bao nhiêu so với rule nền SigmaHQ?
+  \item \textbf{RQ3} (Tính giải thích \& chi phí telemetry): Hệ thống có thể chỉ rõ bằng chứng từng cảnh báo, chạy đồng nhất giữa chế độ offline và stream, và nếu chỉ thu \texttt{Event ID 1} thì mất gì so với thu đủ \texttt{Event ID 1, 3, 7, 11}?
+  \item \textbf{RQ4} (Độ phủ \& giới hạn bản chất): 27 rule hiện phủ tới đâu trên khung MITRE ATT\&CK v20.1, rule nào còn thiếu bằng chứng thực tế, và giới hạn cốt lõi nào của phương pháp rule-based không thể tự xóa bỏ?
+\end{itemize}
+
+Mục tiêu định lượng (áp dụng cho các vòng chấm độc lập công khai):
+\begin{itemize}
+  \item Recall (tỷ lệ bắt đúng): $\ge 85\%$;
+  \item FPR (tỷ lệ báo nhầm): $\le 10\%$.
+\end{itemize}
+Bài báo chỉ ghi nhận ``đạt'' khi cận dưới (với Recall) hoặc cận trên (với FPR) của khoảng tin cậy Wilson 95\% vượt qua ngưỡng mục tiêu (giải thích ở Mục~\ref{sec:wilson}). Quy tắc chặt chẽ này ngăn việc vội vàng kết luận ``thành công 100\%'' chỉ từ vài mẫu nhỏ.
+
+\subsection{Phạm vi an toàn}
+
+Toàn bộ thực nghiệm chủ động của đồ án chỉ chạy trong máy ảo Windows (VM) có snapshot/rollback để khôi phục nguyên trạng. Đồ án không sử dụng mã độc phá hoại, không kết nối máy chủ điều khiển (C2) trên Internet, không đánh cắp mật khẩu, không trích xuất dữ liệu và không tải các tệp nhị phân mã độc gốc (\texttt{malware\_samples/}) từ kho dữ liệu trực tuyến. Mọi kịch bản mô phỏng (PoC) chỉ dùng marker vô hại (mở \texttt{calc.exe}, \texttt{notepad.exe}, hoặc in chuỗi mã phiên kiểm thử).
+
+\subsection{Cấu trúc bài báo}
+
+Phần còn lại của bài báo được tổ chức theo mạch từ dễ đến sâu:
+\begin{itemize}
+  \item Mục~\ref{ch:ly-thuyet} trình bày kiến thức Windows nền tảng, giải thích kỹ \texttt{mshta.exe}, \texttt{rundll32.exe} và 12 cách kẻ tấn công lạm dụng chúng, cách Sysmon ghi nhận hành vi và tổng quan các công trình quốc tế liên quan.
+  \item Mục~\ref{ch:du-lieu} mổ xẻ bản chất bốn ``chất liệu'' dữ liệu thực nghiệm, truy xuất rõ nguồn nào dùng viết rule --- nguồn nào dùng đánh giá độc lập --- nguồn nào bị loại bỏ, và quy trình chấm chốt trước (pre-registration).
+  \item Mục~\ref{ch:poc} giải thích thật kỹ 26 PoC và 8 biến thể có kiểm soát chạy trong máy ảo Windows kèm cây tiến trình và log minh họa.
+  \item Mục~\ref{ch:giai-phap} trình bày cơ sở xây dựng 27 rule, kiến trúc 3 chế độ (offline/stream/live), phân nhóm rule dễ hiểu không cần mở code, ví dụ Sigma YAML đối chiếu logic và bảng kiểm tra độ phủ MITRE ATT\&CK v20.1.
+  \item Mục~\ref{ch:thuc-nghiem} báo cáo trung thực mọi kết quả: đối chứng SigmaHQ, diễn tiến Vòng 1--6, đánh giá độc lập \texttt{r8} ở Vòng 7--8, bảng tổng hợp 2.445 dòng kết quả, đánh đổi telemetry, hiệu năng stream và hai thí nghiệm VM.
+  \item Mục~\ref{ch:gioi-han} phân tích năm giới hạn bản chất của phương pháp kèm ví dụ log thật và hướng phát triển tiếp theo.
+  \item Mục~\ref{ch:ket-luan} trả lời bốn câu hỏi nghiên cứu và cung cấp bản đồ artifact kiểm chứng 1--1 trong repository.
+  \item Phụ lục A, B, C, D (1 cột cuối bài) lần lượt chứa bảng tra cứu đầy đủ 27 rule, danh sách 26 PoC + 8 biến thể cùng mọi ca sót/báo nhầm còn lại, hướng dẫn lệnh tái lập kiểm thử và bảng tra cứu ~75 thuật ngữ Anh--Việt.
+\end{itemize}

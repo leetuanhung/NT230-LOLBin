@@ -1,0 +1,168 @@
+{
+ "all": {
+  "TP": 2,
+  "FN": 0,
+  "excluded": 4,
+  "recall": 1.0,
+  "wilson_95": [
+   0.3424,
+   1
+  ]
+ },
+ "by_binary": {
+  "mshta": {
+   "TP": 0,
+   "FN": 0,
+   "excluded": 0,
+   "recall": null,
+   "wilson_95": null
+  },
+  "rundll32": {
+   "TP": 2,
+   "FN": 0,
+   "excluded": 0,
+   "recall": 1.0,
+   "wilson_95": [
+    0.3424,
+    1
+   ]
+  }
+ },
+ "by_source": {
+  "splunk/attack_data": {
+   "TP": 2,
+   "FN": 0,
+   "excluded": 4,
+   "recall": 1.0,
+   "wilson_95": [
+    0.3424,
+    1
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "EX5-S001",
+   "repo": "splunk/attack_data",
+   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+   "path": "datasets/attack_techniques/T1053.005/taskschedule/windows-sysmon.log",
+   "size": 278424782,
+   "sha256": "678bf87bed4d1d97b75906e153daacea2b670394fbc0cc64242d42d07d094bd1",
+   "event_ids": {
+    "1": 3429,
+    "3": 9141,
+    "7": 6,
+    "11": 1678
+   },
+   "outcome": "excluded",
+   "reason": "no process labelled abuse"
+  },
+  {
+   "id": "EX5-S002",
+   "repo": "splunk/attack_data",
+   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+   "path": "datasets/attack_techniques/T1505.003/windows-sysmon_umservices.log",
+   "size": 378086952,
+   "sha256": "5f777ce9d2a124af6abd879de34dfc7a9364c495be2a4e52699c7895eef1d49e",
+   "event_ids": {
+    "1": 274,
+    "3": 2797,
+    "7": 6,
+    "11": 14
+   },
+   "binaries": [
+    "rundll32"
+   ],
+   "outcome": "TP",
+   "rule_ids": [
+    "R14",
+    "R2"
+   ],
+   "commands": [
+    "C:\\Windows\\System32\\rundll32.exe",
+    "C:\\Windows\\system32\\rundll32.exe",
+    "C:\\Windows\\system32\\rundll32.exe",
+    "C:\\Windows\\system32\\rundll32.exe"
+   ],
+   "stream_matches_offline": true
+  },
+  {
+   "id": "EX5-S003",
+   "repo": "splunk/attack_data",
+   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+   "path": "datasets/malware/minergate/windows-sysmon.log",
+   "size": 477061074,
+   "sha256": "0856c2b0ed029c0e657fc3c958922ae391a03a657cafa8f23be1ff0c516d0255",
+   "event_ids": {
+    "1": 146,
+    "3": 265740,
+    "7": 3,
+    "11": 7684
+   },
+   "outcome": "excluded",
+   "reason": "no process labelled abuse"
+  },
+  {
+   "id": "EX5-S004",
+   "repo": "splunk/attack_data",
+   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+   "path": "datasets/malware/trickbot/infection/windows-sysmon.log",
+   "size": 463822959,
+   "sha256": "94438dd32541ebd0150f782ba6dcce8fbd12d7c592013d3426c8bb0bb24ae24d",
+   "event_ids": {
+    "1": 2220,
+    "3": 18288,
+    "7": 21,
+    "11": 1106
+   },
+   "binaries": [
+    "rundll32"
+   ],
+   "outcome": "TP",
+   "rule_ids": [
+    "R1",
+    "R14"
+   ],
+   "commands": [
+    "rundll32.exe  1.dll,StartW",
+    "rundll32.exe  1.dll,StartW",
+    "C:\\Windows\\system32\\rundll32.exe",
+    "C:\\Windows\\system32\\rundll32.exe",
+    "C:\\Windows\\system32\\rundll32.exe"
+   ],
+   "stream_matches_offline": true
+  },
+  {
+   "id": "EX5-S005",
+   "repo": "splunk/attack_data",
+   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+   "path": "datasets/malware/xmrig_miner/windows-sysmon.log",
+   "size": 382501906,
+   "sha256": "279cbbeda641d10e093a4a3339d04d17c814da164a354a1d57b93ae5b82d2172",
+   "event_ids": {
+    "1": 1607,
+    "3": 91817,
+    "7": 4,
+    "11": 459
+   },
+   "outcome": "excluded",
+   "reason": "no process labelled abuse"
+  },
+  {
+   "id": "EX5-S006",
+   "repo": "splunk/attack_data",
+   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+   "path": "datasets/suspicious_behaviour/certutil_exe_certificate_extraction/windows-sysmon.log",
+   "size": 299547462,
+   "sha256": "ff0fc71c4824ae7c6d5a9f3d48d1381bf7f76dc3acd87c2f6197da555cc2486d",
+   "event_ids": {
+    "1": 9296,
+    "3": 16034,
+    "7": 27,
+    "11": 760
+   },
+   "outcome": "excluded",
+   "reason": "no process labelled abuse"
+  }
+ ]
+}

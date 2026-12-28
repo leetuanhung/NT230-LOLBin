@@ -1,0 +1,229 @@
+{
+ "patterns": {
+  "R7-V2-NORMAL": {
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "dịch vụ AppXSvc của Windows gọi DLL hệ thống"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   }
+  },
+  "R7-V5-NORMAL": {
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "dịch vụ AppXSvc của Windows gọi DLL hệ thống (2 ca ghi ParentImage=\"-\" vẫn cùng Image, dòng lệnh và System32)"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 <windows>\\<f>.dll,<name> <args>": {
+    "label": "benign",
+    "reason": "ie4uinit.exe của Windows gọi System32\\migration\\WininetPlugin.dll,MigrateCacheForUser"
+   },
+   "rundll32 <program files>\\aiodlite.dll,createreaderusersettings": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup của Adobe Acrobat Reader DC trong Program Files (x86)"
+   },
+   "rundll32 iesetup.dll,iehardenadmin": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup IEHardenAdmin của Windows (System32\\iesetup.dll)"
+   },
+   "rundll32 iesetup.dll,iehardenuser": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup IEHardenUser của Windows (System32\\iesetup.dll)"
+   }
+  },
+  "R7-V7-NORMAL": {
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "dịch vụ AppXSvc của Windows gọi DLL hệ thống"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 <windows>\\<f>.dll,<name> <args>": {
+    "label": "benign",
+    "reason": "ie4uinit.exe của Windows gọi System32\\migration\\WininetPlugin.dll,MigrateCacheForUser"
+   },
+   "rundll32 <program files>\\aiodlite.dll,createreaderusersettings": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup của Adobe Acrobat Reader DC trong Program Files (x86)"
+   },
+   "rundll32 iesetup.dll,iehardenadmin": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup IEHardenAdmin của Windows (System32\\iesetup.dll)"
+   },
+   "rundll32 iesetup.dll,iehardenuser": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup IEHardenUser của Windows (System32\\iesetup.dll)"
+   }
+  },
+  "R7-V10-NORMAL": {
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 appxdeploymentextensions.onecore.dll,shellrefresh": {
+    "label": "benign",
+    "reason": "dịch vụ AppXSvc của Windows gọi DLL hệ thống (2 ca ghi ParentImage=\"-\" vẫn cùng Image, dòng lệnh và System32)"
+   },
+   "rundll32 dfdts.dll,dfdgetdefaultpolicyandsmart": {
+    "label": "benign",
+    "reason": "tác vụ Disk Diagnostic của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 <windows>\\<f>.dll,<name> <args>": {
+    "label": "benign",
+    "reason": "ie4uinit.exe của Windows gọi System32\\migration\\WininetPlugin.dll,MigrateCacheForUser"
+   },
+   "rundll32 <program files>\\aiodlite.dll,createreaderusersettings": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup của Adobe Acrobat Reader DC trong Program Files (x86)"
+   },
+   "rundll32 iesetup.dll,iehardenadmin": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup IEHardenAdmin của Windows (System32\\iesetup.dll)"
+   },
+   "rundll32 iesetup.dll,iehardenuser": {
+    "label": "benign",
+    "reason": "explorer.exe chạy Active Setup IEHardenUser của Windows (System32\\iesetup.dll)"
+   }
+  },
+  "R7-V2-ATTACK": {
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   }
+  },
+  "R7-V4-ATTACK": {
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   }
+  },
+  "R7-V5-ATTACK": {
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   }
+  },
+  "R7-V6-ATTACK": {
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   }
+  },
+  "R7-V7-ATTACK": {
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   }
+  },
+  "R7-V8-ATTACK": {
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   }
+  },
+  "R7-V9-ATTACK": {
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 startupscan.dll,susruntask": {
+    "label": "benign",
+    "reason": "tác vụ StartupAppTask của Windows do svchost.exe (Schedule) gọi; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   }
+  },
+  "R7-V10-ATTACK": {
+   "rundll32 shell32.dll,shcreatelocalserverrundll <guid> -embedding": {
+    "label": "benign",
+    "reason": "svchost.exe (DcomLaunch) mở máy chủ COM {9aa46009-3ce0-458a-a354-715610a075e6} của Windows"
+   },
+   "rundll32 /d acproxy.dll,performautochkoperations": {
+    "label": "benign",
+    "reason": "tác vụ Autochk\\Proxy của Windows do svchost.exe (Schedule) gọi bằng SYSTEM"
+   },
+   "rundll32 windows.storage.applicationdata.dll,cleanuptemporarystate": {
+    "label": "benign",
+    "reason": "tác vụ CleanupTemporaryState của Windows do svchost.exe (Schedule) gọi bằng SYSTEM; không khớp attack_log (nhãn malicious=1 của tác giả là nhãn thô theo khung giờ)"
+   }
+  }
+ },
+ "processes": {}
+}

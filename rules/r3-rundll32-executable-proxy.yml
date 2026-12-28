@@ -6,6 +6,7 @@ references:
   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1218.011/T1218.011.yaml
 author: LOLBin Detection student lab
 date: 2026-11-14
+modified: 2026-12-24
 tags:
   - attack.t1218.011
 logsource:
@@ -16,7 +17,7 @@ detection:
     - Image|endswith: '\rundll32.exe'
     - OriginalFileName: 'RUNDLL32.EXE'
   selection_proxy:
-    CommandLine|re: '(?i)^\s*(?:"[^"\r\n]+"|[^\s"]+)\s+(?:(?:"(?:[^"\r\n]*[\\/])?pcwutl\.dll"|(?:[^,"\r\n]*[\\/])?pcwutl\.dll)[ \t]*,[ \t]*LaunchApplication|(?:"(?:[^"\r\n]*[\\/])?zipfldr\.dll"|(?:[^,"\r\n]*[\\/])?zipfldr\.dll)[ \t]*,[ \t]*RouteTheCall)[ \t]+(?:"[^"\r\n]*[^\s"\r\n][^"\r\n]*"|[^\s"\r\n]+)(?:\s|$)'
+    CommandLine|re: '(?i)^\s*(?:"[^"\r\n]+"|[^\s"]+)\s+(?:/[a-z]\s+)*(?:(?:"(?:[^"\r\n]*[\\/])?pcwutl\.dll"|(?:[^,"\r\n]*[\\/])?pcwutl\.dll)[ \t]*,[ \t]*LaunchApplication|(?:"(?:[^"\r\n]*[\\/])?zipfldr\.dll"|(?:[^,"\r\n]*[\\/])?zipfldr\.dll)[ \t]*,[ \t]*RouteTheCall)[ \t]+(?:"[^"\r\n]*[^\s"\r\n][^"\r\n]*"|[^\s"\r\n]+)(?:\s|$)'
   condition: selection_image and selection_proxy
 falsepositives:
   - Authorized software using the same module/export to launch an application.

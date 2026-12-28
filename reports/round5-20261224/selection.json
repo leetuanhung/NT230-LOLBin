@@ -1,0 +1,68 @@
+[
+ {
+  "id": "R5-MELD",
+  "kind": "cape_md",
+  "source": "MeldProject/MELD-DS-448",
+  "revision": "e2dbf22229067fbb12a746f50cf292bd6fe152a6",
+  "path": "Dataset/cape_reports_to_md.zip",
+  "url": "https://huggingface.co/datasets/MeldProject/MELD-DS-448/resolve/e2dbf22229067fbb12a746f50cf292bd6fe152a6/Dataset/cape_reports_to_md.zip",
+  "size": 69799879,
+  "sha256": "d5d8833036a580cbbcb3d3459903c307aff818a6f4a2a98eb3c822060b925254",
+  "licence": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "R5-BOTS2",
+  "kind": "xml_gz",
+  "source": "daveherrald/echolake-bots",
+  "revision": "6c14a7e17369087fe473e96fb71f6f220e42cfa7",
+  "path": "releases/botsv2/1.0.0/data/XmlWinEventLog-Microsoft-Windows-Sysmon-Operational.xml.gz",
+  "url": "https://huggingface.co/datasets/daveherrald/echolake-bots/resolve/6c14a7e17369087fe473e96fb71f6f220e42cfa7/releases/botsv2/1.0.0/data/XmlWinEventLog-Microsoft-Windows-Sysmon-Operational.xml.gz",
+  "size": 74151855,
+  "sha256": "43b9c79a01aa18564cd83f91a293e3ae4c163927a5982d08ae8983a0e43f83de",
+  "licence": "CC0"
+ },
+ {
+  "id": "R5-BOTS3",
+  "kind": "xml_gz",
+  "source": "daveherrald/echolake-bots",
+  "revision": "6c14a7e17369087fe473e96fb71f6f220e42cfa7",
+  "path": "releases/botsv3/1.0.0/data/XmlWinEventLog-Microsoft-Windows-Sysmon-Operational.xml.gz",
+  "url": "https://huggingface.co/datasets/daveherrald/echolake-bots/resolve/6c14a7e17369087fe473e96fb71f6f220e42cfa7/releases/botsv3/1.0.0/data/XmlWinEventLog-Microsoft-Windows-Sysmon-Operational.xml.gz",
+  "size": 657510,
+  "sha256": "f8d3f6656cf88fca9f6aaaf8a684fcc01be5a37edd627e292d272a7dbada400a",
+  "licence": "CC0"
+ },
+ {
+  "id": "R5-PAWS",
+  "kind": "xml_gz",
+  "source": "daveherrald/echolake-paws-operation-yarn-ball",
+  "revision": "e0aaf1d3056854cc960ea27ff24e05b9c7d0f962",
+  "path": "releases/paws-operation-yarn-ball/1.1.0/data/sysmon.xml.gz",
+  "url": "https://huggingface.co/datasets/daveherrald/echolake-paws-operation-yarn-ball/resolve/e0aaf1d3056854cc960ea27ff24e05b9c7d0f962/releases/paws-operation-yarn-ball/1.1.0/data/sysmon.xml.gz",
+  "size": 33329411,
+  "sha256": "7d0d81c0e3b819a134761fb9f00810914ae6a319ab79e4b9bfe3efede8d53502",
+  "licence": "CC0"
+ },
+ {
+  "id": "R5-CURRENTIS",
+  "kind": "xml_gz",
+  "source": "daveherrald/echolake-currentis-operation-black-start",
+  "revision": "fcaea3c614d7d7b0e9506090b482ad8b1f5e7446",
+  "path": "releases/currentis-operation-black-start/2.2.0/data/microsoft_winevtlog.xml.gz",
+  "url": "https://huggingface.co/datasets/daveherrald/echolake-currentis-operation-black-start/resolve/fcaea3c614d7d7b0e9506090b482ad8b1f5e7446/releases/currentis-operation-black-start/2.2.0/data/microsoft_winevtlog.xml.gz",
+  "size": 10634188,
+  "sha256": "0d02279a4943590f30bf922a6d2d145f633df3e1ba9e66b51d9ccbc80c880e10",
+  "licence": "CC0"
+ },
+ {
+  "id": "R5-LMD",
+  "kind": "evtx_rar",
+  "source": "ChristosSmiliotopoulos/Lateral-Movement-Dataset--LMD_Collections (Google Drive của tác giả)",
+  "revision": null,
+  "path": "LMD-2023.rar",
+  "url": "https://drive.usercontent.google.com/download?id=1ApiVzhAYv1ARRoCzDOIR6UhTjqn7lKh6&export=download&confirm=t",
+  "size": 345397976,
+  "sha256": null,
+  "licence": "không ghi"
+ }
+]

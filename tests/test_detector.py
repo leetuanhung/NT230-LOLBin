@@ -66,7 +66,7 @@ class DetectorRulesTest(unittest.TestCase):
             ("http://127.0.0.1:8765/app.hta", "loopback"),
             ("http://localhost:8765/app.hta", "loopback"),
             ("http://[::1]:8765/app.hta", "loopback"),
-            ("http://LAB-VM:8765/app.hta", "local_hostname"),
+            ("http://DESKTOP-BA846HL:8765/app.hta", "local_hostname"),
             ("http://lab-vm:8765/app.hta", "local_hostname"),
         )
         for url, scope in cases:

@@ -6,22 +6,22 @@
   "group": "thuong_ngay",
   "description": "Tinh lai suat tiet kiem",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Documents\\LaiSuat.hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\Documents\\LaiSuat.hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "LaiSuat.hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Documents\\LaiSuat.hta",
-    "text": "<html><head><title>Tinh lai suat tiet kiem</title><hta:application applicationname=\"Tinh lai suat tiet kiem\" /></head><body><h3>Tinh lai suat tiet kiem</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  x = 100 * 1.05\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M01.txt\", True)\n  note.WriteLine \"Tinh lai suat tiet kiem \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Documents\\LaiSuat.hta",
+    "text": "<html><head><title>Tinh lai suat tiet kiem</title><hta:application applicationname=\"Tinh lai suat tiet kiem\" /></head><body><h3>Tinh lai suat tiet kiem</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  x = 100 * 1.05\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M01.txt\", True)\n  note.WriteLine \"Tinh lai suat tiet kiem \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M01.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M01.txt",
   "wait": 8
  },
  {
@@ -31,26 +31,26 @@
   "group": "thuong_ngay",
   "description": "Danh sach lop hoc",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Desktop\\LopHoc.hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\Desktop\\LopHoc.hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "LopHoc.hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Desktop\\LopHoc.hta",
-    "text": "<html><head><title>Danh sach lop hoc</title><hta:application applicationname=\"Danh sach lop hoc\" /></head><body><h3>Danh sach lop hoc</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  Set f = fso.OpenTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\lop.csv\")\n  s = f.ReadAll\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M02.txt\", True)\n  note.WriteLine \"Danh sach lop hoc \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Desktop\\LopHoc.hta",
+    "text": "<html><head><title>Danh sach lop hoc</title><hta:application applicationname=\"Danh sach lop hoc\" /></head><body><h3>Danh sach lop hoc</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  Set f = fso.OpenTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\lop.csv\")\n  s = f.ReadAll\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M02.txt\", True)\n  note.WriteLine \"Danh sach lop hoc \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\lop.csv",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\lop.csv",
     "text": "ten,lop\nAn,1\n"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M02.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M02.txt",
   "wait": 8
  },
  {
@@ -68,14 +68,14 @@
   "files": [
    {
     "path": "C:\\Program Files\\KhoHang\\BangDieuKhien.hta",
-    "text": "<html><head><title>Bang dieu khien kho</title><hta:application applicationname=\"Bang dieu khien kho\" /></head><body><h3>Bang dieu khien kho</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  d = fso.GetDrive(\"C:\").FreeSpace\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M03.txt\", True)\n  note.WriteLine \"Bang dieu khien kho \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Bang dieu khien kho</title><hta:application applicationname=\"Bang dieu khien kho\" /></head><body><h3>Bang dieu khien kho</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  d = fso.GetDrive(\"C:\").FreeSpace\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M03.txt\", True)\n  note.WriteLine \"Bang dieu khien kho \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M03.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M03.txt",
   "wait": 8
  },
  {
@@ -93,14 +93,14 @@
   "files": [
    {
     "path": "C:\\Program Files\\KhoHang\\InNhan.hta",
-    "text": "<html><head><title>In nhan san pham</title><hta:application applicationname=\"In nhan san pham\" /></head><body><h3>In nhan san pham</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  Set f = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\nhan.html\", True)\n  f.Write \"<p>nhan</p>\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M04.txt\", True)\n  note.WriteLine \"In nhan san pham \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>In nhan san pham</title><hta:application applicationname=\"In nhan san pham\" /></head><body><h3>In nhan san pham</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  Set f = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\nhan.html\", True)\n  f.Write \"<p>nhan</p>\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M04.txt\", True)\n  note.WriteLine \"In nhan san pham \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M04.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M04.txt",
   "wait": 8
  },
  {
@@ -110,22 +110,22 @@
   "group": "thuong_ngay",
   "description": "Xem cau hinh may",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Desktop\\CauHinh.hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\Desktop\\CauHinh.hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "CauHinh.hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Desktop\\CauHinh.hta",
-    "text": "<html><head><title>Xem cau hinh may</title><hta:application applicationname=\"Xem cau hinh may\" /></head><body><h3>Xem cau hinh may</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  s = sh.ExpandEnvironmentStrings(\"%COMPUTERNAME%\")\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M05.txt\", True)\n  note.WriteLine \"Xem cau hinh may \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Desktop\\CauHinh.hta",
+    "text": "<html><head><title>Xem cau hinh may</title><hta:application applicationname=\"Xem cau hinh may\" /></head><body><h3>Xem cau hinh may</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  s = sh.ExpandEnvironmentStrings(\"%COMPUTERNAME%\")\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M05.txt\", True)\n  note.WriteLine \"Xem cau hinh may \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M05.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M05.txt",
   "wait": 8
  },
  {
@@ -143,14 +143,14 @@
   "files": [
    {
     "path": "C:\\Program Files (x86)\\KhoHang\\KhaoSat.hta",
-    "text": "<html><head><title>Phieu khao sat</title><hta:application applicationname=\"Phieu khao sat\" /></head><body><h3>Phieu khao sat</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M06.txt\", True)\n  note.WriteLine \"Phieu khao sat \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Phieu khao sat</title><hta:application applicationname=\"Phieu khao sat\" /></head><body><h3>Phieu khao sat</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M06.txt\", True)\n  note.WriteLine \"Phieu khao sat \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M06.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M06.txt",
   "wait": 8
  },
  {
@@ -168,14 +168,14 @@
   "files": [
    {
     "path": "C:\\ProgramData\\KhoHang\\TroGiup.hta",
-    "text": "<html><head><title>Tro giup phan mem kho</title><hta:application applicationname=\"Tro giup phan mem kho\" /></head><body><h3>Tro giup phan mem kho</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M07.txt\", True)\n  note.WriteLine \"Tro giup phan mem kho \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Tro giup phan mem kho</title><hta:application applicationname=\"Tro giup phan mem kho\" /></head><body><h3>Tro giup phan mem kho</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M07.txt\", True)\n  note.WriteLine \"Tro giup phan mem kho \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M07.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M07.txt",
   "wait": 8
  },
  {
@@ -193,14 +193,14 @@
   "files": [
    {
     "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\bangtin.hta",
-    "text": "<html><head><title>Bang tin loopback</title><hta:application applicationname=\"Bang tin loopback\" /></head><body><h3>Bang tin loopback</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M08.txt\", True)\n  note.WriteLine \"Bang tin loopback \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Bang tin loopback</title><hta:application applicationname=\"Bang tin loopback\" /></head><body><h3>Bang tin loopback</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M08.txt\", True)\n  note.WriteLine \"Bang tin loopback \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M08.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M08.txt",
   "wait": 8
  },
  {
@@ -210,22 +210,22 @@
   "group": "thuong_ngay",
   "description": "Ghi chu ca nhan",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Downloads\\GhiChu.hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\Downloads\\GhiChu.hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "GhiChu.hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Downloads\\GhiChu.hta",
-    "text": "<html><head><title>Ghi chu ca nhan</title><hta:application applicationname=\"Ghi chu ca nhan\" /></head><body><h3>Ghi chu ca nhan</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  Set f = fso.OpenTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\ghichu.txt\", 8, True)\n  f.WriteLine \"ok\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M09.txt\", True)\n  note.WriteLine \"Ghi chu ca nhan \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Downloads\\GhiChu.hta",
+    "text": "<html><head><title>Ghi chu ca nhan</title><hta:application applicationname=\"Ghi chu ca nhan\" /></head><body><h3>Ghi chu ca nhan</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  Set f = fso.OpenTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\ghichu.txt\", 8, True)\n  f.WriteLine \"ok\"\n  f.Close\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M09.txt\", True)\n  note.WriteLine \"Ghi chu ca nhan \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M09.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M09.txt",
   "wait": 8
  },
  {
@@ -361,7 +361,7 @@
   "group": "thuong_ngay",
   "description": "Hop Mo bang cho file CSV",
   "program": "C:\\Windows\\System32\\rundll32.exe",
-  "arguments": "shell32.dll,OpenAs_RunDLL C:\\Users\\LabUser\\Documents\\heldout5\\bang.csv",
+  "arguments": "shell32.dll,OpenAs_RunDLL C:\\Users\\TuHu\\Documents\\heldout5\\bang.csv",
   "selector": {
    "image": "\\rundll32.exe",
    "contains": "OpenAs_RunDLL"
@@ -369,7 +369,7 @@
   "wait": 3,
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\bang.csv",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\bang.csv",
     "text": "a,b\n1,2\n"
    }
   ]
@@ -474,14 +474,14 @@
   "files": [
    {
     "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\chamcong.hta",
-    "text": "<html><head><title>Trang cham cong tren may chu noi bo</title><hta:application applicationname=\"Trang cham cong tren may chu noi bo\" /></head><body><h3>Trang cham cong tren may chu noi bo</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M10.txt\", True)\n  note.WriteLine \"Trang cham cong tren may chu noi bo \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Trang cham cong tren may chu noi bo</title><hta:application applicationname=\"Trang cham cong tren may chu noi bo\" /></head><body><h3>Trang cham cong tren may chu noi bo</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M10.txt\", True)\n  note.WriteLine \"Trang cham cong tren may chu noi bo \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M10.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M10.txt",
   "wait": 8
  },
  {
@@ -499,14 +499,14 @@
   "files": [
    {
     "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\phieunhap.hta",
-    "text": "<html><head><title>Trang noi bo mo them Notepad</title><hta:application applicationname=\"Trang noi bo mo them Notepad\" /></head><body><h3>Trang noi bo mo them Notepad</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"notepad.exe\", 1, False\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M11.txt\", True)\n  note.WriteLine \"Trang noi bo mo them Notepad \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Trang noi bo mo them Notepad</title><hta:application applicationname=\"Trang noi bo mo them Notepad\" /></head><body><h3>Trang noi bo mo them Notepad</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"notepad.exe\", 1, False\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M11.txt\", True)\n  note.WriteLine \"Trang noi bo mo them Notepad \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M11.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M11.txt",
   "wait": 8
  },
  {
@@ -524,14 +524,14 @@
   "files": [
    {
     "path": "C:\\ProgramData\\LOLBinLab\\heldout3\\web\\dongbo.hta",
-    "text": "<html><head><title>Trang noi bo chay file lenh</title><hta:application applicationname=\"Trang noi bo chay file lenh\" /></head><body><h3>Trang noi bo chay file lenh</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"cmd.exe /c copy C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt C:\\Users\\LabUser\\Documents\\heldout5\\sao.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M12.txt\", True)\n  note.WriteLine \"Trang noi bo chay file lenh \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Trang noi bo chay file lenh</title><hta:application applicationname=\"Trang noi bo chay file lenh\" /></head><body><h3>Trang noi bo chay file lenh</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"cmd.exe /c copy C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt C:\\Users\\TuHu\\Documents\\heldout5\\sao.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M12.txt\", True)\n  note.WriteLine \"Trang noi bo chay file lenh \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M12.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M12.txt",
   "wait": 8
  },
  {
@@ -548,17 +548,17 @@
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Documents\\NhanSu\\BieuMau.hta",
-    "text": "<html><head><title>Bieu mau tren o chia se nhan su</title><hta:application applicationname=\"Bieu mau tren o chia se nhan su\" /></head><body><h3>Bieu mau tren o chia se nhan su</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M13.txt\", True)\n  note.WriteLine \"Bieu mau tren o chia se nhan su \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Documents\\NhanSu\\BieuMau.hta",
+    "text": "<html><head><title>Bieu mau tren o chia se nhan su</title><hta:application applicationname=\"Bieu mau tren o chia se nhan su\" /></head><body><h3>Bieu mau tren o chia se nhan su</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M13.txt\", True)\n  note.WriteLine \"Bieu mau tren o chia se nhan su \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M13.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M13.txt",
   "wait": 8,
-  "setup": "if (-not (Get-SmbShare NhanSu -EA SilentlyContinue)) { New-SmbShare -Name NhanSu -Path 'C:\\Users\\LabUser\\Documents\\NhanSu' -ReadAccess 'Everyone' | Out-Null }"
+  "setup": "if (-not (Get-SmbShare NhanSu -EA SilentlyContinue)) { New-SmbShare -Name NhanSu -Path 'C:\\Users\\TuHu\\Documents\\NhanSu' -ReadAccess 'Everyone' | Out-Null }"
  },
  {
   "id": "HLD5-B-M14",
@@ -567,22 +567,22 @@
   "group": "ranh_gioi",
   "description": "Cong cu ho tro xem dia chi IP",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Desktop\\XemIP.hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\Desktop\\XemIP.hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "XemIP.hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Desktop\\XemIP.hta",
-    "text": "<html><head><title>Cong cu ho tro xem dia chi IP</title><hta:application applicationname=\"Cong cu ho tro xem dia chi IP\" /></head><body><h3>Cong cu ho tro xem dia chi IP</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"cmd.exe /c ipconfig /all > C:\\Users\\LabUser\\Documents\\heldout5\\ip.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M14.txt\", True)\n  note.WriteLine \"Cong cu ho tro xem dia chi IP \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Desktop\\XemIP.hta",
+    "text": "<html><head><title>Cong cu ho tro xem dia chi IP</title><hta:application applicationname=\"Cong cu ho tro xem dia chi IP\" /></head><body><h3>Cong cu ho tro xem dia chi IP</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"cmd.exe /c ipconfig /all > C:\\Users\\TuHu\\Documents\\heldout5\\ip.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M14.txt\", True)\n  note.WriteLine \"Cong cu ho tro xem dia chi IP \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M14.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M14.txt",
   "wait": 8
  },
  {
@@ -592,22 +592,22 @@
   "group": "ranh_gioi",
   "description": "Cong cu ho tro goi PowerShell",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Desktop\\DichVu.hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\Desktop\\DichVu.hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "DichVu.hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Desktop\\DichVu.hta",
-    "text": "<html><head><title>Cong cu ho tro goi PowerShell</title><hta:application applicationname=\"Cong cu ho tro goi PowerShell\" /></head><body><h3>Cong cu ho tro goi PowerShell</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"powershell.exe -NoProfile -Command Get-Service | Out-File C:\\Users\\LabUser\\Documents\\heldout5\\dv.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M15.txt\", True)\n  note.WriteLine \"Cong cu ho tro goi PowerShell \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Desktop\\DichVu.hta",
+    "text": "<html><head><title>Cong cu ho tro goi PowerShell</title><hta:application applicationname=\"Cong cu ho tro goi PowerShell\" /></head><body><h3>Cong cu ho tro goi PowerShell</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n  sh.Run \"powershell.exe -NoProfile -Command Get-Service | Out-File C:\\Users\\TuHu\\Documents\\heldout5\\dv.txt\", 0, True\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M15.txt\", True)\n  note.WriteLine \"Cong cu ho tro goi PowerShell \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M15.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M15.txt",
   "wait": 8
  },
  {
@@ -617,22 +617,22 @@
   "group": "ranh_gioi",
   "description": "HTA mo thang tu trinh duyet",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\K3T8QZ1N\\DangKy[1].hta\"",
+  "arguments": "\"C:\\Users\\TuHu\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\K3T8QZ1N\\DangKy[1].hta\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "DangKy[1].hta"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\K3T8QZ1N\\DangKy[1].hta",
-    "text": "<html><head><title>HTA mo thang tu trinh duyet</title><hta:application applicationname=\"HTA mo thang tu trinh duyet\" /></head><body><h3>HTA mo thang tu trinh duyet</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M16.txt\", True)\n  note.WriteLine \"HTA mo thang tu trinh duyet \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\K3T8QZ1N\\DangKy[1].hta",
+    "text": "<html><head><title>HTA mo thang tu trinh duyet</title><hta:application applicationname=\"HTA mo thang tu trinh duyet\" /></head><body><h3>HTA mo thang tu trinh duyet</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M16.txt\", True)\n  note.WriteLine \"HTA mo thang tu trinh duyet \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M16.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M16.txt",
   "wait": 8
  },
  {
@@ -642,22 +642,22 @@
   "group": "ranh_gioi",
   "description": "Trang gioi thieu duoi htm",
   "program": "C:\\Windows\\System32\\mshta.exe",
-  "arguments": "\"C:\\Users\\LabUser\\Documents\\GioiThieu.htm\"",
+  "arguments": "\"C:\\Users\\TuHu\\Documents\\GioiThieu.htm\"",
   "selector": {
    "image": "\\mshta.exe",
    "contains": "GioiThieu.htm"
   },
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Documents\\GioiThieu.htm",
-    "text": "<html><head><title>Trang gioi thieu duoi htm</title><hta:application applicationname=\"Trang gioi thieu duoi htm\" /></head><body><h3>Trang gioi thieu duoi htm</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M17.txt\", True)\n  note.WriteLine \"Trang gioi thieu duoi htm \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "path": "C:\\Users\\TuHu\\Documents\\GioiThieu.htm",
+    "text": "<html><head><title>Trang gioi thieu duoi htm</title><hta:application applicationname=\"Trang gioi thieu duoi htm\" /></head><body><h3>Trang gioi thieu duoi htm</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M17.txt\", True)\n  note.WriteLine \"Trang gioi thieu duoi htm \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M17.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M17.txt",
   "wait": 8
  },
  {
@@ -667,13 +667,13 @@
   "group": "ranh_gioi",
   "description": "DLL dung chung giu nguyen ten trong AppData",
   "program": "C:\\Windows\\System32\\rundll32.exe",
-  "arguments": "\"C:\\Users\\LabUser\\AppData\\Local\\KhoHang\\comctl32.dll\",InitCommonControls",
+  "arguments": "\"C:\\Users\\TuHu\\AppData\\Local\\KhoHang\\comctl32.dll\",InitCommonControls",
   "selector": {
    "image": "\\rundll32.exe",
    "contains": "KhoHang"
   },
   "wait": 3,
-  "setup": "New-Item -ItemType Directory -Force 'C:\\Users\\LabUser\\AppData\\Local\\KhoHang' | Out-Null; Copy-Item 'C:\\Windows\\System32\\comctl32.dll' 'C:\\Users\\LabUser\\AppData\\Local\\KhoHang\\comctl32.dll' -Force"
+  "setup": "New-Item -ItemType Directory -Force 'C:\\Users\\TuHu\\AppData\\Local\\KhoHang' | Out-Null; Copy-Item 'C:\\Windows\\System32\\comctl32.dll' 'C:\\Users\\TuHu\\AppData\\Local\\KhoHang\\comctl32.dll' -Force"
  },
  {
   "id": "HLD5-B-R18",
@@ -682,13 +682,13 @@
   "group": "ranh_gioi",
   "description": "DLL noi bo khong ky trong AppData",
   "program": "C:\\Windows\\System32\\rundll32.exe",
-  "arguments": "\"C:\\Users\\LabUser\\AppData\\Local\\KhoHang\\DongBo.dll\",InitCommonControls",
+  "arguments": "\"C:\\Users\\TuHu\\AppData\\Local\\KhoHang\\DongBo.dll\",InitCommonControls",
   "selector": {
    "image": "\\rundll32.exe",
    "contains": "DongBo.dll"
   },
   "wait": 3,
-  "setup": "New-Item -ItemType Directory -Force 'C:\\Users\\LabUser\\AppData\\Local\\KhoHang' | Out-Null; Copy-Item 'C:\\Windows\\System32\\comctl32.dll' 'C:\\Users\\LabUser\\AppData\\Local\\KhoHang\\DongBo.dll' -Force; $f=[IO.File]::Open('C:\\Users\\LabUser\\AppData\\Local\\KhoHang\\DongBo.dll','Append'); $f.WriteByte(0); $f.Close()"
+  "setup": "New-Item -ItemType Directory -Force 'C:\\Users\\TuHu\\AppData\\Local\\KhoHang' | Out-Null; Copy-Item 'C:\\Windows\\System32\\comctl32.dll' 'C:\\Users\\TuHu\\AppData\\Local\\KhoHang\\DongBo.dll' -Force; $f=[IO.File]::Open('C:\\Users\\TuHu\\AppData\\Local\\KhoHang\\DongBo.dll','Append'); $f.WriteByte(0); $f.Close()"
  },
  {
   "id": "HLD5-B-R19",
@@ -739,7 +739,7 @@
   "group": "ranh_gioi",
   "description": "Cai phong chu bang file INF",
   "program": "C:\\Windows\\System32\\rundll32.exe",
-  "arguments": "setupapi.dll,InstallHinfSection DefaultInstall 132 C:\\Users\\LabUser\\Downloads\\phongchu.inf",
+  "arguments": "setupapi.dll,InstallHinfSection DefaultInstall 132 C:\\Users\\TuHu\\Downloads\\phongchu.inf",
   "selector": {
    "image": "\\rundll32.exe",
    "contains": "phongchu.inf"
@@ -747,7 +747,7 @@
   "wait": 3,
   "files": [
    {
-    "path": "C:\\Users\\LabUser\\Downloads\\phongchu.inf",
+    "path": "C:\\Users\\TuHu\\Downloads\\phongchu.inf",
     "text": "[Version]\nSignature=\"$Windows NT$\"\n[DefaultInstall]\n"
    }
   ]
@@ -878,14 +878,14 @@
   "files": [
    {
     "path": "C:\\Program Files\\KhoHang\\ThongBao.hta",
-    "text": "<html><head><title>Thong bao bao tri gui tu xa</title><hta:application applicationname=\"Thong bao bao tri gui tu xa\" /></head><body><h3>Thong bao bao tri gui tu xa</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M18.txt\", True)\n  note.WriteLine \"Thong bao bao tri gui tu xa \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
+    "text": "<html><head><title>Thong bao bao tri gui tu xa</title><hta:application applicationname=\"Thong bao bao tri gui tu xa\" /></head><body><h3>Thong bao bao tri gui tu xa</h3>\n<script language=\"VBScript\">\nSub Window_OnLoad\n  Set fso = CreateObject(\"Scripting.FileSystemObject\")\n  Set sh = CreateObject(\"WScript.Shell\")\n\n  Set note = fso.CreateTextFile(\"C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M18.txt\", True)\n  note.WriteLine \"Thong bao bao tri gui tu xa \" & Now\n  note.Close\n  window.close\nEnd Sub\n</script></body></html>"
    },
    {
-    "path": "C:\\Users\\LabUser\\Documents\\heldout5\\readme.txt",
+    "path": "C:\\Users\\TuHu\\Documents\\heldout5\\readme.txt",
     "text": "lab"
    }
   ],
-  "evidence": "C:\\Users\\LabUser\\Documents\\heldout5\\HLD5-B-M18.txt",
+  "evidence": "C:\\Users\\TuHu\\Documents\\heldout5\\HLD5-B-M18.txt",
   "wait": 8,
   "launch": "wmi"
  },

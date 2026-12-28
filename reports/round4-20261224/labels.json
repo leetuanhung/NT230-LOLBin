@@ -1,0 +1,294 @@
+{
+ "EX5-S001": [
+  {
+   "guid": "{7F8C56E7-1C16-606F-8F6A-01000000AF01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "bước cài đặt MSI",
+   "command": "rundll32.exe \"C:\\Windows\\Installer\\MSI3306.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_773602125 3093 SetupConfigCustomAction!Squirrel.SetupConfigCustomAction.SettingsCustomActions.RemoveRegKeyFromPreviousInstall"
+  },
+  {
+   "guid": "{7F8C56E7-1C1B-606F-976A-01000000AF01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "bước cài đặt MSI",
+   "command": "rundll32.exe \"C:\\Windows\\Installer\\MSI4E20.tmp\",zzzzInvokeManagedCustomActionOutOfProc SfxCA_773607359 3099 SetupConfigCustomAction!Squirrel.SetupConfigCustomAction.SettingsCustomActions.CopyConfig"
+  }
+ ],
+ "EX5-S002": [
+  {
+   "guid": "{110B94A8-7B06-604B-7B02-00000000B101}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do file dịch vụ trên ADMIN$ sinh ra, có kết nối ra ngoài",
+   "command": "C:\\Windows\\System32\\rundll32.exe"
+  },
+  {
+   "guid": "{110B94A8-7C33-604B-AE02-00000000B101}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do dịch vụ Exchange bị khai thác sinh ra",
+   "command": "C:\\Windows\\system32\\rundll32.exe"
+  },
+  {
+   "guid": "{110B94A8-7C34-604B-AF02-00000000B101}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do dịch vụ Exchange bị khai thác sinh ra",
+   "command": "C:\\Windows\\system32\\rundll32.exe"
+  },
+  {
+   "guid": "{110B94A8-7C35-604B-B002-00000000B101}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do dịch vụ Exchange bị khai thác sinh ra",
+   "command": "C:\\Windows\\system32\\rundll32.exe"
+  },
+  {
+   "guid": "{110B94A8-7C4C-604B-B102-00000000B101}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "tác vụ có sẵn của Windows",
+   "command": "C:\\Windows\\system32\\rundll32.exe /d acproxy.dll,PerformAutochkOperations"
+  }
+ ],
+ "EX5-S003": [
+  {
+   "guid": "{ED2ECF8A-6A2F-6089-445D-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "COM của Windows",
+   "command": "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\shell32.dll,SHCreateLocalServerRunDll {9aa46009-3ce0-458a-a354-715610a075e6} -Embedding"
+  },
+  {
+   "guid": "{ED2ECF8A-6A3A-6089-475D-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:276824072 WinX:0 WinY:0 IEFrame:0000000000000000"
+  },
+  {
+   "guid": "{ED2ECF8A-6A3A-6089-465D-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:8388616 WinX:0 WinY:0 IEFrame:0000000000000000"
+  },
+  {
+   "guid": "{ED2ECF8A-E358-6089-0C6C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:276824072 WinX:0 WinY:0 IEFrame:0000000000000000"
+  },
+  {
+   "guid": "{ED2ECF8A-E371-6089-116C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:276824072 WinX:0 WinY:0 IEFrame:0000000000000000"
+  },
+  {
+   "guid": "{ED2ECF8A-E358-6089-0B6C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:8388616 WinX:0 WinY:0 IEFrame:0000000000000000"
+  },
+  {
+   "guid": "{ED2ECF8A-E371-6089-106C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:8388616 WinX:0 WinY:0 IEFrame:0000000000000000"
+  }
+ ],
+ "EX5-S004": [
+  {
+   "guid": "{3CFDEE80-2D9D-605B-830A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "dịch vụ AppX",
+   "command": "rundll32.exe AppXDeploymentExtensions.OneCore.dll,ShellRefresh"
+  },
+  {
+   "guid": "{3CFDEE80-2D9F-605B-870A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ie4uinit di trú cache",
+   "command": "C:\\Windows\\system32\\RunDll32.exe C:\\Windows\\system32\\migration\\WininetPlugin.dll,MigrateCacheForUser /m /0"
+  },
+  {
+   "guid": "{3CFDEE80-2D9F-605B-860A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ie4uinit di trú cache",
+   "command": "C:\\Windows\\system32\\RunDll32.exe C:\\Windows\\system32\\migration\\WininetPlugin.dll,MigrateCacheForUser /m /0"
+  },
+  {
+   "guid": "{3CFDEE80-2DA5-605B-8C0A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "thiết lập IE lần đầu đăng nhập",
+   "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\iesetup.dll\",IEHardenUser"
+  },
+  {
+   "guid": "{3CFDEE80-2DA5-605B-8B0A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "thiết lập IE lần đầu đăng nhập",
+   "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\iesetup.dll\",IEHardenAdmin"
+  },
+  {
+   "guid": "{3CFDEE80-2E98-605B-C60A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "COM của Windows",
+   "command": "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\shell32.dll,SHCreateLocalServerRunDll {9aa46009-3ce0-458a-a354-715610a075e6} -Embedding"
+  },
+  {
+   "guid": "{3CFDEE80-2F7C-605B-F40A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "Trickbot: DLL trong Downloads, export StartW, sinh wermgr",
+   "command": "rundll32.exe  1.dll,StartW"
+  },
+  {
+   "guid": "{3CFDEE80-2F7C-605B-F30A-00000000AE01}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "Trickbot: DLL trong Downloads, export StartW, sinh wermgr",
+   "command": "rundll32.exe  1.dll,StartW"
+  },
+  {
+   "guid": "{3CFDEE80-341E-605B-BA0B-00000000AE01}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do PowerShell mã hóa sinh ra",
+   "command": "C:\\Windows\\system32\\rundll32.exe"
+  },
+  {
+   "guid": "{3CFDEE80-35C5-605B-190C-00000000AE01}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do PowerShell mã hóa sinh ra",
+   "command": "C:\\Windows\\system32\\rundll32.exe"
+  },
+  {
+   "guid": "{3CFDEE80-360C-605B-210C-00000000AE01}",
+   "binary": "rundll32",
+   "label": "abuse",
+   "reason": "rundll32 không tham số do PowerShell mã hóa sinh ra",
+   "command": "C:\\Windows\\system32\\rundll32.exe"
+  }
+ ],
+ "EX5-S005": [
+  {
+   "guid": "{4C77B871-5D96-608A-F77C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "thiết lập IE lần đầu đăng nhập",
+   "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\iesetup.dll\",IEHardenUser"
+  },
+  {
+   "guid": "{4C77B871-5D96-608A-F57C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "thiết lập IE lần đầu đăng nhập",
+   "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\iesetup.dll\",IEHardenAdmin"
+  },
+  {
+   "guid": "{4C77B871-5D96-608A-F27C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ie4uinit di trú cache",
+   "command": "C:\\Windows\\system32\\RunDll32.exe C:\\Windows\\system32\\migration\\WininetPlugin.dll,MigrateCacheForUser /m /0"
+  },
+  {
+   "guid": "{4C77B871-5D97-608A-F87C-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "dịch vụ AppX",
+   "command": "rundll32.exe AppXDeploymentExtensions.OneCore.dll,ShellRefresh"
+  },
+  {
+   "guid": "{4C77B871-61A7-608A-9B7D-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "COM của Windows",
+   "command": "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\shell32.dll,SHCreateLocalServerRunDll {9aa46009-3ce0-458a-a354-715610a075e6} -Embedding"
+  },
+  {
+   "guid": "{4C77B871-64A7-608A-407E-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ứng dụng SinusBot mở trang quản trị của chính nó trên loopback",
+   "command": "C:\\Windows\\System32\\rundll32.exe url.dll,FileProtocolHandler http://127.0.0.1:8087/sso?nAHwm3siaSI6IklOVkFMSUQiLCJiIjoiOGEzMjU0YzAtNzJjYy00YmQ3LThmOTYtZDUyZjU3ZmQwMDA2IiwidSI6ImFkbWluIiwidCI6MTYxOTY4MjQ3MSwicyI6ImFjNDcyMWFhZGVhY2EzYzFlOGVhNTc0MzY4MzM1YTNjZGFmYWNjYWQzNTA3NWE2ZmY0MmY0MTJjMDkzOWY3MzAifQ=="
+  },
+  {
+   "guid": "{4C77B871-64CF-608A-507E-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ứng dụng SinusBot mở trang quản trị của chính nó trên loopback",
+   "command": "C:\\Windows\\System32\\rundll32.exe url.dll,FileProtocolHandler http://127.0.0.1:8087/sso?nAHwm3siaSI6IklOVkFMSUQiLCJiIjoiOGEzMjU0YzAtNzJjYy00YmQ3LThmOTYtZDUyZjU3ZmQwMDA2IiwidSI6ImFkbWluIiwidCI6MTYxOTY4MjUxMSwicyI6ImYyZWI1ZjRjN2U0Yzc5MmZhYmY3OWY1ZjQyZmYzMjhkNGYyMTZiOGY3M2JjMGYyMzE4M2RjMDg3ZGU4ODA4ODYifQ=="
+  },
+  {
+   "guid": "{4C77B871-64D2-608A-577E-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:276824072 WinX:0 WinY:0 IEFrame:0000000000000000"
+  },
+  {
+   "guid": "{4C77B871-64D2-608A-567E-00000000BB01}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "Internet Explorer xóa lịch sử",
+   "command": "C:\\Windows\\system32\\rundll32.exe C:\\Windows\\system32\\inetcpl.cpl,ClearMyTracksByProcess Flags:8388616 WinX:0 WinY:0 IEFrame:0000000000000000"
+  }
+ ],
+ "EX5-S006": [
+  {
+   "guid": "{6F8181CE-0810-6023-AC04-00000000A301}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "dịch vụ AppX",
+   "command": "rundll32.exe AppXDeploymentExtensions.OneCore.dll,ShellRefresh"
+  },
+  {
+   "guid": "{6F8181CE-0813-6023-B304-00000000A301}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ie4uinit di trú cache",
+   "command": "C:\\Windows\\system32\\RunDll32.exe C:\\Windows\\system32\\migration\\WininetPlugin.dll,MigrateCacheForUser /m /0"
+  },
+  {
+   "guid": "{6F8181CE-0813-6023-B204-00000000A301}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "ie4uinit di trú cache",
+   "command": "C:\\Windows\\system32\\RunDll32.exe C:\\Windows\\system32\\migration\\WininetPlugin.dll,MigrateCacheForUser /m /0"
+  },
+  {
+   "guid": "{6F8181CE-0817-6023-B804-00000000A301}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "thiết lập IE lần đầu đăng nhập",
+   "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\iesetup.dll\",IEHardenAdmin"
+  },
+  {
+   "guid": "{6F8181CE-0818-6023-B904-00000000A301}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "thiết lập IE lần đầu đăng nhập",
+   "command": "\"C:\\Windows\\System32\\rundll32.exe\" \"C:\\Windows\\System32\\iesetup.dll\",IEHardenUser"
+  },
+  {
+   "guid": "{6F8181CE-0C73-6023-5305-00000000A301}",
+   "binary": "rundll32",
+   "label": "benign",
+   "reason": "COM của Windows",
+   "command": "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\shell32.dll,SHCreateLocalServerRunDll {9aa46009-3ce0-458a-a354-715610a075e6} -Embedding"
+  }
+ ]
+}

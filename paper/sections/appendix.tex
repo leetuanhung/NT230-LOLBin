@@ -1,0 +1,250 @@
+\section{Bảng tra cứu đầy đủ 27 rule và ngoại lệ mức \texttt{low}}
+\label{app:rules}
+
+Bảng~\ref{tab:all-rules} tóm tắt nhanh toàn bộ 27 rule trong bản \texttt{r8} (\texttt{M1--M10} cho \texttt{mshta.exe}, \texttt{R1--R17} cho \texttt{rundll32.exe}). Chi tiết từng ví dụ minh họa xem tại \texttt{docs/17-danh-sach-27-rule.md}.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.9cm}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
+\caption{Danh mục đầy đủ 27 rule phiên bản \texttt{r8} và điều kiện hạ mức \texttt{low}.}
+\label{tab:all-rules}\\
+\toprule
+\textbf{Rule} & \textbf{Điều kiện phát hiện chính} & \textbf{Event ID} & \textbf{Khi nào chỉ là mức \texttt{low}?} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Rule} & \textbf{Điều kiện phát hiện chính} & \textbf{Event ID} & \textbf{Khi nào chỉ là mức \texttt{low}?} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M1 & URL, script inline, HTA qua UNC/\texttt{file://máy/}, hoặc HTA user nối IP công cộng 60s & 1, 3 & URL IP private / UNC nội bộ (trừ \texttt{C\$}), không kèm dấu hiệu khác \\
+M2 & \texttt{mshta} tạo tiến trình con thuộc nhóm theo dõi hoặc từ thư mục người dùng & 1 & Con là \texttt{cmd /c} chạy đúng 1 lệnh \texttt{ipconfig}, \texttt{ping}, \texttt{hostname}, \texttt{ver} \\
+M3 & \texttt{about:} chứa thẻ HTML script (trong \texttt{mshta} hoặc \texttt{rundll32/mshtml}) & 1 & --- \\
+M4 & Tệp khác \texttt{.hta} ở user/UNC, path tương đối, vị trí lạ/NTFS stream, cache mail/web & 1 & \texttt{.htm/.html} trong user ngoài Temp/Public \\
+M5 & \texttt{mshta} có đối số đầu là \texttt{-Embedding} hoặc \texttt{/Embedding} & 1 & --- \\
+M6 & \texttt{mshta} bị đổi tên (\texttt{high}) hoặc chạy ngoài thư mục hệ thống (\texttt{medium}) & 1 & --- \\
+M7 & \texttt{mshta} nạp \texttt{scrobj.dll} hoặc DLL ở vị trí đáng ngờ (\texttt{high} nếu không ký) & 1, 7 & DLL có chữ ký hợp lệ và trùng \texttt{OriginalFileName} \\
+M8 & \texttt{mshta} ghi tệp thực thi hoặc script trong 60 giây & 1, 11 & Chỉ ghi \texttt{.bat} hoặc \texttt{.cmd} \\
+M9 & Tiến trình cha của \texttt{mshta} là Office hoặc OneNote & 1 & --- \\
+M10 & Cha là WMI, dịch vụ, WinRM, MMC, spooler hoặc chạy từ Temp/Public/UNC & 1 & Đích trong Program Files (trừ cha spooler/Temp/Public/UNC) \\
+\midrule
+R1 & Script inline, \texttt{RunHTMLApplication}, hoặc module ở vị trí đáng ngờ (bỏ \texttt{/d}) & 1 & DLL ký hợp lệ trùng tên; hoặc \texttt{PROGRA\textasciitilde 1/2} khớp cha \\
+R2 & \texttt{rundll32} không tham số và kết nối IP công cộng trong 60 giây (\texttt{high}) & 1, 3 & --- \\
+R3 & \texttt{pcwutl LaunchApplication}, \texttt{zipfldr RouteTheCall}, \texttt{advpack RegisterOCX} bất thường & 1 & --- \\
+R4 & API cài tệp \texttt{.inf} (\texttt{advpack}, \texttt{ieadvpack}, \texttt{syssetup}, \texttt{setupapi}) & 1 & --- \\
+R5 & \texttt{url/ieframe/shdocvw}, \texttt{ShellExec\_RunDLL}, \texttt{shimgvw}, \texttt{scrobj}, \texttt{PrintHTML}, \texttt{DavSetCookie} (khác \texttt{svchost}) & 1 & --- \\
+R6 & \texttt{shell32 Control\_RunDLL/AsUser} hoặc \texttt{\#44} với đích khác \texttt{.cpl} hoặc vị trí lạ & 1 & --- \\
+R7 & \texttt{desk.cpl InstallScreenSaver} nhận tệp \texttt{.scr} & 1 & Tệp \texttt{.scr} nằm trong System32/SysWOW64 \\
+R8 & \texttt{comsvcs.dll MiniDump} (tên hoặc ordinal) có tham số (\texttt{high}) & 1 & --- \\
+R9 & ClickOnce (\texttt{dfshim.dll}) nhận URL, UNC, Temp hoặc Public & 1 & URL ClickOnce trỏ máy nội bộ \\
+R10 & \texttt{rundll32} bị đổi tên hoặc chạy ngoài thư mục hệ thống & 1 & --- \\
+R11 & \texttt{rundll32} tạo tiến trình con là shell, LOLBin hoặc tệp user & 1 & --- \\
+R12 & \texttt{rundll32} nạp DLL từ vị trí đáng ngờ (\texttt{high} nếu không ký) & 1, 7 & DLL có chữ ký hợp lệ và trùng \texttt{OriginalFileName} \\
+R13 & \texttt{rundll32} ghi tệp thực thi, script hoặc \texttt{.dmp} trong 60s (trừ MSI giải nén DLL) & 1, 11 & --- \\
+R14 & \texttt{rundll32} chạy không có tham số & 1 & --- \\
+R15 & Cha là WMI, dịch vụ, WinRM, MMC hoặc spooler & 1 & Program Files/DLL hệ thống biết trước; \texttt{aepdu}/\texttt{srrstr} dưới \texttt{services.exe} \\
+R16 & Gọi DLL thiếu đường dẫn \& thiếu export, hoặc đuôi khác thư viện & 1 & Chỉ thiếu tên hàm, đuôi vẫn là thư viện \\
+R17 & Nạp COM qua \texttt{-sta}, \texttt{/sta}, \texttt{-localserver} kèm CLSID/ProgID & 1 & \texttt{-localserver} với CLSID Windows \texttt{22d8c27b-...} \\
+\end{longtable}
+}
+
+\section{Danh mục 26 PoC, 8 biến thể và toàn bộ ca bỏ sót / báo nhầm}
+\label{app:pocs}
+
+\subsection{Bảng tra cứu nhanh 26 PoC gốc (tập phát triển 76 capture)}
+
+{\footnotesize
+\begin{longtable}{@{}p{2.2cm}p{3.9cm}p{8.3cm}p{2.2cm}@{}}
+\caption{Toàn bộ 26 kịch bản PoC trong \texttt{evaluation/baseline-76-v1/manifest.json} và rule khớp sau sửa.}
+\label{tab:all-pocs}\\
+\toprule
+\textbf{Mã PoC} & \textbf{Capture} & \textbf{Cơ chế ngắn gọn} & \textbf{Rule} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã PoC} & \textbf{Capture} & \textbf{Cơ chế ngắn gọn} & \textbf{Rule} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+POC-R01 & POC-R01-01 & \texttt{javascript:mshtml} tải \texttt{.sct} & R1 \\
+POC-R02 & POC-R02-01 & \texttt{vbscript:mshtml} chạy \texttt{calc.exe} & R1 \\
+POC-R03 & POC-R03-01 & \texttt{vbscript:mshtml,\#135} (ordinal) & R1 \\
+POC-R04 & POC-R04-01 & \texttt{advpack.dll,LaunchINFSection} & R4 \\
+POC-R05 & POC-R05-01 & \texttt{ieadvpack.dll,LaunchINFSection} & R4 \\
+POC-R06 & POC-R06-01 & \texttt{syssetup.dll} cài tệp \texttt{.inf} & R4 \\
+POC-R07 & POC-R07-01 & \texttt{setupapi.dll,InstallHinfSection} & R4 \\
+POC-R08 & POC-R08-01 & \texttt{url.dll} $\rightarrow$ \texttt{.vbs} / \texttt{.hta} (chuỗi \texttt{mshta}) & M2, R5 \\
+POC-R09 & POC-R09-01 & \texttt{pcwutl.dll,LaunchApplication} & R3 \\
+POC-R10 & POC-R10-COMMA-01 & \texttt{calc.png, StartW} (giả đuôi ảnh) & R1 \\
+POC-R11 & POC-R11-01 & \texttt{AllTheThingsx64.dll,\#2} (ordinal) & R1 \\
+POC-R12 & POC-R12-01 & \texttt{Control\_RunDLL calc.dll} & R6 \\
+POC-R13 & POC-R13-01 & \texttt{desk.cpl,InstallScreenSaver .scr} & R7 \\
+POC-R14 & RUNDLL-BASE-03 & DLL 32-bit \texttt{\_WT.init,krnl} & R1 \\
+POC-R15 & POC-R15-01 & \texttt{url.dll,FileProtocolHandler calc.exe} & R5 \\
+POC-R16 & POC-R16-01 & \texttt{zipfldr.dll,RouteTheCall} & R3 \\
+\midrule
+POC-M01 & POC-M01-01 & \texttt{javascript:} tải \texttt{.sct} (fileless) & M1 \\
+POC-M02 & POC-M02-01 & \texttt{vbscript:} gọi \texttt{powershell.ps1} & M1 \\
+POC-M03 & POC-M03-01 & HTA cục bộ trong thư mục \texttt{Startup} & M2 \\
+POC-M04 & POC-M04-01 & \texttt{mshta -Embedding} (qua COM) & M2, M5 \\
+POC-M05 & POC-M05-01 & HTA cục bộ mở từ \texttt{explorer.exe} & M2 \\
+POC-M06 & POC-M06-01 & HTA qua HTTPS (từ \texttt{WmiPrvSE.exe}) & M1 \\
+POC-M07 & POC-M07-01 & \texttt{rundll32 about:mshtml} (mã hóa \texttt{\%\%3C}) & M3 \\
+POC-M08 & POC-M08-01 & \texttt{mshta about:<script>} (JScript) & M3 \\
+POC-M09 & POC-M09-01 & HTA qua UNC (từ \texttt{WmiPrvSE.exe}) & M1 \\
+POC-M10 & POC-M10-01 & \texttt{mshta about:<script>} (VBScript) & M3 \\
+\end{longtable}
+}
+
+(Tám biến thể \texttt{VAR-R*} và \texttt{VAR-M-*} xem chi tiết tại Bảng~\ref{tab:variants}, Mục~\ref{ch:poc}.)
+
+\subsection{Toàn bộ ca bỏ sót và báo nhầm còn lại của bản \texttt{r8}}
+
+Theo \texttt{reports/consolidated-r8-20261225/scoreboard.json}:
+\begin{itemize}
+  \item \textbf{Bỏ sót ở nhóm ca/tệp đã biết (4/111):} \texttt{heldout-v1/HLD-20261210R-P03}, \texttt{EXT-S09}, \texttt{EX2-S006}, \texttt{EX2-S013}.
+  \item \textbf{Bỏ sót ở Vòng 5--8 theo mẫu lệnh (6 nhóm, đều thuộc \texttt{R5-MELD}):}
+    \begin{itemize}
+      \item \texttt{mshta <programdata>\textbackslash <f>.hta} (1/1);
+      \item \texttt{mshta <users>\textbackslash <f>.hta} (4/74);
+      \item \texttt{mshta <users>\textbackslash <f>.hta <guid><guid>} (19/20);
+      \item \texttt{rundll32 apphelp.dll,shimflushcache} (1/1);
+      \item \texttt{rundll32 pinv0.dll , installmydll} (1/1);
+      \item \texttt{rundll32 url.dll,openurl tg://...} (1/1).
+    \end{itemize}
+  \item \textbf{Báo nhầm ở tập VM (19/314) + Nextron (1/94):}
+    \begin{itemize}
+      \item \texttt{benign-expansion}: \texttt{R28, R36, R37} (\texttt{R5}), \texttt{N20} (\texttt{M1});
+      \item \texttt{benign-v3}: \texttt{M13} (\texttt{M1}), \texttt{R22, R24} (\texttt{R1, R12}), \texttt{R25} (\texttt{R4});
+      \item \texttt{benign-v4}: \texttt{R21} (\texttt{R14}), \texttt{R22, R23, R30} (\texttt{R1, R12}), \texttt{R24} (\texttt{R4}), \texttt{R28} (\texttt{R5});
+      \item \texttt{benign-v5}: \texttt{M12} (\texttt{M1, M2}), \texttt{M15} (\texttt{M2}), \texttt{M16} (\texttt{M4}), \texttt{R18} (\texttt{R1, R12}), \texttt{R22} (\texttt{R4});
+      \item \texttt{nextron\_win11-client-2023}: 1/94 tiến trình (\texttt{R13}, bước sao lưu \texttt{.exe} của Avira).
+    \end{itemize}
+  \item \textbf{Báo nhầm ở Vòng 5--8 theo mẫu lệnh (4 nhóm):} \texttt{R5-BOTS2} (44/44, \texttt{R1} --- Symantec trong \texttt{ProgramData}), \texttt{R5-LMD} (1/1, \texttt{R14}), \texttt{R8-CERBERUS} (2/2, \texttt{R6} --- \texttt{rstrui.exe}), \texttt{R8-DECEPTIONPRO} (2/2, \texttt{R1} --- ScreenConnect MSI trong \texttt{Temp}).
+\end{itemize}
+
+\section{Hướng dẫn tái lập và kiểm tra toàn vẹn mã băm}
+\label{app:repro}
+
+\begin{codebox}{Code C.1 --- Các lệnh kiểm chứng nhanh trên máy phân tích (Python 3.10+, không cần thư viện ngoài)}
+\begin{PlainCode}
+# 1. Chạy toàn bộ 158 kiểm thử đơn vị (detector, stream, parser Vòng 5-8, scoreboard)
+python3 -m unittest discover -s tests -q
+
+# 2. Chạy thử detector offline trên log mẫu giả lập an toàn
+python3 -m detector.detect --input samples/sysmon-synthetic.jsonl
+
+# 3. Kiểm tra toàn vẹn mã băm SHA-256 của bản r8 và các vòng độc lập V7, V8
+sha256sum -c evaluation/detector-27-rules-r8/freeze.txt
+sha256sum -c reports/round7-20261224/freeze.txt
+sha256sum -c reports/round8-20261225/freeze.txt
+
+# 4. Chấm lại bảng tổng hợp trên toàn bộ dữ liệu cục bộ (cần thư mục raw/ cục bộ)
+python3 -I tools/scoreboard.py
+
+# 5. Biên dịch lại bản bài báo khoa học 2 cột PDF từ thư mục paper/
+cd paper && make pdf
+\end{PlainCode}
+\end{codebox}
+
+\clearpage
+\section{Danh mục thuật ngữ và từ viết tắt}
+\label{app:glossary}
+
+Để tránh làm sai lệch nghĩa kỹ thuật khi dịch máy móc, bài báo giữ nguyên các thuật ngữ tiếng Anh chuyên ngành quan trọng và giải thích rõ bằng tiếng Việt ngay lần đầu xuất hiện trong bài. Bảng~\ref{tab:glossary} tổng hợp toàn bộ thuật ngữ xuyên suốt để người đọc tiện tra cứu.
+
+{\footnotesize
+\begin{longtable}{@{}p{4.1cm}>{\raggedright\arraybackslash}p{13.0cm}@{}}
+\caption{Bảng giải thích thuật ngữ chuyên ngành và từ viết tắt dùng trong bài báo.}
+\label{tab:glossary}\\
+\toprule
+\textbf{Thuật ngữ / Viết tắt} & \textbf{Giải thích dễ hiểu bằng tiếng Việt} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thuật ngữ / Viết tắt} & \textbf{Giải thích dễ hiểu bằng tiếng Việt} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Active learning} & Học chủ động: kỹ thuật học máy ưu tiên hỏi chuyên gia gán nhãn những mẫu khó nhất để giảm công gán nhãn. \\
+\textbf{Allowlist} & Danh sách cho phép (liệt kê các ứng dụng, máy chủ hoặc tài khoản hợp lệ đã biết để không báo nhầm). \\
+\textbf{Alert fatigue} & Sự quá tải cảnh báo: tình trạng đội trực an ninh nhận quá nhiều cảnh báo giả dẫn đến bỏ sót tấn công thật. \\
+\textbf{Artifact} & Bằng chứng/sản phẩm có thể kiểm tra lại của đồ án (mã nguồn, tệp log mẫu, báo cáo, mã băm SHA-256, kiểm thử). \\
+\textbf{APT} & Advanced Persistent Threat --- nhóm tấn công có chủ đích, bài bản, tồn tại lâu dài trong hệ thống. \\
+\textbf{Atomic test} & Một phép thử đơn lẻ, nhỏ gọn và lặp lại được trong bộ Atomic Red Team để mô phỏng đúng một kỹ thuật tấn công. \\
+\textbf{Benign} & Lành tính --- hoạt động bình thường của Windows, phần mềm hợp lệ hoặc quản trị viên. \\
+\textbf{C2} & Command and Control --- máy chủ điều khiển từ xa mà mã độc kết nối về để nhận lệnh. \\
+\textbf{CAPEv2} & Một hệ thống sandbox mã nguồn mở dùng để chạy thử tệp nghi ngờ trong môi trường cô lập và ghi lại báo cáo hành vi. \\
+\textbf{Capture} & Một tệp log thu được từ một lượt chạy thí nghiệm (gồm các sự kiện Sysmon trong khoảng thời gian đó). \\
+\textbf{ClickOnce} & Công nghệ cài đặt/mở ứng dụng Windows trực tiếp từ đường dẫn web hoặc mạng nội bộ (dùng \texttt{dfshim.dll}). \\
+\textbf{CLSID / ProgID} & Mã định danh duy nhất (dạng GUID trong ngoặc nhọn) hoặc tên ngắn gọn dùng để Windows tìm và mở một đối tượng COM. \\
+\textbf{COM / COM hijacking} & Component Object Model --- cơ chế của Windows cho phép các chương trình gọi lại thành phần của nhau. COM hijacking là chiêu đổi đường dẫn trong Registry để Windows vô tình chạy mã của kẻ tấn công. \\
+\textbf{Corpus} & Toàn bộ kho dữ liệu tổng hợp được dùng để kiểm thử và đối chiếu trong đồ án. \\
+\textbf{CRC-32} & Mã kiểm tra lỗi đơn giản dùng để xác nhận tệp tải về từ kho nén không bị hỏng hay thiếu byte. \\
+\textbf{Data leakage} & Rò rỉ dữ liệu đánh giá: việc vô tình để luật hoặc mô hình ``nhìn thấy trước'' đề thi khiến điểm số đẹp giả tạo. \\
+\textbf{Detector} & Bộ phát hiện --- chương trình đọc dữ liệu log và quyết định phát cảnh báo hay không. \\
+\textbf{DLL} & Dynamic-Link Library --- thư viện mã nguồn biên dịch sẵn để các chương trình Windows dùng chung (không tự chạy một mình). \\
+\textbf{EDR} & Endpoint Detection and Response --- giải pháp giám sát, phát hiện và phản ứng mối đe dọa cài trên máy trạm/máy chủ. \\
+\textbf{Evasion} & Kỹ thuật né tránh phát hiện (đổi tên tệp, đổi đuôi tệp, chèn công tắc \texttt{/d}, làm rối câu lệnh...). \\
+\textbf{Event ID (EID)} & Mã số phân loại loại sự kiện do Sysmon ghi lại (EID 1 = tạo tiến trình, 3 = mạng, 7 = nạp DLL, 11 = tạo tệp, 22 = DNS). \\
+\textbf{EVTX} & Định dạng tệp nhật ký sự kiện gốc của Windows Event Log. \\
+\textbf{Export / Ordinal} & Tên hàm (export) mà một tệp DLL cung cấp ra ngoài; ordinal là số thứ tự nội bộ (như \texttt{\#44}, \texttt{\#135}) có thể dùng thay tên hàm. \\
+\textbf{F1} & Trung bình điều hòa giữa Precision và Recall ($2\text{TP}/(2\text{TP}+\text{FP}+\text{FN})$), chỉ tham khảo khi cùng nguồn dữ liệu. \\
+\textbf{False Negative (FN)} & Bỏ sót: có tấn công thật nhưng bộ phát hiện im lặng. \\
+\textbf{False Positive (FP)} & Báo nhầm: hoạt động bình thường nhưng bộ phát hiện lại hét báo động. \\
+\textbf{Fileless} & Tấn công ``không tệp'': chạy mã trực tiếp trên bộ nhớ hoặc dòng lệnh mà không ghi tệp mã độc lên ổ đĩa. \\
+\textbf{FPR} & False Positive Rate --- tỷ lệ báo nhầm: số ca lành bị báo nhầm chia tổng số ca lành. \\
+\textbf{Ground truth} & Nhãn sự thật gốc (độc lập với detector), xác định xem một hành động thực sự là tấn công hay bình thường. \\
+\textbf{GUID / ProcessGuid} & Mã định danh duy nhất toàn cục do Sysmon gán cho mỗi lượt tiến trình chạy, giúp không bị nhầm khi Windows tái sử dụng số \texttt{PID}. \\
+\textbf{Held-out} & Tập kiểm thử giữ riêng: dữ liệu được khóa và cất riêng khi thiết kế rule, chỉ mở ra chấm sau khi hoàn tất. \\
+\textbf{HTA} & HTML Application --- tệp giao diện web chạy cục bộ trên Windows qua \texttt{mshta.exe}, có thể chứa mã JavaScript/VBScript điều khiển máy tính. \\
+\textbf{HTTP Range} & Tính năng cho phép tải riêng một phần nhỏ bên trong tệp nén lớn trên mạng mà không cần tải toàn bộ tệp. \\
+\textbf{Inline script} & Đoạn mã script viết trực tiếp ngay trên dòng lệnh (không cần lưu thành tệp trên ổ đĩa). \\
+\textbf{Isolation Forest} & Thuật toán học máy không giám sát chuyên tìm điểm dữ liệu bất thường dựa trên độ cô lập. \\
+\textbf{JSONL} & Định dạng văn bản lưu mỗi sự kiện log là một đối tượng JSON nằm trên đúng một dòng riêng biệt. \\
+\textbf{Live / Offline / Stream} & Ba chế độ chạy detector: offline (đọc tệp log có sẵn), stream (đọc từng dòng dữ liệu đến theo thời gian), live (đọc trực tiếp từ Sysmon trên Windows). \\
+\textbf{Logistic Regression} & Hồi quy logistic --- mô hình học máy có giám sát cơ bản dùng để phân loại hai lớp (lành / độc). \\
+\textbf{LOLBins / LotL} & Living off the Land (Binaries) --- chiến thuật lợi dụng các công cụ hợp pháp có sẵn của hệ điều hành để tấn công nhằm khó bị nhận diện. \\
+\textbf{Loopback} & Địa chỉ mạng trỏ về chính máy hiện tại (như \texttt{127.0.0.1} hoặc \texttt{localhost}), không đi ra Internet. \\
+\textbf{Low signal} & Tín hiệu mức thấp: dấu hiệu yếu được ghi chú lại để theo dõi thêm nhưng không tính là cảnh báo báo động. \\
+\textbf{Marker} & Dấu hiệu vô hại dùng trong thí nghiệm (ví dụ mở \texttt{calc.exe} hoặc in một chuỗi mã phiên) để chứng minh kỹ thuật chạy được mà không gây hại. \\
+\textbf{MITRE ATT\&CK} & Khung tri thức chuẩn quốc tế hệ thống hóa các chiến thuật và kỹ thuật của kẻ tấn công mạng. \\
+\textbf{MSI} & Định dạng gói cài đặt chuẩn của Windows (chạy qua \texttt{msiexec.exe}). \\
+\textbf{NTFS stream} & Luồng dữ liệu ẩn (Alternate Data Stream) gắn kèm sau một tệp bình thường trên hệ thống tệp NTFS. \\
+\textbf{Obfuscation} & Làm rối (chèn ký tự lạ, mã hóa phần trăm \texttt{\%\%20}, nối chuỗi...) để đánh lừa bộ lọc văn bản. \\
+\textbf{Overfitting} & Học vẹt: tinh chỉnh luật quá sát vào tập mẫu nhỏ đã biết khiến sang dữ liệu mới dễ sót hoặc báo nhầm. \\
+\textbf{p95} & Phân vị thứ 95 (95th percentile): 95\% số lô đo được xử lý nhanh hơn hoặc bằng ngưỡng thời gian này. \\
+\textbf{Parent--Child} & Quan hệ cha--con giữa tiến trình gọi (parent) và tiến trình được mở ra (child). \\
+\textbf{Pattern (mẫu lệnh)} & Khung cấu trúc dòng lệnh đã thay tên tệp, URL và số ngẫu nhiên bằng ký hiệu chung (như \texttt{<users>}, \texttt{<url>}) để tránh đếm lặp một họ mã độc. \\
+\textbf{PoC} & Proof of Concept --- kịch bản minh họa an toàn chứng minh một kỹ thuật tấn công có thể hoạt động trong thực tế. \\
+\textbf{Precision} & Độ chính xác của cảnh báo: trong các ca bị báo động, bao nhiêu \% thực sự là tấn công ($\text{TP}/(\text{TP}+\text{FP})$). \\
+\textbf{Pre-registration} & Quy trình chốt trước: khóa mã băm của detector, quy tắc chấm và danh sách dữ liệu trước khi tải hoặc chấm điểm. \\
+\textbf{Process hollowing} & Kỹ thuật tạo một tiến trình hợp lệ rỗng (thường không tham số) rồi bơm mã độc vào vùng nhớ của nó. \\
+\textbf{Proxy execution} & Thực thi ủy quyền: mượn một chương trình tin cậy (như \texttt{rundll32.exe}) để chạy gián tiếp mã của kẻ tấn công. \\
+\textbf{Recall (TPR)} & Độ nhạy / tỷ lệ phát hiện: phần trăm số ca tấn công mà detector bắt được. \\
+\textbf{Registry} & Cơ sở dữ liệu cấu hình trung tâm của hệ điều hành Windows (nơi lưu thông tin đối tượng COM, phần mềm...). \\
+\textbf{Regression testing} & Kiểm tra hồi quy: chạy lại toàn bộ dữ liệu cũ sau khi sửa luật để chắc chắn không làm mất khả năng bắt ca cũ. \\
+\textbf{Rule-based} & Phương pháp phát hiện dựa trên tập luật điều kiện tường minh do con người thiết kế, dễ đọc và giải thích. \\
+\textbf{Sandbox} & Môi trường máy ảo cách ly dùng để chạy thử phần mềm hoặc mã độc và thu lại hành vi an toàn. \\
+\textbf{Scriptlet} & Tệp kịch bản XML (thường đuôi \texttt{.sct}) chứa mã JavaScript/VBScript có thể nạp từ xa qua \texttt{mshta} hoặc \texttt{rundll32}. \\
+\textbf{SHA-256} & Hàm băm mật mã tạo ``dấu vân tay'' duy nhất cho tệp; chỉ cần đổi 1 ký tự trong tệp là mã băm đổi hoàn toàn. \\
+\textbf{SIEM} & Security Information and Event Management --- hệ thống thu gom, tương quan log và quản lý cảnh báo tập trung trong doanh nghiệp. \\
+\textbf{Sigma} & Định dạng YAML trung lập giúp viết luật phát hiện bảo mật một lần và chuyển đổi sang nhiều hệ thống SIEM khác nhau. \\
+\textbf{Single-annotator} & Thiết kế chỉ có một người tự gán nhãn (có nguy cơ thiên lệch chủ quan nếu người đó biết trước luật). \\
+\textbf{SOC} & Security Operations Center --- trung tâm điều hành giám sát và ứng cứu an ninh mạng. \\
+\textbf{SQLite} & Cơ sở dữ liệu tệp nhỏ gọn dùng lưu vị trí đọc log và trạng thái cảnh báo ở chế độ live. \\
+\textbf{Sysmon} & System Monitor --- công cụ miễn phí của Microsoft ghi lại chi tiết các sự kiện hoạt động trên Windows. \\
+\textbf{Telemetry} & Dữ liệu đo đạc/nhật ký hành vi được thu thập tự động từ máy tính (tiến trình, mạng, tệp, thư viện, DNS). \\
+\textbf{True Positive (TP)} & Phát hiện đúng: có hành vi tấn công/lạm dụng và detector báo động chính xác. \\
+\textbf{True Negative (TN)} & Bỏ qua đúng: hoạt động lành tính và detector giữ im lặng chính xác. \\
+\textbf{UNC path} & Đường dẫn truy cập tệp qua mạng nội bộ Windows (ví dụ \texttt{\textbackslash\textbackslash server\textbackslash share\textbackslash file.hta}). \\
+\textbf{Unit test} & Kiểm thử đơn vị: các đoạn kiểm tra tự động nhỏ để bảo đảm từng hàm logic của detector chạy đúng. \\
+\textbf{Upsert / Retract} & Cơ chế ở chế độ luồng: cập nhật nâng mức cảnh báo (upsert) khi có thêm bằng chứng, hoặc thu hồi (retract) nếu ngữ cảnh mới chứng minh vô hại. \\
+\textbf{Visibility gap} & Khoảng trống quan sát: phần hành vi xảy ra nhưng log không ghi lại được (ví dụ tắt Event ID 7 nên không thấy nạp DLL). \\
+\textbf{WebDAV} & Giao thức mở rộng của HTTP cho phép Windows mở/lưu tệp trên máy chủ từ xa như ổ đĩa mạng. \\
+\textbf{Wilson 95\% CI} & Khoảng tin cậy thống kê Wilson 95\%, giúp đánh giá độ chắc chắn của tỷ lệ \% khi cỡ mẫu còn nhỏ. \\
+\textbf{WMI} & Windows Management Instrumentation --- công cụ quản trị Windows từ xa (thường xuất hiện qua tiến trình \texttt{WmiPrvSE.exe}). \\
+\end{longtable}
+}

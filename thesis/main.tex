@@ -1,0 +1,239 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- Ngôn ngữ & Font chữ tiếng Việt (pdfLaTeX + T5/vntex) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{tgtermes}   % Times-like serif hỗ trợ đầy đủ tiếng Việt T5
+\usepackage{tgheros}    % Helvetica-like sans cho tiêu đề hỗ trợ tiếng Việt T5
+\usepackage{tgcursor}   % Monospace Courier-like hỗ trợ tiếng Việt T5
+\DeclareUnicodeCharacter{2014}{\textemdash}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+
+% --- Căn lề chuẩn khóa luận Việt Nam (A4) ---
+\usepackage[
+  a4paper,
+  left=3.5cm,
+  right=2.0cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  headheight=16pt
+]{geometry}
+\usepackage{setspace}
+\setstretch{1.28}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\sloppy
+\emergencystretch=2em
+\usepackage{microtype}
+
+% --- Toán học, bảng biểu, danh sách ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=3pt, topsep=4pt}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, labelsep=period}
+
+% --- Màu sắc & Hộp minh họa ---
+\usepackage[table]{xcolor}
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0E6B74}
+\definecolor{Slate}{HTML}{2C3E50}
+\definecolor{Amber}{HTML}{9A5B13}
+\definecolor{Brick}{HTML}{9E2A2B}
+\definecolor{SoftBlue}{HTML}{F0F5FA}
+\definecolor{SoftTeal}{HTML}{EEF7F7}
+\definecolor{SoftGray}{HTML}{F5F6F8}
+\definecolor{SoftWarm}{HTML}{FAF6EE}
+\definecolor{SoftRed}{HTML}{FDF2F2}
+\definecolor{BorderGray}{HTML}{CBD2D9}
+\definecolor{CodeBg}{HTML}{F4F6F9}
+
+\usepackage[most]{tcolorbox}
+\usepackage{fvextra}
+
+\newtcolorbox{quickbox}[1][Hiểu nhanh chương này]{
+  breakable,
+  enhanced,
+  colback=SoftBlue,
+  colframe=Navy,
+  boxrule=0.6pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\sffamily\bfseries\small\color{Navy},
+  colbacktitle=SoftBlue,
+  attach title to upper={\par\vspace{3pt}},
+  title={#1}
+}
+
+\newtcolorbox{termbox}[1][Giải thích thuật ngữ]{
+  breakable,
+  enhanced,
+  colback=SoftTeal,
+  colframe=Teal,
+  boxrule=0.6pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  fonttitle=\sffamily\bfseries\small\color{Teal},
+  colbacktitle=SoftTeal,
+  attach title to upper={\par\vspace{2pt}},
+  title={#1}
+}
+
+\newtcolorbox{warnbox}[1][Lưu ý quan trọng]{
+  breakable,
+  enhanced,
+  colback=SoftRed,
+  colframe=Brick,
+  boxrule=0.6pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  fonttitle=\sffamily\bfseries\small\color{Brick},
+  colbacktitle=SoftRed,
+  attach title to upper={\par\vspace{2pt}},
+  title={#1}
+}
+
+\newtcolorbox{logbox}[1]{
+  breakable,
+  enhanced,
+  colback=CodeBg,
+  colframe=Slate,
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\footnotesize\color{white},
+  colbacktitle=Slate,
+  title={#1}
+}
+
+\newtcolorbox{codebox}[1]{
+  breakable,
+  enhanced,
+  colback=SoftWarm,
+  colframe=Amber,
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\footnotesize\color{white},
+  colbacktitle=Amber,
+  title={#1}
+}
+
+\DefineVerbatimEnvironment{LogCode}{Verbatim}{
+  fontsize=\scriptsize,
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbolleft={},
+  formatcom=\ttfamily
+}
+
+\DefineVerbatimEnvironment{PlainCode}{Verbatim}{
+  fontsize=\scriptsize,
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbolleft={},
+  formatcom=\ttfamily
+}
+
+% --- Sơ đồ TikZ & Biểu đồ pgfplots ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+% --- Header / Footer & Tiêu đề chương ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\footnotesize\color{Slate}LOLBins (\texttt{r8})}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{Navy}}
+  {\large\MakeUppercase{\chaptername} \thechapter}
+  {4pt}
+  {\LARGE}
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+
+\titleformat{\section}
+  {\sffamily\bfseries\large\color{Navy}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{Teal}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\small\color{Slate}}
+  {\thesubsubsection}{0.6em}{}
+
+% --- Tài liệu tham khảo & Siêu liên kết ---
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[
+  unicode=true,
+  colorlinks=true,
+  linkcolor=Navy,
+  citecolor=Teal,
+  urlcolor=Teal,
+  bookmarksnumbered=true
+]{hyperref}
+
+% Nạp thông tin bìa
+\input{metadata.tex}
+
+% Nhãn tiếng Việt cho mục lục/danh mục/tham khảo
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh mục hình vẽ}%
+  \renewcommand{\listtablename}{Danh mục bảng biểu}%
+  \renewcommand{\bibname}{Tài liệu tham khảo}%
+  \renewcommand{\chaptername}{Chương}%
+  \renewcommand{\appendixname}{Phụ lục}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+}
+
+\begin{document}
+
+% Phần đầu khóa luận (đánh số La Mã)
+\pagenumbering{roman}
+\input{frontmatter.tex}
+
+% Phần nội dung chính (đánh số Ả Rập)
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/ch01-mo-dau.tex}
+\input{chapters/ch02-co-so-ly-thuyet.tex}
+\input{chapters/ch03-ban-chat-du-lieu.tex}
+\input{chapters/ch04-poc-va-bien-the.tex}
+\input{chapters/ch05-phuong-phap-va-giai-phap.tex}
+\input{chapters/ch06-thuc-nghiem-va-chung-minh.tex}
+\input{chapters/ch07-gioi-han-va-thao-luan.tex}
+\input{chapters/ch08-ket-luan-va-artifact.tex}
+
+% Phụ lục
+\appendix
+\renewcommand{\chaptername}{\appendixname}
+\input{chapters/appendix.tex}
+
+% Tài liệu tham khảo
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
